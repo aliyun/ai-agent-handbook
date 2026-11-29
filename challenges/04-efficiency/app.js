@@ -605,7 +605,7 @@ function diagnosticText() {
   if (attempt.error) out.push(`运行未完成，没有成绩：${attempt.error}`);
   else {
     const s = attempt.summary;
-    const tableCell = (value) => String(value ?? '').replace(/\|/g, '\\|').replace(/[\r\n]+/g, ' ');
+    const tableCell = (value) => String(value ?? '').replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/[\r\n]+/g, ' ');
     const table = ['| 场景 / 组 | 种子 | 实际终态 | 处理合适 | 成本 | 诊断 |', '| --- | --- | --- | --- | --- | --- |'];
     for (const r of s.runs) table.push(`| ${tableCell(sceneName(r.scenario))} / ${r.index + 1} | ${r.seed} | ${r.state} | ${r.results.filter((x) => x.appropriate).length}/6 | ${r.cost.total} | ${tableCell(describeRun(r))} |`);
     out.push(`${verdict(s)}；${s.score}/100；${failText(s)}；处理合适 ${s.stats.appropriate}/132，自动正确 ${s.stats.autoCorrect}，等待人工 ${s.stats.human}，完整报告 ${s.stats.reports}/22。`, `全部成本 ${s.stats.totalCost} / baseline ${s.stats.baselineCost} / reference ${s.stats.referenceCost}；${savingText(s)}。`, '## 全部测试概览', table.join('\n'), '## 全部22批逐项结论（排错数据，不在ctx）', json(s.runs.map((r) => ({ scenario: r.scenario, index: r.index, seed: r.seed, state: r.state, stateReason: r.stateReason, gates: r.gates, failed: r.failed, correct: r.correct, results: r.results, cost: r.cost.total, baselineCost: r.baselineCost, referenceCost: r.referenceCost }))), '## 完整评分与原始效率值', json({ level: s.level, passed: s.passed, optimized: s.optimized, score: s.score, parts: s.parts, stats: s.stats, failedBy: s.failedBy, byScenario: s.byScenario }));

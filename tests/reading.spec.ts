@@ -164,7 +164,7 @@ for (const width of [1440, 390]) {
         await page.screenshot({ path: `test-results/chapter-10-${slugs[index]}-top-${width}-${theme}.png` });
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
         const next = index < 2 ? `/run/chapter-10/${slugs[index + 1]}.html` : "/run/chapter-11.html";
-        await expect(page.locator(".VPDocFooter a.next")).toHaveAttribute("href", new RegExp(`${next.replace(/\./g, "\\.")}$`));
+        await expect(page.locator(".VPDocFooter a.next")).toHaveAttribute("href", new RegExp(`${next.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`));
         await page.locator(".VPDocFooter a.next").click();
       }
       await expect(page.locator(".vp-doc h1")).toContainText("第 11 章");
