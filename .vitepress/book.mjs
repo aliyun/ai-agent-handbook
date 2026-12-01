@@ -77,6 +77,14 @@ export const parts = [
 // chapter URL, and each article gets a stable slug under it.
 const chapterGroups = [
   {
+    chapter: 3,
+    landing: "website/chapter-03.md",
+    articles: [
+      ["overview", "01 Harness 的主流构建方式和责任边界综述"],
+      ["harness-practice", "02 缰绳握在人手里：Agent Harness 标准化后，工程师还要握住什么？"],
+    ],
+  },
+  {
     chapter: 9,
     landing: "website/chapter-09.md",
     articles: [

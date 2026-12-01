@@ -149,6 +149,15 @@ export function bookMarkdown(md) {
       (match) => `<span v-pre>${match}</span>`,
     );
   };
+  const codeInline = md.renderer.rules.code_inline;
+  md.renderer.rules.code_inline = (tokens, index, options, env, self) => {
+    const html = codeInline
+      ? codeInline(tokens, index, options, env, self)
+      : `<code>${md.utils.escapeHtml(tokens[index].content)}</code>`;
+    return /\{\{/.test(tokens[index].content)
+      ? `<span v-pre>${html}</span>`
+      : html;
+  };
   const fence = md.renderer.rules.fence;
   md.renderer.rules.fence = (tokens, index, options, env, self) => {
     const token = tokens[index];

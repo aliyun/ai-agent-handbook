@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { pages, parts, root, readSource, resolveBookLink } from "../.vitepress/book.mjs";
 import { legacyHeadingIds } from "../.vitepress/markdown.mjs";
@@ -90,6 +90,107 @@ for (const width of [1440, 390]) {
     });
   }
 }
+
+test("chapter 03 keeps its landing route and orders the two articles", () => {
+  const chapter = parts.find(part => part.id === "build")!.pages.find(page => page.chapter === 3)!;
+  expect(chapter.href).toBe("/build/chapter-03.html");
+  expect(chapter.children.map(article => article.href)).toEqual([
+    "/build/chapter-03/overview.html",
+    "/build/chapter-03/harness-practice.html",
+  ]);
+  expect(resolveBookLink(`${chapter.sourceDirectory}/`, "README.md")).toBe(chapter.href);
+  for (const article of chapter.children) {
+    expect(path.basename(article.source, ".md")).toBe(article.title);
+    expect(resolveBookLink(article.source, "README.md")).toBe(article.href);
+  }
+  const source = readSource(chapter.children[1].source);
+  expect(source.match(/^## /gm)).toHaveLength(7);
+  expect(source.match(/^### /gm)).toHaveLength(14);
+  expect(source.match(/^```jsonc/gm)).toHaveLength(1);
+  expect(source).not.toMatch(/ata\.atatech\.org|OSSAccessKeyId|Signature=|\]\(\s*\)/);
+});
+
+for (const width of [1440, 390]) {
+  for (const theme of ["light", "dark"] as const) {
+    test(`chapter 03 articles at ${width}px in ${theme} theme`, async ({ page }) => {
+      test.setTimeout(120_000);
+      const errors: string[] = [];
+      page.on("pageerror", error => errors.push(error.message));
+      await page.setViewportSize({ width, height: 1000 });
+      await page.addInitScript(value => localStorage.setItem("vitepress-theme-appearance", value), theme);
+      await page.goto("build/chapter-03.html");
+      const links = page.locator(".case-index a");
+      await expect(links).toHaveCount(2);
+      for (const [index, slug] of ["overview", "harness-practice"].entries()) {
+        await expect(links.nth(index)).toHaveAttribute("href", new RegExp(`/build/chapter-03/${slug}\\.html$`));
+        await expect(links.nth(index).locator("span")).toHaveText(String(index + 1).padStart(2, "0"));
+      }
+      await page.screenshot({ path: `test-results/chapter-03-index-${width}-${theme}.png` });
+      await page.locator(".pager-link.next").click();
+      await expect(page.locator(".vp-doc h1")).toContainText("01 Harness");
+      await expect(page.locator(".vp-doc img")).toHaveCount(3);
+      await expect(page.locator(".pager-link.next")).toHaveAttribute("href", /chapter-03\/harness-practice\.html$/);
+      await page.locator(".pager-link.next").click();
+      const doc = page.locator(".vp-doc");
+      await expect(doc.locator("h1")).toContainText("02 缰绳握在人手里");
+      await expect(doc.locator("h2")).toHaveCount(7);
+      await expect(doc.locator("h3")).toHaveCount(14);
+      await expect(doc.locator("pre")).toHaveCount(1);
+      await expect(doc).toContainText("{{SECRET_DB_1}}");
+      await expect(doc.locator("code").filter({ hasText: "{{SECRET_DB_1}}" })).toHaveCount(2);
+      await expect(doc).not.toContainText("**");
+      const images = doc.locator("img");
+      await expect(images).toHaveCount(15);
+      for (const [index, image] of (await images.all()).entries()) {
+        const number = String(index + 1).padStart(2, "0");
+        await expect(image).toHaveAttribute("src", new RegExp(`/${number}(?:\\.[\\w-]+)?\\.png$`));
+        const response = await page.request.get(await image.getAttribute("src") as string);
+        expect(response.ok()).toBe(true);
+        expect((await response.body()).equals(readFileSync(path.join(root, `assets/imgs/chapter-03/harness-practice/${number}.png`)))).toBe(true);
+        await image.scrollIntoViewIfNeeded();
+        await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth === 1800)).toBe(true);
+      }
+      await doc.locator("h1").scrollIntoViewIfNeeded();
+      await page.screenshot({ path: `test-results/chapter-03-practice-top-${width}-${theme}.png` });
+      await images.nth(6).scrollIntoViewIfNeeded();
+      await page.screenshot({ path: `test-results/chapter-03-practice-code-mode-${width}-${theme}.png` });
+      await doc.locator("pre").scrollIntoViewIfNeeded();
+      await page.screenshot({ path: `test-results/chapter-03-practice-code-${width}-${theme}.png` });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      expect(await page.locator("html").evaluate(el => el.classList.contains("dark"))).toBe(theme === "dark");
+      const article = pages.find(item => item.route === "build/chapter-03/harness-practice")!;
+      await expect(page.getByRole("link", { name: "在 GitHub 上完善本页" })).toHaveAttribute(
+        "href", "https://github.com/aliyun/ai-agent-handbook/edit/main/" + article.source.split("/").map(encodeURIComponent).join("/"),
+      );
+      await expect(page.locator(".pager-link.prev")).toHaveAttribute("href", /chapter-03\/overview\.html$/);
+      await expect(page.locator(".pager-link.next")).toHaveAttribute("href", /build\/chapter-04\.html$/);
+      expect(errors).toEqual([]);
+    });
+  }
+}
+
+test("old chapter 03 section links open the relocated overview", async ({ page }) => {
+  for (const hash of ["_3-1-agent-model-harness", "_3-7-本章小结"]) {
+    await page.goto(`build/chapter-03.html#${encodeURIComponent(hash)}`);
+    await expect(page).toHaveURL(/build\/chapter-03\/overview\.html#/);
+    await expect(page.locator(".vp-doc h1")).toContainText("01 Harness");
+    await expect(page.locator(`[id="${hash}"]`)).toHaveCount(1);
+  }
+});
+
+test("old chapter 03 redirects preserve back and forward navigation", async ({ page }) => {
+  await page.goto("");
+  const home = page.url();
+  const hash = "_3-1-agent-model-harness";
+  await page.goto(`build/chapter-03.html#${hash}`);
+  await expect(page).toHaveURL(/build\/chapter-03\/overview\.html#/);
+  await expect(page.locator(`[id="${hash}"]`)).toHaveCount(1);
+  await page.goBack();
+  await expect(page).toHaveURL(home);
+  await page.goForward();
+  await expect(page).toHaveURL(/build\/chapter-03\/overview\.html#/);
+  await expect(page.locator(`[id="${hash}"]`)).toHaveCount(1);
+});
 
 test("chapter 10 keeps its landing route and orders the three articles", () => {
   const run = parts.find(part => part.id === "run")!;
@@ -658,13 +759,16 @@ test("home, contents, stable deep links and source edit link", async ({
     .click();
   await page.reload();
   await expect(page.locator(".vp-doc h1")).toContainText("Harness");
+  await expect(page.locator(".case-index a")).toHaveCount(2);
+  await page.locator(".pager-link.next").click();
+  await expect(page).toHaveURL(/build\/chapter-03\/overview\.html$/);
   await expect(
     page.getByRole("link", { name: "在 GitHub 上完善本页" }),
   ).toHaveAttribute("href", /\/edit\/main\/02-build\//);
-  await expect(page.locator(".pager-link.next")).toHaveAttribute(
-    "href",
-    /build\/chapter-04.html$/,
-  );
+  await expect(page.locator(".pager-link.next")).toHaveAttribute("href", /build\/chapter-03\/harness-practice\.html$/);
+  await page.locator(".pager-link.next").click();
+  await expect(page.locator(".vp-doc h1")).toContainText("缰绳握在人手里");
+  await expect(page.locator(".pager-link.next")).toHaveAttribute("href", /build\/chapter-04\.html$/);
   expect(errors).toEqual([]);
 });
 
@@ -784,7 +888,7 @@ test("desktop and dark reading previews", async ({ page }) => {
     path: "test-results/home-desktop.png",
     fullPage: true,
   });
-  await page.goto("build/chapter-03.html");
+  await page.goto("build/chapter-03/overview.html");
   await page.screenshot({ path: "test-results/reading-desktop.png" });
   await page.getByRole("switch", { name: "切换深色主题" }).click();
   await expect(page.locator("html")).toHaveClass(/dark/);
@@ -792,7 +896,7 @@ test("desktop and dark reading previews", async ({ page }) => {
 });
 
 test("printing loads diagrams outside the viewport", async ({ page }) => {
-  await page.goto("build/chapter-03.html");
+  await page.goto("build/chapter-03/overview.html");
   await page.evaluate(() => {
     window.print = () => {
       document.documentElement.dataset.printed = "true";
@@ -824,7 +928,7 @@ for (const chapter of pages.filter((p) =>
       await expect(diagram.locator(".diagram-error")).toHaveCount(0);
       await expect(diagram.locator("foreignObject")).toHaveCount(0);
     }
-    if (chapter.href === "/build/chapter-03.html") {
+    if (chapter.href === "/build/chapter-03/overview.html") {
       await diagrams.first().screenshot({ path: "test-results/diagram-dagre.png" });
     }
     await diagrams.first().getByRole("button", { name: "查看大图" }).click();

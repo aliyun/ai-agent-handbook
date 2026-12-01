@@ -8,7 +8,7 @@ Coding Agent 为这项工作提供了一个可观察的工程样本。在代码�
 
 | 对应章节 | 主线 | 构建对象或问题 | 主要机制 |
 | --- | --- | --- | --- |
-| 第 03 章 | 范式：Harness 由谁实现 | 定制深度、数据边界、运行责任与交付方式的取舍。 | 四类构建入口：高代码框架、产品化 Harness（Coding Agent CLI / SDK 与工作区助手）、Managed Agents、Agent 云产品；Agent Platform 的规模化交付与多源纳管。 |
+| [第 03 章](<./第 03 章　范式：Harness 的主流构建方式和责任边界/>) | 范式：Harness 由谁实现 | 定制深度、数据边界、运行责任与交付方式的取舍；标准化底座之上的工程实践。 | 四类构建入口与 Agent Platform 的责任边界；缓存、工具契约、安全、记忆与评测的实践取舍。 |
 | 第 04 章 | 工程契约：任务 | 任务如何推进、中断如何恢复、完成如何判定。 | Agent Loop 与任务状态机、Planning 与阶段门禁、Subagent 受控委派、异步续行、由证据决定完成。 |
 | 第 05 章 | 工程契约：信息 | 有限模型窗口与持续增长的任务世界之间如何取舍。 | Context 构建管线与 Manifest、压缩与卸载、Session / Task State / Workspace 的区分、Memory 与 Knowledge 的分工、Skill 的渐进式披露。 |
 | 第 06 章 | 工程契约：行动 | 行动意图如何被授权、执行与验证。 | 统一 Action Plane、Function Calling / MCP / A2A 的职责分层、Environment Contract 与 Sandbox、Permission 与 HITL、Trace 与 Evaluation 闭环。 |
