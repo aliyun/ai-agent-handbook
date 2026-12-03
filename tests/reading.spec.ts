@@ -8,7 +8,6 @@ import { legacyHeadingIds } from "../.vitepress/markdown.mjs";
 const usageTopic = () => parts.find(part => part.id === "cases")!.pages.find(page => page.chapter === "agent-usage-experience")!;
 const sha256 = (value: string | Buffer) => createHash("sha256").update(value).digest("hex");
 const usageImageHashes = [
-  "bafa37e993dbab1796b81a6e0ec592a742e9a3d14bcbe235c3f3114c22e673a8",
   "864e23aa0a5ecafce3e4228e14ec6fbc20e2070cd40238fbd60783e531991515",
   "9d586d50e80a96f0bf119133863140a5ced8a204df80d1783187c821f0b38ee0",
   "03e6567b64dfeef309b2aec723cd90b0999830d32e0b7fa4c4a7ed4d1e34919c",
@@ -23,7 +22,7 @@ const usageImageHashes = [
   "60db649f5b625092703dff159ab803875bccf9d2a6e1ba99e631451f554cca2f",
 ];
 
-test("agent usage topic preserves the original article and image order", () => {
+test("agent usage topic preserves retained prose and images after requested removals", () => {
   const topic = usageTopic();
   expect(topic.title).toBe("Agent 使用经验专题");
   expect(topic.href).toBe("/cases/agent-usage-experience/");
@@ -34,16 +33,19 @@ test("agent usage topic preserves the original article and image order", () => {
   expect(path.basename(article.source, ".md")).toBe(article.title);
   const source = readSource(article.source);
   const body = source.split("<!-- 原文正文开始 -->")[1].split("<!-- 原文正文结束 -->")[0].trim();
-  expect(sha256(body)).toBe("e523ecb2d6b84252c9834fa68421730efb184f55bde9674dbdff1e441b9faceb");
+  expect(source).not.toContain("> 作者：飞雪谈AI");
+  expect(body).not.toContain("前段时间，我写了一些关于");
+  expect(body).not.toContain("output-readability/image-001.png");
+  expect(sha256(body)).toBe("0b0a0ea27cd5e8a01a0f1ec8636339ba11791443126f7057ee0d501a59983da4");
   expect(body.match(/^\\\[\d\\\]/gm)).toHaveLength(8);
   const notes = source.split("<!-- 原文正文结束 -->")[1];
   expect(notes.match(/^### \[\d\]/gm)).toHaveLength(8);
   expect(notes).toContain("不是一般回答的输出解码");
   expect(notes).toContain("没有对应实验证据");
   const images = Array.from(body.matchAll(/!\[原文配图 (\d+)\]\(([^)]+)\)/g));
-  expect(images).toHaveLength(13);
+  expect(images).toHaveLength(12);
   images.forEach((match, index) => {
-    expect(Number(match[1])).toBe(index + 1);
+    expect(Number(match[1])).toBe(index + 2);
     const bytes = readFileSync(path.resolve(root, path.dirname(article.source), match[2]));
     expect(bytes.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
     expect(sha256(bytes)).toBe(usageImageHashes[index]);
@@ -73,10 +75,12 @@ for (const width of [1440, 390]) {
       await expect(page.getByRole("link", { name: "在 GitHub 上完善本页" })).toHaveAttribute(
         "href", "https://github.com/aliyun/ai-agent-handbook/edit/main/" + article.source.split("/").map(encodeURIComponent).join("/"),
       );
+      await expect(page.locator(".vp-doc blockquote")).toHaveCount(0);
+      await expect(page.locator(".vp-doc")).not.toContainText("前段时间，我写了一些关于");
+      await expect(page.locator('.vp-doc img[src*="output-readability/image-001"]')).toHaveCount(0);
       const originalText = await page.locator(".vp-doc").evaluate(el => {
         const clone = el.cloneNode(true) as HTMLElement;
         clone.querySelector("h1")?.remove();
-        clone.querySelector("blockquote")?.remove();
         const notes = Array.from(clone.querySelectorAll("h2")).find(heading => heading.textContent?.startsWith("引用核对说明"));
         if (!notes) throw new Error("Missing separate citation notes");
         while (notes.nextSibling) notes.nextSibling.remove();
@@ -84,12 +88,12 @@ for (const width of [1440, 390]) {
         clone.querySelectorAll(".header-anchor").forEach(anchor => anchor.remove());
         return (clone.textContent || "").replace(/\s+/gu, "");
       });
-      expect(sha256(originalText)).toBe("298a5e0245e21fddd94390d96f13c4a05fd747a1a2ff76729fd0a9503f856309");
+      expect(sha256(originalText)).toBe("14c7bbff7479afc6de08990d3dd1d6de8259058f6fe116c0afa6df9079502598");
       const images = page.locator(".vp-doc img");
-      await expect(images).toHaveCount(13);
-      for (let index = 0; index < 13; index++) {
+      await expect(images).toHaveCount(12);
+      for (let index = 0; index < 12; index++) {
         const image = images.nth(index);
-        await expect(image).toHaveAttribute("alt", `原文配图 ${index + 1}`);
+        await expect(image).toHaveAttribute("alt", `原文配图 ${index + 2}`);
         await image.scrollIntoViewIfNeeded();
         await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth === 1080)).toBe(true);
         const response = await page.request.get((await image.getAttribute("src"))!);
@@ -98,7 +102,7 @@ for (const width of [1440, 390]) {
       }
       await page.locator(".vp-doc h1").scrollIntoViewIfNeeded();
       await page.screenshot({ path: `test-results/agent-usage-top-${width}-${theme}.png` });
-      await images.nth(2).scrollIntoViewIfNeeded();
+      await images.nth(1).scrollIntoViewIfNeeded();
       await page.screenshot({ path: `test-results/agent-usage-figure-${width}-${theme}.png` });
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       expect(await page.locator("html").evaluate(el => el.classList.contains("dark"))).toBe(theme === "dark");

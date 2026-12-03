@@ -1,16 +1,10 @@
 # 可读性 vs 准确性：深度解析 Agent 输出越来越“抽象”的成因、代价与解法
 
-> 作者：飞雪谈AI。原文发布于 2026 年 12 月 1 日。来源：[微信公众号原文](https://mp.weixin.qq.com/s/zafgXwZMnZlZVITHg1cqlw)。正文与观点保留原文，配图按原顺序导入；引用核对说明见文末。
-
 <!-- 原文正文开始 -->
 
 ## 背景
 
-前段时间，我写了一些关于 <strong>RSI（递归自我改进）</strong>和<strong>自进化（Self-Evolving）</strong>的文章，主要包括：《[从进化到泛化：RSI 四大前沿框架如何实现 Agent 自动调优](<https://mp.weixin.qq.com/s?__biz=MzA3NjgwMTY4Mw==&mid=2456753367&idx=1&sn=6f66ba8b0746d359be87bb4c4b0a3db9&scene=21#wechat_redirect>)》、《[深度解析 RSI ：当 AI 开始实现自我迭代提升](<https://mp.weixin.qq.com/s?__biz=MzA3NjgwMTY4Mw==&mid=2456753259&idx=1&sn=4a5e1be2ce727f6f4885946f2e9ad2f4&scene=21#wechat_redirect>)》、《[如何更科学、方向可控地实现 Skill 的“自进化”?](<https://mp.weixin.qq.com/s?__biz=MzA3NjgwMTY4Mw==&mid=2456752787&idx=1&sn=5f2ab87e566952e9adafeb1504854213&scene=21#wechat_redirect>)》等等。已经有很多朋友和同学开始<strong>用 RSI 或者自进化的方法做自动调优 Agent 了</strong>，不知道大家调优的效果如何呢？欢迎大家在评论区讨论自己的成果或问题。
-
 我自己最近当然也在探索各种 Agent 的自进化调优，同时也在跟很多朋友交流效果。先不说效果本身提升如何，大家基本都发现了一个很有意思的现象：<strong>现在的 Agent 生成的内容似乎越来越“抽象”了</strong>。
-
-![原文配图 1](../../assets/imgs/agent-usage-experience/output-readability/image-001.png)
 
 怎么定义“抽象”呢？直白点讲，其实就是 <strong>Agent 生成的内容在人类看来“可读性很差”</strong>。这些内容大模型自己理解起来是没问题的，但我们人看起来真的像在看“天书”，每个字都认识，连在一起却不知道它到底在说什么。给几个例子感受下：“保持跨域调用的幂等安全边界”、“收敛非稳态场景下的协同熵增”，是不是看不太懂？又感觉“不明觉厉”？
 
@@ -252,7 +246,7 @@ ACL 2026 上的一篇论文《Success and Cost of Formation for Efficient Commun
 
 ## 引用核对说明（2026-12-03）
 
-以下为收录时另附的编辑说明，不属于作者原文。上文保留原题、正文、观点与原参考列表，配图按原顺序导入；只转换标题层级和排版，并移除开头的关注提示及公众号组件。核对分别检查文献身份与其对文中主张的支持程度：来源真实，不等于作者的全部解释或外推得到证实。
+以下为收录时另附的编辑说明，不属于作者原文。上文保留原题，按编辑要求删除开头的相关文章介绍与标题封面，其余正文、观点、原参考列表及配图顺序保留；收录时转换标题层级和排版，并移除开头的关注提示及公众号组件。核对分别检查文献身份与其对文中主张的支持程度：来源真实，不等于作者的全部解释或外推得到证实。
 
 ### [1] Do LLMs write like humans? Variation in grammatical and rhetorical styles — 部分支持
 
