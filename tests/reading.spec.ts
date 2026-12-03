@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { pages, parts, root, readSource, resolveBookLink } from "../.vitepress/book.mjs";
+import { pages, parts, root, readSource, resolveBookLink, normalizeTitle } from "../.vitepress/book.mjs";
 import { legacyHeadingIds } from "../.vitepress/markdown.mjs";
 
 test("decision-model filenames, navigation and stable routes match H1", async ({ page }) => {
@@ -391,7 +391,7 @@ test("runtime single-article chapters stay flat with stable source mappings", ()
   for (const chapter of migrated.slice(1)) {
     expect(chapter.sourceDirectory).toBeUndefined();
     expect(path.posix.dirname(chapter.source)).toBe("03-run");
-    expect(path.basename(chapter.source, ".md")).toBe(chapter.title);
+    expect(normalizeTitle(path.basename(chapter.source, ".md"))).toBe(chapter.title);
     expect(entries.find(entry => entry.name === path.basename(chapter.source))?.isFile()).toBe(true);
   }
   for (const page of migrated) {
