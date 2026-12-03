@@ -36,7 +36,8 @@ test("agent usage topic preserves retained prose and images after requested remo
   expect(source).not.toContain("> 作者：飞雪谈AI");
   expect(body).not.toContain("前段时间，我写了一些关于");
   expect(body).not.toContain("output-readability/image-001.png");
-  expect(sha256(body)).toBe("0b0a0ea27cd5e8a01a0f1ec8636339ba11791443126f7057ee0d501a59983da4");
+  expect(body).not.toContain("都读到这里了，不妨点个");
+  expect(sha256(body)).toBe("dd0cd8cc14e41872b2b1ca888f2533d2c969a121ede14bab5af49ccde70c89d9");
   expect(body.match(/^\\\[\d\\\]/gm)).toHaveLength(8);
   const notes = source.split("<!-- 原文正文结束 -->")[1];
   expect(notes.match(/^### \[\d\]/gm)).toHaveLength(8);
@@ -88,7 +89,7 @@ for (const width of [1440, 390]) {
         clone.querySelectorAll(".header-anchor").forEach(anchor => anchor.remove());
         return (clone.textContent || "").replace(/\s+/gu, "");
       });
-      expect(sha256(originalText)).toBe("14c7bbff7479afc6de08990d3dd1d6de8259058f6fe116c0afa6df9079502598");
+      expect(sha256(originalText)).toBe("1a9b6942bbd9f51101c6d0015644095347a6669a4222cc5a712a4cb47540b0d0");
       const images = page.locator(".vp-doc img");
       await expect(images).toHaveCount(12);
       for (let index = 0; index < 12; index++) {

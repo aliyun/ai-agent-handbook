@@ -220,8 +220,6 @@ ACL 2026 上的一篇论文《Success and Cost of Formation for Efficient Commun
 
 以上就是我这次文章的全部内容了，感谢大家的支持。也<strong>非常欢迎你来交流自己的实际感受，以及你对这个问题的看法和思考</strong>。本人个人能力有限，成文仓促，难免有各种各样的疏漏和问题，欢迎大家批评指正，也欢迎提出各种意见和建议。希望我们能在 AI 落地的这条路上不停往前走，不停地解决各种各样具体的问题，然后一起去拥抱 AI 的未来。
 
-都读到这里了，不妨点个 “关注” 吧👇
-
 ### References：
 
 \[1\] Do LLMs write like humans? Variation in grammatical and rhetorical styles, PNAS 2025
