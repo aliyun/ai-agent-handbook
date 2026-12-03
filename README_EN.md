@@ -64,7 +64,7 @@ The linked chapters and case studies are currently written in Chinese; this Engl
 | [Runtime](./03-run/) | `03-run/` | 7–12 | From reliable single-agent execution to asynchronous and distributed multi-agent systems. |
 | [Governance](./04-governance/) | `04-governance/` | 13–16 | Make operations visible, behavior bounded, assets manageable, and release behavior testable. |
 | [Optimization](./05-optimization/) | `05-optimization/` | 17–24 | Continuous improvement of both models and agents. |
-| [Practice](./06-case-study/) | `06-case-study/` | 25–29, Jev topic, Personal Agent topic, and FDE topic | Enterprise cases, domain applications, agent infrastructure, structured decisions, Personal Agent observations, and FDE engineering practices. |
+| [Practice](./06-case-study/) | `06-case-study/` | 25–29, Jev topic, Personal Agent topic, FDE topic, and Agent Usage Experience topic | Enterprise cases, domain applications, agent infrastructure, structured decisions, Personal Agent observations, FDE engineering practices, and agent usage experience. |
 | [Conclusion and Outlook](./07-conclusion/) | `07-conclusion/` | 30 | From Agentic Application to Agentic OS. |
 
 ## 4. Roadmap

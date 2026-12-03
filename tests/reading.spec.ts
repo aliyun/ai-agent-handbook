@@ -1,8 +1,113 @@
 import { test, expect } from "@playwright/test";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import { pages, parts, root, readSource, resolveBookLink, normalizeTitle } from "../.vitepress/book.mjs";
 import { legacyHeadingIds } from "../.vitepress/markdown.mjs";
+
+const usageTopic = () => parts.find(part => part.id === "cases")!.pages.find(page => page.chapter === "agent-usage-experience")!;
+const sha256 = (value: string | Buffer) => createHash("sha256").update(value).digest("hex");
+const usageImageHashes = [
+  "bafa37e993dbab1796b81a6e0ec592a742e9a3d14bcbe235c3f3114c22e673a8",
+  "864e23aa0a5ecafce3e4228e14ec6fbc20e2070cd40238fbd60783e531991515",
+  "9d586d50e80a96f0bf119133863140a5ced8a204df80d1783187c821f0b38ee0",
+  "03e6567b64dfeef309b2aec723cd90b0999830d32e0b7fa4c4a7ed4d1e34919c",
+  "40993bedff46decdcaa11df9909778ac69e015c902dfa3e09b5859d9f1ba3e74",
+  "2cdb9afb76f9015b42a57e5d1dee9a3c7c34043c6c4e1e4130e463506eb8cc64",
+  "8b0518008589e67ace23730740ed8315796a9c06aff547503f17ba3e3237c33e",
+  "5fb65052e23d2dfa8e49814bdca026d6409b772c064ab0d97e01f69a8c5ac634",
+  "f4bbc1e86417f692cb1cebd91453eae388b04593c22cb0b636add429d9f7e48c",
+  "b19b9d99b60bacc2532c449852d62a5e31cad81c06c52d360aa2f0af367c280a",
+  "4a3c25864242d05ab83a1bc9429758d729628a5c9ccd06d2dfa93ae05a77df55",
+  "9e81c45bffe06adf71d4951da07531b9546439e56c1b81a750431b300d085bd0",
+  "60db649f5b625092703dff159ab803875bccf9d2a6e1ba99e631451f554cca2f",
+];
+
+test("agent usage topic preserves the original article and image order", () => {
+  const topic = usageTopic();
+  expect(topic.title).toBe("Agent 使用经验专题");
+  expect(topic.href).toBe("/cases/agent-usage-experience/");
+  expect(topic.children).toHaveLength(1);
+  expect(resolveBookLink(`${topic.sourceDirectory}/`, "README.md")).toBe(topic.href);
+  const article = topic.children[0];
+  expect(article.href).toBe("/cases/agent-usage-experience/output-readability.html");
+  expect(path.basename(article.source, ".md")).toBe(article.title);
+  const source = readSource(article.source);
+  const body = source.split("<!-- 原文正文开始 -->")[1].split("<!-- 原文正文结束 -->")[0].trim();
+  expect(sha256(body)).toBe("e523ecb2d6b84252c9834fa68421730efb184f55bde9674dbdff1e441b9faceb");
+  expect(body.match(/^\\\[\d\\\]/gm)).toHaveLength(8);
+  const notes = source.split("<!-- 原文正文结束 -->")[1];
+  expect(notes.match(/^### \[\d\]/gm)).toHaveLength(8);
+  expect(notes).toContain("不是一般回答的输出解码");
+  expect(notes).toContain("没有对应实验证据");
+  const images = Array.from(body.matchAll(/!\[原文配图 (\d+)\]\(([^)]+)\)/g));
+  expect(images).toHaveLength(13);
+  images.forEach((match, index) => {
+    expect(Number(match[1])).toBe(index + 1);
+    const bytes = readFileSync(path.resolve(root, path.dirname(article.source), match[2]));
+    expect(bytes.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
+    expect(sha256(bytes)).toBe(usageImageHashes[index]);
+  });
+});
+
+for (const width of [1440, 390]) {
+  for (const theme of ["light", "dark"] as const) {
+    test(`agent usage article at ${width}px in ${theme} theme`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on("pageerror", error => errors.push(error.message));
+      await page.setViewportSize({ width, height: 1000 });
+      await page.addInitScript(value => localStorage.setItem("vitepress-theme-appearance", value), theme);
+      const topic = usageTopic();
+      const article = topic.children[0];
+      for (const route of ["contents.html", "cases/"]) {
+        await page.goto(route);
+        await expect(page.locator(`.vp-doc a[href$="${topic.href}"]`)).toContainText(topic.title);
+        await expect(page.locator(`.vp-doc a[href$="${article.href}"]`)).toHaveText(article.title);
+      }
+      await page.goto(topic.href.slice(1));
+      await expect(page.locator(".vp-doc h1")).toHaveText(topic.title);
+      await expect(page.locator(".case-index a")).toHaveCount(1);
+      await page.locator(".case-index a").click();
+      await expect(page.locator(".vp-doc h1")).toHaveText(article.title);
+      await expect(page.locator(`.VPSidebar a[href$="${article.href}"]`)).toContainText(article.title);
+      await expect(page.getByRole("link", { name: "在 GitHub 上完善本页" })).toHaveAttribute(
+        "href", "https://github.com/aliyun/ai-agent-handbook/edit/main/" + article.source.split("/").map(encodeURIComponent).join("/"),
+      );
+      const originalText = await page.locator(".vp-doc").evaluate(el => {
+        const clone = el.cloneNode(true) as HTMLElement;
+        clone.querySelector("h1")?.remove();
+        clone.querySelector("blockquote")?.remove();
+        const notes = Array.from(clone.querySelectorAll("h2")).find(heading => heading.textContent?.startsWith("引用核对说明"));
+        if (!notes) throw new Error("Missing separate citation notes");
+        while (notes.nextSibling) notes.nextSibling.remove();
+        notes.remove();
+        clone.querySelectorAll(".header-anchor").forEach(anchor => anchor.remove());
+        return (clone.textContent || "").replace(/\s+/gu, "");
+      });
+      expect(sha256(originalText)).toBe("298a5e0245e21fddd94390d96f13c4a05fd747a1a2ff76729fd0a9503f856309");
+      const images = page.locator(".vp-doc img");
+      await expect(images).toHaveCount(13);
+      for (let index = 0; index < 13; index++) {
+        const image = images.nth(index);
+        await expect(image).toHaveAttribute("alt", `原文配图 ${index + 1}`);
+        await image.scrollIntoViewIfNeeded();
+        await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth === 1080)).toBe(true);
+        const response = await page.request.get((await image.getAttribute("src"))!);
+        expect(response.status()).toBe(200);
+        expect(sha256(await response.body())).toBe(usageImageHashes[index]);
+      }
+      await page.locator(".vp-doc h1").scrollIntoViewIfNeeded();
+      await page.screenshot({ path: `test-results/agent-usage-top-${width}-${theme}.png` });
+      await images.nth(2).scrollIntoViewIfNeeded();
+      await page.screenshot({ path: `test-results/agent-usage-figure-${width}-${theme}.png` });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      expect(await page.locator("html").evaluate(el => el.classList.contains("dark"))).toBe(theme === "dark");
+      await expect(page.locator(".VPDocFooter a.prev")).toHaveAttribute("href", /\/cases\/agent-usage-experience\/$/);
+      await expect(page.locator(".VPDocFooter a.next")).toHaveAttribute("href", /\/outlook\/$/);
+      expect(errors).toEqual([]);
+    });
+  }
+}
 
 test("decision-model filenames, navigation and stable routes match H1", async ({ page }) => {
   const topic = pages.filter(p => p.source.startsWith("06-case-study/决策模型专题/"));
@@ -373,26 +478,30 @@ test("build README precedes chapter 03 with a stable guide route", () => {
   expect(resolveBookLink("../第 03 章　范式：Harness 的主流构建方式和责任边界/", build.guide.source)).toBe("/build/chapter-03.html");
 });
 
-test("runtime single-article chapters stay flat with stable source mappings", () => {
+test("runtime guide and chapters sort before chapter 09 with stable source mappings", () => {
   const run = parts.find(part => part.id === "run")!;
-  const entries = readdirSync(path.join(root, run.dir), { withFileTypes: true });
-  expect(entries.some(entry => entry.name.startsWith("00 "))).toBe(false);
-  expect(entries.filter(entry => entry.isDirectory()).map(entry => entry.name).sort()).toEqual([
+  const entries = readdirSync(path.join(root, run.dir), { withFileTypes: true })
+    .sort((a, b) => Number(b.isDirectory()) - Number(a.isDirectory()) || Buffer.compare(Buffer.from(a.name), Buffer.from(b.name)));
+  expect(entries.filter(entry => entry.isDirectory()).map(entry => entry.name)).toEqual([
+    "00 运行篇导读",
+    "第 07 章　Agent 运行时与沙箱",
+    "第 08 章　Agent 状态存储与语义资产",
     "第 09 章　AI 网关与统一流量治理",
     "第 10 章　Agent 异步任务与自动化流程",
-    "运行篇导读",
   ]);
-  expect(run.guide.source).toBe("03-run/运行篇导读/运行篇导读.md");
-  expect(run.guide.sourceDirectory).toBe("03-run/运行篇导读");
+  expect(entries[0].name).toBe("00 运行篇导读");
+  expect(run.guide.source).toBe("03-run/00 运行篇导读/运行篇导读.md");
+  expect(run.guide.sourceDirectory).toBe("03-run/00 运行篇导读");
   expect(resolveBookLink(`${run.guide.sourceDirectory}/`, "README.md")).toBe("/run/");
   expect(run.pages.map(chapter => chapter.chapter)).toEqual([7, 8, 9, 10, 11, 12]);
   const migrated = [run.guide, ...run.pages.filter(chapter => [7, 8].includes(chapter.chapter))];
   expect(migrated.map(page => page.href)).toEqual(["/run/", "/run/chapter-07.html", "/run/chapter-08.html"]);
   for (const chapter of migrated.slice(1)) {
-    expect(chapter.sourceDirectory).toBeUndefined();
-    expect(path.posix.dirname(chapter.source)).toBe("03-run");
+    expect(chapter.sourceDirectory).toBe(path.posix.dirname(chapter.source));
+    expect(path.posix.dirname(chapter.sourceDirectory)).toBe("03-run");
     expect(normalizeTitle(path.basename(chapter.source, ".md"))).toBe(chapter.title);
-    expect(entries.find(entry => entry.name === path.basename(chapter.source))?.isFile()).toBe(true);
+    expect(entries.find(entry => entry.name === path.basename(chapter.sourceDirectory))?.isDirectory()).toBe(true);
+    expect(readdirSync(path.join(root, chapter.sourceDirectory))).toEqual([path.basename(chapter.source)]);
   }
   for (const page of migrated) {
     expect(resolveBookLink(page.source, "README.md")).toBe(page.href);

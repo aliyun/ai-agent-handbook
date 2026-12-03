@@ -28,7 +28,7 @@ export const parts = [
   {
     id: "run",
     dir: "03-run",
-    guideSource: "03-run/运行篇导读/运行篇导读.md",
+    guideSource: "03-run/00 运行篇导读/运行篇导读.md",
     title: "运行篇",
     english: "Run",
     range: "07—12",
@@ -391,6 +391,21 @@ for (const part of parts) {
     fde.sourceDirectory = "06-case-study/FDE 专题";
     part.pages.push(fde);
     readingOrder.push(fde, ...fde.children);
+
+    const agentUsageExperience = page("website/case-agent-usage-experience.md", "cases/agent-usage-experience/index", {
+      chapter: "agent-usage-experience",
+      part: part.title,
+    });
+    agentUsageExperience.children = [
+      page(
+        "06-case-study/Agent 使用经验专题/可读性 vs 准确性：深度解析 Agent 输出越来越“抽象”的成因、代价与解法.md",
+        "cases/agent-usage-experience/output-readability",
+        { chapter: "agent-usage-experience", part: part.title },
+      ),
+    ];
+    agentUsageExperience.sourceDirectory = "06-case-study/Agent 使用经验专题";
+    part.pages.push(agentUsageExperience);
+    readingOrder.push(agentUsageExperience, ...agentUsageExperience.children);
   }
 }
 
