@@ -18,6 +18,7 @@ export const parts = [
   {
     id: "build",
     dir: "02-build",
+    guideSource: "02-build/README/README.md",
     title: "构建篇",
     english: "Build",
     range: "03—06",
@@ -27,7 +28,7 @@ export const parts = [
   {
     id: "run",
     dir: "03-run",
-    guideSource: "03-run/00 运行篇导读/运行篇导读.md",
+    guideSource: "03-run/运行篇导读/运行篇导读.md",
     title: "运行篇",
     english: "Run",
     range: "07—12",

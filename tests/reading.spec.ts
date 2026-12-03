@@ -359,18 +359,42 @@ for (const width of [1440, 390]) {
   });
 }
 
-test("runtime repository order and stable source mappings", () => {
-  const run = parts.find(part => part.id === "run")!;
-  const entries = readdirSync(path.join(root, run.dir), { withFileTypes: true })
+test("build README precedes chapter 03 with a stable guide route", () => {
+  const build = parts.find(part => part.id === "build")!;
+  const entries = readdirSync(path.join(root, build.dir), { withFileTypes: true })
     .sort((a, b) => Number(b.isDirectory()) - Number(a.isDirectory()) || Buffer.compare(Buffer.from(a.name), Buffer.from(b.name)));
-  expect(entries[0].name).toBe("00 运行篇导读");
-  expect(entries.slice(1).map(entry => Number(entry.name.match(/^第 (\d+) 章/)![1]))).toEqual([7, 8, 9, 10, 11, 12]);
+  expect(entries[0].name).toBe("README");
+  expect(entries[0].isDirectory()).toBe(true);
+  expect(entries[1].name).toBe("第 03 章　范式：Harness 的主流构建方式和责任边界");
+  expect(build.guide.source).toBe("02-build/README/README.md");
+  expect(build.guide.href).toBe("/build/");
+  expect(resolveBookLink("02-build/README/", "README.md")).toBe("/build/");
+  expect(resolveBookLink(build.guide.source, "README.md")).toBe("/build/");
+  expect(resolveBookLink("../第 03 章　范式：Harness 的主流构建方式和责任边界/", build.guide.source)).toBe("/build/chapter-03.html");
+});
+
+test("runtime single-article chapters stay flat with stable source mappings", () => {
+  const run = parts.find(part => part.id === "run")!;
+  const entries = readdirSync(path.join(root, run.dir), { withFileTypes: true });
+  expect(entries.some(entry => entry.name.startsWith("00 "))).toBe(false);
+  expect(entries.filter(entry => entry.isDirectory()).map(entry => entry.name).sort()).toEqual([
+    "第 09 章　AI 网关与统一流量治理",
+    "第 10 章　Agent 异步任务与自动化流程",
+    "运行篇导读",
+  ]);
+  expect(run.guide.source).toBe("03-run/运行篇导读/运行篇导读.md");
+  expect(run.guide.sourceDirectory).toBe("03-run/运行篇导读");
+  expect(resolveBookLink(`${run.guide.sourceDirectory}/`, "README.md")).toBe("/run/");
   expect(run.pages.map(chapter => chapter.chapter)).toEqual([7, 8, 9, 10, 11, 12]);
   const migrated = [run.guide, ...run.pages.filter(chapter => [7, 8].includes(chapter.chapter))];
   expect(migrated.map(page => page.href)).toEqual(["/run/", "/run/chapter-07.html", "/run/chapter-08.html"]);
+  for (const chapter of migrated.slice(1)) {
+    expect(chapter.sourceDirectory).toBeUndefined();
+    expect(path.posix.dirname(chapter.source)).toBe("03-run");
+    expect(path.basename(chapter.source, ".md")).toBe(chapter.title);
+    expect(entries.find(entry => entry.name === path.basename(chapter.source))?.isFile()).toBe(true);
+  }
   for (const page of migrated) {
-    expect(page.sourceDirectory).toBe(path.posix.dirname(page.source));
-    expect(resolveBookLink(`${page.sourceDirectory}/`, "README.md")).toBe(page.href);
     expect(resolveBookLink(page.source, "README.md")).toBe(page.href);
   }
 });
@@ -380,13 +404,28 @@ for (const width of [1440, 390]) {
     const errors: string[] = [];
     page.on("pageerror", error => errors.push(error.message));
     await page.setViewportSize({ width, height: 1000 });
+    await page.goto("build/");
+    await expect(page.locator(".vp-doc h1")).toContainText("构建篇导读");
+    await expect(page.locator('.vp-doc a[href$="/build/chapter-03.html"]')).toHaveCount(1);
+    await expect(page.locator(".VPDocFooter a.next")).toHaveAttribute("href", /\/build\/chapter-03\.html$/);
+    await expect(page.getByRole("link", { name: "在 GitHub 上完善本页" })).toHaveAttribute(
+      "href", "https://github.com/aliyun/ai-agent-handbook/edit/main/02-build/README/README.md",
+    );
     await page.goto("run/");
+    const run = parts.find(part => part.id === "run")!;
+    await expect(page.getByRole("link", { name: "在 GitHub 上完善本页" })).toHaveAttribute(
+      "href", "https://github.com/aliyun/ai-agent-handbook/edit/main/" + run.guide.source.split("/").map(encodeURIComponent).join("/"),
+    );
     await expect(page.locator(".vp-doc h1")).toContainText("运行篇导读");
     await expect(page.locator(".VPDocFooter a.next")).toHaveAttribute("href", /\/run\/chapter-07\.html$/);
     for (const number of [7, 8]) {
       await page.locator(".VPDocFooter a.next").click();
       await expect(page).toHaveURL(new RegExp(`/run/chapter-0${number}\\.html$`));
       await expect(page.locator(".vp-doc h1")).toContainText(`第 0${number} 章`);
+      const source = run.pages.find(chapter => chapter.chapter === number)!.source;
+      await expect(page.getByRole("link", { name: "在 GitHub 上完善本页" })).toHaveAttribute(
+        "href", "https://github.com/aliyun/ai-agent-handbook/edit/main/" + source.split("/").map(encodeURIComponent).join("/"),
+      );
       const images = page.locator(".vp-doc img");
       await expect(images).toHaveCount(number === 7 ? 7 : 5);
       for (const image of await images.all()) {
