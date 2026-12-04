@@ -92,7 +92,7 @@ Thanks to everyone who has helped with architecture, writing, case studies, and 
 | Preface | Peng Ma |
 | Developer Survey Report | Juan Ren, Chen Wang |
 | Architecture | Chen Wang, Jun Liu, Lin Shen |
-| Building | Jun Liu, Shengwei Pan, Chen Wang |
+| Building | Jun Liu, Shengwei Pan, Chen Wang, jingzhao |
 | Runtime | Qingjie Zhao, Shibo Li, Qingshan Lin, Xiaomeng Huang, Tianyi Zhang, Yuanxiao Zhao, Xiao Sun, Zhen Song, Qingda Hu, Zunfei Liu, Tong Zhu, Huafeng Yu, Xin Luo, Keqing Kong |
 | Governance | Changjun Xiao, Yang Zhou, Lei Zhang, Fang Wang, Haibin Zhang, Shuyi Cheng, Ziming Liu, Zihao Rao, Yi Ren, Yong Yang, Shuo Wang, Xin Ma, Yuxuan Liu, Yi Yang |
 | Optimization | Hanmeng Zhang, Shengrong Li, Yaning Wang, Jianyun Sun, Yunlei Ma, Zhen Wang, Qianyi Zheng, Hang Liu, Xin Chen, Kaisheng Gao |
