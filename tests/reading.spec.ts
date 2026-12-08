@@ -302,7 +302,17 @@ test("old chapter 03 redirects preserve back and forward navigation", async ({ p
   await expect(page.locator(`[id="${hash}"]`)).toHaveCount(1);
 });
 
-test("chapter 10 keeps its landing route and orders the three articles", () => {
+const superAgentImageHashes = [
+  "0d5d404bd59de7d8a728e69b368c70b8cafe25ab84c29e76c1a9d044f73d6fda",
+  "0e17aa5035e3f14bec0e628c80c66a2fa9a64ff90f2e3b65e644d621c7b3121c",
+  "7222d9455c2f323447ee5682bf6f00abba65f8cc8f5d2054ebba97a93a43c6c8",
+  "280e7f5e903e52c9b8c09273c0c307b3a5cd15bdb4da2cf5e5247dc2a4ba4950",
+  "32c61aa5aadc5f109d08f0aeedd2d453747e0b49b1cdd385168f72f2cedb53c6",
+  "dca2cdfd416c511efe5df04cab605e16b906d99a3045d15cfb932b31ef2299cf",
+  "1552fd775a1b1a87d4f1ccce34e1f7926a5741c33a202440caf6346b6de7eb27",
+];
+
+test("chapter 10 keeps its landing route and orders the four articles", () => {
   const run = parts.find(part => part.id === "run")!;
   const chapter = run.pages.find(page => page.chapter === 10)!;
   expect(chapter.href).toBe("/run/chapter-10.html");
@@ -311,16 +321,30 @@ test("chapter 10 keeps its landing route and orders the three articles", () => {
     "01 Agent 异步任务与自动化流程综述",
     "02 Durable Agent 详解：如何让 Agent 在云端长期稳定运行",
     "03 AgentScope Durable 详解",
+    "04 Super-agent 架构在企业级分布式场景下的实践",
   ]);
   expect(chapter.children.map(article => article.href)).toEqual([
     "/run/chapter-10/overview.html",
     "/run/chapter-10/durable-agent.html",
     "/run/chapter-10/agentscope-durable.html",
+    "/run/chapter-10/super-agent.html",
   ]);
   expect(resolveBookLink(`${chapter.sourceDirectory}/`, "README.md")).toBe(chapter.href);
   for (const article of chapter.children) {
     expect(resolveBookLink(article.source, "README.md")).toBe(article.href);
   }
+  const article = chapter.children[3];
+  expect(path.basename(article.source, ".md")).toBe(article.title);
+  const source = readSource(article.source);
+  const body = source.split("<!-- 原文正文开始 -->")[1].split("<!-- 原文正文结束 -->")[0].trim();
+  expect(sha256(body)).toBe("049e2846e14094f642db7e2a4a674ffc7068f39409499c7c46667efe402f169f");
+  expect(body.match(/^```java$/gm)).toHaveLength(3);
+  const images = Array.from(body.matchAll(/!\[原文配图 (\d+)\]\(([^)]+)\)/g));
+  expect(images).toHaveLength(7);
+  images.forEach((match, index) => {
+    expect(Number(match[1])).toBe(index + 1);
+    expect(sha256(readFileSync(path.resolve(root, path.dirname(article.source), match[2])))).toBe(superAgentImageHashes[index]);
+  });
 });
 
 for (const width of [1440, 390]) {
@@ -334,25 +358,54 @@ for (const width of [1440, 390]) {
       await page.goto("run/chapter-10.html");
       await expect(page.locator(".vp-doc h1")).toContainText("第 10 章");
       const links = page.locator(".case-index a");
-      await expect(links).toHaveCount(3);
-      for (const [index, slug] of ["overview", "durable-agent", "agentscope-durable"].entries()) {
+      await expect(links).toHaveCount(4);
+      for (const [index, slug] of ["overview", "durable-agent", "agentscope-durable", "super-agent"].entries()) {
         await expect(links.nth(index)).toHaveAttribute("href", new RegExp(`/run/chapter-10/${slug}\\.html$`));
         await expect(links.nth(index).locator("span")).toHaveText(String(index + 1).padStart(2, "0"));
       }
       await page.screenshot({ path: `test-results/chapter-10-index-${width}-${theme}.png` });
       await page.locator(".VPDocFooter a.next").click();
-      const titles = ["01 Agent 异步任务与自动化流程综述", "02 Durable Agent 详解：如何让 Agent 在云端长期稳定运行", "03 AgentScope Durable 详解"];
-      const slugs = ["overview", "durable-agent", "agentscope-durable"];
+      const titles = ["01 Agent 异步任务与自动化流程综述", "02 Durable Agent 详解：如何让 Agent 在云端长期稳定运行", "03 AgentScope Durable 详解", "04 Super-agent 架构在企业级分布式场景下的实践"];
+      const slugs = ["overview", "durable-agent", "agentscope-durable", "super-agent"];
       for (const [index, title] of titles.entries()) {
         const article = page.locator(".vp-doc");
         await expect(article.locator("h1")).toHaveCount(1);
         await expect(article.locator("h1")).toContainText(title);
-        await expect(article.locator("img")).toHaveCount([4, 6, 4][index]);
+        await expect(article.locator("img")).toHaveCount([4, 6, 4, 7][index]);
         for (const image of await article.locator("img").all()) {
           await image.scrollIntoViewIfNeeded();
           await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
         }
-        if (index > 0) {
+        if (index === 3) {
+          await expect(article.locator("h2")).toHaveCount(4);
+          await expect(article.locator("h3")).toHaveCount(6);
+          await expect(article.locator("table")).toHaveCount(1);
+          await expect(article.locator("table tr")).toHaveCount(4);
+          await expect(article.locator("table td, table th")).toHaveCount(8);
+          await expect(article.locator("pre")).toHaveCount(3);
+          await expect(article.locator('a[href="https://mp.weixin.qq.com/s/IhRrP5xphLfeWHL8QqxGvg"]')).toHaveCount(1);
+          const text = await article.evaluate(el => {
+            const clone = el.cloneNode(true) as HTMLElement;
+            clone.querySelector("h1")?.remove();
+            clone.querySelector("blockquote")?.remove();
+            clone.querySelectorAll(".header-anchor, .lang, .copy").forEach(node => node.remove());
+            return (clone.textContent || "").replace(/\s+/gu, "");
+          });
+          expect(sha256(text)).toBe("81655da8b811825251d31edf9b61331c3106108867849b77a1ed13f16cba86b1");
+          for (const [imageIndex, image] of (await article.locator("img").all()).entries()) {
+            await expect(image).toHaveAttribute("alt", `原文配图 ${imageIndex + 1}`);
+            const response = await page.request.get((await image.getAttribute("src"))!);
+            expect(response.status()).toBe(200);
+            expect(sha256(await response.body())).toBe(superAgentImageHashes[imageIndex]);
+          }
+          await article.locator("table").first().scrollIntoViewIfNeeded();
+          await page.screenshot({ path: `test-results/chapter-10-super-agent-table-${width}-${theme}.png` });
+          await article.locator("pre").first().scrollIntoViewIfNeeded();
+          await page.screenshot({ path: `test-results/chapter-10-super-agent-code-${width}-${theme}.png` });
+          await article.locator("img").last().scrollIntoViewIfNeeded();
+          await page.screenshot({ path: `test-results/chapter-10-super-agent-figure-${width}-${theme}.png` });
+        }
+        if (index === 1 || index === 2) {
           await expect(article.locator("h2")).toHaveCount(index === 1 ? 4 : 5);
           await expect(article.locator("h2 em")).toHaveCount(index === 1 ? 8 : 5);
           await expect(article.locator("h3")).toHaveCount(index === 1 ? 22 : 14);
@@ -374,12 +427,12 @@ for (const width of [1440, 390]) {
         await article.locator("h1").scrollIntoViewIfNeeded();
         await page.screenshot({ path: `test-results/chapter-10-${slugs[index]}-top-${width}-${theme}.png` });
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-        const next = index < 2 ? `/run/chapter-10/${slugs[index + 1]}.html` : "/run/chapter-11.html";
+        const next = index < slugs.length - 1 ? `/run/chapter-10/${slugs[index + 1]}.html` : "/run/chapter-11.html";
         await expect(page.locator(".VPDocFooter a.next")).toHaveAttribute("href", new RegExp(`${next.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`));
         await page.locator(".VPDocFooter a.next").click();
       }
       await expect(page.locator(".vp-doc h1")).toContainText("第 11 章");
-      await expect(page.locator(".VPDocFooter a.prev")).toHaveAttribute("href", /\/run\/chapter-10\/agentscope-durable\.html$/);
+      await expect(page.locator(".VPDocFooter a.prev")).toHaveAttribute("href", /\/run\/chapter-10\/super-agent\.html$/);
       expect(errors).toEqual([]);
     });
   }

@@ -6,6 +6,8 @@
 
 《AgentScope Durable 详解》介绍 ReActAgent、HarnessAgent 与 Durable 的分工，并通过代码示例说明请求排队、执行中插话、会话回放、异步工具、跨实例接管与多 Thread 协作。
 
+《Super-agent 架构在企业级分布式场景下的实践》以订单导出异常工单为例，介绍 Router 与异步 Worker 的分工、跨团队验收条件更新、持久结果投递与服务重启后的接续，并给出 AgentScope Durable 的接入示例。
+
 <ChapterIndex :chapter="10" />
 
 <script setup>

@@ -101,6 +101,7 @@ const chapterGroups = [
       ["overview", "01 Agent 异步任务与自动化流程综述"],
       ["durable-agent", "02 Durable Agent 详解：如何让 Agent 在云端长期稳定运行"],
       ["agentscope-durable", "03 AgentScope Durable 详解"],
+      ["super-agent", "04 Super-agent 架构在企业级分布式场景下的实践"],
     ],
   },
   {
