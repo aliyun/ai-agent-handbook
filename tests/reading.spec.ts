@@ -302,6 +302,115 @@ test("old chapter 03 redirects preserve back and forward navigation", async ({ p
   await expect(page.locator(`[id="${hash}"]`)).toHaveCount(1);
 });
 
+const managedAgentTitle = "智能体：自持 Agent 快速接入外部协作，Agent 的纳管实践";
+const managedAgentImageHashes = [
+  "8b5c898ae34dbb57199779c266cf36fc441280325ef0c5862098816b3f58edce",
+  "e10217cbead8695a02884ece986311be7cfedb6d5f95c2d2dc8da072c00880c4",
+  "dfd898615c3dc526956a198426cd6bd6560234a07ae2d7c7ee61a64f11d4d86d",
+  "120b62691eeded65331c53144e253dcf187662875cbaae65ed5409c9278e63a5",
+  "73535a75fcf6b275eaf624c85c7064206d4a4d757f3d641ad1e6d79b55e990ae",
+  "7e035e99981dc2307832f087f6f45400ed3e1552c07da7d93f0b7f7e76599caf",
+  "ad11e02c47fa2285e8e8599ba37166e4cc1795e6bc9b1347d33b173233d162ca",
+  "2f606a85ecbb8bdd0161c534df2497ab2397c6c5b7ee2c0c87d6b01787f1daa5",
+  "ecc1b9cc200dd87acb5994ebc44eecd76677c376008ef931e9634c6b0a5a62b1",
+  "bc78af0cb82b2edd47d6790d4352d1886d930516437f472488e0feb3608bbab5",
+  "01f56396f1ba49e068edea3213efecca514d34b511627bad8b73f29aaaa7cf44",
+  "79a1017f6f67fc9fa919344b84218e7eea9a87b395db8feaaabb06cc37ed3bfd",
+  "8a4dfabc34a73bde41cb01f1229e25d40d4bdd2d34d39b07cbaaee71f7acce3e",
+  "9446d33e0388fb89ae94f1bbf472f500cca091686e2643f8c55ec231067b97aa",
+  "ad160a873b2a97217059bed2827b7327c6b7ec3a23d6af5a93ac52f8172b2888",
+  "3a3299165a7fbc2d521c985df246a17f8ab13a999534eddc376531875a94ccad",
+  "7f2679943c6d09ed05a80441c9882dd4ec5b8b79d12ad346b2d0828366682d4c",
+  "e2d608bef53c8c4310bc657504a8128864319d6b657b1c73be0fcdf5d10f6b7f",
+  "5c1dba1d1b616fa6f70b81143b35f9a0161895350bf7d0e1fb772c100c0e8da7",
+  "36ad6c4a669f53c615f7210da476ec536f2237c404f66580b73fdcdc62632059",
+  "dedfa65cc3413e4414274cbaec8b17ab2dbac4966896459315e91d3299b3e649",
+  "91820d0a3e5cd83eaf547a515c4279288d9e1deb343357c55498c93360ac047f",
+];
+
+const managedAgentChapter = () => parts.find(part => part.id === "cases")!.pages.find(page => page.chapter === 25)!;
+
+test("chapter 25 preserves the managed Agent source and original images", () => {
+  const chapter = managedAgentChapter();
+  expect(chapter.children).toHaveLength(11);
+  const index = chapter.children.findIndex(article => article.title === managedAgentTitle);
+  expect(index).toBe(5);
+  expect(chapter.children[index - 1].href).toBe("/cases/chapter-25/customer-support.html");
+  expect(chapter.children[index + 1].href).toBe("/cases/chapter-25/agentic-soc-organization.html");
+  const article = chapter.children[index];
+  expect(article.href).toBe("/cases/chapter-25/agentmate-managed.html");
+  expect(path.basename(article.source, ".md")).toBe(managedAgentTitle);
+  const source = readSource(article.source);
+  expect(source.startsWith(`# ${managedAgentTitle}\n`)).toBe(true);
+  const body = source.split("<!-- 原文正文开始 -->")[1].split("<!-- 原文正文结束 -->")[0].trim();
+  expect(sha256(body)).toBe("568eb868849fe7eaa252eb41831b573aad81aaf09564b01ce1cc91633b847812");
+  expect(body).not.toMatch(/OSSAccessKeyId|Signature=|Expires=/);
+  const images = Array.from(body.matchAll(/!\[原文配图 (\d+)\]\(([^)]+)\)/g));
+  expect(images).toHaveLength(22);
+  images.forEach((match, imageIndex) => {
+    expect(Number(match[1])).toBe(imageIndex + 1);
+    expect(sha256(readFileSync(path.resolve(root, path.dirname(article.source), match[2])))).toBe(managedAgentImageHashes[imageIndex]);
+  });
+});
+
+for (const width of [1440, 390]) {
+  for (const theme of ["light", "dark"] as const) {
+    test(`managed Agent practice at ${width}px in ${theme} theme`, async ({ page }) => {
+      test.setTimeout(120_000);
+      const errors: string[] = [];
+      page.on("pageerror", error => errors.push(error.message));
+      await page.setViewportSize({ width, height: 1000 });
+      await page.addInitScript(value => localStorage.setItem("vitepress-theme-appearance", value), theme);
+      const chapter = managedAgentChapter();
+      const article = chapter.children[5];
+      await page.goto(chapter.href.slice(1));
+      const links = page.locator(".case-index a");
+      await expect(links).toHaveCount(11);
+      for (const [index, entry] of chapter.children.entries()) {
+        await expect(links.nth(index)).toHaveAttribute("href", new RegExp(`${entry.href.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`));
+        await expect(links.nth(index).locator("span")).toHaveText(String(index + 1).padStart(2, "0"));
+      }
+      await links.nth(5).click();
+      const content = page.locator(".vp-doc");
+      await expect(content.locator("h1")).toHaveText(managedAgentTitle);
+      await expect(content.locator("h2")).toHaveCount(6);
+      await expect(content.locator("h3")).toHaveCount(14);
+      await expect(content.locator("h4")).toHaveCount(3);
+      await expect(content.locator("li")).toHaveCount(31);
+      await expect(content.locator("code")).toHaveText("loongsuite-pilot worker list");
+      await expect(content.locator("img")).toHaveCount(22);
+      const text = await content.evaluate(el => {
+        const clone = el.cloneNode(true) as HTMLElement;
+        clone.querySelector("h1")?.remove();
+        clone.querySelectorAll(".header-anchor").forEach(node => node.remove());
+        return (clone.textContent || "").replace(/\s+/gu, "");
+      });
+      expect(text.length).toBe(7336);
+      expect(sha256(text)).toBe("7b48c06509c76768ebc94243222ff949d0d7988934a269e0d05c878d0f4b8e6c");
+      await expect(page.locator(".VPDocFooter a.prev")).toHaveAttribute("href", /\/cases\/chapter-25\/customer-support\.html$/);
+      await expect(page.locator(".VPDocFooter a.next")).toHaveAttribute("href", /\/cases\/chapter-25\/agentic-soc-organization\.html$/);
+      await expect(page.getByRole("link", { name: "在 GitHub 上完善本页" })).toHaveAttribute(
+        "href", "https://github.com/aliyun/ai-agent-handbook/edit/main/" + article.source.split("/").map(encodeURIComponent).join("/"),
+      );
+      for (const [index, image] of (await content.locator("img").all()).entries()) {
+        await expect(image).toHaveAttribute("alt", `原文配图 ${index + 1}`);
+        await image.scrollIntoViewIfNeeded();
+        await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+        const response = await page.request.get((await image.getAttribute("src"))!);
+        expect(response.status()).toBe(200);
+        expect(sha256(await response.body())).toBe(managedAgentImageHashes[index]);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+        if ([0, 17, 21].includes(index)) {
+          await page.screenshot({ path: `test-results/managed-agent-image-${index + 1}-${width}-${theme}.png` });
+        }
+      }
+      await content.locator("h1").scrollIntoViewIfNeeded();
+      await page.screenshot({ path: `test-results/managed-agent-top-${width}-${theme}.png` });
+      expect(errors).toEqual([]);
+    });
+  }
+}
+
 const superAgentImageHashes = [
   "0d5d404bd59de7d8a728e69b368c70b8cafe25ab84c29e76c1a9d044f73d6fda",
   "0e17aa5035e3f14bec0e628c80c66a2fa9a64ff90f2e3b65e644d621c7b3121c",
