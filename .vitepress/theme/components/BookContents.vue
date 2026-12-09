@@ -8,7 +8,7 @@ import { data as book } from "../../book.data";
       <a :href="withBase('/preface.html')">序言 →</a>
       <a :href="withBase('/preface/putting-intelligence-to-work.html')">智以致用：从造出智能，到用好智能 →</a>
       <a :href="withBase('/survey.html')">2026 年 11 月 Agent 开发者调研 →</a>
-      <a :href="withBase('/survey/archive/2026-original.html')">2026 Agent 开发者调研（原收录版） →</a>
+      <a :href="withBase('/survey/archive/2026-original.html')">2026 Agent 开发者调研（1月-7月版） →</a>
     </div>
     <section
       v-for="(part, index) in book.parts"
