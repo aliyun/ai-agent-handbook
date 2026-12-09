@@ -418,6 +418,7 @@ export const extraPages = [
   page("website/reading-guide.md", "reading-guide"),
   page("README.md", "about"),
   page("README_EN.md", "en/index"),
+  page("survey-reports/2026-original.md", "survey/archive/2026-original", { part: "历史调研报告" }),
 ];
 export const pages = [...readingOrder, ...extraPages];
 export const bySource = new Map(pages.map((p) => [p.source, p]));

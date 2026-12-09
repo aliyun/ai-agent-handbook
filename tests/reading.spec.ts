@@ -7,6 +7,118 @@ import { legacyHeadingIds } from "../.vitepress/markdown.mjs";
 
 const usageTopic = () => parts.find(part => part.id === "cases")!.pages.find(page => page.chapter === "agent-usage-experience")!;
 const sha256 = (value: string | Buffer) => createHash("sha256").update(value).digest("hex");
+const novemberSurveyTitle = "AI Agent 开发者调研报告（2026年11月）";
+const novemberSurveyImageHashes = [
+  "17dfbfec7b31b11909199ab930a146f26860f962219103c1346750bbad16b1a9",
+  "3e654ff3c6d9fcc9c28a4be62ae44ed03efb41592740ff3f88d0242c71e9265c",
+  "d272539cb9a0b36c83efbbf8e594959999f9be72fae6a6efab137c3488e02587",
+  "aaaaa037a04a3cc71bb193054560bfea8a0dc31c3a7cfe345b57b58713e3e92b",
+  "db78e8a3e5a300bb3fa836ad150e8856402553026dbea19262fefed0b8a7b637",
+  "30f2892340c720f661ff5177ddc4681a418eb1780310eee2d509776f7352a970",
+  "ea652a51fb9886ad1b2075c598fa9fb4df964529abafa3fa8c459cde0cf03b2c",
+  "c3013260f72cea84481429acfb817ad808b723493723426996e2cfecad64f614",
+  "7d772cdfa074efbb3bf3d9f05a3e7a98065de66e3d16a10d732c41fd89067828",
+  "1ae9131b1f6953c2a45f494d8a72a7ada0197f4af9ecd406b4884896e22c0700",
+  "df5e2d72e3d56d4e3887d9d23e1788498a824977996d4e6296d069c1cb739ea1",
+  "f1ffe7b774b66006accf2133365b406629d471ef2a071a9098a000988a7c551b",
+];
+
+test("November survey preserves source prose, animated GIFs and the archived edition", () => {
+  const current = pages.find(page => page.source === "2026-agent-survey-report.md")!;
+  expect(current.href).toBe("/survey.html");
+  expect(current.title).toBe(novemberSurveyTitle);
+  const source = readSource(current.source);
+  expect(sha256(source)).toBe("7701bc8c5b036e4e95ad0f460183050322d89e1dc04719dc82033c1f2664ae1c");
+  expect(source).not.toContain("## 调研说明");
+  const body = source.split("<!-- 原文正文开始 -->")[1].split("<!-- 原文正文结束 -->")[0].trim();
+  expect(sha256(body)).toBe("45b2a3d51ec9868bc82552392cb1c3e957ed27cdc91eae701c49c2216105b73b");
+  expect(body.match(/^## /gm)).toHaveLength(8);
+  expect(body.match(/^### /gm)).toHaveLength(18);
+  const images = Array.from(body.matchAll(/!\[([^\]]+)\]\(([^)]+)\)/g));
+  expect(images).toHaveLength(12);
+  images.forEach((match, index) => {
+    const bytes = readFileSync(path.resolve(root, match[2]));
+    expect(sha256(bytes)).toBe(novemberSurveyImageHashes[index]);
+    if (index > 0) {
+      expect(match[2]).toMatch(/\.gif$/);
+      expect(bytes.subarray(0, 6).toString()).toBe("GIF89a");
+    }
+  });
+  const archive = pages.find(page => page.source === "survey-reports/2026-original.md")!;
+  expect(archive.href).toBe("/survey/archive/2026-original.html");
+  expect(sha256(readSource(archive.source))).toBe("2b19ba60c86045d03529dd7208acb8eca3fbbc000d1795e35c39b843cf746ab6");
+  const restored = readSource(archive.source)
+    .replace(/^# 2026 Agent 开发者调研报告（原收录版）\n\n> 本页保留原收录版报告。最新报告请阅读 \[2026年11月版\]\(\.\.\/2026-agent-survey-report\.md\)。\n/, "# 2026 Agent 开发者调研报告\n")
+    .replaceAll("(../assets/imgs/", "(assets/imgs/");
+  expect(sha256(restored.replace(/[ \t]+$/gm, ""))).toBe("4b8308c4b95fde4d8bc46c9d59b38fad6da6bee0795be7af87bbfe437514c98e");
+  expect(resolveBookLink("../2026-agent-survey-report.md", archive.source)).toBe(current.href);
+  expect(readSource("README.md")).toContain(`[${novemberSurveyTitle}](./2026-agent-survey-report.md)`);
+  expect(readSource("README_EN.md")).toContain("AI Agent Developer Survey Report (November 2026)");
+});
+
+for (const width of [1440, 390]) {
+  for (const theme of ["light", "dark"] as const) {
+    test(`November survey animated charts at ${width}px in ${theme} theme`, async ({ page }) => {
+      test.setTimeout(120_000);
+      const errors: string[] = [];
+      page.on("pageerror", error => errors.push(error.message));
+      await page.setViewportSize({ width, height: 1000 });
+      await page.addInitScript(value => localStorage.setItem("vitepress-theme-appearance", value), theme);
+      await page.goto("");
+      await expect(page.locator('.survey-card[href$="/survey.html"]')).toContainText("2026 年 11 月");
+      await page.locator('.survey-card[href$="/survey.html"]').click();
+      const content = page.locator(".vp-doc");
+      await expect(content.locator("h1")).toHaveText(novemberSurveyTitle);
+      await expect(content.locator("h2")).toHaveCount(9);
+      await expect(content.locator("h3")).toHaveCount(18);
+      await expect(content.locator("img")).toHaveCount(12);
+      const text = await content.evaluate(el => {
+        const clone = el.cloneNode(true) as HTMLElement;
+        clone.querySelector("h1")?.remove();
+        clone.querySelector('a[href$="/survey/archive/2026-original.html"]')?.closest("p")?.remove();
+        const related = Array.from(clone.querySelectorAll("h2")).find(heading => heading.textContent?.startsWith("延伸阅读"));
+        if (related) {
+          while (related.nextSibling) related.nextSibling.remove();
+          related.remove();
+        }
+        clone.querySelectorAll(".header-anchor").forEach(node => node.remove());
+        return (clone.textContent || "").replace(/\s+/gu, "");
+      });
+      expect(text.length).toBe(4748);
+      expect(sha256(text)).toBe("f203a0aa7876461bab1a2d40d796359c0a03916017925ff2fbeed7ef0a0fab55");
+      for (const [index, image] of (await content.locator("img").all()).entries()) {
+        await image.scrollIntoViewIfNeeded();
+        await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+        const response = await page.request.get((await image.getAttribute("src"))!);
+        expect(response.status()).toBe(200);
+        expect(sha256(await response.body())).toBe(novemberSurveyImageHashes[index]);
+        if (index > 0) expect(response.headers()["content-type"]).toContain("image/gif");
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      }
+      const animatedImage = content.locator("img").nth(1);
+      await animatedImage.scrollIntoViewIfNeeded();
+      // Canvas drawImage reads a GIF's default frame, not its displayed animation frame.
+      const initialFrame = sha256(await animatedImage.screenshot());
+      await expect.poll(async () => sha256(await animatedImage.screenshot()), { timeout: 10_000 }).not.toBe(initialFrame);
+      await animatedImage.click();
+      await expect(page.getByRole("dialog", { name: "图片预览" })).toBeVisible();
+      await expect(page.locator(".image-viewer > img")).toHaveAttribute("src", /\.gif$/);
+      await page.getByRole("button", { name: "关闭图片预览" }).click();
+      await content.locator("img").nth(11).scrollIntoViewIfNeeded();
+      await page.screenshot({ path: `test-results/survey-november-last-chart-${width}-${theme}.png` });
+      await content.locator("h1").scrollIntoViewIfNeeded();
+      await page.screenshot({ path: `test-results/survey-november-top-${width}-${theme}.png` });
+      await content.locator('a[href$="/survey/archive/2026-original.html"]').click();
+      await expect(content.locator("h1")).toHaveText("2026 Agent 开发者调研报告（原收录版）");
+      await expect(content.locator("img")).toHaveCount(10);
+      await expect(content).toContainText("1906");
+      await content.locator('a[href$="/survey.html"]').first().click();
+      await expect(content.locator("h1")).toHaveText(novemberSurveyTitle);
+      expect(errors).toEqual([]);
+    });
+  }
+}
+
 const usageImageHashes = [
   "864e23aa0a5ecafce3e4228e14ec6fbc20e2070cd40238fbd60783e531991515",
   "9d586d50e80a96f0bf119133863140a5ced8a204df80d1783187c821f0b38ee0",

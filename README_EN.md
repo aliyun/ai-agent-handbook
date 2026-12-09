@@ -56,7 +56,7 @@ The linked chapters and case studies are currently written in Chinese; this Engl
 
 | Part | Directory | Chapters | Focus |
 | --- | --- | --- | --- |
-| [2026 Agent Developer Survey Report](./2026-agent-survey-report.md) | Repository root | — | Enterprise development, production adoption, architecture choices, toolchains, governance, and evaluation. |
+| [AI Agent Developer Survey Report (November 2026)](./2026-agent-survey-report.md) | Repository root | — | Enterprise development, production adoption, architecture choices, toolchains, governance, and evaluation. |
 | [Preface](./00-preface/00-preface.md) | `00-preface/` | — | The white paper's structure and background. |
 | [Putting Intelligence to Work: From Creating Intelligence to Using It Well](<./00-preface/智以致用：从造出智能，到用好智能.md>) | `00-preface/` | — | From intelligent capabilities to reliable delivery through multimodality, full-stack systems, and harness engineering. |
 | [Architecture](./01-architecture/) | `01-architecture/` | 1–2 | Define the system, select an application form, assess maturity, and establish a reference architecture. |
@@ -96,5 +96,5 @@ Thanks to everyone who has helped with architecture, writing, case studies, and 
 | Runtime | Qingjie Zhao, Shibo Li, Qingshan Lin, Xiaomeng Huang, Tianyi Zhang, Yuanxiao Zhao, Xiao Sun, Zhen Song, Qingda Hu, Zunfei Liu, Tong Zhu, Huafeng Yu, Xin Luo, Keqing Kong |
 | Governance | Changjun Xiao, Yang Zhou, Lei Zhang, Fang Wang, Haibin Zhang, Shuyi Cheng, Ziming Liu, Zihao Rao, Yi Ren, Yong Yang, Shuo Wang, Xin Ma, Yuxuan Liu, Yi Yang |
 | Optimization | Hanmeng Zhang, Shengrong Li, Yaning Wang, Jianyun Sun, Yunlei Ma, Zhen Wang, Qianyi Zheng, Hang Liu, Xin Chen, Kaisheng Gao |
-| Practice | Tao Yang, Yan Zhu, Ailin Yu, Jun Hu, Jian Jiang, Tianyi Zhang, Bin Zhao, Yuanhang Zhou, Tian Zheng, Yi Ren, Chungang Zhou,Zikang Chen, Honglei Liu |
+| Practice | Tao Yang, Yan Zhu, Ailin Yu, Jun Hu, Jian Jiang, Tianyi Zhang, Bin Zhao, Yuanhang Zhou, Tian Zheng, Yi Ren, Chungang Zhou,Zikang Chen, Honglei Liu, Pengcheng Huang |
 | Conclusion and Outlook | Yan Lin |

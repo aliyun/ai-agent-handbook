@@ -111,7 +111,7 @@ onMounted(() => {
             <span>COMMUNITY INSIGHTS</span><span>↗</span>
           </div>
           <h3>从开发者的现实出发</h3>
-          <p>阅读 2026 年 Agent 开发者调研，了解工程落地的共同挑战。</p>
+          <p>阅读 2026 年 11 月 Agent 开发者调研，了解工程落地的共同挑战。</p>
           <span class="part-range">阅读调研报告 →</span></a
         >
       </div>

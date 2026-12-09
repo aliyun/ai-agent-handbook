@@ -4,7 +4,7 @@
 
 ## 第一次系统了解 Agent
 
-先读[开发者调研报告](/survey.html)，了解企业落地的现状；再读[架构篇](/architecture/)，建立 Model、Harness 和 Agent Platform 的共同语言。[构建篇](/build/)进一步解释任务、信息与行动怎样组成一个可工作的 Agent。
+先读[开发者调研报告（2026年11月）](/survey.html)，了解企业落地的现状；再读[架构篇](/architecture/)，建立 Model、Harness 和 Agent Platform 的共同语言。[构建篇](/build/)进一步解释任务、信息与行动怎样组成一个可工作的 Agent。
 
 推荐顺序：调研报告 → 第 01—02 章 → 第 03—06 章 → 第 13—16 章。
 
