@@ -561,7 +561,7 @@ test("chapter 25 preserves the public Agent Memory contribution", () => {
   expect(article.title).toBe(agentMemoryTitle);
   expect(article.href).toBe("/cases/chapter-25/agent-memory.html");
   expect(path.basename(article.source, ".md")).toBe(agentMemoryTitle);
-  expect(sha256(readSource(article.source))).toBe("29a796c0381bd072621f1b55aa2818a48cfc6ed2314720026a38cf155240d89f");
+  expect(sha256(readSource(article.source))).toBe("ae77bc21d26329fca1149662a7635c189835ff85271582590e3365a9f7fca02c");
   const images = Array.from(readSource(article.source).matchAll(/!\[([^\]]+)\]\(([^)]+)\)/g));
   expect(images).toHaveLength(4);
   images.forEach((match, index) => {
@@ -598,8 +598,9 @@ for (const width of [1440, 390]) {
         clone.querySelectorAll(".header-anchor,.lang,.copy").forEach(node => node.remove());
         return (clone.textContent || "").replace(/\s+/gu, "");
       });
-      expect(text.length).toBe(6740);
-      expect(sha256(text)).toBe("a89bf25bc30b8c5efb71a9af27e9039babfe13f6ff40eace257bff0701140637");
+      expect(text.length).toBe(6714);
+      await expect(content).not.toContainText("作者：马格");
+      expect(sha256(text)).toBe("7962f9a35409e3356cdab7341ffb17dfbe9c59de2e61137abb25ba293de4ff34");
       await expect(page.locator(".VPDocFooter a.prev")).toHaveAttribute("href", /\/cases\/chapter-25\/agentmate-managed\.html$/);
       await expect(page.locator(".VPDocFooter a.next")).toHaveAttribute("href", /\/cases\/chapter-25\/agentic-soc-organization\.html$/);
       await expect(page.getByRole("link", { name: "在 GitHub 上完善本页" })).toHaveAttribute(
