@@ -213,7 +213,8 @@ export const readingOrder = [
   page("00-preface/智以致用：从造出智能，到用好智能.md", "preface/putting-intelligence-to-work", {
     part: "开始阅读",
   }),
-  page("2026-agent-survey-report.md", "survey", { part: "开始阅读" }),
+  page("00-preface/2026-agent-survey-report.md", "survey", { part: "开始阅读" }),
+  page("00-preface/2026-original.md", "survey/archive/2026-original", { part: "开始阅读" }),
 ];
 
 for (const part of parts) {
@@ -418,7 +419,6 @@ export const extraPages = [
   page("website/reading-guide.md", "reading-guide"),
   page("README.md", "about"),
   page("README_EN.md", "en/index"),
-  page("survey-reports/2026-original.md", "survey/archive/2026-original", { part: "历史调研报告" }),
 ];
 export const pages = [...readingOrder, ...extraPages];
 export const bySource = new Map(pages.map((p) => [p.source, p]));

@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
-import { pages, parts, root, readSource, resolveBookLink, normalizeTitle } from "../.vitepress/book.mjs";
+import { pages, parts, readingOrder, sidebar, root, readSource, resolveBookLink, normalizeTitle } from "../.vitepress/book.mjs";
 import { legacyHeadingIds } from "../.vitepress/markdown.mjs";
 
 const usageTopic = () => parts.find(part => part.id === "cases")!.pages.find(page => page.chapter === "agent-usage-experience")!;
@@ -24,35 +24,46 @@ const novemberSurveyImageHashes = [
 ];
 
 test("November survey preserves source prose, animated GIFs and the archived edition", () => {
-  const current = pages.find(page => page.source === "2026-agent-survey-report.md")!;
+  const current = pages.find(page => page.source === "00-preface/2026-agent-survey-report.md")!;
   expect(current.href).toBe("/survey.html");
   expect(current.title).toBe(novemberSurveyTitle);
   const source = readSource(current.source);
-  expect(sha256(source)).toBe("7701bc8c5b036e4e95ad0f460183050322d89e1dc04719dc82033c1f2664ae1c");
+  expect(sha256(source)).toBe("e88c34f8b5f9b1d0d6380f916fb6b626e50b25a0f0672bdb81280521b3c3368b");
   expect(source).not.toContain("## 调研说明");
   const body = source.split("<!-- 原文正文开始 -->")[1].split("<!-- 原文正文结束 -->")[0].trim();
-  expect(sha256(body)).toBe("45b2a3d51ec9868bc82552392cb1c3e957ed27cdc91eae701c49c2216105b73b");
+  expect(sha256(body.replaceAll("(../assets/imgs/", "(assets/imgs/"))).toBe("45b2a3d51ec9868bc82552392cb1c3e957ed27cdc91eae701c49c2216105b73b");
   expect(body.match(/^## /gm)).toHaveLength(8);
   expect(body.match(/^### /gm)).toHaveLength(18);
   const images = Array.from(body.matchAll(/!\[([^\]]+)\]\(([^)]+)\)/g));
   expect(images).toHaveLength(12);
   images.forEach((match, index) => {
-    const bytes = readFileSync(path.resolve(root, match[2]));
+    const bytes = readFileSync(path.resolve(root, path.dirname(current.source), match[2]));
     expect(sha256(bytes)).toBe(novemberSurveyImageHashes[index]);
     if (index > 0) {
       expect(match[2]).toMatch(/\.gif$/);
       expect(bytes.subarray(0, 6).toString()).toBe("GIF89a");
     }
   });
-  const archive = pages.find(page => page.source === "survey-reports/2026-original.md")!;
+  const archive = pages.find(page => page.source === "00-preface/2026-original.md")!;
   expect(archive.href).toBe("/survey/archive/2026-original.html");
-  expect(sha256(readSource(archive.source))).toBe("2b19ba60c86045d03529dd7208acb8eca3fbbc000d1795e35c39b843cf746ab6");
+  expect(sha256(readSource(archive.source))).toBe("42bbfcdfc975a13adc5482c93c51839766c66a30255fa9728e9916084b4238bf");
   const restored = readSource(archive.source)
-    .replace(/^# 2026 Agent 开发者调研报告（原收录版）\n\n> 本页保留原收录版报告。最新报告请阅读 \[2026年11月版\]\(\.\.\/2026-agent-survey-report\.md\)。\n/, "# 2026 Agent 开发者调研报告\n")
+    .replace(/^# 2026 Agent 开发者调研报告（原收录版）\n\n> 本页保留原收录版报告。最新报告请阅读 \[2026年11月版\]\(\.\/2026-agent-survey-report\.md\)。\n/, "# 2026 Agent 开发者调研报告\n")
     .replaceAll("(../assets/imgs/", "(assets/imgs/");
   expect(sha256(restored.replace(/[ \t]+$/gm, ""))).toBe("4b8308c4b95fde4d8bc46c9d59b38fad6da6bee0795be7af87bbfe437514c98e");
-  expect(resolveBookLink("../2026-agent-survey-report.md", archive.source)).toBe(current.href);
-  expect(readSource("README.md")).toContain(`[${novemberSurveyTitle}](./2026-agent-survey-report.md)`);
+  expect(resolveBookLink("./2026-agent-survey-report.md", archive.source)).toBe(current.href);
+  expect(resolveBookLink("./2026-original.md", current.source)).toBe(archive.href);
+  const openingRoutes = ["/preface.html", "/preface/putting-intelligence-to-work.html", current.href, archive.href];
+  expect(readingOrder.slice(0, 5).map(page => page.href)).toEqual([...openingRoutes, "/architecture/"]);
+  expect(sidebar[0].items.slice(1).map(item => item.link)).toEqual(openingRoutes);
+  for (const name of ["README.md", "README_EN.md"]) {
+    const readme = readSource(name);
+    const markers = ["./00-preface/智以致用", "./00-preface/2026-agent-survey-report.md", "./00-preface/2026-original.md", "./01-architecture/"];
+    const offsets = markers.map(marker => readme.indexOf(marker));
+    expect(offsets.every(offset => offset >= 0)).toBe(true);
+    expect(offsets).toEqual([...offsets].sort((a, b) => a - b));
+  }
+  expect(readSource("README.md")).toContain(`[${novemberSurveyTitle}](./00-preface/2026-agent-survey-report.md)`);
   expect(readSource("README_EN.md")).toContain("AI Agent Developer Survey Report (November 2026)");
 });
 
@@ -69,6 +80,8 @@ for (const width of [1440, 390]) {
       await page.locator('.survey-card[href$="/survey.html"]').click();
       const content = page.locator(".vp-doc");
       await expect(content.locator("h1")).toHaveText(novemberSurveyTitle);
+      await expect(page.locator(".pager-link.prev")).toHaveAttribute("href", /preface\/putting-intelligence-to-work\.html$/);
+      await expect(page.locator(".pager-link.next")).toHaveAttribute("href", /survey\/archive\/2026-original\.html$/);
       await expect(content.locator("h2")).toHaveCount(9);
       await expect(content.locator("h3")).toHaveCount(18);
       await expect(content.locator("img")).toHaveCount(12);
@@ -112,8 +125,15 @@ for (const width of [1440, 390]) {
       await expect(content.locator("h1")).toHaveText("2026 Agent 开发者调研报告（原收录版）");
       await expect(content.locator("img")).toHaveCount(10);
       await expect(content).toContainText("1906");
+      await expect(page.locator(".pager-link.prev")).toHaveAttribute("href", /\/survey\.html$/);
+      await expect(page.locator(".pager-link.next")).toHaveAttribute("href", /\/architecture\/$/);
       await content.locator('a[href$="/survey.html"]').first().click();
       await expect(content.locator("h1")).toHaveText(novemberSurveyTitle);
+      await page.goto("contents.html");
+      expect(await page.locator(".contents-intro a").evaluateAll(links => links.map(link => new URL((link as HTMLAnchorElement).href).pathname.replace(/^\/ai-agent-handbook/, "")))).toEqual([
+        "/preface.html", "/preface/putting-intelligence-to-work.html", "/survey.html", "/survey/archive/2026-original.html",
+      ]);
+      await expect(page.locator(".contents-part").first().locator("h2")).toContainText("架构篇");
       expect(errors).toEqual([]);
     });
   }

@@ -1,12 +1,12 @@
 # AI Agent 开发者调研报告（2026年11月）
 
-[查看历史版本：2026 Agent 开发者调研报告（原收录版）](./survey-reports/2026-original.md)
+[查看历史版本：2026 Agent 开发者调研报告（原收录版）](./2026-original.md)
 
 <!-- 原文正文开始 -->
 
 2026年11月，阿里云联合 Agentic AI Foundation 在杭州举办了 Agent 开源开发者沙龙，共收到256份开发者反馈的调研问卷。受访者涵盖企业技术决策者、架构师、一线工程师等角色。本文以本次杭州沙龙的样本为主，并引入上海、广州、深圳沙龙的用户调研问卷作为参照，观察企业 Agent 从开发走向生产的最新进展，以及最需要补齐的能力。本文将呈现我们的调研详情，希望对从业者们能提供一些参考。
 
-![杭州 Agent 开源开发者沙龙活动合影](assets/imgs/2026-agent-developer-survey/2026-11/hangzhou-salon.png)
+![杭州 Agent 开源开发者沙龙活动合影](../assets/imgs/2026-agent-developer-survey/2026-11/hangzhou-salon.png)
 
 ## 01  核心发现：Agent 应用进展与主要运行挑战
 
@@ -44,7 +44,7 @@
 
 这说明杭州样本中，Agent 已不只是技术探索，持续迭代的应用也已占到近三分之一。随着应用进入实际业务，关注点也从“能不能做出来”延伸到“能不能持续完成任务”。
 
-![图1｜四站 Agent 开发状态分布](assets/imgs/2026-agent-developer-survey/2026-11/01_status.gif)
+![图1｜四站 Agent 开发状态分布](../assets/imgs/2026-agent-developer-survey/2026-11/01_status.gif)
 
 <em>图1｜四站受访者所在团队的 Agent 开发状态</em>
 
@@ -54,7 +54,7 @@
 
 大型企业样本的进度更靠前，但中型企业样本并未高于小微企业，开发进度并不随企业人数逐级上升。
 
-![图2｜大型企业样本的开发与上线比例更高](assets/imgs/2026-agent-developer-survey/2026-11/02_size.gif)
+![图2｜大型企业样本的开发与上线比例更高](../assets/imgs/2026-agent-developer-survey/2026-11/02_size.gif)
 
 <em>图2｜不同企业规模样本的实际开发与上线比例</em>
 
@@ -66,7 +66,7 @@
 
 单 Agent 与多 Agent 都占有较大比例，人机协作也有明确采用比例，受访者的架构实践分布在多种模式中。
 
-![图3｜单 Agent、多 Agent 与人机协作并存](assets/imgs/2026-agent-developer-survey/2026-11/03_architecture.gif)
+![图3｜单 Agent、多 Agent 与人机协作并存](../assets/imgs/2026-agent-developer-survey/2026-11/03_architecture.gif)
 
 <em>图3｜受访者当前 Agent 架构最接近的模式</em>
 
@@ -76,7 +76,7 @@
 
 四站共同指向的协作难点，是任务依据能否在分工之后完整保留。把任务拆给不同角色，并不意味着它们会共享同样的事实；交接不完整，后续步骤就可能重复判断或沿用错误结果。
 
-![图4｜状态与上下文衰减是最集中的协作痛点](assets/imgs/2026-agent-developer-survey/2026-11/04_multi_pain.gif)
+![图4｜状态与上下文衰减是最集中的协作痛点](../assets/imgs/2026-agent-developer-survey/2026-11/04_multi_pain.gif)
 
 <em>图4｜全体受访者反馈的多 Agent 协作挑战</em>
 
@@ -88,7 +88,7 @@
 
 员工提效最受关注，业务流程与数据分析紧随其后，共同构成受访者关注的主要应用方向。
 
-![图5｜员工提效居首，主要业务场景分布较均衡](assets/imgs/2026-agent-developer-survey/2026-11/05_scenes.gif)
+![图5｜员工提效居首，主要业务场景分布较均衡](../assets/imgs/2026-agent-developer-survey/2026-11/05_scenes.gif)
 
 <em>图5｜受访者关注的主要 LLM／Agent 业务场景</em>
 
@@ -100,7 +100,7 @@
 
 编程工具与应用框架并不是二选一，部分受访者会搭配使用。
 
-![图6｜工具与框架选择多元，Codex与AgentScope居前](assets/imgs/2026-agent-developer-survey/2026-11/06_frameworks.gif)
+![图6｜工具与框架选择多元，Codex与AgentScope居前](../assets/imgs/2026-agent-developer-survey/2026-11/06_frameworks.gif)
 
 <em>图6｜受访者主要使用的 Agent 框架与工具</em>
 
@@ -114,7 +114,7 @@
 
 信息侧最突出的问题是“取回什么”，工具侧最突出的问题是“调用什么”，而不只是容量不足或工具不够。
 
-![图7｜记忆检索与工具幻觉调用，是两端的首位挑战](assets/imgs/2026-agent-developer-survey/2026-11/07_memory_tools.gif)
+![图7｜记忆检索与工具幻觉调用，是两端的首位挑战](../assets/imgs/2026-agent-developer-survey/2026-11/07_memory_tools.gif)
 
 <em>图7｜记忆检索与工具调用两端的主要挑战</em>
 
@@ -124,7 +124,7 @@ MCP是连接模型应用与工具、数据的标准协议。杭州14.8%的受访
 
 杭州样本的内部部署比例更高，但关注与计划使用仍多于实际部署。协议统一了接入方式，服务管理与版本更新也是受访者关注的能力。
 
-![图8｜杭州私有MCP落地比例更高，关注与落地仍有距离](assets/imgs/2026-agent-developer-survey/2026-11/08_mcp.gif)
+![图8｜杭州私有MCP落地比例更高，关注与落地仍有距离](../assets/imgs/2026-agent-developer-survey/2026-11/08_mcp.gif)
 
 <em>图8｜MCP关注与内部私有部署的比例对照</em>
 
@@ -146,7 +146,7 @@ MCP是连接模型应用与工具、数据的标准协议。杭州14.8%的受访
 
 追踪与成本归因位居需求前列，受访者关注的不只是总调用量和总账单，也包括具体任务的执行过程与费用来源。
 
-![图9｜运行治理围绕模型选择、过程追踪与成本展开](assets/imgs/2026-agent-developer-survey/2026-11/09_runtime.gif)
+![图9｜运行治理围绕模型选择、过程追踪与成本展开](../assets/imgs/2026-agent-developer-survey/2026-11/09_runtime.gif)
 
 <em>图9｜受访者希望补齐的网关与运行观测能力</em>
 
@@ -160,7 +160,7 @@ MCP是连接模型应用与工具、数据的标准协议。杭州14.8%的受访
 
 人工抽检最常用，主要用于判断单次任务的结果。相比之下，用固定任务、版本对照或执行轨迹持续比较效果的方法，采用比例较低。
 
-![图10｜人工抽检占57.0%，轨迹自动评估仅5.9%](assets/imgs/2026-agent-developer-survey/2026-11/10_evaluation.gif)
+![图10｜人工抽检占57.0%，轨迹自动评估仅5.9%](../assets/imgs/2026-agent-developer-survey/2026-11/10_evaluation.gif)
 
 <em>图10｜受访者主要采用的 Agent 效果评估方式</em>
 
@@ -172,7 +172,7 @@ MCP是连接模型应用与工具、数据的标准协议。杭州14.8%的受访
 
 采用对照或基准评估的受访者中，任务成功率达到70%以上的自报比例更高。已上线受访者中，超过八成自报能完成至少七成任务。
 
-![图11｜评估分组的成功率有差异，上线也不等于高度可靠](assets/imgs/2026-agent-developer-survey/2026-11/11_eval_success.gif)
+![图11｜评估分组的成功率有差异，上线也不等于高度可靠](../assets/imgs/2026-agent-developer-survey/2026-11/11_eval_success.gif)
 
 <em>图11｜不同评估与上线分组的自报任务成功率</em>
 
