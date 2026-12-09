@@ -28,7 +28,7 @@ test("November survey preserves source prose, animated GIFs and the archived edi
   expect(current.href).toBe("/survey.html");
   expect(current.title).toBe(novemberSurveyTitle);
   const source = readSource(current.source);
-  expect(sha256(source)).toBe("5a6c735162f6f6fa15481559f33b34f9b4a2b965622293cc06d31a918bdd3800");
+  expect(sha256(source)).toBe("1d18440cac4a7aaae119f32845a028b44a4a4f38832cd2ce6fcb3c2b99a1f986");
   expect(source).not.toContain("## 调研说明");
   const body = source.split("<!-- 原文正文开始 -->")[1].split("<!-- 原文正文结束 -->")[0].trim();
   expect(sha256(body.replaceAll("(../assets/imgs/", "(assets/imgs/"))).toBe("45b2a3d51ec9868bc82552392cb1c3e957ed27cdc91eae701c49c2216105b73b");
@@ -46,12 +46,12 @@ test("November survey preserves source prose, animated GIFs and the archived edi
   });
   const archive = pages.find(page => page.source === "00-preface/2026-original.md")!;
   expect(archive.href).toBe("/survey/archive/2026-original.html");
-  expect(archive.title).toBe("2026 Agent 开发者调研报告（1月-7月版）");
-  expect(readSource("README.md")).toContain("[2026 Agent 开发者调研报告（1月-7月版）](./00-preface/2026-original.md)");
-  expect(readSource("README_EN.md")).toContain("2026 Agent Developer Survey Report (January–July Edition)");
-  expect(sha256(readSource(archive.source))).toBe("9ad0ee6de8b52918ab3167b3898b02c36508b2b7296388031f04a28a12a568da");
+  expect(archive.title).toBe("2026 Agent 开发者调研报告（1月-7月）");
+  expect(readSource("README.md")).toContain("[2026 Agent 开发者调研报告（1月-7月）](./00-preface/2026-original.md)");
+  expect(readSource("README_EN.md")).toContain("2026 Agent Developer Survey Report (January–July)");
+  expect(sha256(readSource(archive.source))).toBe("13c0723f6dc324384c39354b07400cab217d720cbc3d1420ae28b60e3e0ec15a");
   const restored = readSource(archive.source)
-    .replace(/^# 2026 Agent 开发者调研报告（1月-7月版）\n\n> 本页保留1月-7月版报告。最新报告请阅读 \[2026年11月版\]\(\.\/2026-agent-survey-report\.md\)。\n/, "# 2026 Agent 开发者调研报告\n")
+    .replace(/^# 2026 Agent 开发者调研报告（1月-7月）\n\n> 本页保留1月-7月报告。最新报告请阅读 \[2026年11月版\]\(\.\/2026-agent-survey-report\.md\)。\n/, "# 2026 Agent 开发者调研报告\n")
     .replaceAll("(../assets/imgs/", "(assets/imgs/");
   expect(sha256(restored.replace(/[ \t]+$/gm, ""))).toBe("4b8308c4b95fde4d8bc46c9d59b38fad6da6bee0795be7af87bbfe437514c98e");
   expect(resolveBookLink("./2026-agent-survey-report.md", archive.source)).toBe(current.href);
@@ -125,7 +125,7 @@ for (const width of [1440, 390]) {
       await content.locator("h1").scrollIntoViewIfNeeded();
       await page.screenshot({ path: `test-results/survey-november-top-${width}-${theme}.png` });
       await content.locator('a[href$="/survey/archive/2026-original.html"]').click();
-      await expect(content.locator("h1")).toHaveText("2026 Agent 开发者调研报告（1月-7月版）");
+      await expect(content.locator("h1")).toHaveText("2026 Agent 开发者调研报告（1月-7月）");
       await expect(content.locator("img")).toHaveCount(10);
       await expect(content).toContainText("1906");
       await expect(page.locator(".pager-link.prev")).toHaveAttribute("href", /\/survey\.html$/);
