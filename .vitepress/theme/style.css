@@ -75,6 +75,11 @@ html[data-reading-size="large"] {
 .translated-image-notes {
   font-size: 13px;
 }
+.vp-doc .translated-figure-note {
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  line-height: 1.7;
+}
 .VPNavBarTitle .title {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 19px;

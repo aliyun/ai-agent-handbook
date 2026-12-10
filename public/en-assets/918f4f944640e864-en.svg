@@ -1,6 +1,6 @@
 <ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="figure-title figure-description" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
-  <ns0:title id="figure-title">图 10-5　有拒绝与异步审批的治理流程</ns0:title>
-  <ns0:desc id="figure-description">请求经认证与授权风险判定。低风险路径仍须预算准入；高风险由业务审批服务持久化为待审批状态，网关不长时间持有 HTTP 连接。审批可批准、拒绝或超时。批准后重新校验身份权限、校验参数摘要绑定与审批有效期、完成预算预留后才实际执行，最终结果进入审计。认证或授权不通过、预算不足、审批拒绝、超时以及批准后再校验或预留失败，全部终止并审计。超时不得默认转为只读。图中只有一个实际执行节点。</ns0:desc>
+  <ns0:title id="figure-title">Figure 10-5: A Governance Workflow with Rejection and Asynchronous Approval</ns0:title>
+  <ns0:desc id="figure-description">Requests undergo authentication, authorization, and risk assessment. The low-risk path still requires budget admission. For high-risk requests, the business approval service persists a pending-approval state; the Gateway does not hold an HTTP connection open for an extended period. Approval may be granted, rejected, or timed out. After approval, execution occurs only after identity and permissions are revalidated, the parameter-digest binding and approval validity are checked, and budget is reserved. The final result enters the audit trail. Failed authentication or authorization, insufficient budget, rejected or timed-out approval, and failed post-approval revalidation or reservation all terminate the request and are audited. A timeout must not default to a read-only operation. The diagram contains only one actual execution node.</ns0:desc>
   <ns0:rect x="0" y="0" width="1600" height="900" fill="#F8FAFC" />
   <ns0:g id="panels">
     <ns0:path d="M 64 145 L 1536 145" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />

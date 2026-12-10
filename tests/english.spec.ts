@@ -4,6 +4,7 @@ import { pathToFileURL } from "node:url";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
+import { load } from "cheerio";
 import { pages, readingOrder, englishReadingOrder, englishSnapshot, englishSidebar, root } from "../.vitepress/book.mjs";
 
 const sha = (value: string | Buffer) => createHash("sha256").update(value).digest("hex");
@@ -40,6 +41,108 @@ test("the English snapshot covers every reading entry and verifies original sour
   for (const page of pages.filter(page => page.href.startsWith("/en/")))
     expect(hrefs.has(page.href.slice(3))).toBe(true);
 });
+
+test("English visible content, heading metadata and image labels contain no untranslated Chinese or leaked markup", () => {
+  let intentionalFilenameExamples = 0;
+  for (const article of englishReadingOrder) {
+    const $ = load(readFileSync(path.join(root, article.source), "utf8"));
+    const content = $(".translated-article");
+    const actualHeadings = content.find("h2,h3,h4,h5,h6").map((_, element) => {
+      const clone = $(element).clone();
+      clone.find(".header-anchor").remove();
+      return { level: Number(element.name.slice(1)), title: clone.text().replace(/\u200b/g, "").trim(), slug: $(element).attr("id") };
+    }).get();
+    expect(actualHeadings, article.source).toEqual(article.headers);
+    function visit(node: any) {
+      if (node.type === "text") {
+        const parent = $(node.parent);
+        if (parent.closest("style,script,.header-anchor").length) return;
+        const text: string = node.data;
+        if (/\p{Script=Han}/u.test(text)) {
+          const intentional = article.source === "en/cases/chapter-25/agent-memory.md"
+            && parent.is("code") && text === "按量退订流失口径.md"
+            && parent.next(".translation-gloss").text().includes("a Chinese filename meaning");
+          expect(intentional, `${article.source}: ${text.slice(0, 160)}`).toBe(true);
+          intentionalFilenameExamples++;
+        }
+        if (!parent.closest("pre").length) expect(text, article.source).not.toContain("**");
+        expect(text, article.source).not.toMatch(/\[.*(?:Unclear|incomplete|truncated|possible(?: name)?) OCR|🔥/u);
+      } else for (const child of node.children || []) visit(child);
+    }
+    for (const element of content.toArray()) visit(element);
+    content.find("[alt],[title],[aria-label]").each((_, element) => {
+      for (const attribute of ["alt", "title", "aria-label"])
+        expect($(element).attr(attribute) || "", article.source).not.toMatch(/\p{Script=Han}/u);
+    });
+  }
+  expect(intentionalFilenameExamples).toBe(1);
+  for (const asset of englishSnapshot.assets.filter(asset => asset.name.endsWith(".svg"))) {
+    const $ = load(readFileSync(path.join(root, "public/en-assets", asset.name), "utf8"), { xmlMode: true });
+    $("style,script").remove();
+    expect($.root().text(), asset.name).not.toMatch(/\p{Script=Han}|🔥|\[.*(?:Unclear|incomplete|truncated|possible(?: name)?) OCR/u);
+  }
+});
+
+test("English code examples preserve numeric values and line boundaries from the published translation baseline", () => {
+  test.setTimeout(60000);
+  for (const article of englishReadingOrder) {
+    const previous = load(execFileSync("git", ["show", `8739093412b78259dca131e05796db374f4ed1b2:${article.source}`], { cwd: root, maxBuffer: 16 * 1024 * 1024 }).toString());
+    const current = load(readFileSync(path.join(root, article.source), "utf8"));
+    const before = previous(".translated-article pre").map((_, element) => ({
+      numbers: previous(element).text().match(/\d+(?:\.\d+)?/g) || [],
+      lines: previous(element).text().split("\n").length
+    })).get();
+    const after = current(".translated-article pre").map((_, element) => ({
+      numbers: current(element).text().match(/\d+(?:\.\d+)?/g) || [],
+      lines: current(element).text().split("\n").length
+    })).get();
+    expect(after, article.source).toEqual(before);
+  }
+});
+
+test("English figure language review is bound to every current image hash", () => {
+  const review = JSON.parse(readFileSync(path.join(root, "en/figure-review.json"), "utf8"));
+  expect(review.assets).toHaveLength(englishSnapshot.assets.length);
+  for (const asset of englishSnapshot.assets) {
+    const verified = review.assets.find((entry: any) => entry.name === asset.name);
+    expect(verified, asset.name).toBeDefined();
+    expect(verified.sha256, asset.name).toBe(asset.sha256);
+    expect(verified.status, asset.name).toBe("reviewed");
+    for (const label of verified.addedLabels || []) expect(label).not.toMatch(/\p{Script=Han}|Unclear OCR/u);
+  }
+  expect(review.unresolved).toEqual([]);
+});
+
+for (const width of [1440, 390]) {
+  test(`English TASTIEN feedback tuple and outline regression at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.addInitScript(() => localStorage.setItem("vitepress-theme-appearance", "dark"));
+    await page.goto("en/cases/chapter-27/tastien.html");
+    const heading = page.getByRole("heading", { level: 3, name: /3\. AI Feedback Loop/ });
+    await heading.scrollIntoViewIfNeeded();
+    await expect(heading).toContainText("(context, human-recorded root cause, evaluation)");
+    await expect(heading).not.toContainText("**");
+    await expect(page.locator(".translated-article pre")).not.toContainText("事件ID");
+    await expect(page.locator(".translated-article pre")).toContainText('ai_accuracy: "Accurate/Inaccurate"');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    if (width >= 1280) await expect(page.locator(".VPDocAsideOutline")).toContainText("human-recorded root cause");
+    await page.screenshot({ path: `test-results/english-tastien-${width}-dark.png` });
+  });
+}
+
+for (const width of [1440, 390]) {
+  test(`Repaired English figure labels and keys remain readable at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto("en/cases/chapter-27/chanjet.html");
+    const figure = page.locator('img[src*="764f47dbb3f4a08d"]');
+    await figure.scrollIntoViewIfNeeded();
+    await expect.poll(() => figure.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+    const key = page.locator('table[data-image-name="764f47dbb3f4a08d-en-optimized-00.jpg"]');
+    await expect(key).toContainText("Website / Welcome page / Center / Production");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.screenshot({ path: `test-results/english-repaired-figure-${width}.png` });
+  });
+}
 
 test("English search index includes every translated reading article", async () => {
   const directory = path.join(root, ".vitepress/dist/assets/chunks");

@@ -1,6 +1,6 @@
 <ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="1560" height="870" viewBox="0 0 1560 870" role="img" aria-labelledby="t d">
-  <ns0:title id="t">黑盒 vs 白盒蒸馏路线决策树</ns0:title>
-  <ns0:desc id="d">从教师信号形态出发的四步决策：能否获取教师 logits、师生是否共享 tokenizer、是否愿意做跨词表对齐、是否需要 on-policy 覆盖学生状态，最终落到黑盒序列级、白盒跨词表、白盒 on-policy 或白盒离线 logits-KD 四类落地路线。</ns0:desc>
+  <ns0:title id="t">Decision Tree for Black-Box versus White-Box Distillation</ns0:title>
+  <ns0:desc id="d">Four decisions based on the form of teacher signals: whether teacher logits are available, whether the teacher and student share a tokenizer, whether cross-vocabulary alignment is acceptable, and whether on-policy coverage of student states is needed. The decisions lead to four implementation approaches: black-box sequence-level distillation, white-box cross-vocabulary distillation, white-box on-policy distillation, or white-box offline logits-based knowledge distillation.</ns0:desc>
   <ns0:defs>
     <ns0:linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <ns0:stop offset="0" stop-color="#F8FAFC" /><ns0:stop offset="1" stop-color="#EEF4FF" />

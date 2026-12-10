@@ -1,0 +1,4545 @@
+{
+  "version": 1,
+  "reviewedAt": "2026-12-10",
+  "scope": "English reading site only; published PDFs and Chinese assets are unchanged",
+  "methods": [
+    "Visible-text scan of all 96 translated articles, code examples, heading metadata and SVG labels",
+    "Accurate macOS Vision OCR of all 536 raster assets; manual inspection of Chinese candidates using full-resolution original crops",
+    "395 initial ambiguous labels and 50 restored original crops reviewed; repaired figures rechecked with OCR and targeted visual review",
+    "English labels and same-page keys preserve figure dimensions and identifiers; clipped or illegible source labels are explicitly qualified"
+  ],
+  "limitations": [
+    "Three screenshots use disclosed descriptive labels for illegible decorative microcopy, not invented business facts",
+    "One dense console region is a disclosed translated excerpt; surrounding identifiers are retained",
+    "One poster credit line does not transcribe an unverifiable personal-name character",
+    "The memory architecture source diagram has a clipped label; its English key explicitly says so"
+  ],
+  "ocrFalsePositives": "Retained native UI icons, braces, arrows, checkboxes, mathematical strokes and masked identifiers after visual inspection; these are not Chinese labels",
+  "unresolved": [],
+  "assets": [
+    {
+      "name": "003cf6614d7b1200-en-optimized-00.jpg",
+      "sha256": "2e63af28326f8188863abc5f6d4b7c0891929fe609c6315b5692a3fd648cfc5f",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "00faff831745530c-en.svg",
+      "sha256": "785874a87d8a63e6dc368dbc08e48cd71a9a970417439547a24177d943896893",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "0145c642f38c5c13-en-optimized-00.jpg",
+      "sha256": "fd0216ac0ab6a102373009b3826cee5e608b0f64b174bfc6e8178b0490830357",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "01f56396f1ba49e0-en-optimized-00.jpg",
+      "sha256": "ec8c8a30b356f1f7348e85d3344bcda773c38ec76af85d41e1ec850ecacaf817",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "0207f3f1020bc0e7-en-optimized-00.jpg",
+      "sha256": "41274c1980a3804c96637c0f00d6b90d4840ab36c07430a1280185093002bd7a",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "02ee18cb072c5a9d-en-optimized-00.jpg",
+      "sha256": "14e12de95d712a13c226b18d9e31cddbb0ff958cafdfb3f283f0a5c60c250411",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "0326beb5d10b22da-en-optimized-00.jpg",
+      "sha256": "d447149938c58b5306a3e37fc4d870b6b5109fd6ea6f2d99fdfae361100c1204",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "0339b1e0f2406cb5-en-optimized-00.jpg",
+      "sha256": "3624bd5763f94232b154aa58029a452f6bdb122899745ebc94f1aaccbb22c687",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "03408133b5c3cfd1-en-optimized-00.jpg",
+      "sha256": "3a379d0a7664cecd9da187678b5bbbb86fdbfb752d2f2207bc3ee7c06eca7032",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "03db31cd78b91419-en-optimized-00.jpg",
+      "sha256": "1a7c90291054cbbc79a271174c5ea9aa457c3cfd9987fb5d8f54c753437d85af",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Workbench",
+        "Occurred at",
+        "China (Mainland) ∨",
+        "The second stage occurred from 20:15 to 20:16 on the same day; the attacker logged in via SSH and escalated privileges",
+        "Integration settings",
+        "Event ID",
+        "Agent reasoning chain"
+      ],
+      "overlayCount": 24
+    },
+    {
+      "name": "03e6567b64dfeef3-en-optimized-00.jpg",
+      "sha256": "8b05ec6eadeec685112fd612bef9b69fd6a1978572c71fd8799e17c5111c5472",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "04ab41404c8c4c42-en-optimized-00.jpg",
+      "sha256": "d4d3be6008455cb7cbac76d7df8af53528a0fae7783f4457dce77be160c56a64",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "0529d281f240ada2-en-optimized-00.jpg",
+      "sha256": "0d885f782894cc54070f7f6d8f0bfffafaacefa3565f3d3e55495c888dc9b19c",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "0577162b498a6aa8-en-optimized-00.jpg",
+      "sha256": "19e1e03eec26192aa808d550cd66ee4457a5a887454937de9663fe88debf0e2d",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 1
+    },
+    {
+      "name": "057ddee7d1b5c604-en-optimized-00.jpg",
+      "sha256": "38660408a1edae7b228b26dc401f1a324031cee221dea79e1f702c60471bbbb6",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 3
+    },
+    {
+      "name": "0679337b9b6d9e3d-en.svg",
+      "sha256": "06d5786ba1cb3372e6eb101b35721446fcffefa4c64f81ec2535b54b491656f4",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "073ab52a3adf9543-en-optimized-00.jpg",
+      "sha256": "a18ac9f6f24cc70f98b4aab70369f5e8aa37e496d7f4f6a65c77d32b52efa79f",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "08452da4410755c3-en-optimized-00.jpg",
+      "sha256": "06e407058ca4cc43963357419d27cd91628c1e4fd3b4870ba27d8aa2c74774f1",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "0acf71a9fbb91cae-en.svg",
+      "sha256": "7fc5717be7b2f5473c20f8d82caac2267a7fc7a79037182d0f6c41ee26bfee72",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "0b4ca77da98a0c9d-en-optimized-00.jpg",
+      "sha256": "db7532466dc927f5cf8f99d780d2ed21e5a3858b61ebe76154fbfc2f508f1635",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "0b55a03482b0846b-en-optimized-00.jpg",
+      "sha256": "a3c14d0d7fb3dc77eb2ebbe77ee470edf1e3b6444bcc05a1c8aa466807e0fdd0",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "0c1766c213a50771-en-optimized-00.jpg",
+      "sha256": "792c8ac97bf0d933edc5dab8798eb2cc73013fc0cad1629ce3f54d6999d75c11",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Ablation Results for the Same Question:",
+        "Approach",
+        "Duration",
+        "Complete but Severely Excessive Evidence Collection"
+      ],
+      "overlayCount": 37
+    },
+    {
+      "name": "0cf8494e0952e92c-en-optimized-00.jpg",
+      "sha256": "865a8c991f6f831b4afa5b69c80711596a38072ab2957b47cdfc78208202484a",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 14
+    },
+    {
+      "name": "0d5d404bd59de7d8-en-optimized-00.jpg",
+      "sha256": "42468d6fb9868b71d842cec8170e1b9520bc89d3b701b636b0f55eced54bb1bd",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 1
+    },
+    {
+      "name": "0dc767b931dc1d8b-en-optimized-00.jpg",
+      "sha256": "187acc30b2d350f01db44c21d87120cd60c6570796e1523ee31f292b2ba3e7f6",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "0dd1dd8c8684115f-en-optimized-00.jpg",
+      "sha256": "e9b0af58dd6b83aa79393fb0ffb0c8906ef652917784e1095a80f0841b1f7a68",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Continuous Optimization",
+        "Trace Features",
+        "Data processing",
+        "Content",
+        "Features",
+        "Duration",
+        "Models"
+      ],
+      "overlayCount": 70
+    },
+    {
+      "name": "0de4407f11e6eb18-en-optimized-00.jpg",
+      "sha256": "52e2cd136e30943e0b217f3d8648659207048da8066e2d62c96b8878967fa3d6",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "0e17aa5035e3f14b-en-optimized-00.jpg",
+      "sha256": "863e36db61dd75d0afecb1bdeff561c693908d45192f7015cf2b5d5ed91341f3",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "0e9b586811d8fc0e-en-optimized-00.jpg",
+      "sha256": "735acf30aa9fcd3c8935cecef097b8fefd31afb80938ed572a5b72ceb99cafa6",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "0ee0045321b41d20-en-optimized-00.jpg",
+      "sha256": "d6ab68c4fe9b12f557d20457427a2bc9b0fc9f7c394f6b9098694befc61fcd41",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "0fe0e3061be6a8dd-en-optimized-00.jpg",
+      "sha256": "c4e6551b50640ef08fd5c1d0ffcbfb065926635fc533cf68cfea9eea443968ed",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "110b9bd469b8e84a-en-optimized-00.jpg",
+      "sha256": "ec2f17af781898127dffbc0527ef123bbe35aca7bb017eb8867cd2ac6bca55e0",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "1135aa3fd100340f-en-optimized-00.jpg",
+      "sha256": "abeb5d4ba591106801e562a6cceab646d0a20ba65e588cf070834b96e9ed4c4e",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "120b62691eeded65-en-optimized-00.jpg",
+      "sha256": "88a73a8e1202d6e08f9ae86207be05aa16209429af99b3979b8969485eea22c1",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "121a27c93b15537e-en-optimized-00.jpg",
+      "sha256": "49f20801298131623a2a62ff602905acecf6f3663dbfe613b3fe84046934087d",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "China East 1 (Hangzhou)",
+        "Evaluation and Experiments",
+        "Comparable Average Score 1 Week (Relative)",
+        "Average Score Trend 1 Week (Relative)",
+        "Score Availability Rate 1 Week (Relative)",
+        "Documentation",
+        "Sample Count Trend 1 Week (Relative)",
+        "Valid Sample Count N 1 Week (Relative)"
+      ],
+      "overlayCount": 47
+    },
+    {
+      "name": "1258b8445d92113b-en-optimized-00.jpg",
+      "sha256": "c727885227e9205de8c4be517c2dcdce7f4916c5ba4b280be04b70077d9ae977",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "12cf62b522933bf7-en-optimized-00.jpg",
+      "sha256": "acf5f9465a6e5bec3546a226cc4cbc9822f2590243c36174a1c9f6c3a1e9e23d",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "147219dc11d95add-en-optimized-00.jpg",
+      "sha256": "6b818d99838acf3c605e4462cd8179605f38b98e2fe6725f0332bb1afc3dc232",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 1
+    },
+    {
+      "name": "14723a3ad82e33d5-en-optimized-00.jpg",
+      "sha256": "0c8907c6c951d2f74f8db93c57a0a94c7751af9484749833898350b29b9a11cf",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 7
+    },
+    {
+      "name": "1497fa6f247bff55-en-optimized-00.jpg",
+      "sha256": "97e742e6ecfee0e020c353809e20d57c8c41c0641e24a0bb2aa0a65f1c15a90a",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "1515c8a11a35a179-en-optimized-00.jpg",
+      "sha256": "9d90840884645daf163fb5c57728150ed19c4b4e8ea92f84ebd0d96181c352c9",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 22
+    },
+    {
+      "name": "1552fd775a1b1a87-en-optimized-00.jpg",
+      "sha256": "18c338767f22e65ae49622a2bc51ee7f6f5e4bf51f54f69b0e118cbec4441c7e",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "1580cf2cca333daf-en.svg",
+      "sha256": "a3faf190b5fae15fe265f947783400ea8368fb57d6dc7da9370b86a6841c975f",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "169beac07c24d2ee-en-optimized-00.jpg",
+      "sha256": "3900ed98a775e6ac0b2275020a1fcbd6bae974f99dc762981438c2a0d707b05f",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "17264e8ff80e35b1-en-optimized-00.jpg",
+      "sha256": "883de6588f00d3ae19a764c907a99129c7bfe57c86cc10f67cd3d15e05802894",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "1740feabcc76e2ad-en-optimized-00.jpg",
+      "sha256": "a37bd8216e8a930f1a11cc3d653ec5e1a8feda2020454f9c650d5aced0110670",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "17dfbfec7b31b119-en-optimized-00.jpg",
+      "sha256": "241ab375b9f1d217899942f49ae13a504af8a5f50c56453500830fc50706f074",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "18683dd7c32bea28-en-optimized-00.jpg",
+      "sha256": "73556fa31065679b004cbe4a70b946d0d5235b88dc00a136970adacb7cb92dbd",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "190c390c32dc385f-en-optimized-00.jpg",
+      "sha256": "a54f3060af004d7e31446aa3d67178d6a0413440db63a99bc9992b5365391854",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "1ae9131b1f6953c2-en-optimized-00.jpg",
+      "sha256": "bd350f49c2ca47c01d7af15d6d812f9fc480e410036d9ce13462f097067a40b9",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "1b83b4d48d1c4f4a-en-optimized-00.jpg",
+      "sha256": "cb583f19864bdfa9e8f0b682127b111829ee4bc97e53b9393a68c31a0b37b795",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "1bdd6bbc43e11141-en-optimized-00.jpg",
+      "sha256": "c3cdfdaf0f711666e003aabdd418308f1ccc333b832ee35d4263ea2ef0d9a876",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "1c68b4472d8ec6bc-en-optimized-00.jpg",
+      "sha256": "19ec4379170c3ade8205727d43942f2f7c60b37ba42c5ae72f36a1b67b9a0c47",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "1ca698e51ae11052-en-optimized-00.jpg",
+      "sha256": "f50ab6af3aec8e0a46a2b86572b148ba69762e06b6d970ec4b2cb3e605fa967d",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "1ce036d9ef4b69b5-en-optimized-00.jpg",
+      "sha256": "19d62ac05cec4bc58560810713281e067fe5dc8b1432b768933d7b403b0db61e",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "1d33d2bb823dd905-en-optimized-00.jpg",
+      "sha256": "e34ea034995caa215463a2cd1d2668ac1a3e8f1b20b262bf69dd9ec0998c465d",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "1d84dd4b00531569-en-optimized-00.jpg",
+      "sha256": "0a7bc3b70a122d200f2189ee713c25438b7d43e3a20a049a1e7101dd787baf94",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 1
+    },
+    {
+      "name": "1f5cd186073f84b3-en-optimized-00.jpg",
+      "sha256": "8f60b76e4db84f5831933c0447f1dee72684e7067148e55762b2c75d13eeac64",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "203d53e64fa3cce9-en-optimized-00.jpg",
+      "sha256": "67a6795ca6d506a7ada34829f7afdec6812d5dcd89f78b0c569532713fc8ef52",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "207016bcfad90b55-en-optimized-00.jpg",
+      "sha256": "40e19b7654e290792e4517569e6fb36fe89b06f7384235717a62cb2d69b746e0",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Continue troubleshooting"
+      ],
+      "overlayCount": 1
+    },
+    {
+      "name": "20b55cb4462410bf-en-optimized-00.jpg",
+      "sha256": "b1aaee1d0a77b5fa7c876e570484dacffd375c7d94c8f2aad6e9c11a2434dcc9",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "21320a0ee764432c-en-optimized-00.jpg",
+      "sha256": "8bf2d506bc1348ef144145b0cca7d589846dfd41e577222d50911591f5bc15e7",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "21a1dfe25a5f00d5-en-optimized-00.jpg",
+      "sha256": "8b0ff15ed9336a50fe943f1408cc26c7dfc3d2164a6325526b158dcdd6c15bab",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 6
+    },
+    {
+      "name": "21b003a872a8b6d3-en-optimized-00.jpg",
+      "sha256": "8e824d7997c35e68b895bb02a4d273df3e085b3fd1d65447e81c393a3df9ecc9",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "2208a57c3d0ced64-en-optimized-00.jpg",
+      "sha256": "842b31dd7ff05c7b2eecc4a95e193401da522bfeee1e3c570917469f98bab2a8",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 22
+    },
+    {
+      "name": "227a523afff58947-en-optimized-00.jpg",
+      "sha256": "5dcc45e8f48ec57251c7e69088c521bf1f92463e58fef3a92774aec5ed7df6f0",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 1
+    },
+    {
+      "name": "22d12b103fa2cce7-en-optimized-00.jpg",
+      "sha256": "f5285f45cdafb341c48413ac1642e3f479223a2e840c22d86d7a420c37c33023",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "22f37ae9526e3471-en-optimized-00.jpg",
+      "sha256": "43758012aacf87b7edc9e31b3efcaffb8eedc190d7166c1142eb3f3257496e65",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "2317f5e4d09f04a6-en-optimized-00.jpg",
+      "sha256": "fd6df82ba5b788d396e3e2ea7cf3762ba87c082d23ff8620f7a02229994bc801",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "237a8e47455d083a-en-optimized-00.jpg",
+      "sha256": "de07c410408b30a88e4090a082a9f9582438a1afde48538f952ba3f314200983",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "2382123fcbe01a3a-en-optimized-00.jpg",
+      "sha256": "15b9b7e8620626cf86829e58e6dd1e98f6dfda2eb4150770bb0440f71e5dbd47",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "23c7bc71ff15d657-en-optimized-00.jpg",
+      "sha256": "ce7d735d7cea0cb900a264840185496facff4b32a6e7a1d60855f4bdff9df3f8",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "2409fbf9904da3ab-en-optimized-00.jpg",
+      "sha256": "173ada3f76fe042012148e70281fa202363d1ecbaf0675716cd254da6ca4c720",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "24aa4adc4734cefb-en-optimized-00.jpg",
+      "sha256": "60fa053a44f325421fe808c71dcdfc52a712792fb7b1b79e2d943a8f9d40987d",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "25612623cb97fb9e-en-optimized-00.jpg",
+      "sha256": "0fda966481a74285a26c79ff25ad214ba293e2a46e331ffef388e5fab05106e0",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "25a47aa2f2709da1-en-optimized-00.jpg",
+      "sha256": "f6247b2a47950849773be30f5bb5766074f0141deba551095105d1ad071aebc8",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Locate"
+      ],
+      "overlayCount": 19
+    },
+    {
+      "name": "25b8f2fa06d3343f-en-optimized-00.jpg",
+      "sha256": "c34bd56a52ec74581ff5c08c0ca53c52d3600344e997d9b8e799a4144b6d9d0e",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "260f0cb6e64d3df0-en-optimized-00.jpg",
+      "sha256": "a9db6025deb7f4e5f96278c694d2a1562c8add7b06143904444f0991685438ef",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Resolution",
+        "Accuracy",
+        "Credibility",
+        "R4 Completeness",
+        "P2 Tool Selection",
+        "Accuracy",
+        "Wei-",
+        "tion Is Missing",
+        "Card",
+        "Result",
+        "dicts Authoritative Readback Results",
+        "0 Points"
+      ],
+      "overlayCount": 119
+    },
+    {
+      "name": "27941a7dac33a8de-en-optimized-00.jpg",
+      "sha256": "06ba657f75869bdcfe0a975f947e4e7debaa9d4145dad5fbdd107fafa4a81070",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "27995aa881f0a0a4-en-optimized-00.jpg",
+      "sha256": "9695d6a951e0a6f7b397dd58a13684f7b55f9076d614589569b65c2fa1a7d10c",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "27a0be8673e41baf-en-optimized-00.jpg",
+      "sha256": "69f555c9a32547e4a1405e02cdb16d0a1ea81247da573c9a5b0af49d95bb2dda",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 9
+    },
+    {
+      "name": "27d287a53a29bf56-en-optimized-00.jpg",
+      "sha256": "6b51de5ae66f714e5730837b740cd01f28dcb234262b3e9cc8ab5ca80721b610",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "27e4907eb7f55c70-en-optimized-00.jpg",
+      "sha256": "76ad590b1761518c827692f55958358ce8b5157f98d749692c740750aef802d2",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Documentation",
+        "China East 1 (Hangzhou)",
+        "Evaluation and Experiments",
+        "II Template Library",
+        "2ntL?2? What Features Are Included",
+        "Evaluation Rules:",
+        "Reference Variables",
+        "Description",
+        "Model Output Content"
+      ],
+      "overlayCount": 52
+    },
+    {
+      "name": "280e7f5e903e52c9-en-optimized-00.jpg",
+      "sha256": "9f219ce5eb7778d2fe839cf6eb16db61286cb095f4545ea1c035001fa498d197",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "28180071bb5ccc86-en-optimized-00.jpg",
+      "sha256": "3721bb0830afd5a836182e05f23be791378b2fc9f5abbee56fb11b3d480589ba",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "283f848f0cf4a84c-en-optimized-00.jpg",
+      "sha256": "9aff69453a5280ccdac5e013d8e4e8385b8ce3eedb12a8ca5c81228907e9b338",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "2861a61afa68bf19-en-optimized-00.jpg",
+      "sha256": "baaddb4c57dc46fa168f8ffa0dc158d2f37609c07aff96adff43d6d0051fca46",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "28bc5e0cab54bfbc-en-optimized-00.jpg",
+      "sha256": "20efc59ce4240a5aa6e15a07ecbf345354077df147f704dee00ca7b0621a2201",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "292c09e8c78485da-en-optimized-00.jpg",
+      "sha256": "40f781683f8d9277c14117e6ed9444d237b9dc70c03da013531bbda1e9cc5e3b",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "• WeChat Official Account",
+        "Days",
+        "Technology",
+        "Podcast",
+        "documentation."
+      ],
+      "overlayCount": 65
+    },
+    {
+      "name": "298526a526deb233-en-optimized-00.jpg",
+      "sha256": "ad3195e203e485e916c24187df0d9d2ad72f44f19ad227c21fa92da14b1d9f07",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "29c8e2019411480b-en-optimized-00.jpg",
+      "sha256": "b043eb795fc4f9308bda45a9a1a6a671825b9ed4c867d56ddb081e314400a54b",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "2a44cd86861f56d2-en-optimized-00.jpg",
+      "sha256": "dce07453f8852cbe5a77c2a8581428b416bdb6d5268671f66edd53ce8f16078e",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "2a9a5e326bfaeafc-en-optimized-00.jpg",
+      "sha256": "87364c546d0fa34c8683b2b1cef916885ffe6162fd7380a3e60d5d0dff005267",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Retrospective and knowledge capture",
+        "Correct",
+        "Generate business knowledge candidates",
+        "Cancel"
+      ],
+      "overlayCount": 16
+    },
+    {
+      "name": "2c806da72b4ff1ba-en-optimized-00.jpg",
+      "sha256": "636b326871614c4d9922231173e3ae4e21bca98d074a5b0a3b6285e3184916a8",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 8
+    },
+    {
+      "name": "2cdb9afb76f9015b-en-optimized-00.jpg",
+      "sha256": "3f342cdc29b26d8e071619efda48923ded2da5dbe57455956cfe5322681c4e27",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "2d2a6e1045e929a5-en-optimized-00.jpg",
+      "sha256": "340e0d0c1d3f3f961685a31d35a37bfcc33a7d3a05aa430d5636262e0e8c6319",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "2d879b170a9dbd8a-en-optimized-00.jpg",
+      "sha256": "0ee68f321323415c37ed33e6e10fcd1361f560017edc2881963b513aee7f224a",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "2dd409a6540dd0bf-en-optimized-00.jpg",
+      "sha256": "b37295184742257f9a4983451b4bb90fbd5c0c6b32dce393e9505481e52fb4fd",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Scheduled Tasks",
+        "Local Ledger",
+        "Cloud Configuration",
+        "This Platform Only Launches Experiments. Plans and Experiment Results",
+        "Experiment Parameters",
+        "Trigger Source",
+        "Scheduled",
+        "Scheduled",
+        "Scheduled",
+        "TRACE Association",
+        "Polled ④ Times",
+        "Waiting for Trace ID",
+        "Polled 27 Times",
+        "Duration",
+        "Complete",
+        "Polled 24 Times",
+        "Duration",
+        "Complete",
+        "Request",
+        "Complete",
+        "Request",
+        "Complete",
+        "Request",
+        "Complete",
+        "Link Not Yet Available",
+        "Link Not Yet Available",
+        "Link Not Yet Available",
+        "Completed —"
+      ],
+      "overlayCount": 63
+    },
+    {
+      "name": "2df504bd7103bb76-en-optimized-00.jpg",
+      "sha256": "741feab9e5f191dfea2c6bceafa79142a8e02736da5377d8b4fdabbdc0b06a45",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "2dfee0616b7b16ab-en-optimized-00.jpg",
+      "sha256": "7e2babac2ee1b35b2dc421b4fd0ea08bdcd42dafe2b518bfdc3d2ab2da146d7c",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "2e30fee7831cd912-en-optimized-00.jpg",
+      "sha256": "ca1e259deeb49865890d2df8e9460c3c3bc350496f153c9bf5afe1a7c353523c",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Overview",
+        "Evaluation and Experiments",
+        "Continuous Optimization",
+        "Language",
+        "< Previous Page"
+      ],
+      "overlayCount": 39
+    },
+    {
+      "name": "2eeaad4b1bd8bedc-en-optimized-00.jpg",
+      "sha256": "b1b586c5c59e1f6ae6c725d9ad52410d83a615c99b57b7a32c407c780a2750e4",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "2f606a85ecbb8bdd-en-optimized-00.jpg",
+      "sha256": "9eb682cf98253f1cbf892fc8bf19d9a3d4e22dd88b3c85955759deb469bf9a67",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "3 days ago",
+        "Administrator"
+      ],
+      "overlayCount": 55
+    },
+    {
+      "name": "2fb2ded24a4fb38c-en-optimized-00.jpg",
+      "sha256": "56c02b63566694be0f042c977310f0e842c61f5b77cf81d1b8f4c608ac64485f",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "305d7c93f339f9f4-en-optimized-00.jpg",
+      "sha256": "3fd3515c9f387ed95784212f0aaf5533be7f59120571b7c0e241206ccd085952",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Back"
+      ],
+      "overlayCount": 1
+    },
+    {
+      "name": "30f2892340c720f6-en-optimized-00.jpg",
+      "sha256": "bd64dbbcc9512108c33ef3d783acc863d65a5854909e4a0af78aca32b4836676",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "31e055788965629a-en-optimized-00.jpg",
+      "sha256": "9d177c93956238727935e95cbba0727cec1ea156dc4ec13b748136dfc4d773b9",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "32aba3cc2b68864a-en-optimized-00.jpg",
+      "sha256": "87601aa0993f9e6d69e7978b269438dcf79e5993c03d4506030e7ecf98984465",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "32c61aa5aadc5f10-en-optimized-00.jpg",
+      "sha256": "efb492e2c880e1861a6b17e1ad61a27c4c80c5e1ce5f22f714502aed9e3417a2",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "33108733680d4a73-en-optimized-00.jpg",
+      "sha256": "92ff197494b9bbe7a913d282523ebd4d011dae0b4abb439c18234371b3479525",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Items"
+      ],
+      "overlayCount": 59
+    },
+    {
+      "name": "348a2f759045ba31-en-optimized-00.jpg",
+      "sha256": "9934f7771647518d3b2d58c241e6300e230e8a042fc79046b040f186fae42c92",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "34d35ee3ebec134b-en-optimized-00.jpg",
+      "sha256": "1004d0553358e3bc7f3e6fe02c6ec62491e9c16d00e640e1eaf9a891fe6bba7d",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "34dbfc69fa4cd7da-en-optimized-00.jpg",
+      "sha256": "2bee7a45ac8efa8d3f50fe52437c32b76dc012118dd482797af6254f03c82b66",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 13
+    },
+    {
+      "name": "36009c979ace7d17-en-optimized-00.jpg",
+      "sha256": "bd2ebb3867913c113f9d31c2775f7307e898b53883aaa857c51c1b7567dd3ecf",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "X \"Full synchronization is insensitive to uppercase ENV matching\"",
+        "Current status",
+        "Uppercase",
+        "Same as above"
+      ],
+      "overlayCount": 18
+    },
+    {
+      "name": "3676c53329ffea49-en-optimized-00.jpg",
+      "sha256": "bed7102314450a431bd14538ccf4fa0209a3173ebfb949fbf723b29f5abe02ce",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "368b4e212c1cefaa-en-optimized-00.jpg",
+      "sha256": "bc4a113a37f44346302b58c16b94a1d6aada85c131b3f5ee89df9d8aa15fd80b",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "36ad6c4a669f53c6-en-optimized-00.jpg",
+      "sha256": "72f0e0e41ac26c55626c702401a9f6e9121faf1ab6831dd4eb6bedc0fe4f1493",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 4
+    },
+    {
+      "name": "36d5ab0a76836b61-en-optimized-00.jpg",
+      "sha256": "ddb43af87c8777bbdceb50beaa0361ae65546257a8c46947e617e87761ad058b",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "37124110cb90f2ac-en-optimized-00.jpg",
+      "sha256": "9b11b5db8f865f877d7d72e84be2069aa9e902fc897d566a70257826db54f6ce",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "3714e4e0fd051f5b-en-optimized-00.jpg",
+      "sha256": "dd95eee0c55e8e85c8c13a13808ca2ac96e96b029e6b407d69cd523fdb68e6df",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "37f8d7568b2c53eb-en-optimized-00.jpg",
+      "sha256": "bad3226ae4c0b020cc6a73ba41e96f0548d7666cc66e9bd50ead3ac5c392373e",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "3966521a843d972c-en-optimized-00.jpg",
+      "sha256": "a2cb82f7e18caac93701ba3848081c5566ba33b1922454e6f75a4aeb0adb87b7",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "39b57fd52bb0ceb4-en-optimized-00.jpg",
+      "sha256": "ba5ab7afd0f72f41bdd0a0497510f5a4d237cc945bec97336ba5e422fd23936c",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "39f4ce1c2499dfa9-en-optimized-00.jpg",
+      "sha256": "d27a9bf04c40f4a9e5c88df59950aa64e9c63a53845d8d4d83073dc2ce365edf",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Documentation",
+        "China East 1 (Hangzhou)",
+        "Back to Integration Center",
+        "Evaluation and Experiments",
+        "Continuous Optimization"
+      ],
+      "overlayCount": 26
+    },
+    {
+      "name": "39fa640ca9e10978-en-optimized-00.jpg",
+      "sha256": "d06e3a27cdd5c99eb800865ecdb43114b556d953dbf88cec54c45155f6409227",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Configuration",
+        "Configuration",
+        "Configuration",
+        "Edition",
+        "Zone"
+      ],
+      "overlayCount": 56
+    },
+    {
+      "name": "3a3299165a7fbc2d-en-optimized-00.jpg",
+      "sha256": "1971192d60c64d0956c9dd6be59a5da87ef6ac4d4d8e6f668dd5fa2910421066",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 12
+    },
+    {
+      "name": "3ab18e5a97a4564d-en-optimized-00.jpg",
+      "sha256": "28fb3dc2b24159ba34ce99d736e26a55fa82314b34db8b64702aeeb589126c5d",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "3ab205e8514206f8-en-optimized-00.jpg",
+      "sha256": "6635af90236a502f546494a41f4402333fad38c72352cce59703c9077cc54fee",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "3b1b35ed667273a4-en-optimized-00.jpg",
+      "sha256": "fbd24ddebcc0d4a545d15dfc9e9ac5e32c773549abf8bfdcc9ecc14d955a337f",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 7
+    },
+    {
+      "name": "3b7cf71c586c2aca-en-optimized-00.jpg",
+      "sha256": "0c4133be834c86586e8b94ef8781afeb8957f8444f6e337ae603a8932ee4c8c2",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "3ba92cf4e81ebd85-en-optimized-00.jpg",
+      "sha256": "455da269975f6022c260ee31fe736f1c37d07346903ae0d9567c5f05e558e5d0",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "China East 1 (Hangzhou)",
+        "Evaluation and Experiments",
+        "Continuous Optimization",
+        "Covering More Data Samples",
+        "Documentation"
+      ],
+      "overlayCount": 47
+    },
+    {
+      "name": "3bddf9c31a3e9157-en-optimized-00.jpg",
+      "sha256": "4c9381476be1e4d106430cb7e768b964d759a1d73724cf9812583031fef692ec",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "3c73e514141c7950-en-optimized-00.jpg",
+      "sha256": "45668d864ce922a921dba69f768124d74be6f8dab1dd220bc0d6965b4a66dc9a",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "3c95d37b531aef3c-en-optimized-00.jpg",
+      "sha256": "1f494fb98d56a3f44ca0b5559fc507bfad3d330e3e4481f2a2636281b13353a9",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "C Alibaba Cloud",
+        "Documentation",
+        "China East 1 (Hangzhou)",
+        "Evaluation and Experiments",
+        "Enter an Experience Library Description",
+        "Cancel"
+      ],
+      "overlayCount": 40
+    },
+    {
+      "name": "3cbcb11643034a02-en-optimized-00.jpg",
+      "sha256": "c1297aa3e0bb11363dcf2ebe28ad35aefd4638bf0afed992d166154a2882f98e",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "3cdb5d2555aaf716-en-optimized-00.jpg",
+      "sha256": "d0d6b18aad2a0e71ba3f84059393dd52651d7879379dcd0c0ba5e286d9b7f12e",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "3d5f6906f66388c2-en-optimized-00.jpg",
+      "sha256": "c2426eaab2232fb47cac748403a592f1107d8907d88ab7f0b8909f22dc15829e",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "3d9b04a365b0b68c-en-optimized-00.jpg",
+      "sha256": "40da74540db19f861fa73a84197c794b4976a52c8835b78fc5d2863697c19bbf",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 1
+    },
+    {
+      "name": "3dbbefc0b9f6ed88-en-optimized-00.jpg",
+      "sha256": "63012ac8408adfe74e27877dfce98d5d007241fa87715fe17938c2faabadf47c",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Previous misidentification",
+        "Previously mistaken for the primary account"
+      ],
+      "overlayCount": 9
+    },
+    {
+      "name": "3dc8a0ac4757be22-en-optimized-00.jpg",
+      "sha256": "758aea7f18c3aea1ddd5668dfae97cefb98b40b35593e0629126a619e7d091d1",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "3dcc6682bc5ac898-en-optimized-00.jpg",
+      "sha256": "097110515d6ddd97679f67722e55a95ca33054b88897e6e51c7afbd649062b9c",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "3df7260bb5be8703-en-optimized-00.jpg",
+      "sha256": "c326f340b5e7ce61b93b1e3b23f13017cf32e81837b005c2e366c5af263ec73c",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "3e553aefef73160f-en-optimized-00.jpg",
+      "sha256": "7baf5bdb8c496be5653f6b1d6dddb009f9eb967f0c70e154cde9a8dcbb480b2a",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "3e654ff3c6d9fcc9-en-optimized-00.jpg",
+      "sha256": "9c51a45be21b1e954d3232fb47da1e7244765dc201df721d15366f89dd7e601d",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "4048c9f46a6568ca-en-optimized-00.jpg",
+      "sha256": "0327ac7a23b4a57c51ca93a0798263b30afb87d640cc1bfdc7e766ca5b681370",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 46
+    },
+    {
+      "name": "404f9ca082205b64-en-optimized-00.jpg",
+      "sha256": "7ce49f63b3714408da7911f35683bbc90868d16542d5ff60b3391df09940d2dd",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "China East 1 (Hangzhou)",
+        "Agent Frameworks",
+        "Documentation",
+        "Custom Integration 2"
+      ],
+      "overlayCount": 39
+    },
+    {
+      "name": "407e65fba21478db-en-optimized-00.jpg",
+      "sha256": "52ff4975fac3c7af105c2f876152946b0ca3438eafc47e712f46d7d9bef6d067",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "40993bedff46decd-en-optimized-00.jpg",
+      "sha256": "f194949aef65f3780769f66dbb28ad20a86422f4f2b1b94f015b7383ffef423b",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "40f5899cf1999d72-en-optimized-00.jpg",
+      "sha256": "347cc26910ef0488fab757da2f7aa7651c60d062bc83eb16ab2f5ef3534d4a3b",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "4243451885b16246-en-optimized-00.jpg",
+      "sha256": "a4b3cdb84c0db6e74f8b6c54ebb227faac6d28025782f23df44e0b3011fad0ed",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Deliverables 7",
+        "Deliverables 7",
+        "Deliverables 11",
+        "Deliverables 3",
+        "Deliverables 4",
+        "Deliverables 3",
+        "Deliverables 7",
+        "Items",
+        "Server…",
+        "Server…",
+        "• Algorithm…",
+        "Server…",
+        "• Algorithm…",
+        "Server…",
+        "Server…"
+      ],
+      "overlayCount": 77
+    },
+    {
+      "name": "4267d1a978cabc01-en-optimized-00.jpg",
+      "sha256": "f87239be6e4afb74c186351a653fb589719f67ae01c8efd63272cc3ecb02d3e8",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "429345dbd912469e-en-optimized-00.jpg",
+      "sha256": "6dfe4727a72a373e58a7ef875c817f7f52b0910a80c82454009db2c67618ec27",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "4382c71d87e5a32a-en-optimized-00.jpg",
+      "sha256": "015a30a8fd0ff9d5199497b0353623e81f45894ff308151989ce691f3f3371c8",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "43aaae2b504a23bf-en-optimized-00.jpg",
+      "sha256": "65911bf60e418069c287ffbd0221cb6c15f4f17ba4436ee131c7e88f59928689",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 8
+    },
+    {
+      "name": "43d50ecf6a3304b6-en-optimized-00.jpg",
+      "sha256": "cb798192044d43ddfdb0b1b38d053d2bfd7964bdd301a125961604c889956876",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "447bb2041124f3e1-en-optimized-00.jpg",
+      "sha256": "4f752643c05170b816a60914262930e126841cd45e5109345df9baed9d43fc8f",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "449483daf87c23e7-en-optimized-00.jpg",
+      "sha256": "03c151f0a06cd96424504783f2f2ba537b9897e2d58624076169e1902c23fba8",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Documentation",
+        "China East 1 (Hangzhou)",
+        "Description",
+        "Evaluation and Experiments",
+        "Continuous Optimization"
+      ],
+      "overlayCount": 37
+    },
+    {
+      "name": "44a6b3abe8a372e8-en-optimized-00.jpg",
+      "sha256": "13fffab8c834e89eeb187ea509a70c452a81b743041f901ec1f961933cdfb08d",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "46cff8df121e100e-en-optimized-00.jpg",
+      "sha256": "55c42a26f1fdfa04e000c66d6027dae1e3b892254cec8408c173d18fd80248a4",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "China East 1 (Hangzhou)",
+        "Evaluation and Experiments",
+        "Continuous Optimization",
+        "Try Another Record"
+      ],
+      "overlayCount": 50
+    },
+    {
+      "name": "46fa89ae2acda742-en-optimized-00.jpg",
+      "sha256": "7f35bde2ceec15d03414e60ce7a0963e934f7bff4198f02f9c7f0cecb96922a9",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "4791761470afc794-en-optimized-00.jpg",
+      "sha256": "253b6edcdc39605a855904b003d0e4cac4a1a9e23902c824bf3cb679bd09378c",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "47f21ce1d55decc4-en-optimized-00.jpg",
+      "sha256": "beac8228795ff55716543a38a5eb5b271a241e52c38f44c33ab427ded02033db",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Internal",
+        "Knowledge base + RAG",
+        "Finance",
+        "External",
+        "Internal",
+        "Writing generation +",
+        "External",
+        "legal, and public-sentiment summaries.",
+        "Internal",
+        "pages.",
+        "SSO + Page navigation",
+        "Internal",
+        "File processing +",
+        "External",
+        "Internal",
+        "Document summarization assistant",
+        "Center.",
+        "Inherit SSO/AM accounts, organizational",
+        "permissions.",
+        "bases, models, tools, MCP interfaces,",
+        "Return summaries, drafts, and query",
+        "results; navigate to business systems for formal actions"
+      ],
+      "overlayCount": 111
+    },
+    {
+      "name": "483b621c71f25af3-en-optimized-00.jpg",
+      "sha256": "a901993b7c5604dd2c07724717887edb571b1908c06ba5479cb4aa435fe2ce27",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "48ab9ddb55cd1458-en-optimized-00.jpg",
+      "sha256": "ae1ca9ffd9df2d21aa5889d9b259101f6e1a672966d28cb4484af185f57617aa",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "49799d99daf15cf9-en-optimized-00.jpg",
+      "sha256": "35800fafacbac4bd505ce01ca32ab44067d652960267fe5fd4c579538dbe05f8",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "4a3c25864242d05a-en-optimized-00.jpg",
+      "sha256": "d12b8091d79864b0c61e37e605915641ce507888f2ee18aeb12f6cd4c58c70e8",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "4b3fb36143e9b84b-en-optimized-00.jpg",
+      "sha256": "16169f87c12618a27ee754186980cb12863f483ae05f669fa6dcd3d0823de57d",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "K8s CPU Resource Analysis Report",
+        "AI-driven cost insights",
+        "Combine industry best practices with historical business trend analysis",
+        "1,701 yuan",
+        "Search by service code or full name",
+        "AI enables accurate daily analysis.",
+        "Project cluster cluster",
+        "Center 1 cluster",
+        "107 yuan",
+        "75 yuan",
+        "53 yuan",
+        "Comprehensive Assessment Report",
+        "Custom data",
+        "Time range: 2026-04-06–2026-04-12 | Clusters: Center 1, Center 2, Project 1 | Generated: 2026-04-22 16:53",
+        "Very low load",
+        "Utilization",
+        "Center 1 cluster",
+        "Center 1 cluster",
+        "Center 2 cluster",
+        "Project Cluster",
+        "Center 1 cluster",
+        "Peak CPU",
+        "Very low load",
+        "Business updates, changes, and peak tax-season activity require dynamic resource adjustments for many microservices.",
+        "Center 1 cluster",
+        "Very low load\nLow load\nLow load\nVery low load\nLow load\nVery low load"
+      ],
+      "overlayCount": 44
+    },
+    {
+      "name": "4b4ea203fafb391c-en-optimized-00.jpg",
+      "sha256": "58270466d0fb943db422a740b4cb97f2f61973eb46b1c2f6eecd7ba86bbb8dfc",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "4cd71b6c29813c96-en-optimized-00.jpg",
+      "sha256": "253cd9f01cf24b7100f7b21fa15a31efc86ac9f1b02c21e0f67f6373f546ec05",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "4d3188d0d3995e6d-en-optimized-00.jpg",
+      "sha256": "010a36cd5d5dfece1b28d8d5342a90569917477481e99eba700dfa1140426049",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "4d4a8871ed34463d-en-optimized-00.jpg",
+      "sha256": "4e032737da7298d19203177a1dde45dbfc5bbf7d492abb18ff0e348b4dcd5c56",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Basic Information",
+        "Evaluation and Experiments",
+        "Anti-Pattern",
+        "Quality Score: 95%",
+        "Anti-Pattern",
+        "Parameter Rules",
+        "Quality Score: 95%",
+        "Quality Score: 95%"
+      ],
+      "overlayCount": 71
+    },
+    {
+      "name": "4d6beeb786dd1ff1-en-optimized-00.jpg",
+      "sha256": "780f4a159dde732d30acb5dd8aabadfc13b0494b24d9bb7247dfbe925524bc99",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 1
+    },
+    {
+      "name": "4d7a2266ec65a3f6-en-optimized-00.jpg",
+      "sha256": "2df85fc4b377f4fcdc77bd5acdced729aa19245643df1dc50e46a1d7dc68dbd8",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "4dc531468450c4e8-en-optimized-00.jpg",
+      "sha256": "9bba4226f8fa79290d4895c8d6418a64ef2ec442aa287054d11c869a32cb3307",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Duration",
+        "10 Records/Page"
+      ],
+      "overlayCount": 64
+    },
+    {
+      "name": "4dfcb5fa67b644c1-en-optimized-00.jpg",
+      "sha256": "e8df175286e4bd89e70ff9021c906e5163878b0de4050b85cbe76338cb314897",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 5
+    },
+    {
+      "name": "4e212a48bfdf4c77-en-optimized-00.jpg",
+      "sha256": "ed33f409d7603862cc194655ba5a755cce5f5ea121ddeec483f285173aa55832",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "4fe80424c0b902ba-en-optimized-00.jpg",
+      "sha256": "5905fd3b38fbcf916a1c516a889e7b9f05ec2ff752d7c135a8079c781df09224",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "5028104f3ab1e5d7-en-optimized-00.jpg",
+      "sha256": "207e37b5dab7cccce7b67d495aecf47aed9b8be390a5ebe8d99ceada1c265b25",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Overview",
+        "China East 1 (Hangzhou)",
+        "Enter text and press Enter to search; Shift + Enter for a new line",
+        "Evaluation and Experiments",
+        "Microservices View [",
+        "Information",
+        "Token Consumption"
+      ],
+      "overlayCount": 56
+    },
+    {
+      "name": "502fbc92bbef9dcd-en-optimized-00.jpg",
+      "sha256": "75f2e07f8ab66cb056c465c418acb37f6281e1c2c8965a115248ce54abe5a08f",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "5078201810124ff4-en-optimized-00.jpg",
+      "sha256": "c4142b2fc8a12be117407704619f9043122ffe6df3c6149aff05297df268ba99",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "5098745f70135555-en-optimized-00.jpg",
+      "sha256": "279bd8108899e9aa42c7f92d373c071ba45f3166c012da14853fa056f388d7ce",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "510c9f481be7ff55-en-optimized-00.jpg",
+      "sha256": "3b2d1ff3c20bbbada280cdebda57aaf98ccb919c5cdb7281ba1008da18f419d8",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "51399d2ef06b97aa-en-optimized-00.jpg",
+      "sha256": "ad4a570c6896fec04de80ee92b45f4cf62c3a8df8ef719a45a905f468bf14c3e",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Locate",
+        "Back"
+      ],
+      "overlayCount": 17
+    },
+    {
+      "name": "514356527b316296-en-optimized-00.jpg",
+      "sha256": "74c06bf0351edd814d6517f951ecf4bd70fdeb2168942377336f5066812af518",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "51d16f78ddf6fa5d-en-optimized-00.jpg",
+      "sha256": "fe27e9ebaa6266ae5d2a0f83eab580a1ba136b109ef41033d90d17904f340635",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "51dd4bafc6de073a-en-optimized-00.jpg",
+      "sha256": "14ae9971916479407f310d9cb09a35a5357a1768a5fafc15f83e2842e9aa0740",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "51f2451e968b4222-en-optimized-00.jpg",
+      "sha256": "e9b8fc24266fec71f2a553b5276d0f8b7aac4d95fb8b83bcf55ba53d60c15a64",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 5
+    },
+    {
+      "name": "52099273b72e58d6-en-optimized-00.jpg",
+      "sha256": "f15693ab4b5626b89d3299f2ecc3a6d552027d6228a5a6f038ee8d9a3d747dc0",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "52d8554f9faebffb-en-optimized-00.jpg",
+      "sha256": "bda3734de042626ea8b6e4aecd486cf18f58375a694a8ad7d87a9889003ffa9a",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "5476cd3742ba7b51-en-optimized-00.jpg",
+      "sha256": "813acb4e5a6d210a7f063b285ad0dcd3b325587f6456dd17f3a6ccccaf2b1ac7",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Parameters (JSON Object)",
+        "Timeout (Seconds)",
+        "Agent Response Content (Redacted)",
+        "Yes",
+        "Redacted Items",
+        "Duration",
+        "Output Type",
+        "Response received"
+      ],
+      "overlayCount": 28
+    },
+    {
+      "name": "5525d63444822583-en-optimized-00.jpg",
+      "sha256": "a6e39a4198d79de9f8ed60799d256a4396b44a16f2e0653bfe693fec42f82592",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Experiment Plans",
+        "Scheduled Tasks",
+        "AgentLoop Configuration",
+        "For Example, cn-hangzhou",
+        "Local Execution Defaults",
+        "RAM Credentials",
+        "Fill in the Fields Below Only When Rotation Is Needed",
+        "This Platform Only Launches Experiments. Plans and Experiment Results",
+        "Default Time Zone",
+        "Concurrency Limit",
+        "Verification Results",
+        "2. Create and Update Experiment Run Data",
+        "4. Generate AgentLoop Result Deep Links",
+        "Local Runner Concurrency Limit, Range 1-32"
+      ],
+      "overlayCount": 37
+    },
+    {
+      "name": "55b192cab98bb1a0-en-optimized-00.jpg",
+      "sha256": "439bde6de902f9850925d370105d5f461b58e25dc05ba025f2464d9a6e657ab7",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "55bddbb49edb342a-en-optimized-00.jpg",
+      "sha256": "b3f6fea978fd2a661e58ad95c09835f77f710627f511e45615d4961d1c3ff9fc",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "566608d100d7585c-en-optimized-00.jpg",
+      "sha256": "973c4adff8f72f2d6d5908ae01c1d5f01a9d077fbc2a24b07d963e2a7838ce3e",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Back"
+      ],
+      "overlayCount": 1
+    },
+    {
+      "name": "56a6aeb81712b536-en-optimized-00.jpg",
+      "sha256": "ef58fe9fbda85d20fc22f3abbafe3b675dd71f7b509ee1e8e5e2cbc18d3406ed",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "56e0ed4ce7215b37-en-optimized-00.jpg",
+      "sha256": "2f11327920323c82d66f214c4de5b5d1969ef82b2326c8319c338c77167bff74",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 1
+    },
+    {
+      "name": "56f7d3c16e351247-en-optimized-00.jpg",
+      "sha256": "8134a1c93e95dcdc6b75af3726198d2a4a73e28cb184415fa0d114cb429bd79d",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "57513c39c13c9568-en-optimized-00.jpg",
+      "sha256": "94740fe5e36dad72d1f906d85db369838ab78b9e79403ca4b2378f87a678aa5e",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "5999e71154e48cc8-en-optimized-00.jpg",
+      "sha256": "dbf62df734ef126ccd8c77107478aee4ef5121ace929149d654a065a3b73e3b1",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 50
+    },
+    {
+      "name": "59c171ee039cde6c-en-optimized-00.jpg",
+      "sha256": "e0687c3e33949ef1d05e09bff1e60c676a48b1c60cb163514f1285e2e039bc9a",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "59dd6b0213c07e16-en-optimized-00.jpg",
+      "sha256": "93dde3ebd2749bb9e921bf98d706a93ccda7d87857a94c5f2afdb22fd5329fdd",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "59f0d5dda491b898-en-optimized-00.jpg",
+      "sha256": "ce3a204b825d858a28cc1d747a99a62364ac318c2ed05ab781e48209eb3af885",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "5a786334249c0731-en-optimized-00.jpg",
+      "sha256": "3a5818ce5d2b4e1e25bcff152d656825311ff1ad3cba338a2bbe6e9dbc613155",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "5bdd9543f2ba0f1c-en-optimized-00.jpg",
+      "sha256": "b48d700c7e57c75c4c5e63de93d3387a469ec6816ee69f2c6ec84d055731a3da",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "5bf26b360cac4cfa-en-optimized-00.jpg",
+      "sha256": "d40580180afcde2d0d850d807db6137bfc586e374a481ce8a6ad40bab69091dd",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "5c1dba1d1b616fa6-en-optimized-00.jpg",
+      "sha256": "88ac62245a38baca385a6fcc4d779f45bceb3a2ed85792079a1a2c85f6591a3c",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 2
+    },
+    {
+      "name": "5c6fa19df02ac755-en-optimized-00.jpg",
+      "sha256": "dda0ce1b6d17b40881e2f2f94174da30df7af27c465f038a3d705eae6e2b3a61",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "5cb7849c60842e95-en-optimized-00.jpg",
+      "sha256": "c6749df7c34d9249a7a0dbabce3aed4d2921447a8fbb7c355dee7222fa508b0e",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "5cd5c9e533538cc4-en-optimized-00.jpg",
+      "sha256": "953b3006817756199f19dcaa22f084cfebfa045c9790f9964314162337fa4d85",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 1
+    },
+    {
+      "name": "5d063be356b9f741-en-optimized-00.jpg",
+      "sha256": "2a3552028ac2352c94ccab3acbb0687128e26d16a1bc116f59f91f73e6b90f39",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "5d55fc0ad67dda89-en-optimized-00.jpg",
+      "sha256": "ba7b302ef5d0fab200c884d2e4d630b297d459e69274d55dc456151385e31043",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Local Ledger",
+        "AgentLoop Configuration",
+        "This Platform Only Launches Experiments. Plans and Experiment Results",
+        "For Example, cn-hangzhou",
+        "Leave Blank to Use the Default Endpoint for the Corresponding Region",
+        "Used by the Server to Return Secure Result Deep Links; the Frontend Does Not Construct Console Routes Itself",
+        "Local Execution Defaults",
+        "Default IANA Time Zone*",
+        "Maximum Concurrent Experiments.",
+        "Local Runner Concurrency Limit, Range 1-32",
+        "Default Time Zone",
+        "Concurrency Limit",
+        "Profile Responsibilities",
+        "2. Create and Update Experiment Run Data"
+      ],
+      "overlayCount": 36
+    },
+    {
+      "name": "5daada09d51fdb9a-en-optimized-00.jpg",
+      "sha256": "c1abbfd42c3bcdc9348642470878191dffad14fc7c50e9f8e23117bed21d7066",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "5e1b1ca31843c632-en-optimized-00.jpg",
+      "sha256": "44a3cef1c4e988f9613abcbdddec99ac5dd54048c2dccddc73a358775460b054",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "This round is complete",
+        "Open collaboration for employees",
+        "1 person",
+        "Controlled execution",
+        "System-identified tags",
+        "CloudMonitor on-call",
+        "Enter to send • Shift+Enter for a new line"
+      ],
+      "overlayCount": 20
+    },
+    {
+      "name": "5e684eefabd26a22-en-optimized-00.jpg",
+      "sha256": "883a43e9d07909dc9884f7efeb07a6da7d47d4c1af6ef56d760a61db73aa658b",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "5f796fffaafd1dc5-en-optimized-00.jpg",
+      "sha256": "de75b9006cfd7c04116cb80a99be74a7172d7500d4037791e5365744fd33a64b",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "5fb65052e23d2dfa-en-optimized-00.jpg",
+      "sha256": "2e9a6a4c6f0987cf28d7c8ba6d5df187f9794eda316d9e7f241eff4393c80b09",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "5ff573bf1c215155-en-optimized-00.jpg",
+      "sha256": "701194e31531cbf545d8e736511f634550f986db405c1f0e13a6759c777f9229",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "600e6cd2c63d2430-en-optimized-00.jpg",
+      "sha256": "2876e8c406621d352229f319ea481244dc58c38af6c22d7c852e5c421707451f",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Description",
+        "This Agent Can No Longer Receive New Experiment Tasks; Historical Launch Records Were Not Dele-"
+      ],
+      "overlayCount": 11
+    },
+    {
+      "name": "609c7c9c927da0cf-en-optimized-00.jpg",
+      "sha256": "bbb930640d73086e9bbec468ff77c3f98f48243e289e3e2982280d9448403f7c",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 15
+    },
+    {
+      "name": "60db649f5b625092-en-optimized-00.jpg",
+      "sha256": "ec017b9601f3b549ec9055826f1237c3f38416d568d3c254319624f05d43349d",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "617b18e89c250f72-en-optimized-00.jpg",
+      "sha256": "d422262d61f222d17ce19b6e662d4745cba3cce5792739cbe0527f459bb53522",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "61a09ea269227d55-en-optimized-00.jpg",
+      "sha256": "4cf78daa7ece3ac7a5fda8924d79d618473e88c84366c94f36868d5ad04e3ea0",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Required"
+      ],
+      "overlayCount": 21
+    },
+    {
+      "name": "62f1a9dcfd93fda9-en.svg",
+      "sha256": "af5da2387020f808ae41e2d206b7597fc7c195f5890c2ef91cde9261d94ea5e3",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "6385666ba66f7716-en-optimized-00.jpg",
+      "sha256": "20cb96482efa8b70acbc594d15d54f45ac3de68a550ce79136c06c6d0b57cca0",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "649dbe9d900af9b8-en-optimized-00.jpg",
+      "sha256": "99eaa683f17388874fa458a833ef24914bdb23c0cb0bc5c11b84418f5f070633",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "650bbf2a5a27f6fd-en-optimized-00.jpg",
+      "sha256": "2572fa9c990ee6024df9b5fad9175fe31134bcd9df6e07a4b960d61aee80e766",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "6537c1b5ddbc0522-en-optimized-00.jpg",
+      "sha256": "e12ebf74d58d62161abd618e7dd3b6a702c6878f4d874edabdd006d048911bc8",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "67b08c1c5a9109da-en-optimized-00.jpg",
+      "sha256": "78d9b9608b8e7adfc5a85c2ffe1d05a68c8bc4a7ff9b160b1822fc651749a81b",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "686e5d0180a654ec-en-optimized-00.jpg",
+      "sha256": "a6e4cb46212774136029fb86a46462d584e91e73b0c85e02962e1773a1cf03bc",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "China East 1 (Hangzhou)",
+        "Documentation",
+        "Evaluation and Experiments",
+        "Experiments",
+        "Continuous Optimization"
+      ],
+      "overlayCount": 24
+    },
+    {
+      "name": "68ed17a9c0e66732-en-optimized-00.jpg",
+      "sha256": "c5fac7419767a0fa0a8182957da2d0bf9eb836950d182274f1b2e6559d686254",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Comprehensive inspection of each product and central cluster",
+        "CIA operation report",
+        "Stable operation",
+        "Non-core API information",
+        "Daily detailed report",
+        "AI inspection intelligently analyzes anomalies,",
+        "while tracking risks and specific error details",
+        "1 anomaly",
+        "Database red-line checks; AI identifies nonstandard issues",
+        "DB Schema Consistency Check Report",
+        "Daily Database Audit Report",
+        "2026-0416 | Statistics time: 2026-04-17 17:50:48",
+        "| Details of three modules",
+        "| Distribution by business line",
+        "Engineering requirement support / YWYF-9562",
+        "Notes",
+        "~ Details",
+        "Labels:",
+        "◎ Intelligent validation",
+        "Status:",
+        "Resolution:",
+        "Intelligent Validation-Tencent Cloud • Intelligent Validation-Tencent Cloud-Server",
+        "~ Description",
+        "Tencent Cloud, Changyun Guanjia account: the following machines have no automatic disk snapshot policy configured. Please address this promptly!",
+        "~ Attachments",
+        "Activity log",
+        "All • Comments",
+        "Change history",
+        "Activity log",
+        "Transitions • Git commits",
+        "[Intelligent Inspection] Snapshot policy bound (a~",
+        "Detect issues",
+        "Automatically generate tickets",
+        "Close the loop",
+        "Haoshengyi Center 1",
+        "System operational status",
+        "Diagnostics overview",
+        "I. Gateway performance (totals; latency metrics are not added together)",
+        "Allowed: 1 / Blocked: 70",
+        "• Including 8 red-line issues • 48,479 entries scanned",
+        "Blocked DDL",
+        "Blocked DML",
+        "SQL statements blocked",
+        "Fixed: 0 · Unfixed: 55",
+        "DB Schema Consistency Check Report 2026-04-16 · Add tags",
+        "• Including 8 red-line issues • 48,479 entries scanned",
+        "= Medium",
+        "Add attachments or browse"
+      ],
+      "overlayCount": 75
+    },
+    {
+      "name": "692797705a3236dc-en-optimized-00.jpg",
+      "sha256": "6832abed58777819188cf54a174574c449dab70de2940fb9f5d68cd4ab7872f9",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "69cc76148c46bd26-en-optimized-00.jpg",
+      "sha256": "4d6fc37e6b86559d7b4c6a86cdb6335e1989dac1d50282d03dbecafb7c0ba7b1",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "69dc6d2e1279d943-en-optimized-00.jpg",
+      "sha256": "789c47163c3d704089e353d390e2106b842cc769cc99863b6a349be93a651bfe",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "69fee4d29c8d6315-en-optimized-00.jpg",
+      "sha256": "a2020c27d00edb1c038e4a2d90ae2f2741e7a975c845f4f2ad0ee8ec97cfe479",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 1
+    },
+    {
+      "name": "6b2d5f00e5da5a2f-en-optimized-00.jpg",
+      "sha256": "3d08b12a4cd13c6badee911391e359d76570b5602d84d8c19b828afb7adf7fc7",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "within them"
+      ],
+      "overlayCount": 24
+    },
+    {
+      "name": "6d401f8f28287db6-en-optimized-00.jpg",
+      "sha256": "7a510714c3d1d75f17c96f2982ac47a54b032c25e16bd734c6be1a050b5b52c8",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "6d4da47d0d8390c8-en-optimized-00.jpg",
+      "sha256": "65df63181dce4d3997a874b687c73f2531bb3a9d2b2f582cd342bfa11540b1cf",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "6e213f8eba2faceb-en-optimized-00.jpg",
+      "sha256": "ac21395bc8a07d23ffd20b85f30146c28e1efa33eaf367663d73459fbb7e8143",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "6f324d892f10ae49-en-optimized-00.jpg",
+      "sha256": "a6cdd73cdbf59b7f447ac67ce4148e5704ba8d285dc3cc4ce87559378c545950",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "707bebdf34a622a9-en-optimized-00.jpg",
+      "sha256": "6d5bfeac498ae8cf6faf9939e02c86a8775b9f0506146a8631f54b7233b998ac",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Performance?"
+      ],
+      "overlayCount": 34
+    },
+    {
+      "name": "71f79138680fabef-en-optimized-00.jpg",
+      "sha256": "0c0a0e69abf876b5928c1fe1d548285beed3a8de473fd82beacad6a6a38b5c49",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "7222d9455c2f3234-en-optimized-00.jpg",
+      "sha256": "7fd5d27f783a4b378cde480f3fb3037144e4dcff21c5ccc0dc19e3a40b809d3d",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "73535a75fcf6b275-en-optimized-00.jpg",
+      "sha256": "363b7b7a3a6df7e2a5e647b73e553de1f6fa5b02221036fe32ae1fdc5ea84350",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "73ba26f47b41adfa-en-optimized-00.jpg",
+      "sha256": "f78ddaf4a76e5fdb6ec2c6c666d6e135dfb2e03c677b43079f229e0ce5bdcad2",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "7400be82f942590c-en-optimized-00.jpg",
+      "sha256": "0722ebd3c631a85c3e8d71d28061feaabae4debbeac470eb4e14fb337ab8d381",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "74279b1ebdb3ede9-en-optimized-00.jpg",
+      "sha256": "86b0ef4ba8b90de6fc7f9ac8ff6dfed240a7288a95f0600752b677e7e4fa22b4",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "75066f10a9b4df2f-en-optimized-00.jpg",
+      "sha256": "f21c762ef1caa4e7beb94a2dd7bdc148119135aa293dd07adaaf0a40b3bdaa0e",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "7610aa6aa5b4b177-en-optimized-00.jpg",
+      "sha256": "c6012b34d6423a175062f99cd0523adc968e58e8081bcd4c28de0d96a1c633c7",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "764f47dbb3f4a08d-en-optimized-00.jpg",
+      "sha256": "a03728e9d4dd8b02be5f66461f3ee50b0aefd3bf135af5555c4d75e2198ed983",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "P2 recovered",
+        "Business attributes",
+        "Domain: www.chanjet.com",
+        "◎ Trend chart",
+        "Operations lead: @Zhao Haihua",
+        "Handled by @Zhao Haihua",
+        "Assigned to a responder",
+        "~ Intelligent analysis summary",
+        "Analysis summary",
+        "Crawler scanning",
+        "Automatic security protection activated",
+        "Alert cause",
+        "Root cause: SEO scanning / crawler activity triggered 499 status-code",
+        "alerts. Key evidence: anomalies on 172.16.213.40,",
+        "linked to 5",
+        "similar historical incidents",
+        "Similar historical incidents",
+        "Linked to 5 similar historical incidents: incident IDs",
+        "499 status-code alerts. Previous causes and solutions: root cause:",
+        "SEO scanning / crawlers / malicious probing; solution: ignore alerts",
+        "or configure automatic suppression; no manual intervention needed",
+        "Recommended actions",
+        "1. [Low priority] For 499 status-code alerts on the official website's welcome page,",
+        "2. [Medium priority] Alert-policy optimization: configure",
+        "automatic suppression rules or adjust thresholds to reduce false alarms",
+        "› Intelligent analysis details",
+        "Is the AI analysis accurate?",
+        "Duration: 11 minutes 2 seconds",
+        "Haokuaiji-Yidaizhang---Center 2---Canary environment",
+        "Class I application",
+        "Source: Prometheus",
+        "• Alert details: service thread pool nearing exhaustion; address promptly",
+        "CC access-log dashboard",
+        "Operations lead: @Zhao Pengpeng",
+        "cep platform",
+        "Yunqing platform",
+        "Task details:",
+        "• Cluster name: Chanjet canary cluster",
+        "attention",
+        "Mobile review and execution",
+        "Approve",
+        "Rejected",
+        "Reject",
+        "Traditional manual troubleshooting time",
+        "AI diagnosis and localization time",
+        "Minute-level",
+        "successfully triggered and completed failure self-healing",
+        "C4270-New-Website-2.0-Backend-Service",
+        "Class I application",
+        "CCC product: None",
+        "Click to view the analysis report",
+        "Digital employee 001 (bot) — Self-healing recovery at 13:01 on April 21",
+        "Alert time: 2026-04-21 13:01:15",
+        "Alert details: product 499 status-code alert; current 499 status-code count: 403.0",
+        "Remediation: ignore this alert; confirmed to be crawler scanning activity.",
+        "Task title: [Intelligent Self-Healing] K8s container restart submitted. Ticket ID: 67642. Please review:",
+        "• Alert: the service execution thread pool exceeds 150. Please respond promptly.",
+        "• Alert policy: sls-monitoring-center-3.0-DingTalk-card-P2",
+        "• Alert policy: prometheus-monitoring-center-3.0-DingTalk-card",
+        "P3-standard-alert-group",
+        "20200317-9, 20200417-3; all are website welcome pages.",
+        "Website / Welcome page / Center / Production"
+      ],
+      "overlayCount": 95
+    },
+    {
+      "name": "77acce3ed9554a56-en-optimized-00.jpg",
+      "sha256": "7daf33b712bf75b972542222595503a343955273af5e8a968fa0aaee3ec57409",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Sessions",
+        "Yesterday",
+        "Complex reasoning • Primary group • Turns 5–5",
+        "Routine execution • Economy group • Turns 4–4",
+        "Execution evidence"
+      ],
+      "overlayCount": 41
+    },
+    {
+      "name": "783b72cc009864f0-en-optimized-00.jpg",
+      "sha256": "194041f985a754009ef711b0d978e1723a7fad88b87967027eb9f800f475b117",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Inspection",
+        "Pagination",
+        "Diagnosis"
+      ],
+      "overlayCount": 27
+    },
+    {
+      "name": "785505717a8dd059-en-optimized-00.jpg",
+      "sha256": "57b8cf3f5b065eee62faa74f109bbf7e1fcadf208a1722acbc6dfd66bd4f15fe",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "78cb8a473fb5cfa2-en.svg",
+      "sha256": "e7012a226161414c53aaacb48743995c68f4214a73ed46fbd6482af4d3364fcf",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "78daacbcfd622675-en-optimized-00.jpg",
+      "sha256": "c0c57640a3dc13b64dce8fd88bfa47ea5ddb4b4bdd275323b4d8b4d3dfee81f0",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "794acc8c8ade6ede-en-optimized-00.jpg",
+      "sha256": "b0bca6d0870ddd03ffa8a0ec2ed4547db5047856144701f063b75bb105b0b10c",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Items",
+        "China East 1 (Hangzhou)",
+        "Evaluation and Experiments",
+        "2 System Management",
+        "Basic Information",
+        "Prompt & Capabilities",
+        "Description",
+        "Evaluate Whether the Agent Completed All Tasks in the User Request",
+        "Agent Evaluation"
+      ],
+      "overlayCount": 42
+    },
+    {
+      "name": "7980a755a41d55e4-en-optimized-00.jpg",
+      "sha256": "f9106afa60d15ad4227a1525ca08b2ac383f21266c26a777942fe50f7998fbdc",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "79a1017f6f67fc9f-en-optimized-00.jpg",
+      "sha256": "11e2ef3deec5cb137a43c6eee25eb5569f19cce0770ea2b64a3e13a5db252c60",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "79ec553f8e37d6c7-en-optimized-00.jpg",
+      "sha256": "976ddd5f11e7db3d4553b9383366b1e5b322e36ea9d1da9f489ae8a502e97191",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "7a165708ff061b31-en-optimized-00.jpg",
+      "sha256": "f4a730bfb48875844a6f92033e28ccdd340e1ac12ab4766603559f5c4fb5b3ec",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "7a1b1c3b0f13d33c-en-optimized-00.jpg",
+      "sha256": "a85457b577cafda15ef8b70981a44c30712189722599f377c4ffad5cefb65d2c",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "7a5580542462db32-en-optimized-00.jpg",
+      "sha256": "9d40d04d5e35e2620b9f6748de5c046f3a9400b145254749ed254135978a3c6d",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "7aaf054912d6fbf1-en-optimized-00.jpg",
+      "sha256": "96be366eb92e609aff11b34396a2abe74b642fed6ffe6f057cc03beb4401ca27",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "China East 1 (Hangzhou)",
+        "Observability and Audit",
+        "Alibaba Cloud’s platform for the Agent / AI application lifecycle (source excerpt)",
+        "Disable trace collection",
+        "Duration"
+      ],
+      "overlayCount": 43
+    },
+    {
+      "name": "7b86fca50bf3f86a-en-optimized-00.jpg",
+      "sha256": "8ae47cd2bbb29d6850c7fcc71653317fec6aee7d360026458cd1fec78babb65e",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "7b9f0d4634b38eb4-en-optimized-00.jpg",
+      "sha256": "09d44a0bbeab3e9b77f8140a1be17a58fc1d37808566dc763099e9a039a505e4",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "7bd6f9566d9ab04d-en-optimized-00.jpg",
+      "sha256": "823a8b0fae62bf1eef591d725d44918d35f6018e04e11f39b70e04f3334fdf67",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 1
+    },
+    {
+      "name": "7c15a9dd1f0b0876-en-optimized-00.jpg",
+      "sha256": "44af68e21d19aaaf1850d5da9a982691b449873b3f5d36cd75772787f743e7f0",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "7c838912af7493ee-en-optimized-00.jpg",
+      "sha256": "1ce1db2d1012b2885c9ec71d7adfe936945511acff14771df901013523abe23e",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "7cb3c560d3f6b697-en-optimized-00.jpg",
+      "sha256": "da798e1f4dbe073c7c390638026e4ca52ae4059cbdc3f59130beb89297f49ccd",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "7d142791f6809319-en-optimized-00.jpg",
+      "sha256": "688bc9eb9cbbba0fb75c2710cc2aa2f4b7e748856b90fdeea609ebeba181d04a",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 4
+    },
+    {
+      "name": "7d772cdfa074efbb-en-optimized-00.jpg",
+      "sha256": "d1012d31dfd00819faed3db6c1e1fedfe353fa422eab6e69021f1d0bab598490",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "7e035e99981dc230-en-optimized-00.jpg",
+      "sha256": "6f93da41414bf876ff3d631a025a2fbadf0e67ffec9dd7185d4b65da15ab8997",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "7e3cd3c43a9cb401-en-optimized-00.jpg",
+      "sha256": "8f09cb93b1eb57bb07d723a8011a8ac71fdb222ce63e191b3c2962f3a8389532",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "7e3cd3c43a9cb401-en-optimized-01.jpg",
+      "sha256": "dc24c38420967fc4f436a1697d7fd25f6d252dc66a47cb1bac7deb0ec7b897df",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "7f2679943c6d09ed-en-optimized-00.jpg",
+      "sha256": "b7d4450bdc1b742a9e798c63cb7c5649ae145f76f571b45c8470db1a9e870887",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 15
+    },
+    {
+      "name": "80358ee6d8ca7359-en-optimized-00.jpg",
+      "sha256": "810e0ea0ac030c2e011b337e215fedccafcad715968d6d7f13ce6921e82cad5a",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "81046a914d26947d-en-optimized-00.jpg",
+      "sha256": "9ab55391ff7c077a94fca3c9c9783d1e19652c666aa4bcdaf5fcb3acfbd29d00",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "81d73c0fa195b000-en.svg",
+      "sha256": "a1f342010d88aa205a731a76746ce6722ddb51cf623e39e76345de8f483341cf",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "833631bc6a2f9cda-en-optimized-00.jpg",
+      "sha256": "db8afe020cf00e8c5b3bc57b6d22962e3cdb9e7ac2f242d9a47234691b222a86",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 17
+    },
+    {
+      "name": "8405d3e86f893d77-en-optimized-00.jpg",
+      "sha256": "ffaa390f27322f9982b8a4bc5fde5effe51977b42dcce85f3e0c3fbf81330224",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "8470923609d60350-en-optimized-00.jpg",
+      "sha256": "0207ff5dc834f9ce6082baa9de41061eb32740970a06a6cbaba9685ca846ae08",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "8550085bc4305e21-en-optimized-00.jpg",
+      "sha256": "10e55af37fddb39c1adc20e220c5def940f2f32c1a978ee4763c43119f6e5699",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "85825673ecdffc5f-en-optimized-00.jpg",
+      "sha256": "26509e4c97860244dfbc617b6f9e93401517f14d29bfb5d65c946d24659d3f01",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "85f9f77bda8d1097-en-optimized-00.jpg",
+      "sha256": "731d7922468aad83c5a2a5a20f66912fe25ea81ed24a2b1a2fa6e548629ebb1b",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Evaluation and Experiments",
+        "Continuous Optimization",
+        "General-Purpose Agents",
+        "Documentation",
+        "Custom Integration 2"
+      ],
+      "overlayCount": 39
+    },
+    {
+      "name": "8642f274db41a138-en-optimized-00.jpg",
+      "sha256": "22b291d384585540b7f55495b192d27e88ec832c9e200cb79479536f5bfa146f",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Items",
+        "China East 1 (Hangzhou)",
+        "Evaluation and Experiments",
+        "Continuous Optimization",
+        "2 System Management",
+        "Value Range",
+        "Hundred-Point Resul-"
+      ],
+      "overlayCount": 45
+    },
+    {
+      "name": "864e23aa0a5ecafc-en-optimized-00.jpg",
+      "sha256": "f46b59eb0b119eb3baa06e3cd9f9f8f0e4672572ba78c3906a7dbde1e156f54e",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "866bdb825145872c-en-optimized-00.jpg",
+      "sha256": "bae9792ac82c8f2caf83657995a2e0444e9003e0ab9639f6a75c91b92a133b5d",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "86be1cb4bf8cb65e-en-optimized-00.jpg",
+      "sha256": "d7a26cfc58277694e18e3705c2dcf45cffa4a7b49767c938275c2ee7d8e98d1a",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "87e6adbd72f0cf9d-en-optimized-00.jpg",
+      "sha256": "f3ffc06696031268f476ebab2b848445d90388788a8c14ad07bb9273169d3625",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "88f37177dbd1683b-en-optimized-00.jpg",
+      "sha256": "6fb8a081453d8b75b49c002c6430facfb362f5357aeb48b417092d78ffdae5c7",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "8a4dfabc34a73bde-en-optimized-00.jpg",
+      "sha256": "85bf12e52fad0ef529f364105ebdfe940b53a2d69d951d498a31662891dfb28d",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "8ad6a7c1db090894-en-optimized-00.jpg",
+      "sha256": "ffe30f7a2a4191eb7e0eb398985527e72ab09cf48d45b9b846382ba5af4ff6f0",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "8b0518008589e67a-en-optimized-00.jpg",
+      "sha256": "c3a22d4ac1f10323b93c1d23a62b37ed1a1811fc91a3d19c59768ad7dc97dfba",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "8b5c898ae34dbb57-en-optimized-00.jpg",
+      "sha256": "8c7cf5441bb8e866f66ddf1085774c80e987c7faea0a2a5fe7264963bdcafe9b",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "8c2c107eeca8fce1-en-optimized-00.jpg",
+      "sha256": "fa1fb39f20b823642e2d424459f8deb7ee7e3d98716e9124c306138c8610314e",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "8d1310b2ea702434-en-optimized-00.jpg",
+      "sha256": "8b0d36b17abc62e41007b33012a9dfe06e9a92d4a563f5085663613896e49691",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "China East 1 (Hangzhou)",
+        "Evaluation and Experiments",
+        "Continuous Optimization",
+        "Prompt & Capabilities",
+        "Description",
+        "Documentation"
+      ],
+      "overlayCount": 42
+    },
+    {
+      "name": "8d1f49ec55cf324c-en-optimized-00.jpg",
+      "sha256": "8853bed3fc9b5648cdc67ff456ed1ab553aa17585262b31e9297bf972e3e9218",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "8d872c81074dcd25-en-optimized-00.jpg",
+      "sha256": "16c915842cd2fc46293708dc7bb7b64738947f5470410162b601a0b83dd6a73c",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "8e4817ecfaf7bcad-en-optimized-00.jpg",
+      "sha256": "7354e0a4e33e2663c1484bd6667885c6b69e6f7412688c9551b4ab6f046dd80f",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 1
+    },
+    {
+      "name": "8e9ef41d477f9cf3-en-optimized-00.jpg",
+      "sha256": "0b428511690be4d345ce84fdb4285c45659e89f9d699ea624ab2861fba0ab6a8",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 1
+    },
+    {
+      "name": "8f71b323d94a75f5-en-optimized-00.jpg",
+      "sha256": "072a8faa082a0a98e97481ae0676779110f79b1bb84d12cdbad09f151d36c5e3",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "904fa4ebc579d52f-en-optimized-00.jpg",
+      "sha256": "cb205ebe1778d5682688e82b87dab8a92d2ed8879fae4ec9c6d55f53679a3a47",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 29
+    },
+    {
+      "name": "90bd1a9b821aa3d8-en-optimized-00.jpg",
+      "sha256": "4ad11b9ead687b96fd2125abd92ebdb0fd1dacc9332cab965530563f2a9b38c4",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 22
+    },
+    {
+      "name": "91583fb5745ee435-en-optimized-00.jpg",
+      "sha256": "f434ff0c2f43cdc470d97a371051f62e66d70dfd37e38e0c0a0e60bad4a09ad1",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Back to Integration Center",
+        "Documentation",
+        "China East 1 (Hangzhou)",
+        "Evaluation and Experiments",
+        "Experiments",
+        "Continuous Optimization"
+      ],
+      "overlayCount": 23
+    },
+    {
+      "name": "91820d0a3e5cd83e-en-optimized-00.jpg",
+      "sha256": "0ffa217a6b7722cbd66db84c74646852824c7d96351990e5f094ea382c357119",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Managed integration",
+        "Managed integration"
+      ],
+      "overlayCount": 36
+    },
+    {
+      "name": "918f4f944640e864-en.svg",
+      "sha256": "9cb7d1309c1ead3591ddae29e11333be25f6af5810f1b00dc15752f89384622f",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "92f60fcac2d7dee9-en-optimized-00.jpg",
+      "sha256": "79edd755904f2064e50c77e37dc45b96e9600d5b2bc1057bc0d338541c70b33d",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Why contact her today",
+        "Products prepared for her",
+        "Confirm content and contact her"
+      ],
+      "overlayCount": 19,
+      "adaptation": "Disclosed descriptive decorative microcopy"
+    },
+    {
+      "name": "935bf1c051bc2251-en-optimized-00.jpg",
+      "sha256": "2afcc852eee38c2bbdb41cc88a120e11cfb5b868dd1c2a0d8acb647f73207c8f",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "93a9221ae5e01b4c-en-optimized-00.jpg",
+      "sha256": "01ed2ba892c597e5ea632dab505f7fdacfc7841c03c5a1e6f0485465993d884d",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "94085bb0d9cefaba-en-optimized-00.jpg",
+      "sha256": "1e3788e354b997c3800f9d1e0770882586f809a331d7afdf5b608b1c47d4024c",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "9411b4002765a84e-en-optimized-00.jpg",
+      "sha256": "360c7a2e43b07825de2ee24a474291837d991c12a672ce414df390a4ad7b9967",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Capabilities:",
+        "Knowledge base:"
+      ],
+      "overlayCount": 11
+    },
+    {
+      "name": "9446d33e0388fb89-en-optimized-00.jpg",
+      "sha256": "0d7bb785f87d776b56d6bdbadb585a1f1bf09c57d47f126231a70f1414d6a873",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Items",
+        "Description"
+      ],
+      "overlayCount": 27
+    },
+    {
+      "name": "94799dd0383ecc95-en-optimized-00.jpg",
+      "sha256": "2a7e98b93e659ad6639d0c558fe21d8e3378d2ee574d2537446b96480334ead8",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "960660be8e7d8adb-en-optimized-00.jpg",
+      "sha256": "dd561f2e41916a798434db8cd4a7bb7c9d6b9236747cd0cc9e51e648ca11459e",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "960d5b816b02c18e-en-optimized-00.jpg",
+      "sha256": "4189d394df28e332544b7820f8ef4493e3ce93f3675b1abc47f43765d9420637",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 3
+    },
+    {
+      "name": "96163aa0d9f50f65-en-optimized-00.jpg",
+      "sha256": "396818dee506883063035bf867c093ba10d90c88eaa0c5eb8b6104db0ab6c5e7",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "977bbba59c4ceb13-en-optimized-00.jpg",
+      "sha256": "f5d4a0dcda7944cda9eb8991fea262f98814772bc2f58fffbb3a7ca944c0cd64",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "9790304672a14914-en-optimized-00.jpg",
+      "sha256": "8747cf26dd8b2f84d264f67998b2decd05aaecc6b1517c9b6f3f216250c63cd8",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "97b36d4e4a8553b3-en-optimized-00.jpg",
+      "sha256": "d521e1315a05f7a772ad575d63d09bcb9be25f64829fdeba0f785e4ac210d0fa",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "97cf9213f9b8e476-en-optimized-00.jpg",
+      "sha256": "b510db0d8936c30aeb4d223679448248e890ccb61a698d169e13f6ca5a06cecb",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "991c56204929a12f-en-optimized-00.jpg",
+      "sha256": "cdbdc343c864200cfc5cb2846d494327262e56c75ccce1a0bf4ff43df6602e23",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Count"
+      ],
+      "overlayCount": 42
+    },
+    {
+      "name": "994069f0eb5bfa7f-en-optimized-00.jpg",
+      "sha256": "9dc6256aa6f37dd6bcb5ad88a8bef6e628c9f86f2287d97665aa1fb89bdd7a33",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 25
+    },
+    {
+      "name": "9948ee4742b11ebc-en-optimized-00.jpg",
+      "sha256": "25430c61f93d3a8ca075b7ad3ddf315d2a8fa576205208050d1aaa9024d2c640",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 3
+    },
+    {
+      "name": "998aeb1eee695c6e-en-optimized-00.jpg",
+      "sha256": "27bb28f2cd91a78d04e914b49d67164ff3b583ba8e54c629c6c653ec6684a447",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "China East 1 (Hangzhou)",
+        "Continuous Optimization",
+        "Documentation"
+      ],
+      "overlayCount": 24
+    },
+    {
+      "name": "99aec9e0c1e3537a-en-optimized-00.jpg",
+      "sha256": "ce13ec6532684db24b978aef4a6b7dfe7c1522a7387df732663f5a0fa25a7182",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "99bb1d202de50156-en-optimized-00.jpg",
+      "sha256": "d9e9d0c279d43b34a67e8b9ca36c55796c2a4503704992c1083cc1a603398ac4",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Smart savings • Research delivery using the same materials",
+        "Smart savings • Research delivery using the same materials",
+        "Fixed model • Research delivery using the same materials",
+        "Long-horizon coding • Competence protection",
+        "Model / thinking settings",
+        "Model / thinking settings",
+        "Stage samples",
+        "Fixed model • Research delivery using the same materials"
+      ],
+      "overlayCount": 56
+    },
+    {
+      "name": "99e7ce78dd03f584-en-optimized-00.jpg",
+      "sha256": "28741a1a9dba9e242380a307b0c1a68aa0ee1b962cde561734513db8d2ec3a50",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Topology view",
+        "Component labels ◎",
+        "Application name vilm-single",
+        "Interface name wait",
+        "Additional information",
+        "Metrics",
+        "Event configuration",
+        "~ Built-in information"
+      ],
+      "overlayCount": 24
+    },
+    {
+      "name": "9a13a3256cc0e355-en-optimized-00.jpg",
+      "sha256": "57c0b1f4c83e4e4d7846d3f6429830f28582a2c1545eaf398a79e1c21bac539f",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "9a4f490a11244217-en-optimized-00.jpg",
+      "sha256": "a1db77d44e98de67cdf23592815c9fffc11cbc6c1d72875c55cae072ba0ea261",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "9aaef0b2f82b35a1-en-optimized-00.jpg",
+      "sha256": "01247bedd486251d1b70d9e942b055cf8281ae38ae40daa86ea2fb1e91ea25c1",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "9ad7a29e020ff484-en-optimized-00.jpg",
+      "sha256": "b8aa84480a9aa26616c9c07847048ba5045e0e5e0103938aea49a408c20f3def",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "9bdf0a73e2cb2ea2-en-optimized-00.jpg",
+      "sha256": "bd231cfefc0a12ccd494ef030a394a3d912294fee88216cd5c4395684b69d843",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "9c64ddd739eac0c6-en-optimized-00.jpg",
+      "sha256": "1d997510dca1a66d15250b5bdd8cf0920f183a2533b799af4177c95dbd72e3d5",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "9d1e9c8323ee0ea1-en-optimized-00.jpg",
+      "sha256": "b170df43fa54f59d968c1a6219e950b347f182ec9784ba686ee0edd598947c56",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 23
+    },
+    {
+      "name": "9d5456148b37a100-en-optimized-00.jpg",
+      "sha256": "47d038895a5a848e86ec6257833c3d08ad1a282120198dd6a8e1d9d49028d39a",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 14
+    },
+    {
+      "name": "9d586d50e80a96f0-en-optimized-00.jpg",
+      "sha256": "8bee1f329e6aa7737978518cb061da22a7a0ea10903628cea283a60e42c1a64f",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "9dd4c6f7780a92d8-en-optimized-00.jpg",
+      "sha256": "dde699160eda75f1be0fd43aefdfe223bafcb0e5ff2e1e6e52ad895638d798d8",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "9e00c1bc3c7218cd-en-optimized-00.jpg",
+      "sha256": "cd2d8239d5af035cad199cbb3918423a4661653f1969bfe05d96787df858fcf9",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "9e35914ea7952d06-en-optimized-00.jpg",
+      "sha256": "03a646d46e859a430c616ef9ff064840428cfbfc1912ec7908975067c533ba8a",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 1
+    },
+    {
+      "name": "9e81c45bffe06adf-en-optimized-00.jpg",
+      "sha256": "b69ba12fb12b4efb03612116bdcb25ccedcc4bcbe7b69a05e9371282ad483eba",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "9e81cf8e819a9669-en-optimized-00.jpg",
+      "sha256": "43741a72d378067d3c59b27c1850e40d18ff263cc7f31fd7126630944eebd9d6",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "9eb63463019dbba5-en-optimized-00.jpg",
+      "sha256": "77a09cf2ccce43fd85e7a035f64b79b1a38f5cc93147200fada936ecad25bf1d",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "9ef43f45dd6c669b-en-optimized-00.jpg",
+      "sha256": "83d29865957fd0bfdbec473b6323d84edbf106da485d636e3d192e78dda545ac",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 3
+    },
+    {
+      "name": "9f264e7e35309e91-en-optimized-00.jpg",
+      "sha256": "6b63be2ef8f1e4ccdf235cb3109026c49f611ad52e911e2dc48509ec2d7b0327",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "9f74853b4b09d375-en-optimized-00.jpg",
+      "sha256": "7a70e7b9de5e6d7b37b4958f44463916223bf13452c801e3baf80f39f359ba4a",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "9fc337969691e7ff-en-optimized-00.jpg",
+      "sha256": "53bbb61b3bcbb51a9d2d22b92f6c1c09d771daac1983cd25e22bc66cf307f403",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Experience Entry,",
+        "Therefore, in the API Response:"
+      ],
+      "overlayCount": 19
+    },
+    {
+      "name": "9feb7f6b6935c4e5-en-optimized-00.jpg",
+      "sha256": "0fd2b894ea836b5a72e88b924599c8f7c6b9e8f5c7e34b4a4d41cb01c64c60fd",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Repository",
+        "Review"
+      ],
+      "overlayCount": 6
+    },
+    {
+      "name": "a09f488ce804d14d-en-optimized-00.jpg",
+      "sha256": "6a3867fed6326645b2439462c8d88ded154c3a2d573c03f8bac1c308bb1909a2",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 13
+    },
+    {
+      "name": "a1a15337d200447f-en-optimized-00.jpg",
+      "sha256": "dd8f67707ff701db9d5d03f161ebe61d20a9a359edcbedbf0dd6125184650111",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "a41246df30a1e2c9-en-optimized-00.jpg",
+      "sha256": "614b7d04aecd1f20d9b99b6b6a31805ee1ee2d3def33753ba39cdebd388ca499",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "a454bcc5bbd65c55-en-optimized-00.jpg",
+      "sha256": "14fd2ae3ce4b33c976f28183a6fb1d3a1499982018bb39b9605363be03415942",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 1
+    },
+    {
+      "name": "a460e77f5c4bde68-en-optimized-00.jpg",
+      "sha256": "512ea2e63116d4417c75c77026c14724ae6a48f923d1dabf86b550c74a8b4128",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "a481fe74f5822ba1-en-optimized-00.jpg",
+      "sha256": "845d2a6a4ad771a52a0d2feaeb0ebcd0590d99a75da1a2605a38971fd6afad21",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "a4c9da7bc71f2fb1-en-optimized-00.jpg",
+      "sha256": "1f28f87bb4291dd8ec1e2bf212d9f84c2b8811308420725ea0799ce7bb028947",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "a4d401a8a9311c08-en-optimized-00.jpg",
+      "sha256": "40028655faf60b44b4634003215a5445a63d708a2906c812164e463dfb7d20c5",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "a4d976409fba505d-en.svg",
+      "sha256": "112057e34525e73f4b175ac3a6a6f58af9fc9df38c3318d7f3a2f428ca6abb18",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "a54bda2c719ea1f3-en-optimized-00.jpg",
+      "sha256": "bf71ed68d4b098e9e80b962af47d9c92989307e77a902c572e8e9e1dba87f620",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "China East 1 (Hangzhou)",
+        "Evaluation and Experiments",
+        "Continuous Optimization",
+        "2 Records in Total",
+        "11 Dataset Column Configuration 17/17",
+        "Configuration"
+      ],
+      "overlayCount": 41
+    },
+    {
+      "name": "a5e5bef4e7fda634-en-optimized-00.jpg",
+      "sha256": "fccad697bb513172c88e1bf4a3741d2ef7a13a372f54b67a2dcb3d5d5659959d",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "a66431c100fc5512-en-optimized-00.jpg",
+      "sha256": "8c5cfc18f71707ddf9051427b8c71a9829014a8c7c32057fcf0111d43c8d54ad",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "a67307f68a0b965b-en-optimized-00.jpg",
+      "sha256": "d3aeef2c3d577dbdb1b10e2f9afccad9b861c1ec8f2b3c76ceb6774fa3ca099f",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "a70cb58ec5fa752c-en-optimized-00.jpg",
+      "sha256": "26fb8e27375b5894447137bb53159b2e2321289b6d4749dda0340d6d7444326a",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 2
+    },
+    {
+      "name": "a7778fac9ebd396c-en-optimized-00.jpg",
+      "sha256": "3b319544374f6cc2b1467bca0934c5964f9ee52d368de44eaa85e7b7c01cc418",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "• Tool activity"
+      ],
+      "overlayCount": 1
+    },
+    {
+      "name": "a7bac8ff72f448c0-en-optimized-00.jpg",
+      "sha256": "4e791c195f9f96302a86226861e24d8da5136f3a5c65dc0c57393d0e724f91da",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "a8365cb883b3333e-en-optimized-00.jpg",
+      "sha256": "2bb08334f456f70d987056a3aafa02297cb8b9227ac88369acfead6136057f3e",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "a8dce81cab9ce241-en-optimized-00.jpg",
+      "sha256": "e889e22c3b6f30700386ec2019db98e298f7f90f33a4115e997aab0ed4980000",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "a966999cbd17a471-en-optimized-00.jpg",
+      "sha256": "9de152ffa4bd92cd51c886d8da80077201c6cb826ee68e7de244fa5cd8a352f4",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 15
+    },
+    {
+      "name": "aa1c8676fe0decea-en-optimized-00.jpg",
+      "sha256": "dfd8dbe6c8122758bb11bb2e2e8d4029ddf4cf0ed998c5bb0a4143a156ef289b",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 10
+    },
+    {
+      "name": "aa5ff2a3a50b4af2-en-optimized-00.jpg",
+      "sha256": "65f69bc9b7bea969a4329f26c49d180ebb704e10010d2e736bf059a21f88d582",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "aa61cd7127c8bd97-en-optimized-00.jpg",
+      "sha256": "0d6f8371240ada76e429a713a239229729ca5ca2d008f25dbe5ddc97859dda4e",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "aa6a796a1261e8b2-en-optimized-00.jpg",
+      "sha256": "75055e2fef6461dea1314457402618e2ac4e52789350f47ae31fa862c8eeeaf4",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Yesterday"
+      ],
+      "overlayCount": 58
+    },
+    {
+      "name": "aaaaa037a04a3cc7-en-optimized-00.jpg",
+      "sha256": "442a41b42cbb156c003c6ffb918f50484ac8b9e30c3b0cb743557f71e5830a52",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "aacb74b5d8190234-en-optimized-00.jpg",
+      "sha256": "8867d075e411a2df7c90fb9eceb53bdb12155c1cbcdfb465e85a0930f9027f5b",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "ab583f61cf193091-en-optimized-00.jpg",
+      "sha256": "caea387ea84f20aea836f792d671e839391a81ac6b99be4af37805b6cef1816b",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "abb9be1511bcce94-en-optimized-00.jpg",
+      "sha256": "553611c654004972a6a33f06509ad95af73b6884be656453bda6e2e7228264b4",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Items",
+        "Huale 1 (Hangzhou)",
+        "Observability and Audit",
+        "Evaluation and Experiments",
+        "Built-In",
+        "Built-In",
+        "Built-In",
+        "Built-In",
+        "Description",
+        "Enter a Tag and Press Enter to Add",
+        "Create Evaluator"
+      ],
+      "overlayCount": 63
+    },
+    {
+      "name": "aceb6f09bfc03ec4-en-optimized-00.jpg",
+      "sha256": "3e83fe0c7968836ebf5edefbb53cf95fe5d735712e3ae20c375ae462d3219742",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 5
+    },
+    {
+      "name": "ad11e02c47fa2285-en-optimized-00.jpg",
+      "sha256": "73c9b76066f14842f8049e4fe6e4a1ad3200b88184db23b448d78eba05265022",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "ad160a873b2a9721-en-optimized-00.jpg",
+      "sha256": "dbe12e97b173a9a7132fbfc44b670fd6adba558a4fb6e21b14e8392695a6d4bc",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "ad2905b8976ab06a-en-optimized-00.jpg",
+      "sha256": "59bb70a6df04a81390922a29b5a1bdb6a59f982e4f56c8c6790adcf75102ba4f",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 16
+    },
+    {
+      "name": "ae009ca1b78f3144-en-optimized-00.jpg",
+      "sha256": "18e0c652123bd4b947b37abaa1e52809a515d660584f39f6a94866837429b45c",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "ae8ea86306376bc0-en-optimized-00.jpg",
+      "sha256": "6197c100c5b2e62834b43cf941f9356eb3a27817c94ff2667e3e872db3250595",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "aeae6203f77ce271-en-optimized-00.jpg",
+      "sha256": "a0537aa61f35362adeeaeb12d3f428edbf09ef3f5980df2ffb65406b8d5929f4",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "af836641e262feab-en-optimized-00.jpg",
+      "sha256": "0d7b538c10d9e8564dcf0aff1241e12eea2c1d6ddc90f83636a4b2317e849638",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 8
+    },
+    {
+      "name": "affeeb7d4b5091b6-en-optimized-00.jpg",
+      "sha256": "b52754cf3883f20885b7ba927fc0b58ea145b1dc19b553d87c047897a9fd820c",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "b023e62eb748e915-en-optimized-00.jpg",
+      "sha256": "035f3d6dd26b3191c1bbc27889c44ca29bc91d82f63bb7d698cd628afef7da07",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "b0ad32b33a835fc3-en-optimized-00.jpg",
+      "sha256": "7fa2e002574437759705b638ce7aedf3efe5565c994c08866f8e3c44891f2e23",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "b0c1d7e49f44732d-en-optimized-00.jpg",
+      "sha256": "5a88ee3dd789c17d322d11a8308a328219aca88a34ffa6188d39af81f92994d7",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "b19b9d99b60bacc2-en-optimized-00.jpg",
+      "sha256": "19655b5cc9f309f47644e6f702b483471662d8956442fa3a06577ea5efaf5a2e",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "b1dda06190cd8513-en-optimized-00.jpg",
+      "sha256": "8faa702c8ed0ea8411cc8a97ce18874441b15f90ceadacdb133ca11eb40595c3",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "b20d6cccb098bac8-en-optimized-00.jpg",
+      "sha256": "333b050bfa49cd1b5c9cdde318e54ba07f0aa380cbc7107ee5943a0c4ef28c4b",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Evaluation and Experiments",
+        "Continuous Optimization",
+        "Average Score Trend 1 Week (Relative)",
+        "Sample Count Trend 1 Week (Relative)",
+        "Documentation"
+      ],
+      "overlayCount": 36
+    },
+    {
+      "name": "b2263eb269be9f97-en.svg",
+      "sha256": "a803b9b6fe9412f43cd7d2718cb0bdfff672f51b311b7efae7aa43d5acbd685c",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "b24dad2aafda64a7-en-optimized-00.jpg",
+      "sha256": "d645dc05a81baa8e9bf6be663fd4240770778ec589f1a9fb94325d85bc45755e",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "b26a2a4291a5c971-en-optimized-00.jpg",
+      "sha256": "4b6bc03c59f77a342e3d881cef4e5d4fb03577c7124313585539f2cfcdd56b53",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "b38a2ed915c0d37f-en-optimized-00.jpg",
+      "sha256": "d79b303a6f45e0b00152f29fe2b940ff983175c6f55ac81bdecefa79b732d085",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "b42ffea59452c56d-en.svg",
+      "sha256": "1d0c255bd8dccc24b8f9ed41a45e5576e86b7e8d30d34b91461acf78f1240822",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "b52fd57d79c24826-en-optimized-00.jpg",
+      "sha256": "6bb4bd4f24acce6d656d9418f1c59dcf9c80a2d4623eddbbdf8fbc4692271046",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "b5d367f053539056-en.svg",
+      "sha256": "7d2389b8332c39a7a2d876441c30ca4e088d07002b56855b429ddc37dee8e479",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "b6cf6b52b2661233-en-optimized-00.jpg",
+      "sha256": "1b2868f1dde33086ed2e7a4158c20ec8414a7155ea60ad46d2795114909d3c84",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Evaluation"
+      ],
+      "overlayCount": 28
+    },
+    {
+      "name": "b6e11bb73dddc6ce-en-optimized-00.jpg",
+      "sha256": "beaff2827f72e38e5c184d181fb2a0cb073cf5e77928903a69f3ecfb35525461",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "My product training",
+        "My product-sales practice tasks",
+        "My product-sales practice history",
+        "Product-sales practice tasks.",
+        "This plan: [unclear product name] introduction and outfit recommendations",
+        "Areas to improve",
+        "and schedule targeted product-sales practice.",
+        "02 Product Agent · Prepare supporting information",
+        "Assessment summary",
+        "View targeted sales-practice plan",
+        "Review recent sales performance and identify areas for improvement."
+      ],
+      "overlayCount": 29,
+      "adaptation": "Disclosed descriptive decorative microcopy"
+    },
+    {
+      "name": "b6e198604a3e35a7-en-optimized-00.jpg",
+      "sha256": "f9eaea00fa7b1950b5a1f1f4b7cbcc58c286ff9649d9d446f72e33e3ab0712e2",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "b7d08b71a5de99e0-en-optimized-00.jpg",
+      "sha256": "22c9283a027ae19795845a24d160c80157a55ccd22b347a6625cd3ea103f9ce9",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "b80b06028a293a44-en-optimized-00.jpg",
+      "sha256": "0d69c00298b4a363d47ffe9c774f96d7a891559a78fd1451612c7e7ed1339818",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "b80bc475893efcf9-en-optimized-00.jpg",
+      "sha256": "2c298bc306fb9053097e350e07156f2442626dcb7b7f5eb9bc61d795ebd33e69",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "b83400a51bce831f-en-optimized-00.jpg",
+      "sha256": "2820f4d236545f1fffe501cc019f940204a36cf05f519d61fee6148af2038bff",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "b8a80d4c068b27be-en-optimized-00.jpg",
+      "sha256": "953a06d2b0ec4f7a2858dab78874b07282c96c461ed27cbfbf36292e054fd16c",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Experiments",
+        "Milliseconds"
+      ],
+      "overlayCount": 60
+    },
+    {
+      "name": "b940cf922cc5fe5a-en-optimized-00.jpg",
+      "sha256": "bf87f786bf4bd9fac6eae31e08e47b7220937f8706999469bd5c50a42f8e654a",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "ba08fc58e3be5516-en-optimized-00.jpg",
+      "sha256": "f92e9279261ee5c1116a21d4447112be892f654b42fb94f24517aea698a3a6c1",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "ba57e6357a8ae0bd-en-optimized-00.jpg",
+      "sha256": "637b89712bddba998f142f2b70baabcdcc4251ed3d1103101acb4751dc28b479",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "China East 1 (Hangzhou)",
+        "Items",
+        "Observability and Audit",
+        "Evaluation and Experiments",
+        "Continuous Optimization",
+        "Search Evaluator Names",
+        "S Try Another Record",
+        "Cancel"
+      ],
+      "overlayCount": 50
+    },
+    {
+      "name": "bae16b168371b4f6-en-optimized-00.jpg",
+      "sha256": "ad88794d806caa81fcfff6d85f52cd342f07cc574cd549dc0add2b17ce194826",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "baeaf10b34a4344c-en-optimized-00.jpg",
+      "sha256": "c1e488e27dde0a5857413739db4f1c25e8482e1851d938e6fda706bc779364a8",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "baebb16da2676918-en-optimized-00.jpg",
+      "sha256": "6c6b8f9c3d44da5f0b6cf9dcc4dff46c35dfc00380fb85f6b44cd99bee1b0433",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "bc78af0cb82b2edd-en-optimized-00.jpg",
+      "sha256": "e06dd29267b8aabd4fee3ac5ff5b858f596eaf166d03790570a5d91000f28504",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "bc856b668d468020-en-optimized-00.jpg",
+      "sha256": "7ec8c83292e30494e943efde90ccc841bdc5e73b3462b73251e04bca1f421b49",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "be1e27b94f17e0c4-en-optimized-00.jpg",
+      "sha256": "4d7f6db519fdeba4d2c117cd088be5ba428067fee22917f60ce3cfbef80d601f",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "be75c517b7781076-en-optimized-00.jpg",
+      "sha256": "a0d7ecefa58a97e3823ce42c0be21636ba16ca93f534751644a0767328e9dd2c",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 31
+    },
+    {
+      "name": "be92e3a9d3444b58-en-optimized-00.jpg",
+      "sha256": "20d0f4f225d0ed567929ccf16e329e28b3082a63ea73272fec41a192fe34ce25",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "beeea2d4ff2d2dcd-en-optimized-00.jpg",
+      "sha256": "8147cfa6a97c1a3c753ebcbaa923e61ca8aeaa10852f49a0e7b295b0a059eaa6",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 30
+    },
+    {
+      "name": "bef103055258feff-en-optimized-00.jpg",
+      "sha256": "0710156fdc926958f5d7057780b44471acfd5efd2793a578c27bd35ee6170970",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "c0ee62816f2d5567-en.svg",
+      "sha256": "2de5b1efd2f20fba3277bf7ee0b9e6c5b7142f157363197e5ebf1226feab4a06",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "c2661a460eb077d6-en-optimized-00.jpg",
+      "sha256": "7372a44b0349c8a5d84a09e7ac0dc9007b8495e41475b84f35a10fe29de1c27a",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "c2c46e629d9e381b-en-optimized-00.jpg",
+      "sha256": "a634ebd952cb723e63235686a64b56f1fb6440e84e8a92b7128addd9ed933537",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "c3013260f72cea84-en-optimized-00.jpg",
+      "sha256": "495db14d6a6e65648cdafd714bffde240f1bbbf572831da5f11971c21a03a40d",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "c307329a7bc1ac53-en-optimized-00.jpg",
+      "sha256": "f8420f9dbf52ca3b15729172ef746693cedcfe1e994e8e50d44381cd9193ab78",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "c35ead9adb6e2f49-en-optimized-00.jpg",
+      "sha256": "72de47d8a3a2cc1a18b6a39910c469a1bc08da65014e3d8ccc76799f1ac4234e",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "c4a632d3cb9b3a0c-en-optimized-00.jpg",
+      "sha256": "4f9da795fae7646517112bab4956a4d7633c88146faa90394be83802737be83a",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "c553947b9032e0bc-en-optimized-00.jpg",
+      "sha256": "107d14d3ca63fb3780fc8ba41b25daa8c749bd1aa5f7aeb5d6e12eb0a5ffcdea",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Daily interest: -",
+        "KedueSL points"
+      ],
+      "overlayCount": 12
+    },
+    {
+      "name": "c7064b9497a7704c-en-optimized-00.jpg",
+      "sha256": "05449992ba5cfe6aaf04b4835ef08794e24ca044d16fdb2a79f3c437432727ff",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Observability and Audit",
+        "Evaluation and Experiments",
+        "Documentation",
+        "Items"
+      ],
+      "overlayCount": 46
+    },
+    {
+      "name": "c79f3c0b59636800-en-optimized-00.jpg",
+      "sha256": "ce6d35c6628194cd7e13e68973d7d0545e74548ba5b1c12b5541b63e8cd30170",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 25
+    },
+    {
+      "name": "c7bda1a1103d353e-en-optimized-00.jpg",
+      "sha256": "5e430193511819f3d3906cd71a9f0b5d9e77cbe12cd91b4ce73e83c4d087d0aa",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "China East 1 (Hangzhou)",
+        "Evaluation and Experiments",
+        "Built-In",
+        "Built-In",
+        "Built-In",
+        "Built-In",
+        "Built-In",
+        "Built-In",
+        "Description",
+        "Enter a Tag and Press Enter to Add",
+        "Create Evaluator",
+        "Documentation"
+      ],
+      "overlayCount": 65
+    },
+    {
+      "name": "c7f2aeb0ce01292b-en-optimized-00.jpg",
+      "sha256": "b95ab92311c0889e134a925e41a9b4fd8498afcdd883a054c44b953e2578e058",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 8
+    },
+    {
+      "name": "c7fcf7f3fbf94058-en-optimized-00.jpg",
+      "sha256": "52835ce8d3bd7d24e4777f4c888146bbd0d48d53f07024c9450f54b7260dc6e7",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "c889f19f3e75a3eb-en-optimized-00.jpg",
+      "sha256": "4f984be4dfa1f68d09c61ba6de4fefb934e6dfefb827784f305b7c7527bbea35",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "c918dcefc006d7a8-en-optimized-00.jpg",
+      "sha256": "ad08d1803d811b7b54c524412e8f76da7b94eaa3f74e277d76ad30a3c5d3e21e",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Evaluation",
+        "Low Score",
+        "High Score"
+      ],
+      "overlayCount": 68
+    },
+    {
+      "name": "c99ed99cf4169fda-en-optimized-00.jpg",
+      "sha256": "0326e537a89dadf610fcb855a3429317f75135ec26331c9654934eeb4e3e752f",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "How should weekend operations be arranged?",
+        "This store's weekend operations plan",
+        "46 customers with follow-up potential have not purchased recently; use in-stock products for a follow-up."
+      ],
+      "overlayCount": 19,
+      "adaptation": "Disclosed descriptive decorative microcopy"
+    },
+    {
+      "name": "c9b4f39f99cbb32a-en-optimized-00.jpg",
+      "sha256": "741bec6433df40bc6d0e29118a67078f2eb215543724647794d566264e83ef26",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "ca2b0099791beed8-en-optimized-00.jpg",
+      "sha256": "5ea639456ba1abaecc1cda9ac64ee92c5ce4babee22699669f7d7d120d265e30",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "cd0842d0f7b0df31-en-optimized-00.jpg",
+      "sha256": "a28aa4c73930ddcd390cf4dd97c934767d759dbfc3b9088131d4f7235d7b82a9",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "cd1cf5b49fe6b9b0-en-optimized-00.jpg",
+      "sha256": "8e70ef2f63de1e83fd19f8ceeae5bcf14a2ba9dec16e903e48942d893f9800e5",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "ce68daef6f8f3b44-en-optimized-00.jpg",
+      "sha256": "ab6c86452e94243dfb91b733b11baccda9cabf78c468f97a3a4652ec652008b5",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "cf5597199f21d4f0-en-optimized-00.jpg",
+      "sha256": "72bca26566755ff234817e3d8efb86ba3a5163391f504c8aeed7172367707ffe",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "cf575749307eec20-en-optimized-00.jpg",
+      "sha256": "87f37191a268ab55f9158575ac797b371e5611ef3b96a942389166bae2305947",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "cf7870237c2d4f10-en-optimized-00.jpg",
+      "sha256": "cb84c79367fed61b17a5202986a6fca4e550163b0f831f58d914bb758b4b99de",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "cf8dc8869ed93fec-en-optimized-00.jpg",
+      "sha256": "3cc875d98fa306bc4add936414553ece0df56ca3ca2ca814395352faf26729c3",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "cfcc86deb6a57199-en-optimized-00.jpg",
+      "sha256": "645cc0104ac807ef4e6343f0fe9fd118284e2b018b918705cf02a1031012d955",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 25
+    },
+    {
+      "name": "d026fd9431b9b204-en-optimized-00.jpg",
+      "sha256": "ce6d8469410c27110b7d4ad05cc34b386f177fc696d04de1d782bc8069a8c95a",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "d02a478d0bf66502-en-optimized-00.jpg",
+      "sha256": "2b42de83247a9c67627d1306d1f0a6990bd75f6c1dd7b4cccfb23b44594047cf",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "d161a5d10b50f266-en-optimized-00.jpg",
+      "sha256": "efb2dfa55d832558a439d7229bf57a944e40714c79657949ff9e98baa8dea143",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "tion Is Missing",
+        "Fixed model • Actual execution under isolated Qoder configuration…"
+      ],
+      "overlayCount": 83
+    },
+    {
+      "name": "d1943b48a0034a6a-en-optimized-00.jpg",
+      "sha256": "5b5d6f2bb372bf573b1b31f5c0453c3f3e56a632dc31ecb01eba49934b0c2612",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 1
+    },
+    {
+      "name": "d1b3ddbdd188f3cf-en-optimized-00.jpg",
+      "sha256": "d1e79808e687da44f55a04e61a9bcf412fee170383a2bcdb67fa4969d8b24e60",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "d1ed7b0d2a90f66e-en-optimized-00.jpg",
+      "sha256": "742db917d3dd2db576851206dd841c6121985d799e173dc45b42e0655da15620",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "d1f327fd12b9ce84-en-optimized-00.jpg",
+      "sha256": "46dc2f825f67f0bf65d28b45c5b11f72aa661ac5301576bdf25a03366b110107",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Items"
+      ],
+      "overlayCount": 12
+    },
+    {
+      "name": "d272539cb9a0b36c-en-optimized-00.jpg",
+      "sha256": "417f978feb2646b2c9758fd414424d35b8b2cd651144bca0c911b85a1669b27f",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "d30ee59d9954b8b4-en-optimized-00.jpg",
+      "sha256": "38c0b68b6bef845493a23d297352394168d7f20118a7239532f543863a3f351b",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "d35ccdb88b8df553-en-optimized-00.jpg",
+      "sha256": "c165516ddc50f68b0d8373b9bff88160dec66c7efeed994efcf1916a8d29cf10",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "d521f199095580e5-en-optimized-00.jpg",
+      "sha256": "559d97ec885ae82fec37c4d573defe7c95af37f2e53ede0657f796051fed6888",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "d539c3d7a2a5bf71-en-optimized-00.jpg",
+      "sha256": "481ed1d3084922d61b315d45cd9d17a3ef38f4bd59219d257c269dfc29143fcc",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "d581c63fe8c9fd71-en-optimized-00.jpg",
+      "sha256": "b231848a5b7e876a1976f7262d380ca0144b1dc6d6ccddfc3a25480999dca0ee",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Description"
+      ],
+      "overlayCount": 39
+    },
+    {
+      "name": "d5d2d53cbd23c0ad-en-optimized-00.jpg",
+      "sha256": "00fde4aef33f9103daa32457f198f08265fd4a5ec9c6662f68dc94b9c7f6455b",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Back",
+        "Sessions",
+        "CLI independent W profile",
+        "Lone bean;",
+        "Routing:",
+        "Detected once — not entered",
+        "Prepare the command-line entry point",
+        "〈 Enjoy",
+        "Disable",
+        "Disable"
+      ],
+      "overlayCount": 42
+    },
+    {
+      "name": "d609cd4aa375be0c-en-optimized-00.jpg",
+      "sha256": "ce0aa6354d2dacc62d235cd1514da46118011dd58b6d5063011fb2a7c65d6237",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "d718d38d27f4e5e1-en-optimized-00.jpg",
+      "sha256": "7ee122c69ba23f686b9669ec9acf274ee5dfa71ba801fb408cf8f15fc025fa8f",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 2
+    },
+    {
+      "name": "d740cb9791b4dd27-en-optimized-00.jpg",
+      "sha256": "bc2865cc63cfd91c7e85b5e4d21ae13cb97ca5961e3edc351e9a4431e857157a",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "d7a9800725877a05-en-optimized-00.jpg",
+      "sha256": "7c51c10ad9f1b34629f76875ce5153eef26f04c62a88e6544798381b9a58b56c",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "d7bb3a5696d69ca3-en-optimized-00.jpg",
+      "sha256": "e10954e2e265a21ac049161ebaed6340d72523891d2b0a193d2b66dfc22e0e3a",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "□ Evaluation Target",
+        "What features does AgentLoop have?",
+        "LicenseKey Management",
+        "DashScope and Other Frameworks",
+        "Immediate Single-Record Tests (one-shot) and Batch Evaluation Tasks",
+        "Evaluation Process",
+        "P3 (Verification loop): Conceptual questions require no post-execution verification or state readback."
+      ],
+      "overlayCount": 53
+    },
+    {
+      "name": "d7ffd211c8ae4175-en-optimized-00.jpg",
+      "sha256": "4a31df47de7f803bd87a4793a794f9a3a09fe3e988a656120e80b73a94f67a81",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "d888b7eacc4a4483-en-optimized-00.jpg",
+      "sha256": "d751640635a13e0e6d4747c15c0f2eac87ebdf2d4e7e3610859a17f5f36c3426",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "China East 1 (Hangzhou)",
+        "Evaluation and Experiments",
+        "Items",
+        "Documentation",
+        "Output Definition",
+        "Hundred-Point Resul-"
+      ],
+      "overlayCount": 45
+    },
+    {
+      "name": "d890e370443287bf-en-optimized-00.jpg",
+      "sha256": "600c214228931d4b65715a89bd74a2ab067d8d05b3bc6feda4ef071516acfe0d",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "d8fd71fbba51d50c-en-optimized-00.jpg",
+      "sha256": "ad385dc6afea4c28dc055da7d7098eba88a17bea3f4b182e43f534eaadde1e77",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Correct",
+        "retrospective."
+      ],
+      "overlayCount": 11
+    },
+    {
+      "name": "da1b9137950e3d74-en-optimized-00.jpg",
+      "sha256": "bf4d8e31d8d49f0246c1bddc382aa77d087f5a68e5e794d0704feb87f0aaf604",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "da519567689e82b8-en-optimized-00.jpg",
+      "sha256": "8b81fe8ef0859838a1c0e0f2b6fae9cde50c7d477b31a1720f3e923e8fb016c9",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "China East 1 (Hangzhou)",
+        "Items",
+        "Output Definition",
+        "Evaluation and Experiments",
+        "Continuous Optimization",
+        "Reference Variables",
+        "Human Feedback or Human Gold Labels; May Be Empty:"
+      ],
+      "overlayCount": 47
+    },
+    {
+      "name": "da74a74a6224c3e4-en-optimized-00.jpg",
+      "sha256": "e2411a5002009304763ef41e9008621326b0ae70a97d65ecc05a5cdde42a994e",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "da88ed65a0129f39-en-optimized-00.jpg",
+      "sha256": "2b2c3ccdf6b5637b474eef27ddb23201cc8a6fa3cda0209635dc756ab9e971f6",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "db78e8a3e5a300bb-en-optimized-00.jpg",
+      "sha256": "af253330d9403fbcd538925e1e9f407f36b8b5183ee5daf588d69aee81e8c94e",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "dca143c3c2a10657-en-optimized-00.jpg",
+      "sha256": "7b8068ef525251e597cf4de9fdf79bf3c8fe709ee5ee1a13097813603aebc87d",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "dca2cdfd416c511e-en-optimized-00.jpg",
+      "sha256": "766e82468ade0515a161548d86bef1bafa5da71193dd9e24a2581983bf76f5ff",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "dcef68c65646775e-en.svg",
+      "sha256": "34e272d8ff253777a18f3f7d87fb094b89cf07bd47aa135c3eea627ce7a6671f",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "dd6c83e45b6b102d-en-optimized-00.jpg",
+      "sha256": "2adb78e6fd8c1553650fa3319643c60f4ceac1b118656fc529b53b13e2a07efe",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "dda08eeb96c7e323-en-optimized-00.jpg",
+      "sha256": "8a0caaaafd68cd5ea7983fb926483047e2eea3c8021421215d74ea9c0e2695b9",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "dddf862387ad27fd-en-optimized-00.jpg",
+      "sha256": "02b55714ba4a6baf667e367d718f0a0df35d569f0124550c2b2c0e6a41c47941",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "de30392e55d8212f-en-optimized-00.jpg",
+      "sha256": "e28ea6f212848c49211bbffc3620fc699edc84da9e8a3a9f90eb0e5002b0e5b3",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "de4184796682a951-en-optimized-00.jpg",
+      "sha256": "f4bf9fba8e4d204de7a3eed270ca92a09631e25c0063a40c228b143685de8603",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "China East 1 (Hangzhou)",
+        "Evaluation and Experiments",
+        "Continuous Optimization",
+        "Duration"
+      ],
+      "overlayCount": 43
+    },
+    {
+      "name": "de6ec820d46e35eb-en-optimized-00.jpg",
+      "sha256": "686059f12d4ce4dae7f6921744007b7d262a59067ae08c1038cdad03f8f41705",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 2
+    },
+    {
+      "name": "dedfa65cc3413e44-en-optimized-00.jpg",
+      "sha256": "b054e4aeec2f2e12d05dbec3dfba821907d4bf33dea0604387585c0aeeac90c5",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Description"
+      ],
+      "overlayCount": 21
+    },
+    {
+      "name": "df5e2d72e3d56d4e-en-optimized-00.jpg",
+      "sha256": "136619256631be9b8504f719e87b6707ed0edc8bff4a3a60a121814ed06d18dd",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "df9acc9f39fc84cd-en-optimized-00.jpg",
+      "sha256": "b006ab3d73b744c8d900990a895fbc9d0bc44937988ab468fcd01671fc7f9d1e",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 1
+    },
+    {
+      "name": "dfd898615c3dc526-en-optimized-00.jpg",
+      "sha256": "b30e05b16465eb07ef66092d82308f286ae4b7d4a133f08db90a6618eb97dd5d",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "dff461d555b9009d-en-optimized-00.jpg",
+      "sha256": "95b6d64f97e104aa87ebda9bce8b8c7e78d293578585c5433d0db2cf892262eb",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 43
+    },
+    {
+      "name": "diagram-10-0-en.svg",
+      "sha256": "c64c57f5138c066dfd264001295b2a684a9913250ec849c51ab031815e4bb54c",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-10-1-en.svg",
+      "sha256": "3eceaa69a74ae2e836d41ee62827508c520cc2a5be3eba8194f52f6d76a3a128",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-10-2-en.svg",
+      "sha256": "eb3e62afeeda0853e57cd1272caf83aad8178bb1ade3659b0bfdee36cb8fce25",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-10-3-en.svg",
+      "sha256": "d07438d5bb7632ea37cf973a888a2d3e13993391643da5e3026d789adf6350ad",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-10-4-en.svg",
+      "sha256": "7ffd80554d8fbec74dbda68b9b19a57e5c9369f8cc426623ec5b24319a3a37b4",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-12-0-en.svg",
+      "sha256": "a17fbaebb46157af2259a6bb139d35514f0d56c5c9004037fcb87654928956a1",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-12-1-en.svg",
+      "sha256": "7e28f39f45aa40ffeaea703c4f9d63e7c620e59b2457192a6ca857f16bb67feb",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-12-2-en.svg",
+      "sha256": "fa3c300ac543816964f71cd2caeb3a5b30bd6718ee91b6d6200832449e7b6d14",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-12-3-en.svg",
+      "sha256": "7c715e7076e84b2237102af2e46e0a3a366176e01642b0d22805cd12a3eef5a3",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-13-0-en.svg",
+      "sha256": "d4e532e98532fc057f76708569e5e4887b1f7556ffb8653afd2d6c8967bc03a9",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-13-1-en.svg",
+      "sha256": "15b6e25528bd7a6858ad9c6a0c3389805297f0f977328ac2d59329dc88212c1c",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-14-0-en.svg",
+      "sha256": "23d0dd84ff78471ad9b04804c7ea7c09ebd73e83385118688f74bf88362f533c",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-14-1-en.svg",
+      "sha256": "de93bab859615961122a518fe508c2cf2760f435e235a0e88fb15ad37de9449d",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-14-2-en.svg",
+      "sha256": "c25b7881770e37fcd464ac6ff8b86bf3a23519f0a573454a0a27472391a3d492",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-14-3-en.svg",
+      "sha256": "a25474d7bf0ade031eb592f1a2749acc488aaeee91152bd4879e8f9f0bec4b56",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-14-4-en.svg",
+      "sha256": "f574157f91a1308716fc267fdcb853955ff3d41081b18160f47d65de8c579191",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-30-0-en.svg",
+      "sha256": "ddc0679e858faf3306109ee056c038364d62d0284847eeb8739e547b7873d5cb",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-30-1-en.svg",
+      "sha256": "ef10ea1cec54be2c8c4ab02bb2d3b369a994dc16860afc5e199e69b5bd99da87",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-36-0-en.svg",
+      "sha256": "2c4e24325ba77ed8e88cf1d162b897283f9aecc307f528cef94e8f4871594c34",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-36-1-en.svg",
+      "sha256": "fa989b44a1c75aa2c221d5e4712197b41e299e03f74dd862ab9e1ece0f049742",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-67-0-en.svg",
+      "sha256": "62b621afd8e8b199a5ba45ac512592fa66a9d2f9c5ba5a3e7325b90d382fcf19",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-92-0-en.svg",
+      "sha256": "54c8dc0be1ec4f0cef79188cfda64f4b206d3ab6b874db43164edf3935d344bb",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-92-1-en.svg",
+      "sha256": "90bb38b6ec5c38e221d48f7c686f9b487b0cfbcb0575c5c70170d91ffca89acd",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-92-10-en.svg",
+      "sha256": "4392ad381c970f8a020ee0dd0e84cb70b9c91f4d41ee507751fdc450d49f4bf0",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-92-11-en.svg",
+      "sha256": "9a8517ccf6d66e48780d6da462cf32cd16f3cc3872a3c5216f1ce3a10519be82",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-92-2-en.svg",
+      "sha256": "5848cb81bfc5a9dfa0a610848a04cc35f6290b949fc997e2ed859f8cb40edebe",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-92-3-en.svg",
+      "sha256": "3bd49c070ad0d811bebe90c175b85955d5a0d22e80f686cdacc7457facbb76b4",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-92-4-en.svg",
+      "sha256": "f2c8baf4a073161ca799e8365c85eee8f61fd0ff734a55ac44c2095ff307ddaf",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-92-5-en.svg",
+      "sha256": "195e96c7de7206909ebc24adfdfa1fe04e09d0a94e4a78a16d867bbaabbd096c",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-92-6-en.svg",
+      "sha256": "e6c99f113cbbcde60cd5bec1ece3932b49be0285f53d921d8523119c42071232",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-92-7-en.svg",
+      "sha256": "d290c15bf771363729f1cc058877a269ab54b2d2669ce5e05d6c0c2a19c6de37",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-92-8-en.svg",
+      "sha256": "21a74c0e4733b4274ab5b26a4f010144feb2a1cba33408796989b03402617851",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "diagram-92-9-en.svg",
+      "sha256": "dd33581f2811688c5783c6f168c6d1146cf50ab370e94dc00da941f734da7761",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "e10217cbead8695a-en-optimized-00.jpg",
+      "sha256": "13f36e4dda7baa36239c10ddabd1ad449d6a59512caa0730cffe0484d664e026",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "e104686c4be0db16-en-optimized-00.jpg",
+      "sha256": "c126e87d2ca9d71b5f7ca5e6e58ea49559e90feac236199604454ff061720db9",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "e21e3f2d05dc6492-en-optimized-00.jpg",
+      "sha256": "9e89e4dfc896501fd3ad1a95e0476630e93d20169a24fd7dffe6618b05b34dab",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "e2d608bef53c8c43-en-optimized-00.jpg",
+      "sha256": "1bc0d182fe780f8a4fcf8dbc4932db236189ee97ba3caae23656f78c5bd488dd",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 12
+    },
+    {
+      "name": "e3222aacd000bb4c-en-optimized-00.jpg",
+      "sha256": "122c71b55bd6e63783055c20e21cdefacf2913d945e9c6ec53960957d27362c8",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "e3bb9e6f1aff8ae2-en-optimized-00.jpg",
+      "sha256": "5620f6db7cb66a9a9a3a88ee4a2c3509eeddc7b70b9ae4fd26fdb975a06f5bdf",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "e3e6f899f5b36cc5-en-optimized-00.jpg",
+      "sha256": "b208dd1001bbe60e0743cb86c6cc473ec0b6a26976c1de7d8f1e93bfd9052ab2",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "e3eddcd72f41a44c-en-optimized-00.jpg",
+      "sha256": "c11d2100142c3bf28e3542c9c8343247f2a1458ce49ba33e2ba4c892597c5d05",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "e44a330eab373502-en-optimized-00.jpg",
+      "sha256": "b6785c0947c8df209c844f07cc883d3892c5a6fca8d73d34f6a791e3191a1a37",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "e45a899f705e1a94-en-optimized-00.jpg",
+      "sha256": "bfa788ae58fb5b0fe6352b435797585fc9dd2e21dc1af8b7d29bc2b0339fb2b3",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "e57bae51f74727f5-en-optimized-00.jpg",
+      "sha256": "15cfc44c166ffac07827d0014dd163618d6d59fc71c5c3fd2cbc3bc25fa9e765",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "e62a7bb6bc037a59-en-optimized-00.jpg",
+      "sha256": "2d9bbe92980fb5af945d750d19222eb84319b7f7a590c1eb9ac5ff8da72d312b",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "e64cf8d73e468246-en-optimized-00.jpg",
+      "sha256": "cf3fa1fe161603191c2d5b2a48cd167c97a5b43df01357cd0e2c261d202839fd",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "e6c41a2cf78879e5-en-optimized-00.jpg",
+      "sha256": "dfc583a222879cb8f1a819fa9bfa7500cf848e4b251d49e57b7398ad8fe8bccf",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 3
+    },
+    {
+      "name": "e6d8970d0954137e-en-optimized-00.jpg",
+      "sha256": "81a867fd096ca1338f04b73f2ac244568f11f7e1029cf9b6f5970d2afb791e61",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "e7265bcb04ba6341-en-optimized-00.jpg",
+      "sha256": "2a7dd6c648e7646f10a74b4f29f0dcaa97cae904c4ae944a35512ae1218d3bbd",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "e7d93db0e71d6820-en-optimized-00.jpg",
+      "sha256": "f4031f451e114c985ef2c5db58fe317fc1d05cd34d4e45e78250593cce6376ed",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 30
+    },
+    {
+      "name": "e7eb69f7556383ee-en-optimized-00.jpg",
+      "sha256": "2c870326d666ee715a61851b22eca48fa425990b8f083a1417e87cce7b1319d5",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "e832099b1378d395-en-optimized-00.jpg",
+      "sha256": "493b751a2f994f2828b55253d329a18386608b5e7accc1a6142a418b1e61c54e",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "e832cef2c1d181c2-en-optimized-00.jpg",
+      "sha256": "13bbb9205b061fa4c27fa2feed30a84566401e47d48dd5f1bc871221c8087ee0",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "e839448c89c4d7be-en.svg",
+      "sha256": "4a6a0c8bc590171812f774a2447d8e26586515276d7b2a7d464d05919c0afcae",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "e909c8e128b6fb44-en-optimized-00.jpg",
+      "sha256": "746ce9959c401c328d65e349155db3da814a860584801e45f80cd7ab92958fe8",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "e92b7aedfa1b809e-en-optimized-00.jpg",
+      "sha256": "c04839982ca753cbb575ecb64f175a7e40e9b9a477a32305a6f0bba7bbd656f0",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 47
+    },
+    {
+      "name": "e9a3d6438592087e-en-optimized-00.jpg",
+      "sha256": "74254d9ecbe9d7d677ee27f35a3cbccd1bcdf0ba7f638a61b341d6394ac313d8",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "e9dfe4f2bf35cf7b-en-optimized-00.jpg",
+      "sha256": "f73ff5e526aa07c61c03d0205762a66a2c185b02d7c2d1d1c4ec300973f8fa84",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Agent Installation:",
+        "DashScope and Other Frameworks",
+        "Write Data/Append Rows",
+        "Success Rate",
+        "Evaluation Rationale",
+        "P3 (Verification loop): Conceptual questions require no post-execution verification or state readback; score: 4."
+      ],
+      "overlayCount": 52
+    },
+    {
+      "name": "ea652a51fb9886ad-en-optimized-00.jpg",
+      "sha256": "44010422661fde86da1992d6b9f9e051d572393a48582c28efb920f08c073f46",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "eaa8f58ac7473fac-en-optimized-00.jpg",
+      "sha256": "9ba629f2ed8feba1dc13534c2a21de0c70159060691420f876fc53dc96b23f39",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 21,
+      "adaptation": "Disclosed translated console excerpt"
+    },
+    {
+      "name": "eb9350509109de87-en-optimized-00.jpg",
+      "sha256": "5169e14e1b62cde0e301ac384284fefb86bcf0ab1d85b7f92483e55b1733ef56",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 10
+    },
+    {
+      "name": "ecc1b9cc200dd87a-en-optimized-00.jpg",
+      "sha256": "cb0642a24d428cb5fa75e59ebeb8c46a2d470cb29c7397da4fe8936cd51a2a4b",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "ee1b1255a5bd2437-en-optimized-00.jpg",
+      "sha256": "3caf5976615257c7aae48afa0a8dbbc5ca8b372ca765aae06764cf1337bedf89",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "ee6723b698123aa8-en-optimized-00.jpg",
+      "sha256": "e82c6596da241d169af9cecb4bf5410096598c809640e2a2db9e40afb76ab08b",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "f027b5cb3e8a86b9-en-optimized-00.jpg",
+      "sha256": "98b55abed498f7c2f15eeeacdf15c1f294dd1f1ab559ebe29bb55f57e158fd44",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Stable release 8.6.8",
+        "Download",
+        "Chinese"
+      ],
+      "overlayCount": 13
+    },
+    {
+      "name": "f0e12fa2c8575f49-en.svg",
+      "sha256": "efb12f315250b2d9db1cece67a1474281826c22fe6fae4cfa25882f7a49c4450",
+      "status": "reviewed",
+      "method": "SVG visible text and accessibility metadata inspection"
+    },
+    {
+      "name": "f0ff996bc24aaae3-en-optimized-00.jpg",
+      "sha256": "bafeed1023172cce7582ed016e685d9bfd6607889b763e572797e0dc54478ddc",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "cms-v1-sop-docs not delivered: The section was written locally"
+      ],
+      "overlayCount": 12
+    },
+    {
+      "name": "f1598f841cbf1256-en-optimized-00.jpg",
+      "sha256": "13c0180833ca32aa006f55fb49beef7585b4a61991a22fa6384dbbba78b62a51",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "f1ffe7b774b66006-en-optimized-00.jpg",
+      "sha256": "04a69e1c07b0e06ea6c48d84ae07b6dab16027d092a3570e435a6075075514e4",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "f4a9d13c34dc65db-en-optimized-00.jpg",
+      "sha256": "4ccadb71ba72472fd350a5e146b2908fe9a11899c310ba3173345d83c93eee56",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "f4b323c4785676e5-en-optimized-00.jpg",
+      "sha256": "ed776c19f160fff3db2b905a7b591998861ecca022faadaeb37a287602d8a925",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Read/write",
+        "Read/write"
+      ],
+      "overlayCount": 19
+    },
+    {
+      "name": "f4bbc1e86417f692-en-optimized-00.jpg",
+      "sha256": "67f2f03206c6fd001bda47b5d8d7836beebe88a2b1b17547fc7b2389375d3e97",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "f4eb8ec98bbe52c1-en-optimized-00.jpg",
+      "sha256": "c569f6ce7a83a36a2bbb29689bf512b830fabccad5b6e22870ae787a3ea777da",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "f50543d4b682b608-en-optimized-00.jpg",
+      "sha256": "f9d34052a7c4f1a1b1bcff3e78f92638052b405783b99bb244e3b104e05e9bd0",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "f571c021e595e11a-en-optimized-00.jpg",
+      "sha256": "234fe901ade80c47ba431bd5bbe651b8a1b22d8b4899cff10250cec93bba53f5",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "f59f81cdb4fa36d6-en-optimized-00.jpg",
+      "sha256": "dedef3e8cfbc26138ce63886af80be52943e156b807c238987291312619082af",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "f5e09070655b72c0-en-optimized-00.jpg",
+      "sha256": "7db69a0ea2d80a8a582d0308bd851a02b5dbd50cbf75143391bdc7631a567148",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "f5f1b5fc29d7669b-en-optimized-00.jpg",
+      "sha256": "8ba18a5c21989636ba957a34c2c1d08d654a4fd7b969e87c8c4af18b77c453e8",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "f80b8accf7a75364-en-optimized-00.jpg",
+      "sha256": "31290c6759039d2480aab4811372b38d207a84460dd2eef775b8e1a620a6ad8a",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "f85bf05f19dad97f-en-optimized-00.jpg",
+      "sha256": "0ff739aeb91d65d7d2cb8aac1e5237557b9a0926e8ac8da9f93a6dc6c742607d",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 15
+    },
+    {
+      "name": "f8739fe88e5abad9-en-optimized-00.jpg",
+      "sha256": "1d21f07228d1e99fcd2c2e96dfb16f35c32c550259a4ab59d80f18ee98ad6326",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "f8bac92fb354cf71-en-optimized-00.jpg",
+      "sha256": "fd84abccc98a53a9d30fff86a72080e207bcf8df0828853670800d4205d0dcb9",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "f96a2da3b71c0a2b-en-optimized-00.jpg",
+      "sha256": "c8ac0df591446d4bf5715958b7fa8a65d76bd0ee78443c29a3a9eea9874ffc73",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "f989bf73199d2b78-en-optimized-00.jpg",
+      "sha256": "208b20a75250462202951084209fc55b31de792b23a0b7d5fd3ae0b1bbf50a27",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Execute command",
+        "Provide an optimization plan",
+        "Permissions",
+        "Inventory value"
+      ],
+      "overlayCount": 52
+    },
+    {
+      "name": "f9fc4bf391da916c-en-optimized-00.jpg",
+      "sha256": "9a717162176cd47e4d45b5dd1dcb0b762670fedcb0ce1b6f4c78b534c60feb99",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "fa51f13aaa6b705f-en-optimized-00.jpg",
+      "sha256": "200337efe2a7606093c6a71365fd21e8ca302e710353d933982dba5a8fc8ebda",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 13
+    },
+    {
+      "name": "fb38632b31daf250-en-optimized-00.jpg",
+      "sha256": "cd14c7ee57cf5527e5fc18d57fada469bdb0fd665dbb275a2d02f375bef46fec",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "fb4b84ce277a925f-en-optimized-00.jpg",
+      "sha256": "6f05d27cf1ac23640ca25d0f0fe65f58abd17ba0f4087820b4a66763ce78a0cd",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "fc4577452a5ddeec-en-optimized-00.jpg",
+      "sha256": "8854b6b15fe0a72d74301706a041b2dd3bf2204af61e9d2724f1f4f263180f5f",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "fc510a149980bd83-en-optimized-00.jpg",
+      "sha256": "5ae2495abab14553e5deec88bf114878a3afad8025a512741a94abfd01fe4638",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "fcbb23d44d828450-en-optimized-00.jpg",
+      "sha256": "86872a473faec1bec28357d03dcf87c779a9e19301cbc04b6e3957b8d03c29c7",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "fcff43a9efa66d5f-en-optimized-00.jpg",
+      "sha256": "1a511b5e3dbb30792af85707f8678bae9168010b93a4840d88a2785ad2ad543b",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "fd6e3ef7d64a5ed8-en-optimized-00.jpg",
+      "sha256": "df790cf25b2ceb1c6e17ff9465fd299e15d22095d95032714ddbe7ad99a848b7",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "fd9be080756b3af3-en-optimized-00.jpg",
+      "sha256": "52320473e18fff8400c8c9fd5b37822dcf73650ba5db6e518af97386ce5b5c79",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "feb571f5052d73b9-en-optimized-00.jpg",
+      "sha256": "9e4d05744ca48c5c5beee6c429d35809c1fe9f7c12badad39554ca0fbdc1ad79",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Five-axis stabilization",
+        "Tilting screen"
+      ],
+      "overlayCount": 12
+    },
+    {
+      "name": "feda191a82c547dc-en-optimized-00.jpg",
+      "sha256": "a07d54a13a595e0b9c1b623e57124c3dd6fefc2a12421d394b29ae5ca19fe5bd",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "ff1c704b3182db96-en-optimized-00.jpg",
+      "sha256": "30299dbc18bd18d93cd3f325680bd8718a6037c291377d9b787bfec0ba417665",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 10
+    },
+    {
+      "name": "ff31b3ac8f0e92de-en-optimized-00.jpg",
+      "sha256": "d61273875ed3c30e22f9025161aafef82fef2005b25baeaf9a8e522377a3d20d",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [
+        "Information"
+      ],
+      "overlayCount": 69
+    },
+    {
+      "name": "ff3f597dfd6a004d-en-optimized-00.jpg",
+      "sha256": "783afd7557cbd19c87a96256715a965e2b33825fe5f7be35802d1df2218cf0c7",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "ff74eee0bbf56271-en-optimized-00.jpg",
+      "sha256": "6f68f54edff333307722bcaa25ec63884b0df9858a7bd67f6146988050fb8186",
+      "status": "reviewed",
+      "method": "OCR and candidate visual review; existing translated label keys retained"
+    },
+    {
+      "name": "ffd3f1753055abb0-en-optimized-00.jpg",
+      "sha256": "0087a5e5f3c62fe154a06fc923ca1f936a3932085d010f1577a5bf934e3f5447",
+      "status": "reviewed",
+      "method": "OCR, original-crop review, English overlay and post-repair visual review",
+      "addedLabels": [],
+      "overlayCount": 15
+    }
+  ]
+}

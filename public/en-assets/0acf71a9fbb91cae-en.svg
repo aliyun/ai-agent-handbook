@@ -1,6 +1,6 @@
 <ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
-  <ns0:title id="title">三类蒸馏训练路线的成本—效果关系示意图</ns0:title>
-  <ns0:desc id="desc">横轴为累计训练计算成本，纵轴为Agent任务成功率。离线SFT较快起效但较早进入平台期，在线强化学习起效较慢，在线策略蒸馏以学生状态和教师稠密监督取得更陡的示意曲线。本图为机制示意，不代表通用实测数值。</ns0:desc>
+  <ns0:title id="title">Illustrative Cost–Effectiveness Comparison of Three Distillation Training Approaches</ns0:title>
+  <ns0:desc id="desc">The horizontal axis shows cumulative training compute cost; the vertical axis shows Agent task success rate. Offline SFT takes effect relatively quickly but reaches a plateau earlier. Online reinforcement learning takes effect more slowly. On-policy distillation uses student states and dense teacher supervision to produce a steeper illustrative curve. This diagram illustrates the mechanisms, not universal measured results.</ns0:desc>
   <ns0:defs>
     <ns0:linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <ns0:stop offset="0" stop-color="#F8FAFC" />

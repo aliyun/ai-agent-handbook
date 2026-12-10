@@ -1,6 +1,6 @@
 <ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" role="img" aria-labelledby="t d">
-  <ns0:title id="t">模型蒸馏工程实现闭环</ns0:title>
-  <ns0:desc id="d">数据管线、训练、采样与教师打分服务、部署灰度四个环节首尾相接，线上监控数据回流到数据管线，形成持续迭代闭环。</ns0:desc>
+  <ns0:title id="t">Model Distillation Engineering Loop</ns0:title>
+  <ns0:desc id="d">Four connected stages—data pipelines, training, sampling and teacher-scoring services, and canary deployment—form a loop. Production monitoring data feeds back into the data pipeline for continuous iteration.</ns0:desc>
   <ns0:defs>
     <ns0:linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <ns0:stop offset="0" stop-color="#F8FAFC" /><ns0:stop offset="1" stop-color="#EEF4FF" />

@@ -38,5 +38,7 @@ Read the developer survey and Chapters 01–03 to clarify business goals and con
 - Click article images to enlarge them. Wide tables and code blocks can scroll horizontally.
 - Adjust text size, switch between light and dark themes, or print the current chapter.
 - The language menu switches to the corresponding page in the other edition.
-- The English chapters reuse the verified December 10, 2026 translation snapshot. Product screenshots and code remain unchanged; translated animated figures use the complete static frames from the English PDF. Switch to the Chinese page for original animations.
+- The English chapters use the December 10, 2026 public content snapshot, with language and formatting corrections maintained on this site. Code comments and illustrative strings are translated; API identifiers and numeric values are preserved.
+- Product screenshots have English labels added for readability. These labels do not imply that the products offer an English interface. Dense labels have a same-page English key; a few illegible decorative captions use explicitly identified descriptive labels rather than invented transcriptions.
+- Translated animated figures use complete static frames. Switch to the Chinese page for original images and animations. Reading-site corrections do not automatically update previously released PDF files.
 - Report corrections through GitHub Issues or use the page's editing link to contribute.

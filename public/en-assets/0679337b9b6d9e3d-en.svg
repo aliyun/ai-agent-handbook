@@ -1,6 +1,6 @@
 <ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="figure-title figure-description" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
-  <ns0:title id="figure-title">图 10-3　MCP发现、授权与执行的分离</ns0:title>
-  <ns0:desc id="figure-description">外部 Registry 是独立资源与数据面，通过虚线提供端点、版本、能力目录，不内嵌 Gateway。Agent 请求经 Gateway 身份、参数、工具授权后，发往 MCP Server 或 REST 适配。可发现不等于获授权，获授权不等于可执行。桥接只声明 modern 下游到 legacy 上游的单向路径，仅对已核验实现适用；legacy 到 modern 未声明支持。入口不可绕过还依赖凭证收敛、出口受控与禁止直连。</ns0:desc>
+  <ns0:title id="figure-title">Figure 10-3: Separating MCP Discovery, Authorization, and Execution</ns0:title>
+  <ns0:desc id="figure-description">The external Registry is an independent resource and data plane that supplies endpoints, versions, and capability catalogs through dashed links; it is not embedded in the Gateway. Agent requests pass the Gateway's identity, parameter, and tool-authorization checks before reaching an MCP Server or REST adapter. Discoverability does not imply authorization, and authorization does not imply executability. The bridge declares only a one-way path from a modern downstream to a legacy upstream, applicable only to verified implementations; support for legacy-to-modern bridging is not declared. Preventing entry-point bypass also requires centralized credentials, controlled egress, and prohibited direct connections.</ns0:desc>
   <ns0:rect x="0" y="0" width="1600" height="900" fill="#F8FAFC" />
   <ns0:g id="panels">
     <ns0:path d="M 64 145 L 1536 145" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />

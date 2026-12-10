@@ -22,7 +22,7 @@
           "slug": "ai-如此强大的当下-白皮书还有价值么"
         }
       ],
-      "translatedBodySha256": "b9e37c4bc786987148193234f99aa405961e9d38a3bbea2fa0246a5c9879d4cb",
+      "translatedBodySha256": "18561f55c2e99d6be5edc86470d61d6fe81f08ed1f361347f0b2849db34584ff",
       "imageCount": 0
     },
     {
@@ -34,7 +34,7 @@
       "originalHref": "/preface/putting-intelligence-to-work.html",
       "part": "Getting Started",
       "headers": [],
-      "translatedBodySha256": "009f081eafbaff4c4e4a130b52c41c5531afcc98aacce792be4345c66969feca",
+      "translatedBodySha256": "fe388c009d083c38e09fa458245fb0d4f849782fa262d8990fa62cb4792f7c43",
       "imageCount": 0
     },
     {
@@ -182,7 +182,7 @@
           "slug": "延伸阅读-本书如何回应这些问题"
         }
       ],
-      "translatedBodySha256": "55d901eeb2a1383dd9bd78df615c8af6fd7128c4c02515d834507fda7859486a",
+      "translatedBodySha256": "830379f304940d39b410dcd9a926d73b35d4641ab601138df2a7299243fa38ed",
       "imageCount": 12
     },
     {
@@ -295,7 +295,7 @@
           "slug": "八、总结-从可行性验证转向可靠性与成本"
         }
       ],
-      "translatedBodySha256": "181f3d982d65fd8ee237f7c01799914b54112e4159f7cfdeb6266a5dc163e54a",
+      "translatedBodySha256": "89e4b07b4844c33d83ef72115193ac6012d1375e9b0de87a8ec6b9d4a9add7c6",
       "imageCount": 10
     },
     {
@@ -307,7 +307,7 @@
       "originalHref": "/architecture/",
       "part": "Architecture",
       "headers": [],
-      "translatedBodySha256": "ef08237c80b026f7cc604d84c30882e173ad082f6bf0643b82fee97875324839",
+      "translatedBodySha256": "fd81370c4002e6d34c59f868f9affff603372642b80bff33250356b5779bc698",
       "imageCount": 0
     },
     {
@@ -406,7 +406,7 @@
           "slug": "_1-5-本章小结"
         }
       ],
-      "translatedBodySha256": "ae5fc7c848c778965a0fd6ca01f45c26c063958e26060223237a5d327d1e3a5d",
+      "translatedBodySha256": "129b71e18600f88b8dd0ffefaac4dfa10e1c45c7b3e24169721633389714aef3",
       "imageCount": 1
     },
     {
@@ -525,7 +525,7 @@
           "slug": "_2-5-本章小结"
         }
       ],
-      "translatedBodySha256": "6f22fcdac315f763d0207ced0d569b43e70a52d42150d49fcf0b170991087188",
+      "translatedBodySha256": "a11ab87209629677dc1dc697008bceae3459a3788aa6d2931bb7161734bf70b1",
       "imageCount": 2
     },
     {
@@ -537,7 +537,7 @@
       "originalHref": "/build/",
       "part": "Building",
       "headers": [],
-      "translatedBodySha256": "79700b8b2c9b537a989bd3bfcb9a5a873b6c74c0d50bd3de30ff4229100f3a67",
+      "translatedBodySha256": "3a957e7cbb58cb23dceb93e25f6931b9ae31c4a923e3a5c79b2fb2006ad10a95",
       "imageCount": 0
     },
     {
@@ -550,7 +550,7 @@
       "chapter": 3,
       "part": "Building",
       "headers": [],
-      "translatedBodySha256": "f353ddc5da544f759e3927c13e516bbb197b1f698bae8844ff92b6435636d687",
+      "translatedBodySha256": "2a767e0a9b724d4e264bbdadc06c4fb85576b12c1f91c2ff51d4a83f2f25724c",
       "imageCount": 0
     },
     {
@@ -699,7 +699,7 @@
           "slug": "_3-7-本章小结"
         }
       ],
-      "translatedBodySha256": "a293ea85f73a272c70c822f0c396908d37853974897e00154acd26f0905c7eea",
+      "translatedBodySha256": "d6c785a35f1cfc6ae3ae199cbf470e1b4ab1785eb6d48551a2f411819b831de2",
       "imageCount": 8
     },
     {
@@ -818,7 +818,7 @@
           "slug": "结语"
         }
       ],
-      "translatedBodySha256": "6059a693fa1e2f5860ff71f08c20163263da08214f7d886bf8419471a86c2a85",
+      "translatedBodySha256": "75a94ceb8498313e282423b3047cf79976b20946509d400d5a406374f4f0c9ce",
       "imageCount": 15
     },
     {
@@ -962,7 +962,7 @@
           "slug": "_4-7-本章小结"
         }
       ],
-      "translatedBodySha256": "3dc5c368ed29aa81d501e329b1c9c0831f3c385e1a41965a047e9ab1019dc52f",
+      "translatedBodySha256": "900b86b1eb01220ddce6aa3f30fd3e73079f6c9c1035fd5f508a2c37748a3173",
       "imageCount": 4
     },
     {
@@ -1126,7 +1126,7 @@
           "slug": "_5-7-本章小结"
         }
       ],
-      "translatedBodySha256": "395bdac9f1d3593070fb2caf59ade6f46ebf2a745d3e605a2065d612585b6df0",
+      "translatedBodySha256": "0a5c126764083870f4885c50b7efd4ce70e1b15e5e7a8c57f2f70fd41eb6f175",
       "imageCount": 2
     },
     {
@@ -1295,7 +1295,7 @@
           "slug": "_6-7-本章小结"
         }
       ],
-      "translatedBodySha256": "d92fbab01eaf4b05c93f7a47ecfd57c44863ed51c9c7c377964f2af7d8439fb6",
+      "translatedBodySha256": "a9e088ffd663365a4b664cee597292f225757c288cf2291a5f8b400fda272d89",
       "imageCount": 5
     },
     {
@@ -1307,7 +1307,7 @@
       "originalHref": "/run/",
       "part": "Runtime",
       "headers": [],
-      "translatedBodySha256": "a3ed0c0ef761269b4a0ff22d448053d4faf27a6c2c8942bc50a3ec2033428010",
+      "translatedBodySha256": "d2ea67e8d6acb56f083042bbc38f98fcda01026873559708068eb47df178ce3e",
       "imageCount": 0
     },
     {
@@ -1466,7 +1466,7 @@
           "slug": "_7-8-本章小结"
         }
       ],
-      "translatedBodySha256": "31d24cdf30493ae758dedde9cdcbafe973cbaf0a6a4b064b9d36d17de6b1fcf7",
+      "translatedBodySha256": "8313ea8094ae75a6e1fdac5fa9f2bb23f74e9fa982b4990e7bdd027ff02a41c9",
       "imageCount": 7
     },
     {
@@ -1735,7 +1735,7 @@
           "slug": "_8-8-本章小结"
         }
       ],
-      "translatedBodySha256": "4a9385ad58a3234d50abb4ebe868f419ebb4a85da7edc28564a6aad7cc6846d2",
+      "translatedBodySha256": "71d000de4fd951ba4edce80f59467caadd4f728e7ce23f58677af80ed6f8aa4f",
       "imageCount": 5
     },
     {
@@ -1748,7 +1748,7 @@
       "chapter": 9,
       "part": "Runtime",
       "headers": [],
-      "translatedBodySha256": "2e799d1df78aa3295b03b5cc6606c122a1a4d8adb1a1623707d2f4f5e07bd3a1",
+      "translatedBodySha256": "0bc9a7f87431c843cb07e1f519225f95ce6797e4209b925d8aa6b64db6c2d642",
       "imageCount": 0
     },
     {
@@ -2017,7 +2017,7 @@
           "slug": "_9-8-2-higress-预算插件的故障分支"
         }
       ],
-      "translatedBodySha256": "3df8e5a2eca1bc6ce0e2507bcd88929075683c24ddba73858fde8a526f70784c",
+      "translatedBodySha256": "7856e59b0af2f0108343b3d449455dcab140ac62faa63a4ef1d122e0cf57fa49",
       "imageCount": 6
     },
     {
@@ -2066,7 +2066,7 @@
           "slug": "写在最后"
         }
       ],
-      "translatedBodySha256": "e6184142f8ec53b30ee0a6ab779cbe57c85e348d10054adf92a54e5be166c875",
+      "translatedBodySha256": "b3342a17db9e083c778b9526b9d993b9134efd5b20410266170522dbe4056a50",
       "imageCount": 7
     },
     {
@@ -2120,7 +2120,7 @@
           "slug": "结语"
         }
       ],
-      "translatedBodySha256": "11dc36334297e24c15a52dc4c247c5367024323fb26daeb4c1f2592a0d477e24",
+      "translatedBodySha256": "075cafc1e6ebed5d0ce49ae144a01acab9592761c7206cbf28e059746f31be22",
       "imageCount": 7
     },
     {
@@ -2133,7 +2133,7 @@
       "chapter": 10,
       "part": "Runtime",
       "headers": [],
-      "translatedBodySha256": "f3ab05f89591f0ede81d8d72a6c54de79501a12cb13ebc97f590a614f0b3cced",
+      "translatedBodySha256": "f31a78cbaabff051b738f6c35ed73f24d64ce91505063446fbbdd1cc06be9373",
       "imageCount": 0
     },
     {
@@ -2287,7 +2287,7 @@
           "slug": "_10-6-本章小结"
         }
       ],
-      "translatedBodySha256": "87d99ebeafa17ef10ca69fb56786ae093276666299e96590e7d5f5c91f0cb187",
+      "translatedBodySha256": "7ab22dba0c9f9b9c9433d8f14d8315c16494d452a9eef2fa3cbb9511417db894",
       "imageCount": 4
     },
     {
@@ -2431,7 +2431,7 @@
           "slug": "agent-as-a-service-从任务恢复走向服务连续性"
         }
       ],
-      "translatedBodySha256": "2d45e4960310e0ee3f00d7cebc418e26284b8f05b8a86b04ffd4738fcf0d21ce",
+      "translatedBodySha256": "5f8f5ca7add3117a5cd23b959bffeef8a0e1ad8b4e69a24b75219e6ecfb58f70",
       "imageCount": 6
     },
     {
@@ -2540,7 +2540,7 @@
           "slug": "结语"
         }
       ],
-      "translatedBodySha256": "ab6e3d8a9673fb6081bcf5cc7967ed6d23d9b04be2940432b530542de336e028",
+      "translatedBodySha256": "9bd81fa83491744e31002b0ab32916aaa9f67be671912a887377aa1ac591e099",
       "imageCount": 4
     },
     {
@@ -2604,7 +2604,7 @@
           "slug": "_04-总结"
         }
       ],
-      "translatedBodySha256": "574905b4adebd95886cc81e5abd1ea43984dd873b16b89df687be44b64ba5c84",
+      "translatedBodySha256": "d475da85dd45a6f457d85f49a1bf22c169d7655542a57fcc272e6d38a4f04eb3",
       "imageCount": 7
     },
     {
@@ -2823,7 +2823,7 @@
           "slug": "_11-8-本章小结"
         }
       ],
-      "translatedBodySha256": "238e3eb65b458ceccf2c180ece3ab78d34caac61cb7705f92ad37ee290dbc8b4",
+      "translatedBodySha256": "c21dcf83c1f6a007cb308b21a9ed3faddc8ebf93b77f2633dea28015e006ece7",
       "imageCount": 3
     },
     {
@@ -3007,7 +3007,7 @@
           "slug": "_12-10-本章小结"
         }
       ],
-      "translatedBodySha256": "a0d9f174aa0fb42e8a9c9d44e8558508a19f658fd2dacd24ccceafb1bc1a11ff",
+      "translatedBodySha256": "7092099862ac0e19209238ce9a224f95e0c3c6eccfb2b3a732b2bf2eb16cbd1c",
       "imageCount": 4
     },
     {
@@ -3019,7 +3019,7 @@
       "originalHref": "/governance/",
       "part": "Governance",
       "headers": [],
-      "translatedBodySha256": "f4210a7d02928b91251e1faa3fa2d96619e29a9cac0ae5c18b48c132648d6fd8",
+      "translatedBodySha256": "833aa9d6483b5d4e730a04ae3dfe9c31bdf6588d30471993464433493d1cadf9",
       "imageCount": 0
     },
     {
@@ -3218,7 +3218,7 @@
           "slug": "_13-5-3-工具与执行沙箱可观测性"
         }
       ],
-      "translatedBodySha256": "d51b302ae7b84fed77807687322e6547ddb26a61f9eab6e0e1c15c5a12c7aca3",
+      "translatedBodySha256": "af0d86027651d83fa35392446b3449bf2d9d8cdc140b0bf4542a423eaced7614",
       "imageCount": 15
     },
     {
@@ -3302,14 +3302,74 @@
           "slug": "_1、数据收集"
         },
         {
+          "level": 5,
+          "title": "(1) Data Sources",
+          "slug": "_1-数据来源"
+        },
+        {
+          "level": 6,
+          "title": "a. User-Uploaded Data",
+          "slug": "a-用户上传类数据"
+        },
+        {
+          "level": 6,
+          "title": "b. Model Files and Inference Data",
+          "slug": "b-模型文件和推理数据"
+        },
+        {
+          "level": 6,
+          "title": "c. Runtime Log Data",
+          "slug": "c-运行日志类数据"
+        },
+        {
+          "level": 5,
+          "title": "(2) Data Classification",
+          "slug": "_2-数据分类"
+        },
+        {
+          "level": 5,
+          "title": "(3) Data Redaction",
+          "slug": "_3-数据脱敏"
+        },
+        {
+          "level": 5,
+          "title": "(4) Data Decontamination",
+          "slug": "_4-数据去毒"
+        },
+        {
           "level": 4,
           "title": "2. Data Transmission",
           "slug": "_2、数据传输"
         },
         {
+          "level": 5,
+          "title": "(1) Private Network Encryption for Data Transmission",
+          "slug": "_1-面向数据传输提供私有网络加密"
+        },
+        {
+          "level": 5,
+          "title": "(2) Prompt Encryption for Inference",
+          "slug": "_2-提示词推理加密"
+        },
+        {
+          "level": 5,
+          "title": "(3) Application Protocol Encryption",
+          "slug": "_3-应用协议加密"
+        },
+        {
           "level": 4,
           "title": "3. Data Storage",
           "slug": "_3、数据存储"
+        },
+        {
+          "level": 5,
+          "title": "(1) Storage Isolation",
+          "slug": "_1-存储隔离"
+        },
+        {
+          "level": 5,
+          "title": "(2) Storage Encryption",
+          "slug": "_2-存储加密"
         },
         {
           "level": 4,
@@ -3377,7 +3437,7 @@
           "slug": "_14-6-4-网络隔离与访问控制"
         }
       ],
-      "translatedBodySha256": "7a9c4c7abbb37841cf28d79c0e30291537b9864c6e1c5b69238fdfa3f8910e4b",
+      "translatedBodySha256": "b94b59e42c1ea0fcbb7db03d81e2c27e9fca0dae299d1b3be10d6b33447c6502",
       "imageCount": 7
     },
     {
@@ -3731,7 +3791,7 @@
           "slug": "_15-10-6-以-nacos-落地的顺序与本章小结"
         }
       ],
-      "translatedBodySha256": "6f70f61908e1863de7348c830534b2a1236f82ecd9e5f32e112e4d197228749e",
+      "translatedBodySha256": "c3f2c31678638b2bc69ffbbf0d6cf4869bd2cb6743482c64d3ea1a660d902224",
       "imageCount": 6
     },
     {
@@ -3795,7 +3855,7 @@
           "slug": "_16-7-本章小结"
         }
       ],
-      "translatedBodySha256": "697fa14fb3dfb985e92250964263aa941504df9ea98621158cc011ca3fade546",
+      "translatedBodySha256": "657173cf4e90c5359e9669b570914ec77ca6e1816d6a42efd9ff953f52bb9312",
       "imageCount": 4
     },
     {
@@ -3807,7 +3867,7 @@
       "originalHref": "/optimization/",
       "part": "Optimization",
       "headers": [],
-      "translatedBodySha256": "0e2899fc363a177043ca4a33ede1166b722f0fbecd0c6f228998f4f20c889676",
+      "translatedBodySha256": "ccd9b27528e0f713e4e08a5cd474de670eb2b1c16f9d89b4f7f6eebaea1d3ee1",
       "imageCount": 0
     },
     {
@@ -3820,7 +3880,7 @@
       "chapter": 17,
       "part": "Optimization",
       "headers": [],
-      "translatedBodySha256": "c252167cf9bd5346978d0175d8019110d88977d557852ffcd600f4b17304ef63",
+      "translatedBodySha256": "b1fb3e61145b1a5bc7d0ec237c9a6b4fb2098a1ad720e8d9c85ec8defbf6301f",
       "imageCount": 0
     },
     {
@@ -3994,7 +4054,7 @@
           "slug": "_17-5-5-持续迭代-识别能力变化并选择下一轮优化路径"
         }
       ],
-      "translatedBodySha256": "32531c6d9cac2fb642ddc868479e379c7c23ab8ff5cf86b19e724bd3c73f4300",
+      "translatedBodySha256": "7fc3f38c1da6f85fc444dac5768e1fe129a506e7568a865f2fd025d83722e760",
       "imageCount": 11
     },
     {
@@ -4188,7 +4248,7 @@
           "slug": "结语"
         }
       ],
-      "translatedBodySha256": "4862b0e6e71ce676daf8db3fae5c60f972702ded89263c9800cf0d0e3903575c",
+      "translatedBodySha256": "cf5023c0ad78bd9beed43ac2f8a8e045d717f81fb85529b31b5e16cf3a90e17b",
       "imageCount": 0
     },
     {
@@ -4201,7 +4261,7 @@
       "chapter": 18,
       "part": "Optimization",
       "headers": [],
-      "translatedBodySha256": "d88bae5d7f7e356bd553ae8b81d7119d83c116f8a911ab6ee4217224bc592601",
+      "translatedBodySha256": "e12fe71c8d60429ed1a4495ec8d7c91c25c678df35835bb9096bb2e6a8a2b5d6",
       "imageCount": 0
     },
     {
@@ -4240,7 +4300,7 @@
           "slug": "_18-4-从一个业务问题开始-把第一轮做完"
         }
       ],
-      "translatedBodySha256": "5fda65301f838e04fda3b2a03824100de20ffbad5950266977ff790dae03a937",
+      "translatedBodySha256": "5b59a6f37b3624be55053f82044d4f85d3ffe94b04b34930ef09bf814f064cd6",
       "imageCount": 1
     },
     {
@@ -4369,7 +4429,7 @@
           "slug": "_5-2-后续计划-业务评估器、经验库与记忆库"
         }
       ],
-      "translatedBodySha256": "310847af573ff0e0c085405d5f78c6cf4e70200a4f4980a6c0f4d8d5b684b724",
+      "translatedBodySha256": "3adc86295d2d77a7ea07fcba6b9f62e000e977d9daf125e5ce46e9b83ab73a33",
       "imageCount": 18
     },
     {
@@ -4413,7 +4473,7 @@
           "slug": "四、本系列的路线图"
         }
       ],
-      "translatedBodySha256": "11cc0abcf779cedfebed291a9ba1f4f786ffea3eb8cdc18a6147ced204e99229",
+      "translatedBodySha256": "b4cbc77ec05ec85ef95beb3b227cdb75d007880766eea5ba87106235b8f44034",
       "imageCount": 4
     },
     {
@@ -4492,7 +4552,7 @@
           "slug": "五、小结"
         }
       ],
-      "translatedBodySha256": "7d493bfd3abbca92031ff120dab5a0358f8d1482974320b7222c8f5d49b6e6be",
+      "translatedBodySha256": "4ca5ece61381ad9141196e7eed68a2ab3915dc27aa0f864b29195d2f0be219e4",
       "imageCount": 11
     },
     {
@@ -4556,7 +4616,7 @@
           "slug": "六、小结"
         }
       ],
-      "translatedBodySha256": "94c03301efc89bd85060aa7b16d854567d4615e62fc9e463ff2c59035292956b",
+      "translatedBodySha256": "55e91c26dc586d05a617001fe79698e3e90d53fa8c7eb671a63eeb460c18af63",
       "imageCount": 17
     },
     {
@@ -4610,7 +4670,7 @@
           "slug": "六、小结"
         }
       ],
-      "translatedBodySha256": "b89c18d57bd8291c5683c1a829ad4d1f7ba9794706bc442a4c5eda6544fe0bd8",
+      "translatedBodySha256": "bb3a472cdf9f9375b4498f941b9c5cbb644300d28e60603c51d6f29e02237d5b",
       "imageCount": 11
     },
     {
@@ -4664,7 +4724,7 @@
           "slug": "六、系列回顾-飞轮转起来了"
         }
       ],
-      "translatedBodySha256": "ba5d95a410f31a1acfd900b1ce073baaf038cec35a574c7a4c1ae205da7bc6aa",
+      "translatedBodySha256": "b2eb069ab72f04f08e3823e07686e2598e05adce1d12818f148123a1618d21ce",
       "imageCount": 10
     },
     {
@@ -4708,7 +4768,7 @@
           "slug": "_19-6-理解三个对象-避免把记录范围当成任务结论"
         }
       ],
-      "translatedBodySha256": "e1139fe72e6b7f964cd3cbd53d6f40603c9b49fb9b8b2f91e2c8ba4f07fdac66",
+      "translatedBodySha256": "ce39b6bbeb912d30b829120cb4b7f69ffca1f61cb7631c74070deeda7ae3268e",
       "imageCount": 3
     },
     {
@@ -4777,7 +4837,7 @@
           "slug": "_20-6-第一次使用-先交付一批有人愿意用的数据"
         }
       ],
-      "translatedBodySha256": "88f4af36b2f3a68565ac15dfb42e0ed56676a055e41e99e29901c41466f6cfd6",
+      "translatedBodySha256": "b9a3c247bde083ccfd4d6b95ef63f9f58b7f00590b6001ca2b44bf31d04a6066",
       "imageCount": 0
     },
     {
@@ -4856,7 +4916,7 @@
           "slug": "_21-6-随业务更新题库-保留比较依据"
         }
       ],
-      "translatedBodySha256": "c52ae50c3fc62b156ab6ff46d27c85c9656e11ac7aed09e4ab3d55881dcf6511",
+      "translatedBodySha256": "390bf0434e5d7cce7256b2cb681f86cd3e5840c10a06ba03ea85decf6d3c5d96",
       "imageCount": 0
     },
     {
@@ -4905,7 +4965,7 @@
           "slug": "_22-7-让下一次修改继续使用这套评估"
         }
       ],
-      "translatedBodySha256": "7a5588dbf39992811dc3150335d5920484562d2bbdb837f610c4466ba9771c16",
+      "translatedBodySha256": "2dc10f2257b0a6ff594dd72d5218a13e3bc157a1e8e781a85d5a7796d362d5d2",
       "imageCount": 4
     },
     {
@@ -4954,7 +5014,7 @@
           "slug": "_23-7-从人工选择候选-到受控采用改进"
         }
       ],
-      "translatedBodySha256": "c9fb20fda0bb9db0b15cd766f8d6604c4e8f978bf97ffd5ee46e613c450856c8",
+      "translatedBodySha256": "cfc6e4ae29a04d85611e78e32a5f78678d585c3d398872dcda56c394e8ca3bbe",
       "imageCount": 5
     },
     {
@@ -5158,7 +5218,7 @@
           "slug": "_24-10-本章小结"
         }
       ],
-      "translatedBodySha256": "d36fb5c57f7b08af16d706a127a21f542409aa75fd4b74bbc89b80393681ffda",
+      "translatedBodySha256": "a3037a2a71ded8a2b6b0b83d01c17ed6b5db2c20fc3ad2a2dccf2142cbaaf348",
       "imageCount": 2
     },
     {
@@ -5170,7 +5230,7 @@
       "originalHref": "/cases/",
       "part": "Practice",
       "headers": [],
-      "translatedBodySha256": "cb51efd957720c34c50909a37d26ceba14041125101b093e09379d0239ce99a4",
+      "translatedBodySha256": "f05aedf8ed7cd1ed7d26764adb4b7c5abae69a0270efa071c04bc4e97f03b2ef",
       "imageCount": 0
     },
     {
@@ -5183,7 +5243,7 @@
       "chapter": 25,
       "part": "Practice",
       "headers": [],
-      "translatedBodySha256": "61a6ec5b9f4185ed344960f3fd732991d5891d56283c2993be44107480fd08bc",
+      "translatedBodySha256": "a789c928a2b7b2bb3de1c6fa2b944941fab7388681809b513585e02d5409c614",
       "imageCount": 0
     },
     {
@@ -5312,7 +5372,7 @@
           "slug": "七、总结"
         }
       ],
-      "translatedBodySha256": "14ca0c4c8eff4041a37784bb1ae2941c3354f847376446fc518cc7a2e107ee3a",
+      "translatedBodySha256": "a7d27d62c1e1f25eb4867c69ef1498c4ebc2093385f8d25a25bd7d42b388d2d9",
       "imageCount": 0
     },
     {
@@ -5401,7 +5461,7 @@
           "slug": "实践总结-ai-code-review-的边界与共识"
         }
       ],
-      "translatedBodySha256": "1eb8d2c2df653f61bd0269b4993823e7b345110dcaf3231cc74ff3b448fa30bd",
+      "translatedBodySha256": "5f6cc04b4fe5cb34080ecf39ee46966833cf41b402beb2d52fef1d6d15a8b39e",
       "imageCount": 6
     },
     {
@@ -5470,7 +5530,7 @@
           "slug": "结语"
         }
       ],
-      "translatedBodySha256": "8996834ec84d93cadf64bc5b2b1eb3b4fe088c001af65194e28eb09cff4e92cb",
+      "translatedBodySha256": "448a4bddcf1228d622bd9cfbdd7f28192147fbab126493a00cd6051bb1c9374d",
       "imageCount": 2
     },
     {
@@ -5594,7 +5654,7 @@
           "slug": "小结"
         }
       ],
-      "translatedBodySha256": "5e3324f2524c851f865e25bcf3e72e0d44e769fa19b5a942a3475c63d587ed67",
+      "translatedBodySha256": "b617e8c01ae1ffb562830eb17282ce412ea3a576b20c6b1d8720353e802fc3e2",
       "imageCount": 15
     },
     {
@@ -5753,7 +5813,7 @@
           "slug": "九、让答疑能力随着真实问题持续积累"
         }
       ],
-      "translatedBodySha256": "1a5bdcc63ee64eaef08c92571035b1643b34587c24d6ec64246d6cec01f7976a",
+      "translatedBodySha256": "a555deae9826e45bb28fdecc047771312b76c2322e3149be917d26838ae20a95",
       "imageCount": 35
     },
     {
@@ -5882,7 +5942,7 @@
           "slug": "五、写在最后"
         }
       ],
-      "translatedBodySha256": "6330af143785cd4c9bff9d083baa9e48d985a222e3db811de3f4b4440bda1437",
+      "translatedBodySha256": "29e41b189f4e4f4e74e0863250a595d72d8904ebb0f010ecf14e4487d7231be1",
       "imageCount": 22
     },
     {
@@ -6011,7 +6071,7 @@
           "slug": "结语"
         }
       ],
-      "translatedBodySha256": "b10fe182f7d27d17b45c6229bd97f84e425ca54a3d79d87228268654405b64f7",
+      "translatedBodySha256": "00e33525d7d4e6522ce42bb189527f49576213a7fb096de691ca5aa286cf8ee7",
       "imageCount": 4
     },
     {
@@ -6065,7 +6125,7 @@
           "slug": "七、阶段性成果-以及仍要验证的事情"
         }
       ],
-      "translatedBodySha256": "65cd5c06de862e64266acfc64078f5bdf9f83c6222b4b145bf130b964eb0f35a",
+      "translatedBodySha256": "7e2a2a98f3d635add9998183078afbaca31cc3ce15f2b4fcc64d0986232a81c7",
       "imageCount": 8
     },
     {
@@ -6169,7 +6229,7 @@
           "slug": "四、面向其他团队的实践建议"
         }
       ],
-      "translatedBodySha256": "5757c92ee32807b239deaf645edc42eb88e99cae9f313ff855f59712ca7a2436",
+      "translatedBodySha256": "f12869698aa2a149cb34448913535b7a8bdeab2056e846c62c09ead91b17887b",
       "imageCount": 9
     },
     {
@@ -6238,7 +6298,7 @@
           "slug": "五、未来规划与展望"
         }
       ],
-      "translatedBodySha256": "56c3072c601d4837d218f13394a6e4e33f99d3b41643aaffc65025b5c0fc63c0",
+      "translatedBodySha256": "ff86763cd139dc33e413d7ecaa3029ad2e15b008e6641b4b4b1c29d6d6dee4a1",
       "imageCount": 20
     },
     {
@@ -6277,7 +6337,7 @@
           "slug": "五、阶段性结果-先证明流程跑通-再证明规模化收益"
         }
       ],
-      "translatedBodySha256": "0e992c96b52e23d0dde37ad18fed8f34b2ee32daba06da9535c01ca3ff553ea6",
+      "translatedBodySha256": "ba6928f0c3b7dd3e237e332dc6971050a389df5057cc42c6cfe87e199371acfc",
       "imageCount": 0
     },
     {
@@ -6311,7 +6371,7 @@
           "slug": "四、先验证一个交接点-再决定是否增加角色"
         }
       ],
-      "translatedBodySha256": "cfb95c3113c5b0566482fa3c988d52dae4a35d459b99bd761fe6edf16c65ee7f",
+      "translatedBodySha256": "232f67db67c6b2bdc5a5de68ea0e4e4a7b4087b83ac70e0b4658840ab0585932",
       "imageCount": 0
     },
     {
@@ -6324,7 +6384,7 @@
       "chapter": 26,
       "part": "Practice",
       "headers": [],
-      "translatedBodySha256": "95d8b3cb2ca90a2191ecf52e1a2e3ecda64d1d989febaccb4e7fec3bc5d6f011",
+      "translatedBodySha256": "4a668816b85dc1454eb5f5f0764c94f1a58e956f06de9d5aa6e328a2c9cde2fd",
       "imageCount": 0
     },
     {
@@ -6423,7 +6483,7 @@
           "slug": "八、术语解释"
         }
       ],
-      "translatedBodySha256": "2bef5972aa0b2c0443016f856a5de9016f1a5cca6205d4e8e8eaf5ed4fe728b8",
+      "translatedBodySha256": "c18ec0dbc9f8c32563321bf6c4c45c113c90d2c9b453df8fe5dc542e0379fd4a",
       "imageCount": 13
     },
     {
@@ -6467,7 +6527,7 @@
           "slug": "六、设计师仍然用作品说话-只是作品的形态变了"
         }
       ],
-      "translatedBodySha256": "661aef9e37635ae5fd4e4c567db584752244ea37c6555890a425c6befdd44647",
+      "translatedBodySha256": "87b112cb0d7ba7ea81fee2547e9a33a942144fe0d45654c93971cf1f6109faaf",
       "imageCount": 12
     },
     {
@@ -6480,7 +6540,7 @@
       "chapter": 27,
       "part": "Practice",
       "headers": [],
-      "translatedBodySha256": "0506edb197c1e851ee455f3901db91ba4638d92623bcde9f3044162239c0a04a",
+      "translatedBodySha256": "ba0756df91a51f8aec2aa687a2be5d16e325b106865b13c47827955e217b0fa6",
       "imageCount": 0
     },
     {
@@ -6549,7 +6609,7 @@
           "slug": "五、结语"
         }
       ],
-      "translatedBodySha256": "761ffa45c5195ae8c27d925692dc75681559f734c03f533ad491c3c9d582bf98",
+      "translatedBodySha256": "2a1c5651fc7a567f4c35de642d9eb95adc8c0db0e97709698a4ea385052517d8",
       "imageCount": 5
     },
     {
@@ -6589,7 +6649,7 @@
         },
         {
           "level": 3,
-          "title": "3. AI Feedback Loop: Every Diagnosis Is Captured as a **（上下文，人工根因，评价）** Tuple",
+          "title": "3. AI Feedback Loop: Every Diagnosis Is Captured as a (context, human-recorded root cause, evaluation) Tuple",
           "slug": "_3、ai-反馈闭环-每一次诊断沉淀为-上下文-人工根因-评价-三元组"
         },
         {
@@ -6638,7 +6698,7 @@
           "slug": "_3、从-交易链路验证-走向-全业务线覆盖"
         }
       ],
-      "translatedBodySha256": "c2e5972eb08111df63b25787c50beddfdea93e910cbea9971850b0b5bfb2ec49",
+      "translatedBodySha256": "40ce258102f8226c58fb548a00ff8317ff20bf8316f4d47198662f62fab24838",
       "imageCount": 0
     },
     {
@@ -6707,7 +6767,7 @@
           "slug": "五、成果与价值"
         }
       ],
-      "translatedBodySha256": "4b59358a2988e97a45c5c546fc2405f61e35606af8b65e839a649f466765fc28",
+      "translatedBodySha256": "afd76dec6bea02cbfc8758809da5aa2567886ca08fd44d89d1316590ee8336c0",
       "imageCount": 4
     },
     {
@@ -6720,7 +6780,7 @@
       "chapter": 28,
       "part": "Practice",
       "headers": [],
-      "translatedBodySha256": "6b8b903c003279e8f3e46c49232d58126acc8701b1467ab75983ad42b0da31c8",
+      "translatedBodySha256": "71523b4cb846b8188278176c5dbe42a610c91d0c328ac9e46f32e1e60a09b344",
       "imageCount": 0
     },
     {
@@ -6759,7 +6819,7 @@
           "slug": "五、未来展望"
         }
       ],
-      "translatedBodySha256": "35034e0d8252598fa45b9301c0f2f759c01fd7f6535aeeb90866b6d8e14fd947",
+      "translatedBodySha256": "b3feb7a21e9ec15431809c5ed4fa652c6a515b88e4c47830fa4b71c578dfce95",
       "imageCount": 3
     },
     {
@@ -6828,7 +6888,7 @@
           "slug": "写在最后"
         }
       ],
-      "translatedBodySha256": "5ce4e64430d19c04fcc4b4dd1a4a1ac650265775e23b15d471db638ae5922277",
+      "translatedBodySha256": "2dcd05cdbd4c20193603e1881d318c2a6b989188bec6cacf21b771c455a11abe",
       "imageCount": 1
     },
     {
@@ -6877,7 +6937,7 @@
           "slug": "五、总结"
         }
       ],
-      "translatedBodySha256": "68e219515c81fa5483665aba597a94d92686cb34a00a3cab2c1a798669ce4194",
+      "translatedBodySha256": "ad094285978476a4b7730d34ffdf343d1dbc8c4fed994bb622ec0e2dd7e65119",
       "imageCount": 5
     },
     {
@@ -6946,7 +7006,7 @@
           "slug": "六、总结"
         }
       ],
-      "translatedBodySha256": "82e541d9437d3069f4658dd93428387027ed19cb70e725066919d5b365bad030",
+      "translatedBodySha256": "608ce98b006dcd8ad4a67a97ac994a1df2424e9dcdf0493aa1cff852c6750247",
       "imageCount": 13
     },
     {
@@ -7035,7 +7095,7 @@
           "slug": "_29-6-这批探索留下了什么"
         }
       ],
-      "translatedBodySha256": "c998d7f4af0d2f69e96232327299c2c25fda6427af1152e2f829173fb2dfee5a",
+      "translatedBodySha256": "e89a7dc19867de8798aca6ce627a2bb52912e921a3e4dca38eb0e973113b32f3",
       "imageCount": 0
     },
     {
@@ -7054,7 +7114,7 @@
           "slug": "延伸实践"
         }
       ],
-      "translatedBodySha256": "6c2e47f1951ae99516dc2c32bf1a4962cc6e715dbf3ade10283ad362d23f8532",
+      "translatedBodySha256": "4c2debd4169f8b36433f562942ea011f1052f9b2537874ce79bcb3af2db6314f",
       "imageCount": 0
     },
     {
@@ -7148,7 +7208,7 @@
           "slug": "参考资料"
         }
       ],
-      "translatedBodySha256": "a0384a8a376ee31c6acbed50120f37ac202875e50b565076d6a443a7974613e8",
+      "translatedBodySha256": "a57b3a6d7bcae6689cebb7e7a39805f16521e632305b9bb3cdc72ef633bd58e2",
       "imageCount": 7
     },
     {
@@ -7287,7 +7347,7 @@
           "slug": "用实际任务判断是否值得接管"
         }
       ],
-      "translatedBodySha256": "1d9eca0992cffab5061f469069afc7afcc2a6ed6c8cb6c0f30045cb8d62b1f71",
+      "translatedBodySha256": "c25f263396865f759baa0c4cd2b8d82e3f08656fb83244eed6cf835279616384",
       "imageCount": 0
     },
     {
@@ -7361,7 +7421,7 @@
           "slug": "总结"
         }
       ],
-      "translatedBodySha256": "646cbbba6cdf61945ca556152ba537c8eaa4ea21424f0f86145374a33266531d",
+      "translatedBodySha256": "b5b2c5d61ddd2e0d591bd296b62fe35cea3b0f683f50ec0ef5d5f6e4f827df7f",
       "imageCount": 6
     },
     {
@@ -7475,7 +7535,7 @@
           "slug": "写在最后"
         }
       ],
-      "translatedBodySha256": "ae4c6b6c8f344f43e2b14ee5fd051eb13363721fe90caab4f6b1dfbc9adfc315",
+      "translatedBodySha256": "e7ac81e8a20ae2600121ba6660adeb84f859bac1c4f9ada25d825c0048126f12",
       "imageCount": 8
     },
     {
@@ -7559,7 +7619,7 @@
           "slug": "显存与部署"
         }
       ],
-      "translatedBodySha256": "89bdd1418ed949896ddf222c96ad28eb4d9b3f93e45b8da98ed39e9a4ea514fb",
+      "translatedBodySha256": "fae0ae9a7b5963d0eacc7bd760af38fa2da7b23b47082b242efe7f3b40488a16",
       "imageCount": 11
     },
     {
@@ -7688,7 +7748,7 @@
           "slug": "_04-写在最后"
         }
       ],
-      "translatedBodySha256": "a1092b6dc3bb3b3e694df90f6a3c3de9821a0a9cf7abd4422d7a5a0bdf5809fc",
+      "translatedBodySha256": "df4977bb0fdd3d7301d68bb63035282119259ab65f91a2dec1f2c5971230d63c",
       "imageCount": 6
     },
     {
@@ -7947,7 +8007,7 @@
           "slug": "模型依据与版本记录"
         }
       ],
-      "translatedBodySha256": "886c974e7be9f04ac4b8d06596fe18734e61ea984cbea71c30641bd0eb502e86",
+      "translatedBodySha256": "1129c9248fa75674b015272e58308b44dff1cb441d4fd1882511831aff9d9021",
       "imageCount": 26
     },
     {
@@ -7960,7 +8020,7 @@
       "chapter": "personal-agent",
       "part": "Practice",
       "headers": [],
-      "translatedBodySha256": "e48385cd73339e9cbee98c8a5e64b3016708c70c019efcaec81b9ce7c9b5c4a7",
+      "translatedBodySha256": "7e044aefc9f5eea524a8d54452c7e54c04aa98ad48ce99eeceba2e51cd326227",
       "imageCount": 0
     },
     {
@@ -8094,7 +8154,7 @@
           "slug": "六、中国的「muse」能成功么-应该怎样成功"
         }
       ],
-      "translatedBodySha256": "b64621ebbe14aa01a29976e3e7673bb0d3648f39917b2218697ddbe581ce5f62",
+      "translatedBodySha256": "469567cf52dbceee44b2ed881b63a3318165ee64398d838e3b4bbb8f1c5fb5f8",
       "imageCount": 36
     },
     {
@@ -8198,7 +8258,7 @@
           "slug": "延伸阅读"
         }
       ],
-      "translatedBodySha256": "11cd8524260fbe0bedb9cb1d56e01f5494d5a114b925bba0e5ea397c92131968",
+      "translatedBodySha256": "5a7dde4329da1b7d226de004970b0c7d9f5657697c1eb2d0bab58200babd4cec",
       "imageCount": 5
     },
     {
@@ -8387,7 +8447,7 @@
           "slug": "写在最后-两个趋势"
         }
       ],
-      "translatedBodySha256": "332717d2fa8e7ee9872f7a755421ff6a9ab4ed408ef01c0a243276fc06469820",
+      "translatedBodySha256": "dc2fb3e62785a7a0743b8d07124be1d22b97138b12a4f64b49e5d47bb9d2d96d",
       "imageCount": 35
     },
     {
@@ -8400,7 +8460,7 @@
       "chapter": "fde",
       "part": "Practice",
       "headers": [],
-      "translatedBodySha256": "6a24558a6b750e97db026148dd8854add6c5fb3a1a84d2dffbe345a85e3d4b6f",
+      "translatedBodySha256": "46e3d0fe4f30f20362d9c3e568528725704c3e7c11c548c17f2fe0b2144f77a4",
       "imageCount": 0
     },
     {
@@ -8719,7 +8779,7 @@
           "slug": "附录-b-反模式清单-来自真实踩坑"
         }
       ],
-      "translatedBodySha256": "d47e04d5ee8ee1d877654760fdea585f4a8a371fdcdbb602f0d66bbf32f7ce48",
+      "translatedBodySha256": "c2c2af4dc533d994d1d7ced6e38a7f4ffe3dd39e1f3a98c0693b5ddcfd3cb45c",
       "imageCount": 12
     },
     {
@@ -8732,7 +8792,7 @@
       "chapter": "agent-usage-experience",
       "part": "Practice",
       "headers": [],
-      "translatedBodySha256": "a6b310900f2ec51486d42107eea99a47c167b5b98d239aee52dcc98441782486",
+      "translatedBodySha256": "5acccf8d6e6258a2046d0bc2e010205edb8416bf9f233a8ffcbcc6793b715b4c",
       "imageCount": 0
     },
     {
@@ -8891,7 +8951,7 @@
           "slug": "_8-introducing-claude-opus-5-5-—-官方日期与沟通改进声明支持-属于厂商说明"
         }
       ],
-      "translatedBodySha256": "fd2f88fcf285c697bd72139277859c38e9ac04f79c9c26dce4df8e969720c8fd",
+      "translatedBodySha256": "a5311a37f63900ef55b410440fddf9c39bb6fb0e639706189ec2f9a049167d25",
       "imageCount": 12
     },
     {
@@ -8903,7 +8963,7 @@
       "originalHref": "/outlook/",
       "part": "Conclusion and Outlook",
       "headers": [],
-      "translatedBodySha256": "d9c3ddf797ff2e78e5ee28151d21d0991e5f6f96ea456e9789e3ff85b2dee389",
+      "translatedBodySha256": "e09c1514d95256fe9e83ad36c8583232282394ed9492685725de9169778a4031",
       "imageCount": 0
     },
     {
@@ -9037,7 +9097,7 @@
           "slug": "_30-8-本章小结"
         }
       ],
-      "translatedBodySha256": "c2704057e50e58d82c00186a79d65f9ba104e46c0d0f1377d8b22e2cf58d7607",
+      "translatedBodySha256": "bc8c113c28c878c3da530dfc5d747c1dd2b66af837941a71304368ddd38a5859",
       "imageCount": 1
     }
   ],
@@ -9048,7 +9108,7 @@
     },
     {
       "name": "00faff831745530c-en.svg",
-      "sha256": "ae7394266616e71668aa140096dd827f4c5c531212c036b1ad4ae333c1cdf3d5"
+      "sha256": "785874a87d8a63e6dc368dbc08e48cd71a9a970417439547a24177d943896893"
     },
     {
       "name": "0145c642f38c5c13-en-optimized-00.jpg",
@@ -9080,7 +9140,7 @@
     },
     {
       "name": "03db31cd78b91419-en-optimized-00.jpg",
-      "sha256": "0d9f67925c7d6e466b945928d9f43ddf7371b10911f0cd3e33138d897fec5374"
+      "sha256": "1a7c90291054cbbc79a271174c5ea9aa457c3cfd9987fb5d8f54c753437d85af"
     },
     {
       "name": "03e6567b64dfeef3-en-optimized-00.jpg",
@@ -9096,15 +9156,15 @@
     },
     {
       "name": "0577162b498a6aa8-en-optimized-00.jpg",
-      "sha256": "d8dac5b3ad4c9ed7e30930092e78651fc7517247272c7c1f56af238ea7cb3c17"
+      "sha256": "19e1e03eec26192aa808d550cd66ee4457a5a887454937de9663fe88debf0e2d"
     },
     {
       "name": "057ddee7d1b5c604-en-optimized-00.jpg",
-      "sha256": "424a7678e5e2502abe112ac5a737e849b316ffb0cbbb82ea4ffb5451930696c1"
+      "sha256": "38660408a1edae7b228b26dc401f1a324031cee221dea79e1f702c60471bbbb6"
     },
     {
       "name": "0679337b9b6d9e3d-en.svg",
-      "sha256": "c10c67739bcd9911fddb737d7681ae4eb01562c1493d1ae4609e29f4df8a6776"
+      "sha256": "06d5786ba1cb3372e6eb101b35721446fcffefa4c64f81ec2535b54b491656f4"
     },
     {
       "name": "073ab52a3adf9543-en-optimized-00.jpg",
@@ -9116,7 +9176,7 @@
     },
     {
       "name": "0acf71a9fbb91cae-en.svg",
-      "sha256": "4c7ca1155a91676a5e910de7325338083066875becb261c560eaafe14c6783f6"
+      "sha256": "7fc5717be7b2f5473c20f8d82caac2267a7fc7a79037182d0f6c41ee26bfee72"
     },
     {
       "name": "0b4ca77da98a0c9d-en-optimized-00.jpg",
@@ -9128,15 +9188,15 @@
     },
     {
       "name": "0c1766c213a50771-en-optimized-00.jpg",
-      "sha256": "f1a5b2cccd7362cf4912044057f386ac6cd7cc9823ba656cbd3944d76f05d60a"
+      "sha256": "792c8ac97bf0d933edc5dab8798eb2cc73013fc0cad1629ce3f54d6999d75c11"
     },
     {
       "name": "0cf8494e0952e92c-en-optimized-00.jpg",
-      "sha256": "7be136b7aaa58b3b8c82c0475f7c67519f5c1410558b39ac941b291978059438"
+      "sha256": "865a8c991f6f831b4afa5b69c80711596a38072ab2957b47cdfc78208202484a"
     },
     {
       "name": "0d5d404bd59de7d8-en-optimized-00.jpg",
-      "sha256": "a2a1ed1a092e6f4651574984e79f8082b0e1d215ed94ef6932f87e2292e6cc4a"
+      "sha256": "42468d6fb9868b71d842cec8170e1b9520bc89d3b701b636b0f55eced54bb1bd"
     },
     {
       "name": "0dc767b931dc1d8b-en-optimized-00.jpg",
@@ -9144,7 +9204,7 @@
     },
     {
       "name": "0dd1dd8c8684115f-en-optimized-00.jpg",
-      "sha256": "535bbd16c6cec8011874f279dbd93150c69bf84a18cdd018b635a8b43cb5b1c5"
+      "sha256": "e9b0af58dd6b83aa79393fb0ffb0c8906ef652917784e1095a80f0841b1f7a68"
     },
     {
       "name": "0de4407f11e6eb18-en-optimized-00.jpg",
@@ -9180,7 +9240,7 @@
     },
     {
       "name": "121a27c93b15537e-en-optimized-00.jpg",
-      "sha256": "1ec6834ab168e9a900991635a7904ae0ba9e7457026af5ecc4f68edfd3292bde"
+      "sha256": "49f20801298131623a2a62ff602905acecf6f3663dbfe613b3fe84046934087d"
     },
     {
       "name": "1258b8445d92113b-en-optimized-00.jpg",
@@ -9192,11 +9252,11 @@
     },
     {
       "name": "147219dc11d95add-en-optimized-00.jpg",
-      "sha256": "cda9295671b0868760bfb3fc790b438c2155f39044633446b3f84cf410afecb7"
+      "sha256": "6b818d99838acf3c605e4462cd8179605f38b98e2fe6725f0332bb1afc3dc232"
     },
     {
       "name": "14723a3ad82e33d5-en-optimized-00.jpg",
-      "sha256": "cc0c903bffa987ac17a52a50bb93e9af0d30b36a8f8f7dd7ff4bf377bace8dc2"
+      "sha256": "0c8907c6c951d2f74f8db93c57a0a94c7751af9484749833898350b29b9a11cf"
     },
     {
       "name": "1497fa6f247bff55-en-optimized-00.jpg",
@@ -9204,7 +9264,7 @@
     },
     {
       "name": "1515c8a11a35a179-en-optimized-00.jpg",
-      "sha256": "615f3e8dab1fc0cafadc327557077a8bf58921533186fe1838f76924e487af8a"
+      "sha256": "9d90840884645daf163fb5c57728150ed19c4b4e8ea92f84ebd0d96181c352c9"
     },
     {
       "name": "1552fd775a1b1a87-en-optimized-00.jpg",
@@ -9212,7 +9272,7 @@
     },
     {
       "name": "1580cf2cca333daf-en.svg",
-      "sha256": "3d8adcadac11878c700ea098ab44219207a8160f3a716cd5cc86b99204b9b1af"
+      "sha256": "a3faf190b5fae15fe265f947783400ea8368fb57d6dc7da9370b86a6841c975f"
     },
     {
       "name": "169beac07c24d2ee-en-optimized-00.jpg",
@@ -9268,7 +9328,7 @@
     },
     {
       "name": "1d84dd4b00531569-en-optimized-00.jpg",
-      "sha256": "86cbde16c8a63f2d9ee03c1094e139110b5e63b6293b7292106519fadf7c85fb"
+      "sha256": "0a7bc3b70a122d200f2189ee713c25438b7d43e3a20a049a1e7101dd787baf94"
     },
     {
       "name": "1f5cd186073f84b3-en-optimized-00.jpg",
@@ -9280,7 +9340,7 @@
     },
     {
       "name": "207016bcfad90b55-en-optimized-00.jpg",
-      "sha256": "5ff50805f0a0d33e53fb7d8e51bfb3e1f249e67e5e5f99664f0b2e98852eaa70"
+      "sha256": "40e19b7654e290792e4517569e6fb36fe89b06f7384235717a62cb2d69b746e0"
     },
     {
       "name": "20b55cb4462410bf-en-optimized-00.jpg",
@@ -9292,7 +9352,7 @@
     },
     {
       "name": "21a1dfe25a5f00d5-en-optimized-00.jpg",
-      "sha256": "bb394df95133946ba2dc2fa4b9c3e49bb625231fcd85af2f7feee0c3cd8688da"
+      "sha256": "8b0ff15ed9336a50fe943f1408cc26c7dfc3d2164a6325526b158dcdd6c15bab"
     },
     {
       "name": "21b003a872a8b6d3-en-optimized-00.jpg",
@@ -9300,11 +9360,11 @@
     },
     {
       "name": "2208a57c3d0ced64-en-optimized-00.jpg",
-      "sha256": "d863bb69897b2c5796365a4f8ca8ed975ad3c7d8d2ab95196d39997f15cb989e"
+      "sha256": "842b31dd7ff05c7b2eecc4a95e193401da522bfeee1e3c570917469f98bab2a8"
     },
     {
       "name": "227a523afff58947-en-optimized-00.jpg",
-      "sha256": "18d7b4b2273ee162d440ac7fd39531ef0380d0e6a4f46e734753433877de2fda"
+      "sha256": "5dcc45e8f48ec57251c7e69088c521bf1f92463e58fef3a92774aec5ed7df6f0"
     },
     {
       "name": "22d12b103fa2cce7-en-optimized-00.jpg",
@@ -9344,7 +9404,7 @@
     },
     {
       "name": "25a47aa2f2709da1-en-optimized-00.jpg",
-      "sha256": "4b0d387584a95c9faf56ee92271c7ee525e6b45cf595e2730ee01a7ec8baf2b3"
+      "sha256": "f6247b2a47950849773be30f5bb5766074f0141deba551095105d1ad071aebc8"
     },
     {
       "name": "25b8f2fa06d3343f-en-optimized-00.jpg",
@@ -9352,7 +9412,7 @@
     },
     {
       "name": "260f0cb6e64d3df0-en-optimized-00.jpg",
-      "sha256": "ee20cc663f07b6a2ffd1bf8eef9f82700f383280e58131166da2c063df74c52d"
+      "sha256": "a9db6025deb7f4e5f96278c694d2a1562c8add7b06143904444f0991685438ef"
     },
     {
       "name": "27941a7dac33a8de-en-optimized-00.jpg",
@@ -9364,7 +9424,7 @@
     },
     {
       "name": "27a0be8673e41baf-en-optimized-00.jpg",
-      "sha256": "910ea55db58fa5334a6461fd653cad198ad76eb958122406ea1544ef93a804f4"
+      "sha256": "69f555c9a32547e4a1405e02cdb16d0a1ea81247da573c9a5b0af49d95bb2dda"
     },
     {
       "name": "27d287a53a29bf56-en-optimized-00.jpg",
@@ -9372,7 +9432,7 @@
     },
     {
       "name": "27e4907eb7f55c70-en-optimized-00.jpg",
-      "sha256": "960c21f1b9dd4bf8b43aeb94e36ba1fecee54765bb1d12d7d23c0b1bb59e5186"
+      "sha256": "76ad590b1761518c827692f55958358ce8b5157f98d749692c740750aef802d2"
     },
     {
       "name": "280e7f5e903e52c9-en-optimized-00.jpg",
@@ -9396,7 +9456,7 @@
     },
     {
       "name": "292c09e8c78485da-en-optimized-00.jpg",
-      "sha256": "60ef3e59e986dd79fb13466b84ddf781a814223fbfc1a300fbdb74c1bb07c9ec"
+      "sha256": "40f781683f8d9277c14117e6ed9444d237b9dc70c03da013531bbda1e9cc5e3b"
     },
     {
       "name": "298526a526deb233-en-optimized-00.jpg",
@@ -9412,11 +9472,11 @@
     },
     {
       "name": "2a9a5e326bfaeafc-en-optimized-00.jpg",
-      "sha256": "2ef4fb2ba0677092131062be97ccd316037d5674a1873313344e246b453eac3d"
+      "sha256": "87364c546d0fa34c8683b2b1cef916885ffe6162fd7380a3e60d5d0dff005267"
     },
     {
       "name": "2c806da72b4ff1ba-en-optimized-00.jpg",
-      "sha256": "1019ea009757a5748b8a8b55ec9d530337629cc4aa26d47782cf82982010f5ea"
+      "sha256": "636b326871614c4d9922231173e3ae4e21bca98d074a5b0a3b6285e3184916a8"
     },
     {
       "name": "2cdb9afb76f9015b-en-optimized-00.jpg",
@@ -9432,7 +9492,7 @@
     },
     {
       "name": "2dd409a6540dd0bf-en-optimized-00.jpg",
-      "sha256": "dd2597cc47e5c811d489df7a47409446a8e2f4ba82f68759890e362236ac322f"
+      "sha256": "b37295184742257f9a4983451b4bb90fbd5c0c6b32dce393e9505481e52fb4fd"
     },
     {
       "name": "2df504bd7103bb76-en-optimized-00.jpg",
@@ -9444,7 +9504,7 @@
     },
     {
       "name": "2e30fee7831cd912-en-optimized-00.jpg",
-      "sha256": "6c4428c1b33a874cca96c4b4059d9dc17930b1de9504d1362d9f8182d2e9022a"
+      "sha256": "ca1e259deeb49865890d2df8e9460c3c3bc350496f153c9bf5afe1a7c353523c"
     },
     {
       "name": "2eeaad4b1bd8bedc-en-optimized-00.jpg",
@@ -9452,7 +9512,7 @@
     },
     {
       "name": "2f606a85ecbb8bdd-en-optimized-00.jpg",
-      "sha256": "0858ce6f23ce13f88fabb129bbd836877daf31bdfed7b8fa7bf8813f7a305dbc"
+      "sha256": "9eb682cf98253f1cbf892fc8bf19d9a3d4e22dd88b3c85955759deb469bf9a67"
     },
     {
       "name": "2fb2ded24a4fb38c-en-optimized-00.jpg",
@@ -9460,7 +9520,7 @@
     },
     {
       "name": "305d7c93f339f9f4-en-optimized-00.jpg",
-      "sha256": "88961505425161ec576c06c98e99c86e13c8435901bd2e2687b99ede319f041e"
+      "sha256": "3fd3515c9f387ed95784212f0aaf5533be7f59120571b7c0e241206ccd085952"
     },
     {
       "name": "30f2892340c720f6-en-optimized-00.jpg",
@@ -9480,7 +9540,7 @@
     },
     {
       "name": "33108733680d4a73-en-optimized-00.jpg",
-      "sha256": "a07903d4f45bc30c55754e66bad5f07bc5c3868a279489eda59a0e25a31e9f99"
+      "sha256": "92ff197494b9bbe7a913d282523ebd4d011dae0b4abb439c18234371b3479525"
     },
     {
       "name": "348a2f759045ba31-en-optimized-00.jpg",
@@ -9492,11 +9552,11 @@
     },
     {
       "name": "34dbfc69fa4cd7da-en-optimized-00.jpg",
-      "sha256": "372b72d9ba32394447c1e4a822fcf6897427b737c1cf03403818d094d3143f08"
+      "sha256": "2bee7a45ac8efa8d3f50fe52437c32b76dc012118dd482797af6254f03c82b66"
     },
     {
       "name": "36009c979ace7d17-en-optimized-00.jpg",
-      "sha256": "c1936635c5d90fe5cdda99e97a7f0a5daff7ad51443231421a1127af40354188"
+      "sha256": "bd2ebb3867913c113f9d31c2775f7307e898b53883aaa857c51c1b7567dd3ecf"
     },
     {
       "name": "3676c53329ffea49-en-optimized-00.jpg",
@@ -9508,7 +9568,7 @@
     },
     {
       "name": "36ad6c4a669f53c6-en-optimized-00.jpg",
-      "sha256": "baf1de25016ec3f41abcc740b0be34775ad7119c45b14703b42f43d26ce4c695"
+      "sha256": "72f0e0e41ac26c55626c702401a9f6e9121faf1ab6831dd4eb6bedc0fe4f1493"
     },
     {
       "name": "36d5ab0a76836b61-en-optimized-00.jpg",
@@ -9536,15 +9596,15 @@
     },
     {
       "name": "39f4ce1c2499dfa9-en-optimized-00.jpg",
-      "sha256": "7c1d595daa4f9178c9e574605186fb563e07fee9c4236ca28078f2980474453a"
+      "sha256": "d27a9bf04c40f4a9e5c88df59950aa64e9c63a53845d8d4d83073dc2ce365edf"
     },
     {
       "name": "39fa640ca9e10978-en-optimized-00.jpg",
-      "sha256": "8d13e14b0a71d4f7bbc8ba8572f86dff4bdaea737c1e48c87541e5a7f7bbea8e"
+      "sha256": "d06e3a27cdd5c99eb800865ecdb43114b556d953dbf88cec54c45155f6409227"
     },
     {
       "name": "3a3299165a7fbc2d-en-optimized-00.jpg",
-      "sha256": "6ab619578463b26dbfbbd04e8742a6a7478e48be7b35b8b5e7a27a4d8a7ce9ed"
+      "sha256": "1971192d60c64d0956c9dd6be59a5da87ef6ac4d4d8e6f668dd5fa2910421066"
     },
     {
       "name": "3ab18e5a97a4564d-en-optimized-00.jpg",
@@ -9556,7 +9616,7 @@
     },
     {
       "name": "3b1b35ed667273a4-en-optimized-00.jpg",
-      "sha256": "26d770e5914472b28f41f99f86e5e5020faace5f8514cab8c48e4818784f3f15"
+      "sha256": "fbd24ddebcc0d4a545d15dfc9e9ac5e32c773549abf8bfdcc9ecc14d955a337f"
     },
     {
       "name": "3b7cf71c586c2aca-en-optimized-00.jpg",
@@ -9564,7 +9624,7 @@
     },
     {
       "name": "3ba92cf4e81ebd85-en-optimized-00.jpg",
-      "sha256": "f89a1fa2a79f1be472f2e82ed4db6a19df4c9d7cba0154073ebaa06a931617a7"
+      "sha256": "455da269975f6022c260ee31fe736f1c37d07346903ae0d9567c5f05e558e5d0"
     },
     {
       "name": "3bddf9c31a3e9157-en-optimized-00.jpg",
@@ -9576,7 +9636,7 @@
     },
     {
       "name": "3c95d37b531aef3c-en-optimized-00.jpg",
-      "sha256": "ee82b2b55810ffc1abf68f8128d70fe6fb9c9777fcdaa1ff3a3afc193101917f"
+      "sha256": "1f494fb98d56a3f44ca0b5559fc507bfad3d330e3e4481f2a2636281b13353a9"
     },
     {
       "name": "3cbcb11643034a02-en-optimized-00.jpg",
@@ -9592,11 +9652,11 @@
     },
     {
       "name": "3d9b04a365b0b68c-en-optimized-00.jpg",
-      "sha256": "990493587ea82957527bfd8f33e43ac6a359f336be8d373c9fb4518d5617d7f2"
+      "sha256": "40da74540db19f861fa73a84197c794b4976a52c8835b78fc5d2863697c19bbf"
     },
     {
       "name": "3dbbefc0b9f6ed88-en-optimized-00.jpg",
-      "sha256": "33315d42c2806e247fa016262065640ae4f6857f71ecf960e9463e24d13092c0"
+      "sha256": "63012ac8408adfe74e27877dfce98d5d007241fa87715fe17938c2faabadf47c"
     },
     {
       "name": "3dc8a0ac4757be22-en-optimized-00.jpg",
@@ -9620,11 +9680,11 @@
     },
     {
       "name": "4048c9f46a6568ca-en-optimized-00.jpg",
-      "sha256": "7ed32b82128730437fdcdb71431ad4f6cd63c44663e8c1af2efb76c14e1681d6"
+      "sha256": "0327ac7a23b4a57c51ca93a0798263b30afb87d640cc1bfdc7e766ca5b681370"
     },
     {
       "name": "404f9ca082205b64-en-optimized-00.jpg",
-      "sha256": "f1a3b10ed2780ff6c15a804aa3e4e32e9d0fd190a6511c3071be405fbcee278f"
+      "sha256": "7ce49f63b3714408da7911f35683bbc90868d16542d5ff60b3391df09940d2dd"
     },
     {
       "name": "407e65fba21478db-en-optimized-00.jpg",
@@ -9640,7 +9700,7 @@
     },
     {
       "name": "4243451885b16246-en-optimized-00.jpg",
-      "sha256": "5d4e7816094b466e96805bd1bdf5d7d6f9ee897a1a01c5f7d95e204569a1b00c"
+      "sha256": "a4b3cdb84c0db6e74f8b6c54ebb227faac6d28025782f23df44e0b3011fad0ed"
     },
     {
       "name": "4267d1a978cabc01-en-optimized-00.jpg",
@@ -9656,7 +9716,7 @@
     },
     {
       "name": "43aaae2b504a23bf-en-optimized-00.jpg",
-      "sha256": "e11094c921c23da22874d47b81d401a9e1bce88e56ab91ef43cbbd0bb0ea4603"
+      "sha256": "65911bf60e418069c287ffbd0221cb6c15f4f17ba4436ee131c7e88f59928689"
     },
     {
       "name": "43d50ecf6a3304b6-en-optimized-00.jpg",
@@ -9668,7 +9728,7 @@
     },
     {
       "name": "449483daf87c23e7-en-optimized-00.jpg",
-      "sha256": "b6763ba6fc2c0c963b48430ad8b892e45fe9c69ef0c88ea9577ab2ad5ea7ee00"
+      "sha256": "03c151f0a06cd96424504783f2f2ba537b9897e2d58624076169e1902c23fba8"
     },
     {
       "name": "44a6b3abe8a372e8-en-optimized-00.jpg",
@@ -9676,7 +9736,7 @@
     },
     {
       "name": "46cff8df121e100e-en-optimized-00.jpg",
-      "sha256": "a3227652a78cb1198a37465554ae695e7d92b02b6acd7a0bda644f3872981317"
+      "sha256": "55c42a26f1fdfa04e000c66d6027dae1e3b892254cec8408c173d18fd80248a4"
     },
     {
       "name": "46fa89ae2acda742-en-optimized-00.jpg",
@@ -9688,7 +9748,7 @@
     },
     {
       "name": "47f21ce1d55decc4-en-optimized-00.jpg",
-      "sha256": "7d7f4fb6ebc4b18f8fe8f7c2ace59a613995c7073dbb38fea1174e434d5dcee1"
+      "sha256": "beac8228795ff55716543a38a5eb5b271a241e52c38f44c33ab427ded02033db"
     },
     {
       "name": "483b621c71f25af3-en-optimized-00.jpg",
@@ -9708,7 +9768,7 @@
     },
     {
       "name": "4b3fb36143e9b84b-en-optimized-00.jpg",
-      "sha256": "e06320eff0a1ac67eacd1225d5f08fee0dfff0f5f50f16fc8e8b4fcd1792d9c8"
+      "sha256": "16169f87c12618a27ee754186980cb12863f483ae05f669fa6dcd3d0823de57d"
     },
     {
       "name": "4b4ea203fafb391c-en-optimized-00.jpg",
@@ -9724,11 +9784,11 @@
     },
     {
       "name": "4d4a8871ed34463d-en-optimized-00.jpg",
-      "sha256": "eacb789b39328898c60d55dd855fadc9d71f9934a9ce4ba78ba8b752bb3628f2"
+      "sha256": "4e032737da7298d19203177a1dde45dbfc5bbf7d492abb18ff0e348b4dcd5c56"
     },
     {
       "name": "4d6beeb786dd1ff1-en-optimized-00.jpg",
-      "sha256": "4aa6a845ee83076bc4e528f05e82094002d6650e8c8cbf170e757d0239c97218"
+      "sha256": "780f4a159dde732d30acb5dd8aabadfc13b0494b24d9bb7247dfbe925524bc99"
     },
     {
       "name": "4d7a2266ec65a3f6-en-optimized-00.jpg",
@@ -9736,11 +9796,11 @@
     },
     {
       "name": "4dc531468450c4e8-en-optimized-00.jpg",
-      "sha256": "bc3d36da79ddafad6fb5219dd45e13e8e91b610a1dde0daaf2fc694291f6cda1"
+      "sha256": "9bba4226f8fa79290d4895c8d6418a64ef2ec442aa287054d11c869a32cb3307"
     },
     {
       "name": "4dfcb5fa67b644c1-en-optimized-00.jpg",
-      "sha256": "8268f0a4b863d8aa4d64e00d87ec0a60ab13c81ee00e2471a45eadafda5dc4df"
+      "sha256": "e8df175286e4bd89e70ff9021c906e5163878b0de4050b85cbe76338cb314897"
     },
     {
       "name": "4e212a48bfdf4c77-en-optimized-00.jpg",
@@ -9752,7 +9812,7 @@
     },
     {
       "name": "5028104f3ab1e5d7-en-optimized-00.jpg",
-      "sha256": "ed0d411af43c2339b65841d31fce3aaf8e954efa5be41d953f6dd229f2db79af"
+      "sha256": "207e37b5dab7cccce7b67d495aecf47aed9b8be390a5ebe8d99ceada1c265b25"
     },
     {
       "name": "502fbc92bbef9dcd-en-optimized-00.jpg",
@@ -9772,7 +9832,7 @@
     },
     {
       "name": "51399d2ef06b97aa-en-optimized-00.jpg",
-      "sha256": "e354af902f76aaf2ddcc96a62c4856ffb1f0b064de5895a131b2daf8b0c197bf"
+      "sha256": "ad4a570c6896fec04de80ee92b45f4cf62c3a8df8ef719a45a905f468bf14c3e"
     },
     {
       "name": "514356527b316296-en-optimized-00.jpg",
@@ -9788,7 +9848,7 @@
     },
     {
       "name": "51f2451e968b4222-en-optimized-00.jpg",
-      "sha256": "cd5c820661c3cedef325a26f44fed4531b8d8489ce224095a4c6b296e9962df3"
+      "sha256": "e9b8fc24266fec71f2a553b5276d0f8b7aac4d95fb8b83bcf55ba53d60c15a64"
     },
     {
       "name": "52099273b72e58d6-en-optimized-00.jpg",
@@ -9800,11 +9860,11 @@
     },
     {
       "name": "5476cd3742ba7b51-en-optimized-00.jpg",
-      "sha256": "b2749820bd248b05ec5caa3b7e024d002e768d470bb119c68d71bc12a4b0ab7c"
+      "sha256": "813acb4e5a6d210a7f063b285ad0dcd3b325587f6456dd17f3a6ccccaf2b1ac7"
     },
     {
       "name": "5525d63444822583-en-optimized-00.jpg",
-      "sha256": "952d834c4e41a53300e44049228589545516545aba6c341e5b127f4a52c0e335"
+      "sha256": "a6e39a4198d79de9f8ed60799d256a4396b44a16f2e0653bfe693fec42f82592"
     },
     {
       "name": "55b192cab98bb1a0-en-optimized-00.jpg",
@@ -9816,7 +9876,7 @@
     },
     {
       "name": "566608d100d7585c-en-optimized-00.jpg",
-      "sha256": "f18f32f409cea0aa86894e8f254cc912a67ceaf85112345f0150e2dc8d308bf0"
+      "sha256": "973c4adff8f72f2d6d5908ae01c1d5f01a9d077fbc2a24b07d963e2a7838ce3e"
     },
     {
       "name": "56a6aeb81712b536-en-optimized-00.jpg",
@@ -9824,7 +9884,7 @@
     },
     {
       "name": "56e0ed4ce7215b37-en-optimized-00.jpg",
-      "sha256": "d476e90c10dfb3b590ee0550c8327d26d570e00a1b66523445e0a37ae4355090"
+      "sha256": "2f11327920323c82d66f214c4de5b5d1969ef82b2326c8319c338c77167bff74"
     },
     {
       "name": "56f7d3c16e351247-en-optimized-00.jpg",
@@ -9836,7 +9896,7 @@
     },
     {
       "name": "5999e71154e48cc8-en-optimized-00.jpg",
-      "sha256": "5cd1aec12abc74117b10f5286ad81eadd5de0b56edd5b3ec17d0ff96e13e414d"
+      "sha256": "dbf62df734ef126ccd8c77107478aee4ef5121ace929149d654a065a3b73e3b1"
     },
     {
       "name": "59c171ee039cde6c-en-optimized-00.jpg",
@@ -9864,7 +9924,7 @@
     },
     {
       "name": "5c1dba1d1b616fa6-en-optimized-00.jpg",
-      "sha256": "513fa5a5426857c49ecedfd1f70b040742c506f005fb5d06bf02023c8784f5d4"
+      "sha256": "88ac62245a38baca385a6fcc4d779f45bceb3a2ed85792079a1a2c85f6591a3c"
     },
     {
       "name": "5c6fa19df02ac755-en-optimized-00.jpg",
@@ -9876,7 +9936,7 @@
     },
     {
       "name": "5cd5c9e533538cc4-en-optimized-00.jpg",
-      "sha256": "1076f15d2df9e24e12ba91c656e9e280b1ab267b4bcbadae8a014491da7237e7"
+      "sha256": "953b3006817756199f19dcaa22f084cfebfa045c9790f9964314162337fa4d85"
     },
     {
       "name": "5d063be356b9f741-en-optimized-00.jpg",
@@ -9884,7 +9944,7 @@
     },
     {
       "name": "5d55fc0ad67dda89-en-optimized-00.jpg",
-      "sha256": "08dccfd0a965c139bd9a292dd02a4c2a7617fb16cfe4da06cb2dd45ba7b2c620"
+      "sha256": "ba7b302ef5d0fab200c884d2e4d630b297d459e69274d55dc456151385e31043"
     },
     {
       "name": "5daada09d51fdb9a-en-optimized-00.jpg",
@@ -9892,7 +9952,7 @@
     },
     {
       "name": "5e1b1ca31843c632-en-optimized-00.jpg",
-      "sha256": "96644d03895a66860d61b0db51ead34086a81fab7ab8cc12181db56697a29b8b"
+      "sha256": "44a3cef1c4e988f9613abcbdddec99ac5dd54048c2dccddc73a358775460b054"
     },
     {
       "name": "5e684eefabd26a22-en-optimized-00.jpg",
@@ -9912,11 +9972,11 @@
     },
     {
       "name": "600e6cd2c63d2430-en-optimized-00.jpg",
-      "sha256": "b7a25c67d577f7117d94481e066a1b0cad9559a8b7223779df1ae6d9d5d3a3d0"
+      "sha256": "2876e8c406621d352229f319ea481244dc58c38af6c22d7c852e5c421707451f"
     },
     {
       "name": "609c7c9c927da0cf-en-optimized-00.jpg",
-      "sha256": "49f0d7d1f5fa730ab49f4922cfe9a1f33aa7aabc8923e755336d24be65332e27"
+      "sha256": "bbb930640d73086e9bbec468ff77c3f98f48243e289e3e2982280d9448403f7c"
     },
     {
       "name": "60db649f5b625092-en-optimized-00.jpg",
@@ -9928,11 +9988,11 @@
     },
     {
       "name": "61a09ea269227d55-en-optimized-00.jpg",
-      "sha256": "7d9f617668353b5eec879e8269db00e648541555638007ce736c950ed6756af7"
+      "sha256": "4cf78daa7ece3ac7a5fda8924d79d618473e88c84366c94f36868d5ad04e3ea0"
     },
     {
       "name": "62f1a9dcfd93fda9-en.svg",
-      "sha256": "90ddab7eda266d01b240b21c8ff1f89113042d2f69d0d8f735fbd0eda9de49c8"
+      "sha256": "af5da2387020f808ae41e2d206b7597fc7c195f5890c2ef91cde9261d94ea5e3"
     },
     {
       "name": "6385666ba66f7716-en-optimized-00.jpg",
@@ -9956,11 +10016,11 @@
     },
     {
       "name": "686e5d0180a654ec-en-optimized-00.jpg",
-      "sha256": "1c5f3e7fc6436fe6d9b39d7de1e6187085a1b262ed689429bb3738e249a1a961"
+      "sha256": "a6e4cb46212774136029fb86a46462d584e91e73b0c85e02962e1773a1cf03bc"
     },
     {
       "name": "68ed17a9c0e66732-en-optimized-00.jpg",
-      "sha256": "415ada86db5221d02a44771569fb145e5acf21c865d94dd9fcbf6607a13e07c0"
+      "sha256": "c5fac7419767a0fa0a8182957da2d0bf9eb836950d182274f1b2e6559d686254"
     },
     {
       "name": "692797705a3236dc-en-optimized-00.jpg",
@@ -9976,11 +10036,11 @@
     },
     {
       "name": "69fee4d29c8d6315-en-optimized-00.jpg",
-      "sha256": "c9ec64634da614c4ab5aebf48cb6843d680db042ec8d43733db41877ee7b88a0"
+      "sha256": "a2020c27d00edb1c038e4a2d90ae2f2741e7a975c845f4f2ad0ee8ec97cfe479"
     },
     {
       "name": "6b2d5f00e5da5a2f-en-optimized-00.jpg",
-      "sha256": "ea140818e788320314fb3503df0e6e3b56a161f12a703859f27a1c14f79ccdc3"
+      "sha256": "3d08b12a4cd13c6badee911391e359d76570b5602d84d8c19b828afb7adf7fc7"
     },
     {
       "name": "6d401f8f28287db6-en-optimized-00.jpg",
@@ -10000,7 +10060,7 @@
     },
     {
       "name": "707bebdf34a622a9-en-optimized-00.jpg",
-      "sha256": "862dc09e3a7536ee9ed32547501ec7600f5da954df3a21e3f1644fc0810c8f00"
+      "sha256": "6d5bfeac498ae8cf6faf9939e02c86a8775b9f0506146a8631f54b7233b998ac"
     },
     {
       "name": "71f79138680fabef-en-optimized-00.jpg",
@@ -10036,15 +10096,15 @@
     },
     {
       "name": "764f47dbb3f4a08d-en-optimized-00.jpg",
-      "sha256": "49e2d4d4d1c1d6e97ce96cbef930e048da04c28746e67e886a387e79cad0523d"
+      "sha256": "a03728e9d4dd8b02be5f66461f3ee50b0aefd3bf135af5555c4d75e2198ed983"
     },
     {
       "name": "77acce3ed9554a56-en-optimized-00.jpg",
-      "sha256": "74df5c3f0d340f802981a039b6f14a3d885c10ed49cd6c1ee82ef08d3509da2e"
+      "sha256": "7daf33b712bf75b972542222595503a343955273af5e8a968fa0aaee3ec57409"
     },
     {
       "name": "783b72cc009864f0-en-optimized-00.jpg",
-      "sha256": "8c9a455dfa2de59ebad9a0e7cc7fd4d9350f8587f60d3f14487788b5f36a6ae9"
+      "sha256": "194041f985a754009ef711b0d978e1723a7fad88b87967027eb9f800f475b117"
     },
     {
       "name": "785505717a8dd059-en-optimized-00.jpg",
@@ -10052,7 +10112,7 @@
     },
     {
       "name": "78cb8a473fb5cfa2-en.svg",
-      "sha256": "8f4e0fd7ec18e83871782fb683a6276973b1afbc1b8a7ebf800275cb2084bace"
+      "sha256": "e7012a226161414c53aaacb48743995c68f4214a73ed46fbd6482af4d3364fcf"
     },
     {
       "name": "78daacbcfd622675-en-optimized-00.jpg",
@@ -10060,7 +10120,7 @@
     },
     {
       "name": "794acc8c8ade6ede-en-optimized-00.jpg",
-      "sha256": "5ed6a55942c4b9127f04975cce635d00d814879d52e98c606daab9de4481605f"
+      "sha256": "b0bca6d0870ddd03ffa8a0ec2ed4547db5047856144701f063b75bb105b0b10c"
     },
     {
       "name": "7980a755a41d55e4-en-optimized-00.jpg",
@@ -10088,7 +10148,7 @@
     },
     {
       "name": "7aaf054912d6fbf1-en-optimized-00.jpg",
-      "sha256": "10cc1f0855f671d2cfaa5b82c70e6f7d060d6203fde97c1dc0c9ff28cf9b8ee7"
+      "sha256": "96be366eb92e609aff11b34396a2abe74b642fed6ffe6f057cc03beb4401ca27"
     },
     {
       "name": "7b86fca50bf3f86a-en-optimized-00.jpg",
@@ -10100,7 +10160,7 @@
     },
     {
       "name": "7bd6f9566d9ab04d-en-optimized-00.jpg",
-      "sha256": "b1f25c585278f26e1c48b705db08bef3bb78f4602d3f120bb1291e44e521c025"
+      "sha256": "823a8b0fae62bf1eef591d725d44918d35f6018e04e11f39b70e04f3334fdf67"
     },
     {
       "name": "7c15a9dd1f0b0876-en-optimized-00.jpg",
@@ -10116,7 +10176,7 @@
     },
     {
       "name": "7d142791f6809319-en-optimized-00.jpg",
-      "sha256": "ce5ae1b4ec2ef137a15ece3f6ae2dedd1914f6d7b1f78871f946d8a56a2eaae3"
+      "sha256": "688bc9eb9cbbba0fb75c2710cc2aa2f4b7e748856b90fdeea609ebeba181d04a"
     },
     {
       "name": "7d772cdfa074efbb-en-optimized-00.jpg",
@@ -10136,7 +10196,7 @@
     },
     {
       "name": "7f2679943c6d09ed-en-optimized-00.jpg",
-      "sha256": "955de933cc09f4dd557f08319132f27ba99fa285b8b682ed3c9af54ace853396"
+      "sha256": "b7d4450bdc1b742a9e798c63cb7c5649ae145f76f571b45c8470db1a9e870887"
     },
     {
       "name": "80358ee6d8ca7359-en-optimized-00.jpg",
@@ -10148,11 +10208,11 @@
     },
     {
       "name": "81d73c0fa195b000-en.svg",
-      "sha256": "519bebfec62cafad70818a06c7ddca95b10446476f3e68923996f51075938ea3"
+      "sha256": "a1f342010d88aa205a731a76746ce6722ddb51cf623e39e76345de8f483341cf"
     },
     {
       "name": "833631bc6a2f9cda-en-optimized-00.jpg",
-      "sha256": "c617b063b99d9c5b38190fad2d0e342f6fbbadfb7c4731b1bd53e33ecfd8a0bf"
+      "sha256": "db8afe020cf00e8c5b3bc57b6d22962e3cdb9e7ac2f242d9a47234691b222a86"
     },
     {
       "name": "8405d3e86f893d77-en-optimized-00.jpg",
@@ -10172,11 +10232,11 @@
     },
     {
       "name": "85f9f77bda8d1097-en-optimized-00.jpg",
-      "sha256": "8fd8a69c4ee286914e5e989a3780303c2236dd0323dcea6ea07533412a0138c6"
+      "sha256": "731d7922468aad83c5a2a5a20f66912fe25ea81ed24a2b1a2fa6e548629ebb1b"
     },
     {
       "name": "8642f274db41a138-en-optimized-00.jpg",
-      "sha256": "bd1d3f3c91c54d0da287a2f88d8e6be357ffccc0bad52ed504ef205398448d8c"
+      "sha256": "22b291d384585540b7f55495b192d27e88ec832c9e200cb79479536f5bfa146f"
     },
     {
       "name": "864e23aa0a5ecafc-en-optimized-00.jpg",
@@ -10220,7 +10280,7 @@
     },
     {
       "name": "8d1310b2ea702434-en-optimized-00.jpg",
-      "sha256": "db83559c6f0503df134c6cca47ba67f0f9cba452d73eb8d8deead5008a906748"
+      "sha256": "8b0d36b17abc62e41007b33012a9dfe06e9a92d4a563f5085663613896e49691"
     },
     {
       "name": "8d1f49ec55cf324c-en-optimized-00.jpg",
@@ -10232,11 +10292,11 @@
     },
     {
       "name": "8e4817ecfaf7bcad-en-optimized-00.jpg",
-      "sha256": "379255ae2f03604ad406daecf176724f2fe28820fbfbc6be8d47abfe3f549646"
+      "sha256": "7354e0a4e33e2663c1484bd6667885c6b69e6f7412688c9551b4ab6f046dd80f"
     },
     {
       "name": "8e9ef41d477f9cf3-en-optimized-00.jpg",
-      "sha256": "54be7ed0713c6ce0b54de76e8c5c00bc6df64322c2b1a5102fca193e8e6d4743"
+      "sha256": "0b428511690be4d345ce84fdb4285c45659e89f9d699ea624ab2861fba0ab6a8"
     },
     {
       "name": "8f71b323d94a75f5-en-optimized-00.jpg",
@@ -10244,27 +10304,27 @@
     },
     {
       "name": "904fa4ebc579d52f-en-optimized-00.jpg",
-      "sha256": "a535d4e6195efce274a3e031c73e1e40fb3c6215d9558ab24b9655b70add8a5d"
+      "sha256": "cb205ebe1778d5682688e82b87dab8a92d2ed8879fae4ec9c6d55f53679a3a47"
     },
     {
       "name": "90bd1a9b821aa3d8-en-optimized-00.jpg",
-      "sha256": "d72df61861740f3a5edf1650656362bf831361bca24945a30728301d41e71561"
+      "sha256": "4ad11b9ead687b96fd2125abd92ebdb0fd1dacc9332cab965530563f2a9b38c4"
     },
     {
       "name": "91583fb5745ee435-en-optimized-00.jpg",
-      "sha256": "9e92590844c16e8e89ffcc8e7686948f4e6ffd30a46d4f81357a323155c0544a"
+      "sha256": "f434ff0c2f43cdc470d97a371051f62e66d70dfd37e38e0c0a0e60bad4a09ad1"
     },
     {
       "name": "91820d0a3e5cd83e-en-optimized-00.jpg",
-      "sha256": "df710bb2b4b610109307eb9e93849b049b0bc05c3b013caad0260b775dbc037f"
+      "sha256": "0ffa217a6b7722cbd66db84c74646852824c7d96351990e5f094ea382c357119"
     },
     {
       "name": "918f4f944640e864-en.svg",
-      "sha256": "ffc0228327eb0b21c54e7ea7e18069201bf83fad610ff61bc88131101781f9c8"
+      "sha256": "9cb7d1309c1ead3591ddae29e11333be25f6af5810f1b00dc15752f89384622f"
     },
     {
       "name": "92f60fcac2d7dee9-en-optimized-00.jpg",
-      "sha256": "2223a5b6abbeca8172e990ff241f9b68a459c4d812ebc988cc0f3cfc96d243e3"
+      "sha256": "79edd755904f2064e50c77e37dc45b96e9600d5b2bc1057bc0d338541c70b33d"
     },
     {
       "name": "935bf1c051bc2251-en-optimized-00.jpg",
@@ -10280,11 +10340,11 @@
     },
     {
       "name": "9411b4002765a84e-en-optimized-00.jpg",
-      "sha256": "391207f88d00691fd5f070189d339c952dd107a58935d9268626ecab8bd35cb2"
+      "sha256": "360c7a2e43b07825de2ee24a474291837d991c12a672ce414df390a4ad7b9967"
     },
     {
       "name": "9446d33e0388fb89-en-optimized-00.jpg",
-      "sha256": "a8bbab14d6c363276aa25b1bc5f48cf3e918adf6e0d0677d4938e5b515fe58d1"
+      "sha256": "0d7bb785f87d776b56d6bdbadb585a1f1bf09c57d47f126231a70f1414d6a873"
     },
     {
       "name": "94799dd0383ecc95-en-optimized-00.jpg",
@@ -10296,7 +10356,7 @@
     },
     {
       "name": "960d5b816b02c18e-en-optimized-00.jpg",
-      "sha256": "d90de0bd625ff157483617d656242d7d8ab81b53fce33300a953400df386193f"
+      "sha256": "4189d394df28e332544b7820f8ef4493e3ce93f3675b1abc47f43765d9420637"
     },
     {
       "name": "96163aa0d9f50f65-en-optimized-00.jpg",
@@ -10320,19 +10380,19 @@
     },
     {
       "name": "991c56204929a12f-en-optimized-00.jpg",
-      "sha256": "0dd5c8c37b5242df1935d85bbf01691ba58df85ac409aaa2cb12f78ee6a1e866"
+      "sha256": "cdbdc343c864200cfc5cb2846d494327262e56c75ccce1a0bf4ff43df6602e23"
     },
     {
       "name": "994069f0eb5bfa7f-en-optimized-00.jpg",
-      "sha256": "eb981e23c58e5b61b776697aed0c51e0c6c300f1dddc3a34af8503611ef536fa"
+      "sha256": "9dc6256aa6f37dd6bcb5ad88a8bef6e628c9f86f2287d97665aa1fb89bdd7a33"
     },
     {
       "name": "9948ee4742b11ebc-en-optimized-00.jpg",
-      "sha256": "5475ecbd871f411ae488c2f94abbdddeea3de7bb208fdf2ec9fb0044d637a415"
+      "sha256": "25430c61f93d3a8ca075b7ad3ddf315d2a8fa576205208050d1aaa9024d2c640"
     },
     {
       "name": "998aeb1eee695c6e-en-optimized-00.jpg",
-      "sha256": "0d6c3a84da6e2562e5b02d20f9acce89b1d075fd609afccecc13cfce552a91b0"
+      "sha256": "27bb28f2cd91a78d04e914b49d67164ff3b583ba8e54c629c6c653ec6684a447"
     },
     {
       "name": "99aec9e0c1e3537a-en-optimized-00.jpg",
@@ -10340,11 +10400,11 @@
     },
     {
       "name": "99bb1d202de50156-en-optimized-00.jpg",
-      "sha256": "310d0af7c5fb30d8f01b07bc15e7d856eb208e20fb20f5f3b0c097c33afcff92"
+      "sha256": "d9e9d0c279d43b34a67e8b9ca36c55796c2a4503704992c1083cc1a603398ac4"
     },
     {
       "name": "99e7ce78dd03f584-en-optimized-00.jpg",
-      "sha256": "e50cd46b22968f41c435e743f358dc2e0c709ae3ee9e3be2e0016d337186a284"
+      "sha256": "28741a1a9dba9e242380a307b0c1a68aa0ee1b962cde561734513db8d2ec3a50"
     },
     {
       "name": "9a13a3256cc0e355-en-optimized-00.jpg",
@@ -10372,11 +10432,11 @@
     },
     {
       "name": "9d1e9c8323ee0ea1-en-optimized-00.jpg",
-      "sha256": "82097b3fd536fe0317b0347a0e236dde5aa6ef5959148ef4eceeb7d5098b8c5b"
+      "sha256": "b170df43fa54f59d968c1a6219e950b347f182ec9784ba686ee0edd598947c56"
     },
     {
       "name": "9d5456148b37a100-en-optimized-00.jpg",
-      "sha256": "b715d3915c50cb18d71ccd77570994234aaa062cb48ede62987db404211ad2e5"
+      "sha256": "47d038895a5a848e86ec6257833c3d08ad1a282120198dd6a8e1d9d49028d39a"
     },
     {
       "name": "9d586d50e80a96f0-en-optimized-00.jpg",
@@ -10392,7 +10452,7 @@
     },
     {
       "name": "9e35914ea7952d06-en-optimized-00.jpg",
-      "sha256": "1b1cd5bf64956653cd42cf3a87ed737e1bbc88ff51b0447ab2e8582701bf8e5c"
+      "sha256": "03a646d46e859a430c616ef9ff064840428cfbfc1912ec7908975067c533ba8a"
     },
     {
       "name": "9e81c45bffe06adf-en-optimized-00.jpg",
@@ -10408,7 +10468,7 @@
     },
     {
       "name": "9ef43f45dd6c669b-en-optimized-00.jpg",
-      "sha256": "af67a71e887abba4a1e042678a69610b57f5f67d57a3d311b1b2d0415e789d82"
+      "sha256": "83d29865957fd0bfdbec473b6323d84edbf106da485d636e3d192e78dda545ac"
     },
     {
       "name": "9f264e7e35309e91-en-optimized-00.jpg",
@@ -10420,15 +10480,15 @@
     },
     {
       "name": "9fc337969691e7ff-en-optimized-00.jpg",
-      "sha256": "158424c64db5e76ca5c4a1295c08731d8805b5ff6e50cb978ebab40bb5776f2d"
+      "sha256": "53bbb61b3bcbb51a9d2d22b92f6c1c09d771daac1983cd25e22bc66cf307f403"
     },
     {
       "name": "9feb7f6b6935c4e5-en-optimized-00.jpg",
-      "sha256": "8b216cbbb610b9dc32c99d2aa80163f0a3a95b3c4e84893c063e9b6b66c510fe"
+      "sha256": "0fd2b894ea836b5a72e88b924599c8f7c6b9e8f5c7e34b4a4d41cb01c64c60fd"
     },
     {
       "name": "a09f488ce804d14d-en-optimized-00.jpg",
-      "sha256": "2fe2651ba7584592042bf21fde628021ce0d65c3210df74d256f7b849f6e7664"
+      "sha256": "6a3867fed6326645b2439462c8d88ded154c3a2d573c03f8bac1c308bb1909a2"
     },
     {
       "name": "a1a15337d200447f-en-optimized-00.jpg",
@@ -10440,7 +10500,7 @@
     },
     {
       "name": "a454bcc5bbd65c55-en-optimized-00.jpg",
-      "sha256": "d702f9d740f29e005c3b1af9d2c2fe24295c490f239776d4291e8000830b7839"
+      "sha256": "14fd2ae3ce4b33c976f28183a6fb1d3a1499982018bb39b9605363be03415942"
     },
     {
       "name": "a460e77f5c4bde68-en-optimized-00.jpg",
@@ -10460,11 +10520,11 @@
     },
     {
       "name": "a4d976409fba505d-en.svg",
-      "sha256": "9b402e2caff34874bdfaffe3c2d8f206a5ed1e78ea78eab4ce71415867e90620"
+      "sha256": "112057e34525e73f4b175ac3a6a6f58af9fc9df38c3318d7f3a2f428ca6abb18"
     },
     {
       "name": "a54bda2c719ea1f3-en-optimized-00.jpg",
-      "sha256": "3308f57f7eb3e3a9014b80cbe2eeb57065846a1ff8a7b872af1dc31787ab430d"
+      "sha256": "bf71ed68d4b098e9e80b962af47d9c92989307e77a902c572e8e9e1dba87f620"
     },
     {
       "name": "a5e5bef4e7fda634-en-optimized-00.jpg",
@@ -10480,11 +10540,11 @@
     },
     {
       "name": "a70cb58ec5fa752c-en-optimized-00.jpg",
-      "sha256": "875812b9d7bad5ea37130137bef4b5d0837c9507dcf431b882286003206910dc"
+      "sha256": "26fb8e27375b5894447137bb53159b2e2321289b6d4749dda0340d6d7444326a"
     },
     {
       "name": "a7778fac9ebd396c-en-optimized-00.jpg",
-      "sha256": "d6fdba362341b25e3d8d0e837c815c0dc387a439d96f26740fdbd405539f5bfd"
+      "sha256": "3b319544374f6cc2b1467bca0934c5964f9ee52d368de44eaa85e7b7c01cc418"
     },
     {
       "name": "a7bac8ff72f448c0-en-optimized-00.jpg",
@@ -10500,11 +10560,11 @@
     },
     {
       "name": "a966999cbd17a471-en-optimized-00.jpg",
-      "sha256": "73f99501c14f4b6eac230ba847f854f8309f551d20e270e1fe0b2485d177e286"
+      "sha256": "9de152ffa4bd92cd51c886d8da80077201c6cb826ee68e7de244fa5cd8a352f4"
     },
     {
       "name": "aa1c8676fe0decea-en-optimized-00.jpg",
-      "sha256": "ca4dd85e43ab7c89024aa6f7414134887c29ae789eb6c33b11585eacf376fed7"
+      "sha256": "dfd8dbe6c8122758bb11bb2e2e8d4029ddf4cf0ed998c5bb0a4143a156ef289b"
     },
     {
       "name": "aa5ff2a3a50b4af2-en-optimized-00.jpg",
@@ -10516,7 +10576,7 @@
     },
     {
       "name": "aa6a796a1261e8b2-en-optimized-00.jpg",
-      "sha256": "6c302a0fd22ba896173e40816e2a074c0522a6f3b932914578eecad1312e3e8a"
+      "sha256": "75055e2fef6461dea1314457402618e2ac4e52789350f47ae31fa862c8eeeaf4"
     },
     {
       "name": "aaaaa037a04a3cc7-en-optimized-00.jpg",
@@ -10532,11 +10592,11 @@
     },
     {
       "name": "abb9be1511bcce94-en-optimized-00.jpg",
-      "sha256": "c4d625ae3901e8ccbe44783c5707b46412ae49d88eaab0cf6b3047cb36115c36"
+      "sha256": "553611c654004972a6a33f06509ad95af73b6884be656453bda6e2e7228264b4"
     },
     {
       "name": "aceb6f09bfc03ec4-en-optimized-00.jpg",
-      "sha256": "461565dcd9ffd8748b35d2a8a1a268c1f53248abe785522c589aaef95ab2874f"
+      "sha256": "3e83fe0c7968836ebf5edefbb53cf95fe5d735712e3ae20c375ae462d3219742"
     },
     {
       "name": "ad11e02c47fa2285-en-optimized-00.jpg",
@@ -10548,7 +10608,7 @@
     },
     {
       "name": "ad2905b8976ab06a-en-optimized-00.jpg",
-      "sha256": "73e4449e521cc823d243124112f94a69580d19737897ba49e3080fc4c0dc3eba"
+      "sha256": "59bb70a6df04a81390922a29b5a1bdb6a59f982e4f56c8c6790adcf75102ba4f"
     },
     {
       "name": "ae009ca1b78f3144-en-optimized-00.jpg",
@@ -10564,7 +10624,7 @@
     },
     {
       "name": "af836641e262feab-en-optimized-00.jpg",
-      "sha256": "2ff5bb90fd639b5b96317556a74c7230276e011fadb07794e99e12b88fbe7033"
+      "sha256": "0d7b538c10d9e8564dcf0aff1241e12eea2c1d6ddc90f83636a4b2317e849638"
     },
     {
       "name": "affeeb7d4b5091b6-en-optimized-00.jpg",
@@ -10592,11 +10652,11 @@
     },
     {
       "name": "b20d6cccb098bac8-en-optimized-00.jpg",
-      "sha256": "f91ee625dad276e189ab478b65c27e2b3ca3b4316693c1677ea0fe4126fa5be4"
+      "sha256": "333b050bfa49cd1b5c9cdde318e54ba07f0aa380cbc7107ee5943a0c4ef28c4b"
     },
     {
       "name": "b2263eb269be9f97-en.svg",
-      "sha256": "5866a37b54c0257e47446f874ad254c75b9a01bae8a4e460f9ef990b7fff95e0"
+      "sha256": "a803b9b6fe9412f43cd7d2718cb0bdfff672f51b311b7efae7aa43d5acbd685c"
     },
     {
       "name": "b24dad2aafda64a7-en-optimized-00.jpg",
@@ -10612,7 +10672,7 @@
     },
     {
       "name": "b42ffea59452c56d-en.svg",
-      "sha256": "6108ec1c157684e8601905c6586f00ddfef45e8654b61347f6c9582dd91af47e"
+      "sha256": "1d0c255bd8dccc24b8f9ed41a45e5576e86b7e8d30d34b91461acf78f1240822"
     },
     {
       "name": "b52fd57d79c24826-en-optimized-00.jpg",
@@ -10624,11 +10684,11 @@
     },
     {
       "name": "b6cf6b52b2661233-en-optimized-00.jpg",
-      "sha256": "85d6abf72351587bc71ae6a6977af38b2a31cb41d19158920d4bafe1ad4d05e3"
+      "sha256": "1b2868f1dde33086ed2e7a4158c20ec8414a7155ea60ad46d2795114909d3c84"
     },
     {
       "name": "b6e11bb73dddc6ce-en-optimized-00.jpg",
-      "sha256": "fd4da512e29df7731997c55619d67e6d90ae1f5e4904efd1ae7a0ff4415dccf9"
+      "sha256": "beaff2827f72e38e5c184d181fb2a0cb073cf5e77928903a69f3ecfb35525461"
     },
     {
       "name": "b6e198604a3e35a7-en-optimized-00.jpg",
@@ -10652,7 +10712,7 @@
     },
     {
       "name": "b8a80d4c068b27be-en-optimized-00.jpg",
-      "sha256": "1e1d4834721ea57f3e4a2362bbbd1616b5cf8692909dbb19ec88ce5ddec392ff"
+      "sha256": "953a06d2b0ec4f7a2858dab78874b07282c96c461ed27cbfbf36292e054fd16c"
     },
     {
       "name": "b940cf922cc5fe5a-en-optimized-00.jpg",
@@ -10664,7 +10724,7 @@
     },
     {
       "name": "ba57e6357a8ae0bd-en-optimized-00.jpg",
-      "sha256": "218a21ad06597f8757cc54d85546611d315c4da868687bcb08a9ff1f5ffbe507"
+      "sha256": "637b89712bddba998f142f2b70baabcdcc4251ed3d1103101acb4751dc28b479"
     },
     {
       "name": "bae16b168371b4f6-en-optimized-00.jpg",
@@ -10692,7 +10752,7 @@
     },
     {
       "name": "be75c517b7781076-en-optimized-00.jpg",
-      "sha256": "ab50476ab8b8ce309a12907144cd6b13eecda57a25ca0773ded173320c6114be"
+      "sha256": "a0d7ecefa58a97e3823ce42c0be21636ba16ca93f534751644a0767328e9dd2c"
     },
     {
       "name": "be92e3a9d3444b58-en-optimized-00.jpg",
@@ -10700,7 +10760,7 @@
     },
     {
       "name": "beeea2d4ff2d2dcd-en-optimized-00.jpg",
-      "sha256": "20e11d37abf36683a128b3f095ee24d996fef0629ece5dfd7094614f22ea4327"
+      "sha256": "8147cfa6a97c1a3c753ebcbaa923e61ca8aeaa10852f49a0e7b295b0a059eaa6"
     },
     {
       "name": "bef103055258feff-en-optimized-00.jpg",
@@ -10736,23 +10796,23 @@
     },
     {
       "name": "c553947b9032e0bc-en-optimized-00.jpg",
-      "sha256": "f2d2579ffbc144de41e92f4c3d0e49ad665692d865ff0b9558c5d2138a85b8d2"
+      "sha256": "107d14d3ca63fb3780fc8ba41b25daa8c749bd1aa5f7aeb5d6e12eb0a5ffcdea"
     },
     {
       "name": "c7064b9497a7704c-en-optimized-00.jpg",
-      "sha256": "78da38db9c9d9cc05e4fd99b1ac93f2f136abfcd6c84ba94ff15f102918426a3"
+      "sha256": "05449992ba5cfe6aaf04b4835ef08794e24ca044d16fdb2a79f3c437432727ff"
     },
     {
       "name": "c79f3c0b59636800-en-optimized-00.jpg",
-      "sha256": "1689a8fab4d76e14f02d38212308c660825fd5ce675a353ee461ab686581c177"
+      "sha256": "ce6d35c6628194cd7e13e68973d7d0545e74548ba5b1c12b5541b63e8cd30170"
     },
     {
       "name": "c7bda1a1103d353e-en-optimized-00.jpg",
-      "sha256": "bfa6d887b699998a1e07e6215a4ef2bcb42724ad047f1a902e923cf7aae60c0d"
+      "sha256": "5e430193511819f3d3906cd71a9f0b5d9e77cbe12cd91b4ce73e83c4d087d0aa"
     },
     {
       "name": "c7f2aeb0ce01292b-en-optimized-00.jpg",
-      "sha256": "4172e5f68f389d85afa28b20e1caa5d6bd7b9e5383b197d2c18001f35d511c8c"
+      "sha256": "b95ab92311c0889e134a925e41a9b4fd8498afcdd883a054c44b953e2578e058"
     },
     {
       "name": "c7fcf7f3fbf94058-en-optimized-00.jpg",
@@ -10764,11 +10824,11 @@
     },
     {
       "name": "c918dcefc006d7a8-en-optimized-00.jpg",
-      "sha256": "cf564c64d455cc6a13ed6e540212737ef1fd1ed04971b3160c17e757ae4fbcd4"
+      "sha256": "ad08d1803d811b7b54c524412e8f76da7b94eaa3f74e277d76ad30a3c5d3e21e"
     },
     {
       "name": "c99ed99cf4169fda-en-optimized-00.jpg",
-      "sha256": "f0c7af81a1aa736f95068d9e89b1a0a21d2c43d52eeb0afebf6c5d0cfeda375f"
+      "sha256": "0326e537a89dadf610fcb855a3429317f75135ec26331c9654934eeb4e3e752f"
     },
     {
       "name": "c9b4f39f99cbb32a-en-optimized-00.jpg",
@@ -10808,7 +10868,7 @@
     },
     {
       "name": "cfcc86deb6a57199-en-optimized-00.jpg",
-      "sha256": "5a93ea7481bae78fc36ffdf9a0f480285d392a313e10ed2cfb2eb1a387c6a628"
+      "sha256": "645cc0104ac807ef4e6343f0fe9fd118284e2b018b918705cf02a1031012d955"
     },
     {
       "name": "d026fd9431b9b204-en-optimized-00.jpg",
@@ -10820,11 +10880,11 @@
     },
     {
       "name": "d161a5d10b50f266-en-optimized-00.jpg",
-      "sha256": "7195a08f4788501c3e3468f64ed1651b912ccc69ea07900f4c56ff63b5566914"
+      "sha256": "efb2dfa55d832558a439d7229bf57a944e40714c79657949ff9e98baa8dea143"
     },
     {
       "name": "d1943b48a0034a6a-en-optimized-00.jpg",
-      "sha256": "a6102e1d4f1b30c159f5186df49b414d01e1ab8afb24ef572b858646bd2d02e0"
+      "sha256": "5b5d6f2bb372bf573b1b31f5c0453c3f3e56a632dc31ecb01eba49934b0c2612"
     },
     {
       "name": "d1b3ddbdd188f3cf-en-optimized-00.jpg",
@@ -10836,7 +10896,7 @@
     },
     {
       "name": "d1f327fd12b9ce84-en-optimized-00.jpg",
-      "sha256": "06c60206b1318127cb9277c29c39de27bc682c53ad1b8581248242c0959f85be"
+      "sha256": "46dc2f825f67f0bf65d28b45c5b11f72aa661ac5301576bdf25a03366b110107"
     },
     {
       "name": "d272539cb9a0b36c-en-optimized-00.jpg",
@@ -10860,11 +10920,11 @@
     },
     {
       "name": "d581c63fe8c9fd71-en-optimized-00.jpg",
-      "sha256": "3550ab418e6f59820ed66c0470ce07c04b665886ab100b0671c8a8e7e055a71c"
+      "sha256": "b231848a5b7e876a1976f7262d380ca0144b1dc6d6ccddfc3a25480999dca0ee"
     },
     {
       "name": "d5d2d53cbd23c0ad-en-optimized-00.jpg",
-      "sha256": "a65f152c4ddd2c7bc9e59d02c961867f4b4502b7f688bb617d3552e9203f2874"
+      "sha256": "00fde4aef33f9103daa32457f198f08265fd4a5ec9c6662f68dc94b9c7f6455b"
     },
     {
       "name": "d609cd4aa375be0c-en-optimized-00.jpg",
@@ -10872,7 +10932,7 @@
     },
     {
       "name": "d718d38d27f4e5e1-en-optimized-00.jpg",
-      "sha256": "2051e2e4742555de47f468c772d0cdc2546957ac621d65f2dede1b46d203483e"
+      "sha256": "7ee122c69ba23f686b9669ec9acf274ee5dfa71ba801fb408cf8f15fc025fa8f"
     },
     {
       "name": "d740cb9791b4dd27-en-optimized-00.jpg",
@@ -10884,7 +10944,7 @@
     },
     {
       "name": "d7bb3a5696d69ca3-en-optimized-00.jpg",
-      "sha256": "3540bd93a34fef53dcefb06186d2cf51c52cd907299e39b5aa23d0ecd1367895"
+      "sha256": "e10954e2e265a21ac049161ebaed6340d72523891d2b0a193d2b66dfc22e0e3a"
     },
     {
       "name": "d7ffd211c8ae4175-en-optimized-00.jpg",
@@ -10892,7 +10952,7 @@
     },
     {
       "name": "d888b7eacc4a4483-en-optimized-00.jpg",
-      "sha256": "a1ef90f4c533821dea6110fe2fb1419f319e74d93fa30cf00874b803da005da0"
+      "sha256": "d751640635a13e0e6d4747c15c0f2eac87ebdf2d4e7e3610859a17f5f36c3426"
     },
     {
       "name": "d890e370443287bf-en-optimized-00.jpg",
@@ -10900,7 +10960,7 @@
     },
     {
       "name": "d8fd71fbba51d50c-en-optimized-00.jpg",
-      "sha256": "e3c8a891cec80b64df045faced551e983329bbab69ca09e871c7522c3e80519a"
+      "sha256": "ad385dc6afea4c28dc055da7d7098eba88a17bea3f4b182e43f534eaadde1e77"
     },
     {
       "name": "da1b9137950e3d74-en-optimized-00.jpg",
@@ -10908,7 +10968,7 @@
     },
     {
       "name": "da519567689e82b8-en-optimized-00.jpg",
-      "sha256": "1f2df5fbbcc55ca3f2f28cfa8c42e50369bd4fc1c4c6250e26f363fb7728eb5f"
+      "sha256": "8b81fe8ef0859838a1c0e0f2b6fae9cde50c7d477b31a1720f3e923e8fb016c9"
     },
     {
       "name": "da74a74a6224c3e4-en-optimized-00.jpg",
@@ -10952,15 +11012,15 @@
     },
     {
       "name": "de4184796682a951-en-optimized-00.jpg",
-      "sha256": "5c806daba55eef5e43badeeb3bb617c4b5ac2d394780099e44a3b730316e6b5c"
+      "sha256": "f4bf9fba8e4d204de7a3eed270ca92a09631e25c0063a40c228b143685de8603"
     },
     {
       "name": "de6ec820d46e35eb-en-optimized-00.jpg",
-      "sha256": "1827636f3962ee6b728ffd8e5f0e06b7e0111867e72e44345583a6ed44032507"
+      "sha256": "686059f12d4ce4dae7f6921744007b7d262a59067ae08c1038cdad03f8f41705"
     },
     {
       "name": "dedfa65cc3413e44-en-optimized-00.jpg",
-      "sha256": "c4e1d31a023f4795db1a10a85170453e756f31b2cfc2ff231e0a075a21dda933"
+      "sha256": "b054e4aeec2f2e12d05dbec3dfba821907d4bf33dea0604387585c0aeeac90c5"
     },
     {
       "name": "df5e2d72e3d56d4e-en-optimized-00.jpg",
@@ -10968,7 +11028,7 @@
     },
     {
       "name": "df9acc9f39fc84cd-en-optimized-00.jpg",
-      "sha256": "47edf35a29267f64b1daaaa55cece286a0636eaef57d28d14cf253d7158b0774"
+      "sha256": "b006ab3d73b744c8d900990a895fbc9d0bc44937988ab468fcd01671fc7f9d1e"
     },
     {
       "name": "dfd898615c3dc526-en-optimized-00.jpg",
@@ -10976,7 +11036,7 @@
     },
     {
       "name": "dff461d555b9009d-en-optimized-00.jpg",
-      "sha256": "7d516cb5009d752fe533a61dfbf63b12b773773fca44f5c735973e8341940a7f"
+      "sha256": "95b6d64f97e104aa87ebda9bce8b8c7e78d293578585c5433d0db2cf892262eb"
     },
     {
       "name": "diagram-10-0-en.svg",
@@ -11124,7 +11184,7 @@
     },
     {
       "name": "e2d608bef53c8c43-en-optimized-00.jpg",
-      "sha256": "71e6707a233e63ee45343fcc62763f5ebe94dc9886f35d0dfd3c0e218c31a2a8"
+      "sha256": "1bc0d182fe780f8a4fcf8dbc4932db236189ee97ba3caae23656f78c5bd488dd"
     },
     {
       "name": "e3222aacd000bb4c-en-optimized-00.jpg",
@@ -11164,7 +11224,7 @@
     },
     {
       "name": "e6c41a2cf78879e5-en-optimized-00.jpg",
-      "sha256": "6da5bae85d2270b237f74090c7fb5bbd8aa7b826fd5d8cbd0682a972cf426872"
+      "sha256": "dfc583a222879cb8f1a819fa9bfa7500cf848e4b251d49e57b7398ad8fe8bccf"
     },
     {
       "name": "e6d8970d0954137e-en-optimized-00.jpg",
@@ -11176,7 +11236,7 @@
     },
     {
       "name": "e7d93db0e71d6820-en-optimized-00.jpg",
-      "sha256": "05f0c753b74eba8da31c232bffe51a7d4d1a4153a13c15a8f5e9e517cf7d8abd"
+      "sha256": "f4031f451e114c985ef2c5db58fe317fc1d05cd34d4e45e78250593cce6376ed"
     },
     {
       "name": "e7eb69f7556383ee-en-optimized-00.jpg",
@@ -11200,7 +11260,7 @@
     },
     {
       "name": "e92b7aedfa1b809e-en-optimized-00.jpg",
-      "sha256": "b988feaad86034ba49327b19bb1715e337bef16893054cd011e864a50b71554d"
+      "sha256": "c04839982ca753cbb575ecb64f175a7e40e9b9a477a32305a6f0bba7bbd656f0"
     },
     {
       "name": "e9a3d6438592087e-en-optimized-00.jpg",
@@ -11208,7 +11268,7 @@
     },
     {
       "name": "e9dfe4f2bf35cf7b-en-optimized-00.jpg",
-      "sha256": "9857d28b68c61ef7677e0f083201c8e338277d06e4c04aa152e6db50a871c339"
+      "sha256": "f73ff5e526aa07c61c03d0205762a66a2c185b02d7c2d1d1c4ec300973f8fa84"
     },
     {
       "name": "ea652a51fb9886ad-en-optimized-00.jpg",
@@ -11216,11 +11276,11 @@
     },
     {
       "name": "eaa8f58ac7473fac-en-optimized-00.jpg",
-      "sha256": "c4bac6c7ede7d4fda64fdc545568aef0baeaf09042f9d08eefd1aa0b29281dfb"
+      "sha256": "9ba629f2ed8feba1dc13534c2a21de0c70159060691420f876fc53dc96b23f39"
     },
     {
       "name": "eb9350509109de87-en-optimized-00.jpg",
-      "sha256": "f8c3773b1e445687a5a5044e574b8cfa3dba76053af91aa304d3fffe309da9fb"
+      "sha256": "5169e14e1b62cde0e301ac384284fefb86bcf0ab1d85b7f92483e55b1733ef56"
     },
     {
       "name": "ecc1b9cc200dd87a-en-optimized-00.jpg",
@@ -11236,7 +11296,7 @@
     },
     {
       "name": "f027b5cb3e8a86b9-en-optimized-00.jpg",
-      "sha256": "d87107d1a1cb696c0cb4d3c2147c16818c5e7e854d8894364c9b958e711b3c0c"
+      "sha256": "98b55abed498f7c2f15eeeacdf15c1f294dd1f1ab559ebe29bb55f57e158fd44"
     },
     {
       "name": "f0e12fa2c8575f49-en.svg",
@@ -11244,7 +11304,7 @@
     },
     {
       "name": "f0ff996bc24aaae3-en-optimized-00.jpg",
-      "sha256": "29b1942b1a412aa3e09f69d8f1c2df35e8072aacc0ad43bf93010602b2814a06"
+      "sha256": "bafeed1023172cce7582ed016e685d9bfd6607889b763e572797e0dc54478ddc"
     },
     {
       "name": "f1598f841cbf1256-en-optimized-00.jpg",
@@ -11260,7 +11320,7 @@
     },
     {
       "name": "f4b323c4785676e5-en-optimized-00.jpg",
-      "sha256": "067f4dd158227364691b64aff0922fcd61a90facf9d6c2a7c3adcc5eacbba493"
+      "sha256": "ed776c19f160fff3db2b905a7b591998861ecca022faadaeb37a287602d8a925"
     },
     {
       "name": "f4bbc1e86417f692-en-optimized-00.jpg",
@@ -11296,7 +11356,7 @@
     },
     {
       "name": "f85bf05f19dad97f-en-optimized-00.jpg",
-      "sha256": "2c2a59c90580eed5d87d85aed3f3027ca49088b75458c69229acb2621e9a4ea5"
+      "sha256": "0ff739aeb91d65d7d2cb8aac1e5237557b9a0926e8ac8da9f93a6dc6c742607d"
     },
     {
       "name": "f8739fe88e5abad9-en-optimized-00.jpg",
@@ -11312,7 +11372,7 @@
     },
     {
       "name": "f989bf73199d2b78-en-optimized-00.jpg",
-      "sha256": "737eec184b0b53e067f20eefc98b986c8a31f02bcb772e0d0d9ae6c34fdcd8bb"
+      "sha256": "208b20a75250462202951084209fc55b31de792b23a0b7d5fd3ae0b1bbf50a27"
     },
     {
       "name": "f9fc4bf391da916c-en-optimized-00.jpg",
@@ -11320,7 +11380,7 @@
     },
     {
       "name": "fa51f13aaa6b705f-en-optimized-00.jpg",
-      "sha256": "97a86688f81e4ff625c915771661bddb6c46f0ed149bd7b69dc0b2268b853fe3"
+      "sha256": "200337efe2a7606093c6a71365fd21e8ca302e710353d933982dba5a8fc8ebda"
     },
     {
       "name": "fb38632b31daf250-en-optimized-00.jpg",
@@ -11356,7 +11416,7 @@
     },
     {
       "name": "feb571f5052d73b9-en-optimized-00.jpg",
-      "sha256": "e19ad2c95dd534e7c7a0247666d7b64081a3831e97a4181ad57c6d74d48ad22a"
+      "sha256": "9e4d05744ca48c5c5beee6c429d35809c1fe9f7c12badad39554ca0fbdc1ad79"
     },
     {
       "name": "feda191a82c547dc-en-optimized-00.jpg",
@@ -11364,11 +11424,11 @@
     },
     {
       "name": "ff1c704b3182db96-en-optimized-00.jpg",
-      "sha256": "d5558f62194acd30862a89c16cea1df943ce9701ab889cade81cb26b3671b2a7"
+      "sha256": "30299dbc18bd18d93cd3f325680bd8718a6037c291377d9b787bfec0ba417665"
     },
     {
       "name": "ff31b3ac8f0e92de-en-optimized-00.jpg",
-      "sha256": "d17e5cf73b943164c15f0dfa2886f1ae503f6e7b3f7db6c6c5a385d5a2ccd9ae"
+      "sha256": "d61273875ed3c30e22f9025161aafef82fef2005b25baeaf9a8e522377a3d20d"
     },
     {
       "name": "ff3f597dfd6a004d-en-optimized-00.jpg",
@@ -11380,7 +11440,8 @@
     },
     {
       "name": "ffd3f1753055abb0-en-optimized-00.jpg",
-      "sha256": "8d06d3e88ce72ff3b064a8f69054cb64021530afc296bd98c0ad0387ab121d16"
+      "sha256": "0087a5e5f3c62fe154a06fc923ca1f936a3932085d010f1577a5bf934e3f5447"
     }
-  ]
+  ],
+  "languageReviewedAt": "2026-12-10"
 }

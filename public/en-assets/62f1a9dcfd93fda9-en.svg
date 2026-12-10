@@ -1,5 +1,5 @@
 <ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="1400" height="560" viewBox="0 0 1400 560" role="img" aria-labelledby="title desc">
-  <ns0:title id="title">PatchPilot 补丁交付闭环</ns0:title><ns0:desc id="desc">从发现任务到结果回流的七阶段可审计补丁交付流程</ns0:desc>
+  <ns0:title id="title">PatchPilot's Patch Delivery Loop</ns0:title><ns0:desc id="desc">An auditable seven-stage patch delivery workflow, from task discovery to result feedback</ns0:desc>
   <ns0:defs>
     <ns0:marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><ns0:path d="M0,0 L0,6 L9,3 z" fill="#2F628D" /></ns0:marker>
   </ns0:defs>

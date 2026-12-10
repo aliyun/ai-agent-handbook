@@ -1,6 +1,6 @@
 <ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="figure-title figure-description" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
-  <ns0:title id="figure-title">图 10-2　模型调用准入与预算结算</ns0:title>
-  <ns0:desc id="figure-description">请求经过身份权限与配额策略。软阈值路径检查当前预算用量，调用后按实际用量结算，不承诺硬上限。严格预算路径依次证明最大成本、原子预留、调用、实际用量结算或退款。身份或策略不通过、阈值不通过、无法证明最大成本及预留失败均拒绝调用。严格预算的每次重试 attempt 单独预留，结算幂等。usage 缺失时保持待对账，不视为零成本。</ns0:desc>
+  <ns0:title id="figure-title">Figure 10-2: Model Call Admission and Budget Settlement</ns0:title>
+  <ns0:desc id="figure-description">Requests pass identity, permission, and quota policies. The soft-threshold path checks current budget usage and settles after the call using actual usage; it does not guarantee a hard cap. The strict-budget path establishes a maximum cost, atomically reserves budget, makes the call, and then settles actual usage or refunds the reservation. Calls are rejected if identity or policy checks fail, the threshold is exceeded, maximum cost cannot be established, or reservation fails. Every retry attempt in the strict-budget path has its own reservation, and settlement is idempotent. Missing usage remains pending reconciliation and is not treated as zero cost.</ns0:desc>
   <ns0:rect x="0" y="0" width="1600" height="900" fill="#F8FAFC" />
   <ns0:g id="panels">
     <ns0:path d="M 64 145 L 1536 145" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />

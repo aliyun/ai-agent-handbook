@@ -1,6 +1,6 @@
 <ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="figure-title figure-description" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
-  <ns0:title id="figure-title">图 10-1　三种可组合的治理语义</ns0:title>
-  <ns0:desc id="figure-description">LLM Gateway、MCP Gateway 与 Agent Gateway 并列，分别治理模型调用、工具调用与 Agent 入口流量。三者共享身份、策略与审计底座，可独立部署，也可组合，不代表能力成熟度递进。</ns0:desc>
+  <ns0:title id="figure-title">Figure 10-1: Three Composable Governance Semantics</ns0:title>
+  <ns0:desc id="figure-description">LLM Gateway, MCP Gateway, and Agent Gateway are parallel components governing model calls, tool calls, and Agent ingress traffic respectively. They share an identity, policy, and audit foundation and may be deployed independently or combined. They do not represent successive levels of capability maturity.</ns0:desc>
   <ns0:rect x="0" y="0" width="1600" height="900" fill="#F8FAFC" />
   <ns0:g id="panels">
     <ns0:path d="M 64 145 L 1536 145" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />

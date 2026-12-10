@@ -1,5 +1,5 @@
 <ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="1400" height="590" viewBox="0 0 1400 590" role="img" aria-labelledby="title desc">
-  <ns0:title id="title">PatchPilot 实践成果</ns0:title><ns0:desc id="desc">截至2026年9月15日的版本覆盖、补丁处理、AI解冲突和交付效率成果</ns0:desc>
+  <ns0:title id="title">PatchPilot Results in Practice</ns0:title><ns0:desc id="desc">Version coverage, patch processing, AI-assisted conflict resolution, and delivery efficiency as of September 15, 2026</ns0:desc>
   <ns0:defs><ns0:linearGradient id="accent" x1="0" x2="1"><ns0:stop stop-color="#2F628D" /><ns0:stop offset="1" stop-color="#16866F" /></ns0:linearGradient></ns0:defs>
   <ns0:rect width="1400" height="590" fill="#FFFFFF" /><ns0:rect x="1" y="1" width="1398" height="588" rx="20" fill="none" stroke="#B9CBD9" stroke-width="2" />
   <ns0:text x="64" y="70" fill="#163B5C" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="35" font-weight="700" style=";font-size:27.482022286874898px">Results in practice: Scaling complex patch delivery</ns0:text>
