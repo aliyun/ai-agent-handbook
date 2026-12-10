@@ -1,0 +1,98 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="figure-title figure-description" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+  <ns0:title id="figure-title">图 10-5　有拒绝与异步审批的治理流程</ns0:title>
+  <ns0:desc id="figure-description">请求经认证与授权风险判定。低风险路径仍须预算准入；高风险由业务审批服务持久化为待审批状态，网关不长时间持有 HTTP 连接。审批可批准、拒绝或超时。批准后重新校验身份权限、校验参数摘要绑定与审批有效期、完成预算预留后才实际执行，最终结果进入审计。认证或授权不通过、预算不足、审批拒绝、超时以及批准后再校验或预留失败，全部终止并审计。超时不得默认转为只读。图中只有一个实际执行节点。</ns0:desc>
+  <ns0:rect x="0" y="0" width="1600" height="900" fill="#F8FAFC" />
+  <ns0:g id="panels">
+    <ns0:path d="M 64 145 L 1536 145" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:path d="M 64 834 L 1536 834" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:rect x="64" y="335" width="386" height="122" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+    <ns0:rect x="64" y="490" width="386" height="210" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+  </ns0:g>
+  <ns0:g id="connectors">
+    <ns0:path d="M 224 224 L 282 224" fill="none" stroke="#192D43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:path d="M 282 224 L 273.0 220.0 L 273.0 228.0 Z" fill="#192D43" data-arrow="true" />
+    <ns0:path d="M 504 224 L 554 224" fill="none" stroke="#192D43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:path d="M 554 224 L 545.0 220.0 L 545.0 228.0 Z" fill="#192D43" data-arrow="true" />
+    <ns0:path d="M 846 224 L 930 224" fill="none" stroke="#166D69" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:path d="M 930 224 L 921.0 220.0 L 921.0 228.0 Z" fill="#166D69" data-arrow="true" />
+    <ns0:path d="M 393 184 L 393 160 L 1408 160 L 1408 184" fill="none" stroke="#A1454F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:path d="M 1408 184 L 1412.0 175.0 L 1404.0 175.0 Z" fill="#A1454F" data-arrow="true" />
+    <ns0:path d="M 700 184 L 700 160" fill="none" stroke="#A1454F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:path d="M 1184 224 L 1280 224" fill="none" stroke="#A1454F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:path d="M 1280 224 L 1271.0 220.0 L 1271.0 228.0 Z" fill="#A1454F" data-arrow="true" />
+    <ns0:path d="M 700 264 L 700 335" fill="none" stroke="#192D43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:path d="M 700 335 L 704.0 326.0 L 696.0 326.0 Z" fill="#192D43" data-arrow="true" />
+    <ns0:path d="M 700 430 L 700 474" fill="none" stroke="#166D69" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:path d="M 700 474 L 704.0 465.0 L 696.0 465.0 Z" fill="#166D69" data-arrow="true" />
+    <ns0:path d="M 846 383 L 1345 383 L 1345 474" fill="none" stroke="#A1454F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:path d="M 1345 474 L 1349.0 465.0 L 1341.0 465.0 Z" fill="#A1454F" data-arrow="true" />
+    <ns0:path d="M 1025 383 L 1025 474" fill="none" stroke="#A1454F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:path d="M 1025 474 L 1029.0 465.0 L 1021.0 465.0 Z" fill="#A1454F" data-arrow="true" />
+    <ns0:path d="M 700 538 L 700 590" fill="none" stroke="#166D69" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:path d="M 700 590 L 704.0 581.0 L 696.0 581.0 Z" fill="#166D69" data-arrow="true" />
+    <ns0:path d="M 1025 538 L 1025 559 L 1230 559 L 1230 590" fill="none" stroke="#A1454F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:path d="M 1230 590 L 1234.0 581.0 L 1226.0 581.0 Z" fill="#A1454F" data-arrow="true" />
+    <ns0:path d="M 1345 538 L 1345 590" fill="none" stroke="#A1454F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:path d="M 1345 590 L 1349.0 581.0 L 1341.0 581.0 Z" fill="#A1454F" data-arrow="true" />
+    <ns0:path d="M 1034 645 L 1110 645" fill="none" stroke="#A1454F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:path d="M 1110 645 L 1101.0 641.0 L 1101.0 649.0 Z" fill="#A1454F" data-arrow="true" />
+    <ns0:path d="M 794 700 L 794 731 L 1167 731 L 1167 758" fill="none" stroke="#166D69" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:path d="M 1167 758 L 1171.0 749.0 L 1163.0 749.0 Z" fill="#166D69" data-arrow="true" />
+    <ns0:path d="M 1057 264 L 1057 293 L 1548 293 L 1548 731 L 1167 731" fill="none" stroke="#166D69" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:path d="M 1274 790 L 1325 790" fill="none" stroke="#192D43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:path d="M 1325 790 L 1316.0 786.0 L 1316.0 794.0 Z" fill="#192D43" data-arrow="true" />
+  </ns0:g>
+  <ns0:g id="nodes">
+    <ns0:rect x="64" y="184" width="160" height="80" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" id="request" data-node="true" />
+    <ns0:rect x="282" y="184" width="222" height="80" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" id="auth" data-node="true" />
+    <ns0:rect x="554" y="184" width="292" height="80" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" id="risk" data-node="true" />
+    <ns0:rect x="930" y="184" width="254" height="80" rx="14" fill="#ECF7F4" stroke="#166D69" stroke-width="1.3" id="low" data-node="true" />
+    <ns0:rect x="1280" y="184" width="256" height="80" rx="14" fill="#FCF0F1" stroke="#A1454F" stroke-width="1.3" id="admission-denial" data-node="true" />
+    <ns0:rect x="554" y="335" width="292" height="95" rx="14" fill="#FFF7E8" stroke="#885B17" stroke-width="1.3" id="approval-service" data-node="true" />
+    <ns0:rect x="554" y="474" width="292" height="64" rx="14" fill="#ECF7F4" stroke="#166D69" stroke-width="1.3" id="approved" data-node="true" />
+    <ns0:rect x="900" y="474" width="250" height="64" rx="14" fill="#FCF0F1" stroke="#A1454F" stroke-width="1.3" id="rejected" data-node="true" />
+    <ns0:rect x="1220" y="474" width="250" height="64" rx="14" fill="#FCF0F1" stroke="#A1454F" stroke-width="1.3" id="expired" data-node="true" />
+    <ns0:rect x="554" y="590" width="480" height="110" rx="14" fill="#EDF4FB" stroke="#245B93" stroke-width="1.3" id="revalidation" data-node="true" />
+    <ns0:rect x="1110" y="590" width="390" height="110" rx="14" fill="#FCF0F1" stroke="#A1454F" stroke-width="1.3" id="approval-denial" data-node="true" />
+    <ns0:rect x="1060" y="758" width="214" height="64" rx="14" fill="#ECF7F4" stroke="#166D69" stroke-width="1.3" id="execute" data-node="true" />
+    <ns0:rect x="1325" y="758" width="211" height="64" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" id="final-audit" data-node="true" />
+  </ns0:g>
+  <ns0:g id="labels">
+    <ns0:text x="64" y="34" font-size="15" fill="#526579" font-weight="600" text-anchor="start" style=";font-size:15px">L1</ns0:text>
+    <ns0:text x="64" y="86" font-size="38" fill="#192D43" font-weight="600" text-anchor="start" style=";font-size:38px">L2</ns0:text>
+    <ns0:text x="64" y="123" font-size="20" fill="#526579" font-weight="400" text-anchor="start" style=";font-size:20px">L3</ns0:text>
+    <ns0:text x="64" y="872" font-size="18" fill="#526579" font-weight="400" text-anchor="start" style=";font-size:18px">L4</ns0:text>
+    <ns0:text x="144.0" y="232.0" font-size="23" fill="#192D43" font-weight="600" text-anchor="middle" style=";font-size:23px">L5</ns0:text>
+    <ns0:text x="393.0" y="232.0" font-size="23" fill="#192D43" font-weight="600" text-anchor="middle" style=";font-size:23px">L6</ns0:text>
+    <ns0:text x="700.0" y="232.0" font-size="23" fill="#192D43" font-weight="600" text-anchor="middle" style=";font-size:23px">L7</ns0:text>
+    <ns0:text x="1057.0" y="232.0" font-size="23" fill="#166D69" font-weight="600" text-anchor="middle" style=";font-size:23px">L8</ns0:text>
+    <ns0:text x="1408.0" y="218.0" font-size="22" fill="#A1454F" font-weight="600" text-anchor="middle" style=";font-size:22px">L9</ns0:text>
+    <ns0:text x="1408.0" y="251.0" font-size="18" fill="#526579" font-weight="400" text-anchor="middle" style=";font-size:18px">L10</ns0:text>
+    <ns0:text x="1232" y="206" font-size="17" fill="#A1454F" font-weight="400" text-anchor="middle" style=";font-size:17px">L11</ns0:text>
+    <ns0:text x="700.0" y="376.5" font-size="26" fill="#885B17" font-weight="600" text-anchor="middle" style=";font-size:26px">L12</ns0:text>
+    <ns0:text x="700.0" y="409.5" font-size="18" fill="#526579" font-weight="400" text-anchor="middle" style=";font-size:18px">L13</ns0:text>
+    <ns0:text x="728" y="309" font-size="19" fill="#885B17" font-weight="400" text-anchor="start" style=";font-size:19px">L14</ns0:text>
+    <ns0:text x="700.0" y="514.0" font-size="24" fill="#166D69" font-weight="600" text-anchor="middle" style=";font-size:24px">L15</ns0:text>
+    <ns0:text x="1025.0" y="514.0" font-size="24" fill="#A1454F" font-weight="600" text-anchor="middle" style=";font-size:24px">L16</ns0:text>
+    <ns0:text x="1345.0" y="514.0" font-size="24" fill="#A1454F" font-weight="600" text-anchor="middle" style=";font-size:24px">L17</ns0:text>
+    <ns0:text x="578" y="623" font-size="24" fill="#245B93" font-weight="600" text-anchor="start" style=";font-size:24px">L18</ns0:text>
+    <ns0:text x="578" y="654" font-size="21" fill="#192D43" font-weight="400" text-anchor="start" style=";font-size:21px">L19</ns0:text>
+    <ns0:text x="578" y="684" font-size="21" fill="#192D43" font-weight="400" text-anchor="start" style=";font-size:21px">L20</ns0:text>
+    <ns0:text x="1305.0" y="639.0" font-size="24" fill="#A1454F" font-weight="600" text-anchor="middle" style=";font-size:24px">L21</ns0:text>
+    <ns0:text x="1305.0" y="672.0" font-size="18" fill="#526579" font-weight="400" text-anchor="middle" style=";font-size:18px">L22</ns0:text>
+    <ns0:text x="1072" y="628" font-size="17" fill="#A1454F" font-weight="400" text-anchor="middle" style=";font-size:17px">L23</ns0:text>
+    <ns0:text x="1167.0" y="798.0" font-size="24" fill="#166D69" font-weight="600" text-anchor="middle" style=";font-size:24px">L24</ns0:text>
+    <ns0:text x="1430.5" y="798.0" font-size="22" fill="#192D43" font-weight="600" text-anchor="middle" style=";font-size:22px">L25</ns0:text>
+    <ns0:text x="808" y="720" font-size="17" fill="#166D69" font-weight="400" text-anchor="start" style=";font-size:17px">L26</ns0:text>
+    <ns0:text x="1268" y="283" font-size="17" fill="#166D69" font-weight="400" text-anchor="start" style=";font-size:17px">L27</ns0:text>
+    <ns0:text x="88" y="371" font-size="25" fill="#192D43" font-weight="600" text-anchor="start" style=";font-size:25px">L28</ns0:text>
+    <ns0:text x="88" y="408" font-size="21" fill="#526579" font-weight="400" text-anchor="start" style=";font-size:21px">L29</ns0:text>
+    <ns0:text x="88" y="440" font-size="21" fill="#526579" font-weight="400" text-anchor="start" style=";font-size:21px">L30</ns0:text>
+    <ns0:text x="88" y="527" font-size="25" fill="#192D43" font-weight="600" text-anchor="start" style=";font-size:25px">L31</ns0:text>
+    <ns0:text x="88" y="566" font-size="21" fill="#526579" font-weight="400" text-anchor="start" style=";font-size:21px">L32</ns0:text>
+    <ns0:text x="88" y="600" font-size="20" fill="#526579" font-weight="400" text-anchor="start" style=";font-size:20px">L33</ns0:text>
+    <ns0:text x="88" y="640" font-size="21" fill="#A1454F" font-weight="600" text-anchor="start" style=";font-size:21px">L34</ns0:text>
+    <ns0:text x="88" y="677" font-size="21" fill="#A1454F" font-weight="600" text-anchor="start" style=";font-size:21px">L35</ns0:text>
+    <ns0:text x="88" y="783" font-size="20" fill="#526579" font-weight="400" text-anchor="start" style=";font-size:20px">L36</ns0:text>
+  </ns0:g>
+</ns0:svg>

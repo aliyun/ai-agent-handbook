@@ -1,0 +1,24 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="1400" height="560" viewBox="0 0 1400 560" role="img" aria-labelledby="title desc">
+  <ns0:title id="title">PatchPilot 补丁交付闭环</ns0:title><ns0:desc id="desc">从发现任务到结果回流的七阶段可审计补丁交付流程</ns0:desc>
+  <ns0:defs>
+    <ns0:marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><ns0:path d="M0,0 L0,6 L9,3 z" fill="#2F628D" /></ns0:marker>
+  </ns0:defs>
+  <ns0:rect width="1400" height="560" fill="#FFFFFF" />
+  <ns0:rect x="1" y="1" width="1398" height="558" rx="20" fill="none" stroke="#B9CBD9" stroke-width="2" />
+  <ns0:text x="64" y="72" fill="#163B5C" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="35" font-weight="700" style=";font-size:27.786333202048052px">PatchPilot: Closing the loop on a patch delivery</ns0:text>
+  <ns0:text x="64" y="110" fill="#5B7185" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" style=";font-size:19px">L1</ns0:text>
+  <ns0:g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
+    <ns0:g transform="translate(64 185)"><ns0:rect width="160" height="136" rx="14" fill="#EFF6FA" stroke="#78A9C9" /><ns0:text x="20" y="38" fill="#2F628D" font-size="18" font-weight="700">01</ns0:text><ns0:text x="20" y="77" fill="#163B5C" font-size="24" font-weight="700" style=";font-size:24px">L2</ns0:text><ns0:text x="20" y="108" fill="#5B7185" font-size="17" style=";font-size:17px">L3</ns0:text></ns0:g>
+    <ns0:g transform="translate(254 185)"><ns0:rect width="160" height="136" rx="14" fill="#EFF6FA" stroke="#78A9C9" /><ns0:text x="20" y="38" fill="#2F628D" font-size="18" font-weight="700">02</ns0:text><ns0:text x="20" y="77" fill="#163B5C" font-size="24" font-weight="700" style=";font-size:24px">L4</ns0:text><ns0:text x="20" y="108" fill="#5B7185" font-size="17" style=";font-size:17px">L5</ns0:text></ns0:g>
+    <ns0:g transform="translate(444 185)"><ns0:rect width="160" height="136" rx="14" fill="#EFF6FA" stroke="#78A9C9" /><ns0:text x="20" y="38" fill="#2F628D" font-size="18" font-weight="700">03</ns0:text><ns0:text x="20" y="77" fill="#163B5C" font-size="24" font-weight="700" style=";font-size:24px">L6</ns0:text><ns0:text x="20" y="108" fill="#5B7185" font-size="17" style=";font-size:17px">L7</ns0:text></ns0:g>
+    <ns0:g transform="translate(634 185)"><ns0:rect width="160" height="136" rx="14" fill="#E7F7F3" stroke="#4DB79C" stroke-width="2" /><ns0:text x="20" y="38" fill="#137B66" font-size="18" font-weight="700">04</ns0:text><ns0:text x="20" y="77" fill="#124E49" font-size="24" font-weight="700" style=";font-size:24px">L8</ns0:text><ns0:text x="20" y="108" fill="#47736D" font-size="17" style=";font-size:17px">L9</ns0:text></ns0:g>
+    <ns0:g transform="translate(824 185)"><ns0:rect width="160" height="136" rx="14" fill="#EFF6FA" stroke="#78A9C9" /><ns0:text x="20" y="38" fill="#2F628D" font-size="18" font-weight="700">05</ns0:text><ns0:text x="20" y="77" fill="#163B5C" font-size="24" font-weight="700" style=";font-size:24px">L10</ns0:text><ns0:text x="20" y="108" fill="#5B7185" font-size="17" style=";font-size:17px">L11</ns0:text></ns0:g>
+    <ns0:g transform="translate(1014 185)"><ns0:rect width="160" height="136" rx="14" fill="#EFF6FA" stroke="#78A9C9" /><ns0:text x="20" y="38" fill="#2F628D" font-size="18" font-weight="700">06</ns0:text><ns0:text x="20" y="77" fill="#163B5C" font-size="24" font-weight="700" style=";font-size:24px">L12</ns0:text><ns0:text x="20" y="108" fill="#5B7185" font-size="17" style=";font-size:17px">L13</ns0:text></ns0:g>
+    <ns0:g transform="translate(1204 185)"><ns0:rect width="132" height="136" rx="14" fill="#EFF6FA" stroke="#78A9C9" /><ns0:text x="20" y="38" fill="#2F628D" font-size="18" font-weight="700">07</ns0:text><ns0:text x="20" y="77" fill="#163B5C" font-size="24" font-weight="700" style=";font-size:24px">L14</ns0:text><ns0:text x="20" y="108" fill="#5B7185" font-size="17" style=";font-size:17px">L15</ns0:text></ns0:g>
+  </ns0:g>
+  <ns0:g stroke="#2F628D" stroke-width="2.5" marker-end="url(#arrow)"><ns0:path d="M224 253 H250" /><ns0:path d="M414 253 H440" /><ns0:path d="M604 253 H630" /><ns0:path d="M794 253 H820" /><ns0:path d="M984 253 H1010" /><ns0:path d="M1174 253 H1200" /></ns0:g>
+  <ns0:path d="M1270 337 V404 H170 V337" fill="none" stroke="#4DB79C" stroke-width="2.5" stroke-dasharray="8 7" marker-end="url(#arrow)" />
+  <ns0:rect x="365" y="388" width="670" height="84" rx="12" fill="#F4F8FA" />
+  <ns0:text x="700" y="424" text-anchor="middle" fill="#163B5C" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" style=";font-size:21px">L16</ns0:text>
+  <ns0:text x="700" y="455" text-anchor="middle" fill="#5B7185" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" style=";font-size:17px">L17</ns0:text>
+</ns0:svg>

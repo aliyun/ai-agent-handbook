@@ -1,0 +1,76 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" role="img" aria-labelledby="t d">
+  <ns0:title id="t">模型蒸馏工程实现闭环</ns0:title>
+  <ns0:desc id="d">数据管线、训练、采样与教师打分服务、部署灰度四个环节首尾相接，线上监控数据回流到数据管线，形成持续迭代闭环。</ns0:desc>
+  <ns0:defs>
+    <ns0:linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <ns0:stop offset="0" stop-color="#F8FAFC" /><ns0:stop offset="1" stop-color="#EEF4FF" />
+    </ns0:linearGradient>
+    <ns0:filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <ns0:feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.10" />
+    </ns0:filter>
+    <ns0:marker id="ar" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto">
+      <ns0:path d="M0 0 L10 5 L0 10 z" fill="#334155" />
+    </ns0:marker>
+    <ns0:marker id="arb" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto">
+      <ns0:path d="M0 0 L10 5 L0 10 z" fill="#2563EB" />
+    </ns0:marker>
+  </ns0:defs>
+  <ns0:rect width="1280" height="560" rx="26" fill="url(#bg)" />
+  <ns0:text x="60" y="62" font-family="Arial, PingFang SC, sans-serif" font-size="28" font-weight="700" fill="#0F172A" style=";font-size:16.630697248306774px">Model Distillation Engineering Loop</ns0:text>
+  <ns0:text x="60" y="93" font-family="Arial, PingFang SC, sans-serif" font-size="16" fill="#64748B" style=";font-size:16px">L1</ns0:text>
+
+
+  <ns0:g font-family="Arial, PingFang SC, sans-serif">
+
+    <ns0:rect x="60" y="150" width="255" height="230" rx="18" fill="#FFFFFF" stroke="#CBD5E1" filter="url(#sh)" />
+    <ns0:rect x="60" y="150" width="255" height="46" rx="18" fill="#1D4ED8" />
+    <ns0:text x="187" y="180" text-anchor="middle" font-size="19" font-weight="700" fill="#FFFFFF" style=";font-size:19px">L2</ns0:text>
+    <ns0:text x="82" y="226" font-size="15.5" fill="#334155" style=";font-size:15.5px">L3</ns0:text>
+    <ns0:text x="82" y="256" font-size="15.5" fill="#334155" style=";font-size:15.5px">L4</ns0:text>
+    <ns0:text x="82" y="286" font-size="15.5" fill="#334155" style=";font-size:15.5px">L5</ns0:text>
+    <ns0:text x="82" y="316" font-size="15.5" fill="#334155" style=";font-size:15.5px">L6</ns0:text>
+    <ns0:text x="82" y="346" font-size="15.5" fill="#334155" style=";font-size:15.5px">L7</ns0:text>
+
+
+    <ns0:rect x="360" y="150" width="255" height="230" rx="18" fill="#FFFFFF" stroke="#CBD5E1" filter="url(#sh)" />
+    <ns0:rect x="360" y="150" width="255" height="46" rx="18" fill="#0F766E" />
+    <ns0:text x="487" y="180" text-anchor="middle" font-size="19" font-weight="700" fill="#FFFFFF" style=";font-size:19px">L8</ns0:text>
+    <ns0:text x="382" y="226" font-size="15.5" fill="#334155" style=";font-size:15.5px">L9</ns0:text>
+    <ns0:text x="382" y="256" font-size="15.5" fill="#334155" style=";font-size:15.5px">L10</ns0:text>
+    <ns0:text x="382" y="286" font-size="15.5" fill="#334155">• On-policy：GKD / MiniLLM</ns0:text>
+    <ns0:text x="382" y="316" font-size="15.5" fill="#334155" style=";font-size:15.5px">L11</ns0:text>
+    <ns0:text x="382" y="346" font-size="15.5" fill="#334155">• TRL / NeMo / EasyDistill</ns0:text>
+
+
+    <ns0:rect x="660" y="150" width="255" height="230" rx="18" fill="#FFFFFF" stroke="#CBD5E1" filter="url(#sh)" />
+    <ns0:rect x="660" y="150" width="255" height="46" rx="18" fill="#B45309" />
+    <ns0:text x="787" y="180" text-anchor="middle" font-size="19" font-weight="700" fill="#FFFFFF" style=";font-size:19px">L12</ns0:text>
+    <ns0:text x="682" y="226" font-size="15.5" fill="#334155" style=";font-size:15.5px">L13</ns0:text>
+    <ns0:text x="682" y="256" font-size="15.5" fill="#334155" style=";font-size:15.5px">L14</ns0:text>
+    <ns0:text x="682" y="286" font-size="15.5" fill="#334155" style=";font-size:15.5px">L15</ns0:text>
+    <ns0:text x="682" y="316" font-size="15.5" fill="#334155" style=";font-size:15.5px">L16</ns0:text>
+    <ns0:text x="682" y="346" font-size="15.5" fill="#334155" style=";font-size:15.5px">L17</ns0:text>
+
+
+    <ns0:rect x="960" y="150" width="260" height="230" rx="18" fill="#FFFFFF" stroke="#CBD5E1" filter="url(#sh)" />
+    <ns0:rect x="960" y="150" width="260" height="46" rx="18" fill="#7C3AED" />
+    <ns0:text x="1090" y="180" text-anchor="middle" font-size="19" font-weight="700" fill="#FFFFFF" style=";font-size:19px">L18</ns0:text>
+    <ns0:text x="982" y="226" font-size="15.5" fill="#334155" style=";font-size:15.5px">L19</ns0:text>
+    <ns0:text x="982" y="256" font-size="15.5" fill="#334155" style=";font-size:15.5px">L20</ns0:text>
+    <ns0:text x="982" y="286" font-size="15.5" fill="#334155" style=";font-size:15.5px">L21</ns0:text>
+    <ns0:text x="982" y="316" font-size="15.5" fill="#334155">• shadow→1%→10%→…→100%</ns0:text>
+    <ns0:text x="982" y="346" font-size="15.5" fill="#334155" style=";font-size:15.5px">L22</ns0:text>
+  </ns0:g>
+
+
+  <ns0:g stroke="#334155" stroke-width="3" fill="none" marker-end="url(#ar)">
+    <ns0:line x1="315" y1="265" x2="356" y2="265" />
+    <ns0:line x1="615" y1="265" x2="656" y2="265" />
+    <ns0:line x1="915" y1="265" x2="956" y2="265" />
+  </ns0:g>
+
+
+  <ns0:path d="M1090 380 L1090 460 L187 460 L187 384" fill="none" stroke="#2563EB" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#arb)" />
+  <ns0:rect x="470" y="437" width="340" height="46" rx="12" fill="#EFF6FF" stroke="#BFDBFE" />
+  <ns0:text x="640" y="466" text-anchor="middle" font-family="Arial, PingFang SC, sans-serif" font-size="16" font-weight="700" fill="#1D4ED8" style=";font-size:16px">L23</ns0:text>
+</ns0:svg>

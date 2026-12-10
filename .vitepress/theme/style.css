@@ -44,6 +44,37 @@ html[data-reading-size="small"] {
 html[data-reading-size="large"] {
   --reading-font-size: 18px;
 }
+.VPNavBarTranslations .button::after {
+  content: "中 / EN";
+  font-size: 12px;
+  font-weight: 500;
+  margin-left: 6px;
+}
+.english-home .book-facts > div {
+  min-width: 0;
+}
+.book-home.english-home .facts-update {
+  white-space: normal;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  border-radius: 8px;
+}
+.english-home .part-card h3 {
+  overflow-wrap: anywhere;
+}
+.english-home .cover-title {
+  font-size: 28px;
+  letter-spacing: 0.5px;
+}
+.translated-diagram {
+  background: #fff;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 24px 0;
+}
+.translated-image-notes {
+  font-size: 13px;
+}
 .VPNavBarTitle .title {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 19px;

@@ -108,6 +108,12 @@ export const legacyHeadingIds = {
 };
 
 export function bookMarkdown(md) {
+  const htmlBlock = md.renderer.rules.html_block;
+  md.renderer.rules.html_block = (tokens, index, options, env, self) => {
+    const html = htmlBlock ? htmlBlock(tokens, index, options, env, self) : tokens[index].content;
+    // Vite adds the configured base to public image URLs itself.
+    return html.replaceAll('src="__BOOK_BASE__/', 'src="/').replaceAll("__BOOK_BASE__/", process.env.SITE_BASE || "/ai-agent-handbook/");
+  };
   const headingOpen = md.renderer.rules.heading_open;
   md.renderer.rules.heading_open = (tokens, index, options, env, self) => {
     const html = headingOpen
@@ -126,7 +132,7 @@ export function bookMarkdown(md) {
         if (token.type === "link_open")
           token.attrSet(
             "href",
-            resolveBookLink(token.attrGet("href"), page.source),
+            resolveBookLink(token.attrGet("href"), page.originalSource || page.source),
           );
         if (token.type === "image")
           token.attrSet(

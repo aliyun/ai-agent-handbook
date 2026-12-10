@@ -418,9 +418,15 @@ export const extraPages = [
   page("website/contents.md", "contents"),
   page("website/reading-guide.md", "reading-guide"),
   page("README.md", "about"),
-  page("README_EN.md", "en/index"),
+  page("en/about.md", "en/about", { title: "AI Agent Handbook", originalSource: "README_EN.md" }),
+  page("en/index.md", "en/index", { title: "From Model Capabilities to Reliable Agent Systems" }),
+  page("en/contents.md", "en/contents"),
+  page("en/reading-guide.md", "en/reading-guide"),
 ];
-export const pages = [...readingOrder, ...extraPages];
+export const englishSnapshot = JSON.parse(readFileSync(path.join(root, "en/book.json"), "utf8"));
+export const englishReadingOrder = englishSnapshot.pages.map(record => page(record.source, record.route, { ...record, locale: "en" }));
+const englishByOriginalHref = new Map(englishReadingOrder.map(p => [p.originalHref, p]));
+export const pages = [...readingOrder, ...extraPages, ...englishReadingOrder];
 export const bySource = new Map(pages.map((p) => [p.source, p]));
 export const byRoute = new Map(pages.map((p) => [p.route + ".md", p]));
 export const directoryPages = new Map(parts.map((p) => [p.dir, p.guide]));
@@ -455,6 +461,29 @@ export const sidebar = [
   })),
 ];
 
+const englishPartNames = {
+  architecture: "Architecture", build: "Building", run: "Runtime",
+  governance: "Governance", optimization: "Optimization", cases: "Practice",
+  outlook: "Conclusion and Outlook",
+};
+const englishPartDescriptions = {
+  architecture: "Establish a shared vocabulary and choose an Agent architecture suited to the business.",
+  build: "Organize tasks, information and actions around the harness.",
+  run: "Keep tasks running reliably across requests, processes and failures.",
+  governance: "Make behavior observable, permissions bounded and quality verifiable.",
+  optimization: "Build evaluation and continuous improvement on evidence from real executions.",
+  cases: "Understand engineering trade-offs through first-hand enterprise practice.",
+  outlook: "Explore the path from Agentic Application to Agentic OS.",
+};
+function translateSidebar(item) {
+  const translated = englishByOriginalHref.get(item.link);
+  const text = translated?.title || ({ "开始阅读": "Getting Started", "阅读指南": "Reading Guide", "本篇导读": "Part Overview" })[item.text] ||
+    englishPartNames[parts.find(part => part.title === item.text)?.id] || item.text;
+  return { ...item, text, ...(item.link ? { link: "/en" + item.link } : {}),
+    ...(item.items ? { items: item.items.map(translateSidebar) } : {}) };
+}
+export const englishSidebar = sidebar.map(translateSidebar);
+
 export function getPage(relativePath) {
   return bySource.get(relativePath) || byRoute.get(relativePath);
 }
@@ -477,8 +506,13 @@ export function resolveBookLink(url, source) {
         : path.posix.join(path.posix.dirname(source), decoded),
     )
     .replace(/\/$/, "");
+  if (resolved === "README_EN.md") return "/en/about.html" + suffix;
   const target = bySource.get(resolved) || directoryPages.get(resolved);
-  if (target) return target.href + suffix;
+  if (target) {
+    const englishSource = bySource.get(source)?.locale === "en" || source === "README_EN.md";
+    const translated = englishSource && target.source !== "README.md" ? englishByOriginalHref.get(target.href) : null;
+    return (translated?.href || target.href) + suffix;
+  }
   if (resolved.startsWith("assets/"))
     return "/" + resolved.split("/").map(encodeURIComponent).join("/") + suffix;
   return url;
@@ -503,5 +537,19 @@ export function publicBookData() {
     })),
     chapterCount: parts.reduce((n, p) => n + p.chapters.length, 0),
     caseCount: readingOrder.filter((p) => p.isCase).length,
+    english: {
+      parts: parts.map(part => ({
+        id: part.id, title: englishPartNames[part.id], english: part.english,
+        range: part.range, description: englishPartDescriptions[part.id], href: "/en" + part.href,
+        pages: part.pages.map(function englishPage(page) {
+          const translated = englishByOriginalHref.get(page.href);
+          if (!translated) throw new Error("Missing English counterpart: " + page.href);
+          return { title: translated.title, href: translated.href, chapter: page.chapter,
+            ...(page.children ? { children: page.children.map(englishPage) } : {}) };
+        }),
+      })),
+      chapterCount: parts.reduce((n, p) => n + p.chapters.length, 0),
+      caseCount: readingOrder.filter(p => p.isCase).length,
+    },
   };
 }

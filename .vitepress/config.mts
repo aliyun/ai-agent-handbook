@@ -1,12 +1,15 @@
 import { defineConfig } from "vitepress";
 import {
   readingOrder,
+  englishReadingOrder,
   getPage,
   sidebar,
+  englishSidebar,
   readSource,
   repository,
 } from "./book.mjs";
 import { bookMarkdown } from "./markdown.mjs";
+import { splitEnglishArticle } from "./search.mjs";
 
 const base = process.env.SITE_BASE || "/ai-agent-handbook/";
 if (!base.startsWith("/") || !base.endsWith("/"))
@@ -18,6 +21,37 @@ export default defineConfig({
   description:
     "面向企业级 Agent 的开源白皮书。从架构、构建、运行到治理与调优，沿完整生命周期理解智能体工程。",
   lang: "zh-CN",
+  locales: {
+    root: { label: "简体中文", lang: "zh-CN" },
+    en: {
+      label: "English",
+      lang: "en",
+      description: "An open-source field guide to enterprise Agent engineering, from architecture and building to runtime, governance and optimization.",
+      themeConfig: {
+        logo: { src: "/favicon.svg", alt: "Home" },
+        langMenuLabel: "Change language",
+        nav: [
+          { text: "Download PDF", link: "https://github.com/aliyun/ai-agent-handbook/releases/tag/V1.0.0" },
+          { text: "Code Challenges (Chinese)", link: "/challenges/", target: "_self" },
+          { text: "Games (Chinese)", link: "/games/", target: "_self" },
+        ],
+        sidebar: englishSidebar,
+        outline: { level: [2, 3], label: "On this page" },
+        docFooter: { prev: "Previous", next: "Next" },
+        editLink: { text: "Edit this page on GitHub" },
+        lastUpdated: { text: "Last updated", formatOptions: { dateStyle: "medium" } },
+        socialLinks: [{ icon: "github", link: repository, ariaLabel: "GitHub repository" }],
+        darkModeSwitchLabel: "Appearance",
+        lightModeSwitchTitle: "Switch to light theme",
+        darkModeSwitchTitle: "Switch to dark theme",
+        sidebarMenuLabel: "Contents",
+        returnToTopLabel: "Return to top",
+        skipToContentLabel: "Skip to content",
+        notFound: { title: "Page not found", quote: "Explore the contents or search for a topic.", linkLabel: "Go home", linkText: "Go home" },
+        footer: { message: "An open-source field guide to enterprise Agent engineering", copyright: "Apache-2.0 · Alibaba Cloud and community contributors" },
+      },
+    },
+  },
   base,
   cleanUrls: false,
   // A book's sidebar contains many long chapters; fetch each when opened.
@@ -28,6 +62,7 @@ export default defineConfig({
     "scripts/**",
     "tests/**",
     "WEBSITE.md",
+    "README_EN.md",
     "共读微信群.md",
   ],
   // Match literal source paths; titles may contain route-pattern characters like +.
@@ -58,7 +93,18 @@ export default defineConfig({
   transformPageData(pageData) {
     const page = getPage(pageData.relativePath);
     if (!page) return;
-    const index = readingOrder.findIndex((p) => p.source === page.source);
+    const order = page.locale === "en" ? englishReadingOrder : readingOrder;
+    const index = order.findIndex((p) => p.source === page.source);
+    if (page.headers) {
+      const headers = [], stack = [];
+      for (const heading of page.headers) {
+        const entry = { ...heading, children: [] };
+        while (stack.length && stack.at(-1).level >= entry.level) stack.pop();
+        (stack.length ? stack.at(-1).children : headers).push(entry);
+        stack.push(entry);
+      }
+      pageData.headers = headers;
+    }
     const link = (p) => (p ? { text: p.title, link: p.href } : false);
     const source = readSource(page.source);
     const prose = source
@@ -69,18 +115,19 @@ export default defineConfig({
     pageData.title = page.title;
     Object.assign(pageData.frontmatter, {
       title: page.title,
-      bookSource: page.source,
+      bookSource: page.originalSource || page.source,
       bookPart: page.part,
       bookChapter: page.chapter,
       readingMinutes: Math.max(1, Math.ceil(cjk / 450 + words / 220)),
-      prev: index > 0 ? link(readingOrder[index - 1]) : false,
-      next: index >= 0 ? link(readingOrder[index + 1]) : false,
-      editLink: !page.source.startsWith("website/"),
+      prev: index > 0 ? link(order[index - 1]) : false,
+      next: index >= 0 ? link(order[index + 1]) : false,
+      editLink: !!page.originalSource || !page.source.startsWith("website/"),
     });
   },
   themeConfig: {
     logo: { src: "/favicon.svg", alt: "返回首页" },
     siteTitle: false,
+    langMenuLabel: "切换语言",
     nav: [
       {
         text: "代码实战",
@@ -120,7 +167,14 @@ export default defineConfig({
     search: {
       provider: "local",
       options: {
+        locales: {
+          en: { translations: {
+            button: { buttonText: "Search the book", buttonAriaLabel: "Search the book" },
+            modal: { displayDetails: "Show details", resetButtonTitle: "Reset search", backButtonTitle: "Back", noResultsText: "No results found", footer: { selectText: "Select", navigateText: "Navigate", closeText: "Close" } },
+          } },
+        },
         miniSearch: {
+          _splitIntoSections: splitEnglishArticle,
           options: {
             // Shared by the build index and browser queries; include single Han
             // characters as a fallback for compound technical terms.

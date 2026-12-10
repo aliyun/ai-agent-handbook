@@ -1,8 +1,9 @@
 <script setup>
-import { ref, watch, nextTick, onMounted, onBeforeUnmount } from "vue";
+import { computed, ref, watch, nextTick, onMounted, onBeforeUnmount } from "vue";
 import { useData, useRoute } from "vitepress";
 
-const { frontmatter, page } = useData();
+const { frontmatter, page, lang } = useData();
+const isEnglish = computed(() => lang.value === "en");
 const route = useRoute();
 const size = ref("normal");
 const progress = ref(0);
@@ -33,7 +34,7 @@ function saveProgress() {
     location.pathname + (current ? "#" + encodeURIComponent(current.id) : "");
   try {
     localStorage.setItem(
-      "handbook:last",
+      isEnglish.value ? "handbook:last:en" : "handbook:last",
       JSON.stringify({ href, title: page.value.title }),
     );
   } catch {}
@@ -49,7 +50,7 @@ function openImage(src, alt) {
 function imageClick(event) {
   const img = event.target.closest?.(".vp-doc img:not(.mermaid-diagram img)");
   if (img && !img.closest("a"))
-    openImage(img.currentSrc || img.src, img.alt || "正文插图");
+    openImage(img.currentSrc || img.src, img.alt || (isEnglish.value ? "Article illustration" : "正文插图"));
 }
 function imageKey(event) {
   if (event.key === "Enter" || event.key === " ") {
@@ -72,7 +73,7 @@ async function preparePage() {
     if (!img.closest("a, .mermaid-diagram")) {
       img.tabIndex = 0;
       img.setAttribute("role", "button");
-      img.setAttribute("aria-label", `放大：${img.alt || "正文插图"}`);
+      img.setAttribute("aria-label", isEnglish.value ? `Enlarge: ${img.alt || "Article illustration"}` : `放大：${img.alt || "正文插图"}`);
     }
   });
   saveProgress();
@@ -122,17 +123,17 @@ onBeforeUnmount(() => {
     :style="{ width: progress + '%' }"
     aria-hidden="true"
   />
-  <div class="reader-tools" aria-label="阅读设置">
+  <div class="reader-tools" :aria-label="isEnglish ? 'Reading settings' : '阅读设置'">
     <div class="reading-meta">
       <span v-if="frontmatter.bookPart">{{ frontmatter.bookPart }}</span
-      ><span>约 {{ frontmatter.readingMinutes }} 分钟</span>
+      ><span>{{ isEnglish ? `${frontmatter.readingMinutes} min read` : `约 ${frontmatter.readingMinutes} 分钟` }}</span>
     </div>
     <div class="reader-actions">
-      <div class="font-controls" role="group" aria-label="正文字号">
+      <div class="font-controls" role="group" :aria-label="isEnglish ? 'Text size' : '正文字号'">
         <button
-          v-for="(label, value) in { small: '小', normal: '中', large: '大' }"
+          v-for="(label, value) in (isEnglish ? { small: 'S', normal: 'M', large: 'L' } : { small: '小', normal: '中', large: '大' })"
           :key="value"
-          :aria-label="`${label}号字`"
+          :aria-label="isEnglish ? `${value} text` : `${label}号字`"
           :aria-pressed="size === value"
           @click="setSize(value)"
         >
@@ -143,16 +144,16 @@ onBeforeUnmount(() => {
         class="print-button"
         :disabled="printing"
         @click="printPage"
-        aria-label="打印本页"
+        :aria-label="isEnglish ? 'Print this page' : '打印本页'"
       >
-        {{ printing ? "准备中…" : "打印" }}
+        {{ isEnglish ? (printing ? 'Preparing…' : 'Print') : (printing ? '准备中…' : '打印') }}
       </button>
     </div>
   </div>
   <dialog
     ref="viewer"
     class="image-viewer"
-    aria-label="图片预览"
+    :aria-label="isEnglish ? 'Image preview' : '图片预览'"
     @click="
       (event) => {
         if (event.target === viewer) viewer.close();
@@ -161,9 +162,9 @@ onBeforeUnmount(() => {
   >
     <div class="viewer-actions">
       <a :href="media.src" target="_blank" rel="noopener noreferrer"
-        >打开原图 ↗</a
-      ><button autofocus @click="viewer.close()" aria-label="关闭图片预览">
-        关闭 ×
+        >{{ isEnglish ? 'Open original image' : '打开原图' }} ↗</a
+      ><button autofocus @click="viewer.close()" :aria-label="isEnglish ? 'Close image preview' : '关闭图片预览'">
+        {{ isEnglish ? 'Close' : '关闭' }} ×
       </button>
     </div>
     <img :src="media.src || undefined" :alt="media.alt" />

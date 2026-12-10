@@ -1,6 +1,8 @@
 <script setup>
 import DefaultTheme from "vitepress/theme";
 import ReaderTools from "./components/ReaderTools.vue";
+import { useBookLocale } from "./locale";
+const { isEnglish } = useBookLocale();
 </script>
 
 <template>
@@ -8,12 +10,12 @@ import ReaderTools from "./components/ReaderTools.vue";
     <template #doc-before><ReaderTools /></template>
     <template #doc-after>
       <p class="book-feedback">
-        发现问题或有实践经验想分享？
+        {{ isEnglish ? 'Found an issue or have an engineering practice to share?' : '发现问题或有实践经验想分享？' }}
         <a
           href="https://github.com/aliyun/ai-agent-handbook/issues"
           target="_blank"
           rel="noopener noreferrer"
-          >参与本书讨论 ↗</a
+          >{{ isEnglish ? 'Join the discussion' : '参与本书讨论' }} ↗</a
         >
       </p>
     </template>

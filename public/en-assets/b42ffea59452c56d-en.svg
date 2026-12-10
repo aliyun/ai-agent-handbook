@@ -1,0 +1,67 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="figure-title figure-description" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+  <ns0:title id="figure-title">图 10-1　三种可组合的治理语义</ns0:title>
+  <ns0:desc id="figure-description">LLM Gateway、MCP Gateway 与 Agent Gateway 并列，分别治理模型调用、工具调用与 Agent 入口流量。三者共享身份、策略与审计底座，可独立部署，也可组合，不代表能力成熟度递进。</ns0:desc>
+  <ns0:rect x="0" y="0" width="1600" height="900" fill="#F8FAFC" />
+  <ns0:g id="panels">
+    <ns0:path d="M 64 145 L 1536 145" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:path d="M 64 834 L 1536 834" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:rect x="64" y="172" width="1472" height="52" rx="16" fill="#EDF4FB" stroke="#EDF4FB" stroke-width="1.3" />
+  </ns0:g>
+  <ns0:g id="connectors">
+    <ns0:path d="M 298 657 L 298 587" fill="none" stroke="#526579" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 4 2 4" />
+    <ns0:path d="M 298 587 L 294.0 596.0 L 302.0 596.0 Z" fill="#526579" data-arrow="true" />
+    <ns0:path d="M 800 657 L 800 587" fill="none" stroke="#526579" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 4 2 4" />
+    <ns0:path d="M 800 587 L 796.0 596.0 L 804.0 596.0 Z" fill="#526579" data-arrow="true" />
+    <ns0:path d="M 1302 657 L 1302 587" fill="none" stroke="#526579" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 4 2 4" />
+    <ns0:path d="M 1302 587 L 1298.0 596.0 L 1306.0 596.0 Z" fill="#526579" data-arrow="true" />
+  </ns0:g>
+  <ns0:g id="nodes">
+    <ns0:rect x="64" y="262" width="468" height="325" rx="14" fill="#FFFFFF" stroke="#245B93" stroke-width="1.3" id="llm" data-node="true" />
+    <ns0:rect x="88" y="286" width="6" height="60" rx="3" fill="#245B93" stroke="#245B93" stroke-width="1.3" />
+    <ns0:path d="M 92 381 L 504 381" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:rect x="97" y="409" width="8" height="8" rx="2" fill="#245B93" stroke="#245B93" stroke-width="1.3" />
+    <ns0:rect x="97" y="462" width="8" height="8" rx="2" fill="#245B93" stroke="#245B93" stroke-width="1.3" />
+    <ns0:rect x="97" y="515" width="8" height="8" rx="2" fill="#245B93" stroke="#245B93" stroke-width="1.3" />
+    <ns0:rect x="566" y="262" width="468" height="325" rx="14" fill="#FFFFFF" stroke="#166D69" stroke-width="1.3" id="mcp" data-node="true" />
+    <ns0:rect x="590" y="286" width="6" height="60" rx="3" fill="#166D69" stroke="#166D69" stroke-width="1.3" />
+    <ns0:path d="M 594 381 L 1006 381" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:rect x="599" y="409" width="8" height="8" rx="2" fill="#166D69" stroke="#166D69" stroke-width="1.3" />
+    <ns0:rect x="599" y="462" width="8" height="8" rx="2" fill="#166D69" stroke="#166D69" stroke-width="1.3" />
+    <ns0:rect x="1068" y="262" width="468" height="325" rx="14" fill="#FFFFFF" stroke="#68518B" stroke-width="1.3" id="agent" data-node="true" />
+    <ns0:rect x="1092" y="286" width="6" height="60" rx="3" fill="#68518B" stroke="#68518B" stroke-width="1.3" />
+    <ns0:path d="M 1096 381 L 1508 381" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <ns0:rect x="1101" y="409" width="8" height="8" rx="2" fill="#68518B" stroke="#68518B" stroke-width="1.3" />
+    <ns0:rect x="1101" y="462" width="8" height="8" rx="2" fill="#68518B" stroke="#68518B" stroke-width="1.3" />
+    <ns0:rect x="1101" y="515" width="8" height="8" rx="2" fill="#68518B" stroke="#68518B" stroke-width="1.3" />
+    <ns0:rect x="64" y="657" width="1472" height="118" rx="14" fill="#EDF4FB" stroke="#CBD5E1" stroke-width="1.3" id="foundation" data-node="true" />
+  </ns0:g>
+  <ns0:g id="labels">
+    <ns0:text x="64" y="34" font-size="15" fill="#526579" font-weight="600" text-anchor="start" style=";font-size:15px">L1</ns0:text>
+    <ns0:text x="64" y="86" font-size="38" fill="#192D43" font-weight="600" text-anchor="start" style=";font-size:38px">L2</ns0:text>
+    <ns0:text x="64" y="123" font-size="20" fill="#526579" font-weight="400" text-anchor="start" style=";font-size:20px">L3</ns0:text>
+    <ns0:text x="64" y="872" font-size="18" fill="#526579" font-weight="400" text-anchor="start" style=";font-size:18px">L4</ns0:text>
+    <ns0:text x="800" y="206" font-size="23" fill="#245B93" font-weight="600" text-anchor="middle" style=";font-size:23px">L5</ns0:text>
+    <ns0:text x="112" y="316" font-size="30" fill="#245B93" font-weight="600" text-anchor="start">LLM Gateway</ns0:text>
+    <ns0:text x="112" y="352" font-size="23" fill="#526579" font-weight="400" text-anchor="start" style=";font-size:23px">L6</ns0:text>
+    <ns0:text x="121" y="425" font-size="24" fill="#192D43" font-weight="400" text-anchor="start" style=";font-size:24px">L7</ns0:text>
+    <ns0:text x="121" y="478" font-size="24" fill="#192D43" font-weight="400" text-anchor="start" style=";font-size:24px">L8</ns0:text>
+    <ns0:text x="121" y="531" font-size="24" fill="#192D43" font-weight="400" text-anchor="start" style=";font-size:24px">L9</ns0:text>
+    <ns0:text x="614" y="316" font-size="30" fill="#166D69" font-weight="600" text-anchor="start">MCP Gateway</ns0:text>
+    <ns0:text x="614" y="352" font-size="23" fill="#526579" font-weight="400" text-anchor="start" style=";font-size:19.588092518560824px">Tool Calls</ns0:text>
+    <ns0:text x="623" y="425" font-size="24" fill="#192D43" font-weight="400" text-anchor="start" style=";font-size:24px">L10</ns0:text>
+    <ns0:text x="623" y="478" font-size="24" fill="#192D43" font-weight="400" text-anchor="start" style=";font-size:24px">L11</ns0:text>
+    <ns0:text x="1116" y="316" font-size="30" fill="#68518B" font-weight="600" text-anchor="start">Agent Gateway</ns0:text>
+    <ns0:text x="1116" y="352" font-size="23" fill="#526579" font-weight="400" text-anchor="start" style=";font-size:23px">L12</ns0:text>
+    <ns0:text x="1125" y="425" font-size="24" fill="#192D43" font-weight="400" text-anchor="start" style=";font-size:24px">L13</ns0:text>
+    <ns0:text x="1125" y="478" font-size="24" fill="#192D43" font-weight="400" text-anchor="start" style=";font-size:24px">L14</ns0:text>
+    <ns0:text x="1125" y="531" font-size="24" fill="#192D43" font-weight="400" text-anchor="start" style=";font-size:24px">L15</ns0:text>
+    <ns0:text x="96" y="708" font-size="27" fill="#192D43" font-weight="600" text-anchor="start" style=";font-size:27px">L16</ns0:text>
+    <ns0:text x="96" y="743" font-size="19" fill="#526579" font-weight="400" text-anchor="start" style=";font-size:19px">L17</ns0:text>
+    <ns0:text x="504" y="709" font-size="26" fill="#245B93" font-weight="600" text-anchor="start" style=";font-size:26px">L18</ns0:text>
+    <ns0:text x="504" y="743" font-size="19" fill="#526579" font-weight="400" text-anchor="start">Identity</ns0:text>
+    <ns0:text x="854" y="709" font-size="26" fill="#245B93" font-weight="600" text-anchor="start" style=";font-size:26px">L19</ns0:text>
+    <ns0:text x="854" y="743" font-size="19" fill="#526579" font-weight="400" text-anchor="start">Policy</ns0:text>
+    <ns0:text x="1204" y="709" font-size="26" fill="#245B93" font-weight="600" text-anchor="start" style=";font-size:26px">L20</ns0:text>
+    <ns0:text x="1204" y="743" font-size="19" fill="#526579" font-weight="400" text-anchor="start">Audit</ns0:text>
+  </ns0:g>
+</ns0:svg>

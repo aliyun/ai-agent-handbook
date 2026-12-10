@@ -1,0 +1,8 @@
+---
+title: "Chapter 03  Paradigms: Mainstream Harness Building Approaches and Responsibility Boundaries"
+englishSnapshot: 6c19de2e1bca6c9ef98a3adda43ba9ca2c9feccc
+---
+
+<div class="translated-article" v-pre>
+<div><h1 id="第-03-章-范式-harness-的主流构建方式和责任边界" tabindex="-1"><span id="第-3-章-范式-harness-的主流构建方式和责任边界"></span>Chapter 03  Paradigms: Mainstream Harness Building Approaches and Responsibility Boundaries </h1><p>This chapter first explains the four Harness building entry points and their responsibility boundaries, then draws on engineering practice to discuss caching, tool, security, memory, and evaluation policies that teams must still decide on top of a standardized foundation.</p><p><strong>01 Overview of Mainstream Harness Building Approaches and Responsibility Boundaries</strong>: compares high-code frameworks, productized Harnesses, Managed Agents, and agent cloud products, clarifying reusable capabilities, application responsibilities, and the Agent Platform's boundaries for delivery at scale.</p><p><strong>02 Keeping the Reins in Human Hands: What Must Engineers Retain After Agent Harness Standardization?</strong>: discusses concrete trade-offs in prefix caching, tool contracts, execution security, long-term memory, and evaluation feedback, starting from cost and reliability.</p><ol class="case-index"><!--[--><li><a href="__BOOK_BASE__/en/build/chapter-03/overview.html"><span>01</span> 01 Overview of Mainstream Harness Building Approaches and Responsibility Boundaries <b>→</b></a></li><li><a href="__BOOK_BASE__/en/build/chapter-03/harness-practice.html"><span>02</span> 02 Keeping the Reins in Human Hands: What Must Engineers Retain After Agent Harness Standardization? <b>→</b></a></li><!--]--></ol></div>
+</div>

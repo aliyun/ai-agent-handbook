@@ -8,7 +8,7 @@ We dedicate this project to everyone contributing to the development of AI.
 
 Read offline: [Chinese PDF](https://github.com/aliyun/ai-agent-handbook/releases/download/V1.0.0/AI-Agent-Handbook-ZH-V1.0.0-20261210.pdf) · [English PDF](https://github.com/aliyun/ai-agent-handbook/releases/download/V1.0.0/AI-Agent-Handbook-EN-V1.0.0-20261210.pdf) · [Release notes](https://github.com/aliyun/ai-agent-handbook/releases/tag/V1.0.0).
 
-[Read online](https://aliyun.github.io/ai-agent-handbook/)
+[Read online in English](https://aliyun.github.io/ai-agent-handbook/en/)
 
 [Play the online challenges](https://aliyun.github.io/ai-agent-handbook/challenges/) — we've designed a few mini-games. How high can you score?
 
@@ -54,7 +54,7 @@ By the end, you should be able to:
 
 ## 3. Table of Contents
 
-The linked chapters and case studies are currently written in Chinese; this English README is a guide to the existing content, not a translation of the entire white paper.
+Read the full [English edition online](https://aliyun.github.io/ai-agent-handbook/en/contents.html), including all 30 chapters, both developer surveys and the practice topics. The source links below point to the Chinese Markdown files in this repository; the reading site provides corresponding English pages.
 
 | Part | Directory | Chapters | Focus |
 | --- | --- | --- | --- |
