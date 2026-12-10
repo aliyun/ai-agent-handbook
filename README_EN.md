@@ -6,6 +6,8 @@ Organized around the Agent application lifecycle (architecture, building, operat
 
 We dedicate this project to everyone contributing to the development of AI.
 
+Read offline: [Chinese PDF](https://github.com/aliyun/ai-agent-handbook/releases/download/V1.0.0/AI-Agent-Handbook-ZH-V1.0.0-20261210.pdf) · [English PDF](https://github.com/aliyun/ai-agent-handbook/releases/download/V1.0.0/AI-Agent-Handbook-EN-V1.0.0-20261210.pdf) · [Release notes](https://github.com/aliyun/ai-agent-handbook/releases/tag/V1.0.0).
+
 [Read online](https://aliyun.github.io/ai-agent-handbook/)
 
 [Play the online challenges](https://aliyun.github.io/ai-agent-handbook/challenges/) — we've designed a few mini-games. How high can you score?

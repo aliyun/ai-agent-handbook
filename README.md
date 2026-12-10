@@ -6,6 +6,8 @@
 
 谨以此项目，献给参与 AI 建设的同行者们。
 
+离线阅读：[中文版 PDF](https://github.com/aliyun/ai-agent-handbook/releases/download/V1.0.0/AI-Agent-Handbook-ZH-V1.0.0-20261210.pdf) · [英文版 PDF](https://github.com/aliyun/ai-agent-handbook/releases/download/V1.0.0/AI-Agent-Handbook-EN-V1.0.0-20261210.pdf) · [版本发布说明](https://github.com/aliyun/ai-agent-handbook/releases/tag/V1.0.0)。
+
 🤗 [在线阅读](https://aliyun.github.io/ai-agent-handbook/) ，这里的阅读体验更好。
 
 💯 [测试题](https://aliyun.github.io/ai-agent-handbook/challenges/) ，设计了一些代码测试题，来看看能拿多少分吧？
