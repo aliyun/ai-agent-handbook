@@ -115,7 +115,7 @@ export default defineConfig({
     pageData.title = page.title;
     Object.assign(pageData.frontmatter, {
       title: page.title,
-      bookSource: page.originalSource || page.source,
+      bookSource: (page.originalHref && readingOrder.find(original => original.href === page.originalHref)?.source) || page.originalSource || page.source,
       bookPart: page.part,
       bookChapter: page.chapter,
       readingMinutes: Math.max(1, Math.ceil(cjk / 450 + words / 220)),

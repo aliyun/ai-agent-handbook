@@ -633,19 +633,21 @@ const superAgentImageHashes = [
   "1552fd775a1b1a87d4f1ccce34e1f7926a5741c33a202440caf6346b6de7eb27",
 ];
 
-test("chapter 10 keeps its landing route and orders the four articles", () => {
+test("chapter 10 keeps its landing route and orders the five articles", () => {
   const run = parts.find(part => part.id === "run")!;
   const chapter = run.pages.find(page => page.chapter === 10)!;
   expect(chapter.href).toBe("/run/chapter-10.html");
   expect(chapter.title).toBe("第 10 章 Agent 异步任务与自动化流程");
   expect(chapter.children.map(article => article.title)).toEqual([
     "01 Agent 异步任务与自动化流程综述",
-    "02 Durable Agent 详解：如何让 Agent 在云端长期稳定运行",
-    "03 AgentScope Durable 详解",
-    "04 Super-agent 架构在企业级分布式场景下的实践",
+    "02 近期开源的 Durable Harness 对 Always-on 有什么帮助？",
+    "03 Durable Agent 详解：如何让 Agent 在云端长期稳定运行",
+    "04 AgentScope Durable 详解",
+    "05 Super-agent 架构在企业级分布式场景下的实践",
   ]);
   expect(chapter.children.map(article => article.href)).toEqual([
     "/run/chapter-10/overview.html",
+    "/run/chapter-10/durable-harness-always-on.html",
     "/run/chapter-10/durable-agent.html",
     "/run/chapter-10/agentscope-durable.html",
     "/run/chapter-10/super-agent.html",
@@ -654,8 +656,8 @@ test("chapter 10 keeps its landing route and orders the four articles", () => {
   for (const article of chapter.children) {
     expect(resolveBookLink(article.source, "README.md")).toBe(article.href);
   }
-  const article = chapter.children[3];
-  expect(path.basename(article.source, ".md")).toBe(article.title);
+  const article = chapter.children[4];
+  for (const child of chapter.children) expect(path.basename(child.source, ".md")).toBe(child.title);
   const source = readSource(article.source);
   const body = source.split("<!-- 原文正文开始 -->")[1].split("<!-- 原文正文结束 -->")[0].trim();
   expect(sha256(body)).toBe("049e2846e14094f642db7e2a4a674ffc7068f39409499c7c46667efe402f169f");
@@ -666,6 +668,25 @@ test("chapter 10 keeps its landing route and orders the four articles", () => {
     expect(Number(match[1])).toBe(index + 1);
     expect(sha256(readFileSync(path.resolve(root, path.dirname(article.source), match[2])))).toBe(superAgentImageHashes[index]);
   });
+});
+
+test("Durable Harness article preserves the published source and original figure order", () => {
+  const article = pages.find(page => page.href === "/run/chapter-10/durable-harness-always-on.html")!;
+  expect(article.title).toBe("02 近期开源的 Durable Harness 对 Always-on 有什么帮助？");
+  expect(path.basename(article.source, ".md")).toBe(article.title);
+  const source = readSource(article.source);
+  const body = source.split("<!-- 原文正文开始 -->")[1].split("<!-- 原文正文结束 -->")[0].trim();
+  expect(sha256(body)).toBe("7db3cc923272f20b6a91347ad62c06861c287f82011bf480f193461a420a0d9e");
+  expect(body.match(/^## /gm)).toHaveLength(6);
+  expect(source).toContain("https://mp.weixin.qq.com/s/fUWgFg0EWVdk3jQFqhx-HA");
+  expect(body).toContain("https://java.agentscope.io/v2/zh/intro");
+  const figures = Array.from(body.matchAll(/!\[原文配图 (\d+)\]\(([^)]+)\)/g));
+  expect(figures).toHaveLength(2);
+  const hashes = ["1a50c64d412308984ab6ddac8bb3bd0dfeae3689b1f745f454cdd9552abaaa32", "8311ba60fd81a6dd55c3dafa32dbad63fcc20ffe37ab93a4b4e97614668b0a46"];
+  for (const [index, figure] of figures.entries()) {
+    expect(Number(figure[1])).toBe(index + 1);
+    expect(sha256(readFileSync(path.resolve(root, path.dirname(article.source), figure[2])))).toBe(hashes[index]);
+  }
 });
 
 for (const width of [1440, 390]) {
@@ -679,25 +700,40 @@ for (const width of [1440, 390]) {
       await page.goto("run/chapter-10.html");
       await expect(page.locator(".vp-doc h1")).toContainText("第 10 章");
       const links = page.locator(".case-index a");
-      await expect(links).toHaveCount(4);
-      for (const [index, slug] of ["overview", "durable-agent", "agentscope-durable", "super-agent"].entries()) {
+      await expect(links).toHaveCount(5);
+      for (const [index, slug] of ["overview", "durable-harness-always-on", "durable-agent", "agentscope-durable", "super-agent"].entries()) {
         await expect(links.nth(index)).toHaveAttribute("href", new RegExp(`/run/chapter-10/${slug}\\.html$`));
         await expect(links.nth(index).locator("span")).toHaveText(String(index + 1).padStart(2, "0"));
       }
       await page.screenshot({ path: `test-results/chapter-10-index-${width}-${theme}.png` });
       await page.locator(".VPDocFooter a.next").click();
-      const titles = ["01 Agent 异步任务与自动化流程综述", "02 Durable Agent 详解：如何让 Agent 在云端长期稳定运行", "03 AgentScope Durable 详解", "04 Super-agent 架构在企业级分布式场景下的实践"];
-      const slugs = ["overview", "durable-agent", "agentscope-durable", "super-agent"];
+      const titles = ["01 Agent 异步任务与自动化流程综述", "02 近期开源的 Durable Harness 对 Always-on 有什么帮助？", "03 Durable Agent 详解：如何让 Agent 在云端长期稳定运行", "04 AgentScope Durable 详解", "05 Super-agent 架构在企业级分布式场景下的实践"];
+      const slugs = ["overview", "durable-harness-always-on", "durable-agent", "agentscope-durable", "super-agent"];
       for (const [index, title] of titles.entries()) {
         const article = page.locator(".vp-doc");
         await expect(article.locator("h1")).toHaveCount(1);
         await expect(article.locator("h1")).toContainText(title);
-        await expect(article.locator("img")).toHaveCount([4, 6, 4, 7][index]);
+        await expect(article.locator("img")).toHaveCount([4, 2, 6, 4, 7][index]);
         for (const image of await article.locator("img").all()) {
           await image.scrollIntoViewIfNeeded();
           await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
         }
-        if (index === 3) {
+        if (index === 1) {
+          await expect(article.locator("h2")).toHaveCount(6);
+          await expect(article.locator("li")).toHaveCount(11);
+          const text = await article.evaluate(element => {
+            const clone = element.cloneNode(true) as HTMLElement;
+            clone.querySelector("h1")?.remove();
+            clone.querySelector("blockquote")?.remove();
+            clone.querySelectorAll(".header-anchor").forEach(anchor => anchor.remove());
+            return (clone.textContent || "").replace(/\s|\u200b/gu, "");
+          });
+          expect(text).toHaveLength(4552);
+          expect(sha256(text)).toBe("47bb28a6da74e638abe01fac21d18f3738742bfe36f06100a74013119e7fb9b3");
+          await expect(article.locator('a[href="https://mp.weixin.qq.com/s/fUWgFg0EWVdk3jQFqhx-HA"]')).toHaveCount(1);
+          await expect(article.locator('a[href="https://java.agentscope.io/v2/zh/intro"]')).toHaveCount(1);
+        }
+        if (index === 4) {
           await expect(article.locator("h2")).toHaveCount(4);
           await expect(article.locator("h3")).toHaveCount(6);
           await expect(article.locator("table")).toHaveCount(1);
@@ -726,18 +762,18 @@ for (const width of [1440, 390]) {
           await article.locator("img").last().scrollIntoViewIfNeeded();
           await page.screenshot({ path: `test-results/chapter-10-super-agent-figure-${width}-${theme}.png` });
         }
-        if (index === 1 || index === 2) {
-          await expect(article.locator("h2")).toHaveCount(index === 1 ? 4 : 5);
-          await expect(article.locator("h2 em")).toHaveCount(index === 1 ? 8 : 5);
-          await expect(article.locator("h3")).toHaveCount(index === 1 ? 22 : 14);
-          await expect(article.locator("table")).toHaveCount(index === 1 ? 7 : 1);
-          await expect(article.locator("table tr")).toHaveCount(index === 1 ? 40 : 6);
-          await expect(article.locator("table td, table th")).toHaveCount(index === 1 ? 120 : 12);
-          await expect(article.locator("pre")).toHaveCount(index === 1 ? 8 : 10);
+        if (index === 2 || index === 3) {
+          await expect(article.locator("h2")).toHaveCount(index === 2 ? 4 : 5);
+          await expect(article.locator("h2 em")).toHaveCount(index === 2 ? 8 : 5);
+          await expect(article.locator("h3")).toHaveCount(index === 2 ? 22 : 14);
+          await expect(article.locator("table")).toHaveCount(index === 2 ? 7 : 1);
+          await expect(article.locator("table tr")).toHaveCount(index === 2 ? 40 : 6);
+          await expect(article.locator("table td, table th")).toHaveCount(index === 2 ? 120 : 12);
+          await expect(article.locator("pre")).toHaveCount(index === 2 ? 8 : 10);
           await expect(article.locator("li").filter({ hasText: /^\s*$/ })).toHaveCount(0);
           await expect(article).not.toContainText("**");
           await expect(article).not.toContainText("Cloud Native");
-          await expect(article.locator(`a[href="https://mp.weixin.qq.com/s/${index === 1 ? 'z8JHkCyOVVKrXpKH-vy6tw' : 'iDpIiF4UNAvUEq1KV1NuLw'}"]`)).toHaveCount(1);
+          await expect(article.locator(`a[href="https://mp.weixin.qq.com/s/${index === 2 ? 'z8JHkCyOVVKrXpKH-vy6tw' : 'iDpIiF4UNAvUEq1KV1NuLw'}"]`)).toHaveCount(1);
           await article.locator("table").first().scrollIntoViewIfNeeded();
           await page.screenshot({ path: `test-results/chapter-10-${slugs[index]}-table-${width}-${theme}.png` });
           await article.locator("pre").first().scrollIntoViewIfNeeded();

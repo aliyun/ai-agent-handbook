@@ -1,4 +1,4 @@
-# 03 AgentScope Durable 详解
+# 04 AgentScope Durable 详解
 
 > 作者：刘军、朱志宇。来源：[AgentScope Durable：让企业 Agent 持续、可靠地运行](https://mp.weixin.qq.com/s/iDpIiF4UNAvUEq1KV1NuLw)。
 

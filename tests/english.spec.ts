@@ -21,8 +21,12 @@ async function switchLanguage(page: Page, language: string, mobile = false) {
   }
 }
 
-test("the English snapshot covers every reading entry and verifies original sources and assets", () => {
-  expect(englishReadingOrder).toHaveLength(readingOrder.length);
+test("the English snapshot retains its published coverage and verifies original sources and assets", () => {
+  const translatedRoutes = new Set(englishReadingOrder.map(article => article.originalHref));
+  const pending = readingOrder.filter(article => !translatedRoutes.has(article.href));
+  expect(pending.map(article => article.href)).toEqual(["/run/chapter-10/durable-harness-always-on.html"]);
+  for (const article of pending) expect(pages.find(page => page.href === "/en" + article.href)?.translationPending).toBe(true);
+  expect(englishReadingOrder.length + pending.length).toBe(readingOrder.length);
   expect(englishReadingOrder).toHaveLength(96);
   expect(englishSnapshot.sourceCommit).toBe("6c19de2e1bca6c9ef98a3adda43ba9ca2c9feccc");
   const hrefs = new Set(pages.map(page => page.href));
@@ -41,6 +45,22 @@ test("the English snapshot covers every reading entry and verifies original sour
   for (const page of pages.filter(page => page.href.startsWith("/en/")))
     expect(hrefs.has(page.href.slice(3))).toBe(true);
 });
+
+for (const width of [1440, 390]) {
+  test(`A newly added Chinese article has an honest English language-switch landing at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto("run/chapter-10/durable-harness-always-on.html");
+    await expect(page.locator(".vp-doc h1")).toContainText("02 近期开源的 Durable Harness");
+    await switchLanguage(page, "English", width < 1280);
+    await expect(page).toHaveURL(/\/en\/run\/chapter-10\/durable-harness-always-on\.html$/);
+    await expect(page.locator(".vp-doc h1")).toHaveText("English Translation Not Yet Available");
+    await expect(page.locator(".vp-doc")).toContainText("not included in the released English PDF");
+    await expect(page.getByRole("link", { name: "Browse Chapter 10 in English" })).toHaveAttribute("href", /\/en\/run\/chapter-10\.html$/);
+    await page.getByRole("link", { name: "Read the Chinese article" }).click();
+    await expect(page).toHaveURL(/\/run\/chapter-10\/durable-harness-always-on\.html$/);
+    await expect(page.locator(".vp-doc h1")).toContainText("02 近期开源的 Durable Harness");
+  });
+}
 
 test("English visible content, heading metadata and image labels contain no untranslated Chinese or leaked markup", () => {
   let intentionalFilenameExamples = 0;

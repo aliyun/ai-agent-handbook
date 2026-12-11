@@ -1,4 +1,4 @@
-# 02 Durable Agent 详解：如何让 Agent 在云端长期稳定运行
+# 03 Durable Agent 详解：如何让 Agent 在云端长期稳定运行
 
 > 作者：刘军。来源：[Durable Agent 详解：如何让 Agent 在云端长期稳定运行](https://mp.weixin.qq.com/s/z8JHkCyOVVKrXpKH-vy6tw)。
 

@@ -99,9 +99,10 @@ const chapterGroups = [
     landing: "website/chapter-10.md",
     articles: [
       ["overview", "01 Agent 异步任务与自动化流程综述"],
-      ["durable-agent", "02 Durable Agent 详解：如何让 Agent 在云端长期稳定运行"],
-      ["agentscope-durable", "03 AgentScope Durable 详解"],
-      ["super-agent", "04 Super-agent 架构在企业级分布式场景下的实践"],
+      ["durable-harness-always-on", "02 近期开源的 Durable Harness 对 Always-on 有什么帮助？"],
+      ["durable-agent", "03 Durable Agent 详解：如何让 Agent 在云端长期稳定运行"],
+      ["agentscope-durable", "04 AgentScope Durable 详解"],
+      ["super-agent", "05 Super-agent 架构在企业级分布式场景下的实践"],
     ],
   },
   {
@@ -422,6 +423,12 @@ export const extraPages = [
   page("en/index.md", "en/index", { title: "From Model Capabilities to Reliable Agent Systems" }),
   page("en/contents.md", "en/contents"),
   page("en/reading-guide.md", "en/reading-guide"),
+  page("en/run/chapter-10/durable-harness-always-on.md", "en/run/chapter-10/durable-harness-always-on", {
+    locale: "en",
+    originalSource: "03-run/第 10 章　Agent 异步任务与自动化流程/02 近期开源的 Durable Harness 对 Always-on 有什么帮助？.md",
+    chapter: 10,
+    translationPending: true,
+  }),
 ];
 export const englishSnapshot = JSON.parse(readFileSync(path.join(root, "en/book.json"), "utf8"));
 export const englishReadingOrder = englishSnapshot.pages.map(record => page(record.source, record.route, { ...record, locale: "en" }));
@@ -476,13 +483,14 @@ const englishPartDescriptions = {
   outlook: "Explore the path from Agentic Application to Agentic OS.",
 };
 function translateSidebar(item) {
+  if (item.link && item.link !== "/reading-guide.html" && !englishByOriginalHref.has(item.link)) return null;
   const translated = englishByOriginalHref.get(item.link);
   const text = translated?.title || ({ "开始阅读": "Getting Started", "阅读指南": "Reading Guide", "本篇导读": "Part Overview" })[item.text] ||
     englishPartNames[parts.find(part => part.title === item.text)?.id] || item.text;
   return { ...item, text, ...(item.link ? { link: "/en" + item.link } : {}),
-    ...(item.items ? { items: item.items.map(translateSidebar) } : {}) };
+    ...(item.items ? { items: item.items.map(translateSidebar).filter(Boolean) } : {}) };
 }
-export const englishSidebar = sidebar.map(translateSidebar);
+export const englishSidebar = sidebar.map(translateSidebar).filter(Boolean);
 
 export function getPage(relativePath) {
   return bySource.get(relativePath) || byRoute.get(relativePath);
@@ -543,10 +551,10 @@ export function publicBookData() {
         range: part.range, description: englishPartDescriptions[part.id], href: "/en" + part.href,
         pages: part.pages.map(function englishPage(page) {
           const translated = englishByOriginalHref.get(page.href);
-          if (!translated) throw new Error("Missing English counterpart: " + page.href);
+          if (!translated) return null;
           return { title: translated.title, href: translated.href, chapter: page.chapter,
-            ...(page.children ? { children: page.children.map(englishPage) } : {}) };
-        }),
+            ...(page.children ? { children: page.children.map(englishPage).filter(Boolean) } : {}) };
+        }).filter(Boolean),
       })),
       chapterCount: parts.reduce((n, p) => n + p.chapters.length, 0),
       caseCount: readingOrder.filter(p => p.isCase).length,
