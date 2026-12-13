@@ -1,7 +1,5 @@
 # 04 AgentScope Durable 详解
 
-> 作者：刘军、朱志宇。来源：[AgentScope Durable：让企业 Agent 持续、可靠地运行](https://mp.weixin.qq.com/s/iDpIiF4UNAvUEq1KV1NuLw)。
-
 AgentScope 是一款企业级 Harness 框架，帮助开发者构建分布式企业 Agent。面向企业场景中普遍存在的长程任务，AgentScope 进一步抽象出一套 <strong>Durable 能力</strong>，支持任务中断后的自动恢复、会话回放、执行中插话，以及工具在独立沙箱中的异步执行。即使用户断开连接、服务重启或执行实例被替换，任务仍能保留进度并继续推进，为企业构建各类 Agent 服务和 Agent 平台提供可靠的执行基础。
 
 ## 01 <em><strong>企业 Agent 为什么需要 Durable</strong></em>

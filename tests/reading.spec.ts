@@ -678,7 +678,7 @@ test("Durable Harness article preserves the published source and original figure
   const body = source.split("<!-- 原文正文开始 -->")[1].split("<!-- 原文正文结束 -->")[0].trim();
   expect(sha256(body)).toBe("7db3cc923272f20b6a91347ad62c06861c287f82011bf480f193461a420a0d9e");
   expect(body.match(/^## /gm)).toHaveLength(6);
-  expect(source).toContain("https://mp.weixin.qq.com/s/fUWgFg0EWVdk3jQFqhx-HA");
+  expect(source).not.toMatch(/^>.*(?:来源|作者|发布于)/m);
   expect(body).toContain("https://java.agentscope.io/v2/zh/intro");
   const figures = Array.from(body.matchAll(/!\[原文配图 (\d+)\]\(([^)]+)\)/g));
   expect(figures).toHaveLength(2);
@@ -730,7 +730,8 @@ for (const width of [1440, 390]) {
           });
           expect(text).toHaveLength(4552);
           expect(sha256(text)).toBe("47bb28a6da74e638abe01fac21d18f3738742bfe36f06100a74013119e7fb9b3");
-          await expect(article.locator('a[href="https://mp.weixin.qq.com/s/fUWgFg0EWVdk3jQFqhx-HA"]')).toHaveCount(1);
+          await expect(article.locator('a[href="https://mp.weixin.qq.com/s/fUWgFg0EWVdk3jQFqhx-HA"]')).toHaveCount(0);
+          await expect(article.locator("blockquote")).toHaveCount(0);
           await expect(article.locator('a[href="https://java.agentscope.io/v2/zh/intro"]')).toHaveCount(1);
         }
         if (index === 4) {
@@ -773,7 +774,8 @@ for (const width of [1440, 390]) {
           await expect(article.locator("li").filter({ hasText: /^\s*$/ })).toHaveCount(0);
           await expect(article).not.toContainText("**");
           await expect(article).not.toContainText("Cloud Native");
-          await expect(article.locator(`a[href="https://mp.weixin.qq.com/s/${index === 2 ? 'z8JHkCyOVVKrXpKH-vy6tw' : 'iDpIiF4UNAvUEq1KV1NuLw'}"]`)).toHaveCount(1);
+          await expect(article.locator(`a[href="https://mp.weixin.qq.com/s/${index === 2 ? 'z8JHkCyOVVKrXpKH-vy6tw' : 'iDpIiF4UNAvUEq1KV1NuLw'}"]`)).toHaveCount(0);
+          await expect(article.locator("blockquote").filter({ hasText: /作者|来源/ })).toHaveCount(0);
           await article.locator("table").first().scrollIntoViewIfNeeded();
           await page.screenshot({ path: `test-results/chapter-10-${slugs[index]}-table-${width}-${theme}.png` });
           await article.locator("pre").first().scrollIntoViewIfNeeded();

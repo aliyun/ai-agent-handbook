@@ -1,7 +1,5 @@
 # 02 近期开源的 Durable Harness 对 Always-on 有什么帮助？
 
-> 来源：[阿里云 AgentCore微信公众号原文](https://mp.weixin.qq.com/s/fUWgFg0EWVdk3jQFqhx-HA)，作者：望宸，发布于 2026年11月23日 10:24。
-
 <!-- 原文正文开始 -->
 
 消耗 Token 的主体，正在从触发任务的人，变成自主运行的 Agent。
