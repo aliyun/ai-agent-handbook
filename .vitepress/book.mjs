@@ -411,6 +411,21 @@ for (const part of parts) {
     agentUsageExperience.sourceDirectory = "06-case-study/Agent 使用经验专题";
     part.pages.push(agentUsageExperience);
     readingOrder.push(agentUsageExperience, ...agentUsageExperience.children);
+
+    const rsi = page("website/case-rsi.md", "cases/rsi/index", {
+      chapter: "rsi",
+      part: part.title,
+    });
+    rsi.children = [
+      page(
+        "06-case-study/RSI 专题/RSI 时代下 Agent 架构选型与调优的思考、经验、方法论.md",
+        "cases/rsi/architecture-tuning",
+        { chapter: "rsi", part: part.title },
+      ),
+    ];
+    rsi.sourceDirectory = "06-case-study/RSI 专题";
+    part.pages.push(rsi);
+    readingOrder.push(rsi, ...rsi.children);
   }
 }
 
@@ -430,6 +445,14 @@ export const extraPages = [
     translationPending: true,
   }),
 ];
+for (const pending of readingOrder.filter(p => p.chapter === "rsi")) {
+  extraPages.push(page("en/" + pending.route + ".md", "en/" + pending.route, {
+    locale: "en",
+    originalSource: pending.source,
+    chapter: "rsi",
+    translationPending: true,
+  }));
+}
 export const englishSnapshot = JSON.parse(readFileSync(path.join(root, "en/book.json"), "utf8"));
 export const englishReadingOrder = englishSnapshot.pages.map(record => page(record.source, record.route, { ...record, locale: "en" }));
 const englishByOriginalHref = new Map(englishReadingOrder.map(p => [p.originalHref, p]));

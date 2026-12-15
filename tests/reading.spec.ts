@@ -147,6 +147,102 @@ for (const width of [1440, 390]) {
   }
 }
 
+const rsiTopic = () => parts.find(part => part.id === "cases")!.pages.find(page => page.chapter === "rsi")!;
+const rsiImageHashes = [
+  "779bef256600d9b013f8cee690af42a074a506cc3186682b5bda210e335d70aa",
+  "facf22165ea2efaade59c08dc15c2eeea4cdd40643b82eb50f41bb2a6b8d1761",
+  "3ab6e9125d61baaa7256020ace64ae32381e643e302386ac34307be41112bfc8",
+  "f6ee1363255b363166af317190590930d3747f1dbca965d3c17c4daebf3998b6",
+  "0e3de9d204488eaa38dae3268ff54dffa0d7988c4ab4068f31d0e6482267fc55",
+  "724345d85424fc345ea38bd25682e89f1125b01225115e38bab98dbe0c4d2d80",
+  "abe63be435f38780a13aa335da06fd45ddd876fdbcc7cbfda5141ad3836982f9",
+  "f621d01a1432b67af528fd0355aaef9dba38b59c1704edc555189e43d154208b",
+  "f18b83ebafaa963acd1349d3c837c5c70698cde9d1c533375b7cb78e2b8685e6",
+];
+
+test("RSI topic preserves the draft prose, figures and references without editor credentials", () => {
+  const topic = rsiTopic();
+  expect(topic.title).toBe("RSI 专题");
+  expect(topic.href).toBe("/cases/rsi/");
+  expect(topic.children).toHaveLength(1);
+  expect(resolveBookLink("06-case-study/RSI 专题/", "README.md")).toBe(topic.href);
+  const article = topic.children[0];
+  expect(path.basename(article.source, ".md")).toBe(article.title);
+  const source = readSource(article.source);
+  expect(source).not.toMatch(/token=|cgi-bin\/appmsg|contenteditable|data-source-index|\/Users\//);
+  expect(source).not.toMatch(/^>.*(?:来源|作者|发布于)/m);
+  const body = source.split("<!-- 原文正文开始 -->")[1].split("<!-- 原文正文结束 -->")[0].trim();
+  expect(sha256(body)).toBe("aeb53d0585e6e53e8b1402cb71f7a54526ac76252b27c4b14e275d22f69eef4e");
+  expect(body.match(/^## /gm)).toHaveLength(8);
+  expect(body.match(/^### /gm)).toHaveLength(4);
+  expect(body).toContain("比较主观，非权威指南");
+  expect(body).toContain("sn=c63fe432401ab8204b83780528b36db0");
+  const images = Array.from(body.matchAll(/!\[原文配图 (\d+)\]\(([^)]+)\)/g));
+  expect(images).toHaveLength(9);
+  images.forEach((match, index) => {
+    expect(Number(match[1])).toBe(index + 1);
+    expect(sha256(readFileSync(path.resolve(root, path.dirname(article.source), match[2])))).toBe(rsiImageHashes[index]);
+  });
+  expect(readSource("README.md")).toContain("RSI 专题");
+  expect(readSource("06-case-study/README.md")).toContain(article.title);
+});
+
+for (const width of [1440, 390]) {
+  for (const theme of ["light", "dark"] as const) {
+    test(`RSI topic and article at ${width}px in ${theme} theme`, async ({ page }) => {
+      test.setTimeout(120_000);
+      const errors: string[] = [];
+      page.on("pageerror", error => errors.push(error.message));
+      await page.setViewportSize({ width, height: 1000 });
+      await page.addInitScript(value => localStorage.setItem("vitepress-theme-appearance", value), theme);
+      const topic = rsiTopic();
+      const article = topic.children[0];
+      for (const route of ["contents.html", "cases/"]) {
+        await page.goto(route);
+        await expect(page.locator(`.vp-doc a[href$="${topic.href}"]`)).toContainText(topic.title);
+        await expect(page.locator(`.vp-doc a[href$="${article.href}"]`)).toContainText(article.title);
+      }
+      await page.goto(topic.href.slice(1));
+      await expect(page.locator(".vp-doc h1")).toHaveText(topic.title);
+      await expect(page.locator(".case-index a")).toHaveCount(1);
+      await page.locator(".case-index a").click();
+      const content = page.locator(".vp-doc");
+      await expect(content.locator("h1")).toHaveText(article.title);
+      await expect(content.locator("h2")).toHaveCount(8);
+      await expect(content.locator("h3")).toHaveCount(4);
+      await expect(content.locator("img")).toHaveCount(9);
+      const text = await content.evaluate(el => {
+        const clone = el.cloneNode(true) as HTMLElement;
+        clone.querySelector("h1")?.remove();
+        clone.querySelectorAll(".header-anchor").forEach(node => node.remove());
+        return (clone.textContent || "").replace(/\s+/gu, "");
+      });
+      expect(text).toHaveLength(16213);
+      expect(sha256(text)).toBe("a18d204b693bcbf77f936572a87b22e8703eaae4aece4cee5d4e3fbb51f1f77d");
+      for (const [index, image] of (await content.locator("img").all()).entries()) {
+        await image.scrollIntoViewIfNeeded();
+        await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth === 1080 && el.naturalHeight === 608)).toBe(true);
+        const response = await page.request.get((await image.getAttribute("src"))!);
+        expect(response.status()).toBe(200);
+        expect(sha256(await response.body())).toBe(rsiImageHashes[index]);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await content.locator("img").last().scrollIntoViewIfNeeded();
+      await page.screenshot({ path: `test-results/rsi-figure-${width}-${theme}.png` });
+      await content.locator("h1").scrollIntoViewIfNeeded();
+      await page.screenshot({ path: `test-results/rsi-top-${width}-${theme}.png` });
+      for (const route of ["en/cases/rsi/", "en/cases/rsi/architecture-tuning.html"]) {
+        await page.goto(route);
+        await expect(page.locator(".vp-doc h1")).toHaveText("English Translation Not Yet Available");
+        await expect(page.locator(".vp-doc")).toContainText("not included in the released English PDF");
+      }
+      await page.getByRole("link", { name: "Read the Chinese article" }).click();
+      await expect(content.locator("h1")).toHaveText(article.title);
+      expect(errors).toEqual([]);
+    });
+  }
+}
+
 const usageImageHashes = [
   "864e23aa0a5ecafce3e4228e14ec6fbc20e2070cd40238fbd60783e531991515",
   "9d586d50e80a96f0bf119133863140a5ced8a204df80d1783187c821f0b38ee0",

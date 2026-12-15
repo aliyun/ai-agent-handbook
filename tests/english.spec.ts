@@ -24,7 +24,11 @@ async function switchLanguage(page: Page, language: string, mobile = false) {
 test("the English snapshot retains its published coverage and verifies original sources and assets", () => {
   const translatedRoutes = new Set(englishReadingOrder.map(article => article.originalHref));
   const pending = readingOrder.filter(article => !translatedRoutes.has(article.href));
-  expect(pending.map(article => article.href)).toEqual(["/run/chapter-10/durable-harness-always-on.html"]);
+  expect(pending.map(article => article.href)).toEqual([
+    "/run/chapter-10/durable-harness-always-on.html",
+    "/cases/rsi/",
+    "/cases/rsi/architecture-tuning.html",
+  ]);
   for (const article of pending) expect(pages.find(page => page.href === "/en" + article.href)?.translationPending).toBe(true);
   expect(englishReadingOrder.length + pending.length).toBe(readingOrder.length);
   expect(englishReadingOrder).toHaveLength(96);

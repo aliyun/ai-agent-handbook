@@ -67,7 +67,7 @@ Read the full [English edition online](https://aliyun.github.io/ai-agent-handboo
 | [Runtime](./03-run/) | `03-run/` | 7–12 | From reliable single-agent execution to asynchronous and distributed multi-agent systems. |
 | [Governance](./04-governance/) | `04-governance/` | 13–16 | Make operations visible, behavior bounded, assets manageable, and release behavior testable. |
 | [Optimization](./05-optimization/) | `05-optimization/` | 17–24 | Continuous improvement of both models and agents. |
-| [Practice](./06-case-study/) | `06-case-study/` | 25–29, Jev topic, Personal Agent topic, FDE topic, and Agent Usage Experience topic | Enterprise cases, domain applications, agent infrastructure, structured decisions, Personal Agent observations, FDE engineering practices, and agent usage experience. |
+| [Practice](./06-case-study/) | `06-case-study/` | 25–29, Jev topic, Personal Agent topic, FDE topic, Agent Usage Experience topic, and RSI topic | Enterprise cases, domain applications, agent infrastructure, structured decisions, Personal Agent observations, FDE engineering practices, agent usage experience, and RSI architecture selection and tuning (Chinese edition). |
 | [Conclusion and Outlook](./07-conclusion/) | `07-conclusion/` | 30 | From Agentic Application to Agentic OS. |
 
 ## 4. Roadmap
