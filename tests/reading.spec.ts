@@ -10,28 +10,30 @@ const sha256 = (value: string | Buffer) => createHash("sha256").update(value).di
 const novemberSurveyTitle = "AI Agent 开发者调研报告（2026年11月）";
 const novemberSurveyImageHashes = [
   "17dfbfec7b31b11909199ab930a146f26860f962219103c1346750bbad16b1a9",
-  "3e654ff3c6d9fcc9c28a4be62ae44ed03efb41592740ff3f88d0242c71e9265c",
-  "d272539cb9a0b36c83efbbf8e594959999f9be72fae6a6efab137c3488e02587",
-  "aaaaa037a04a3cc71bb193054560bfea8a0dc31c3a7cfe345b57b58713e3e92b",
-  "db78e8a3e5a300bb3fa836ad150e8856402553026dbea19262fefed0b8a7b637",
-  "30f2892340c720f661ff5177ddc4681a418eb1780310eee2d509776f7352a970",
-  "ea652a51fb9886ad1b2075c598fa9fb4df964529abafa3fa8c459cde0cf03b2c",
-  "c3013260f72cea84481429acfb817ad808b723493723426996e2cfecad64f614",
-  "7d772cdfa074efbb3bf3d9f05a3e7a98065de66e3d16a10d732c41fd89067828",
-  "1ae9131b1f6953c2a45f494d8a72a7ada0197f4af9ecd406b4884896e22c0700",
-  "df5e2d72e3d56d4e3887d9d23e1788498a824977996d4e6296d069c1cb739ea1",
-  "f1ffe7b774b66006accf2133365b406629d471ef2a071a9098a000988a7c551b",
+  "5ed841a6dd19327d66c2baeabb40255a3e19a673023ca38f5c8aa633717238fc",
+  "b7e5edc607626ae41782093fefc04d9e50a98a1f661d744037a71404371720da",
+  "27c66d1dbb67be248b65d53f2600d78104adb8f45d7412e154f2594f44e5cfd0",
+  "1ca0086d00561bb4339aeabe616c5a352f53443cdebfcdffced9655a4897b601",
+  "f920c099b6606fba09994e89925e41e6f4ff3cfa89cf046e2a33cec969604a79",
+  "201b24c28e016487e958660050246d4522ca2968c99459dbc5d86af654784dd8",
+  "145a1ad5730e99c082c6ea6f534e6e295f4ae5b3e685130e3052da5546a97252",
+  "d7e20062810884db0d3a6a1fcf008872469a37f72f4dfbb8d31d0c0fc32e05f3",
+  "2673872d8fc16dbef8be517c7fc0dee5de60198e2596f22fddb385d91f3bb915",
+  "988f80681bb6ffd619bc1792b9dba7c92b886762ae09f28c25122de53061cf48",
+  "9a89d8dc5d50714da9f4bedca0ff554c97d2bb22be11debfe59a57d8bed08d32",
 ];
 
-test("November survey preserves source prose, animated GIFs and the archived edition", () => {
+test("November survey preserves source prose, static charts and the archived edition", () => {
   const current = pages.find(page => page.source === "00-preface/2026-agent-survey-report.md")!;
   expect(current.href).toBe("/survey.html");
   expect(current.title).toBe(novemberSurveyTitle);
   const source = readSource(current.source);
-  expect(sha256(source)).toBe("1d18440cac4a7aaae119f32845a028b44a4a4f38832cd2ce6fcb3c2b99a1f986");
+  expect(sha256(source)).toBe("4072793620154f69a2525781083d897c2b897cc9c20b294f26f80aa9913db87c");
   expect(source).not.toContain("## 调研说明");
   const body = source.split("<!-- 原文正文开始 -->")[1].split("<!-- 原文正文结束 -->")[0].trim();
-  expect(sha256(body.replaceAll("(../assets/imgs/", "(assets/imgs/"))).toBe("45b2a3d51ec9868bc82552392cb1c3e957ed27cdc91eae701c49c2216105b73b");
+  // Normalize only chart extensions to compare all prose with the original import.
+  const originalBody = body.replace(/(\/2026-11\/\d{2}_[a-z_]+)\.png/g, "$1.gif");
+  expect(sha256(originalBody.replaceAll("(../assets/imgs/", "(assets/imgs/"))).toBe("45b2a3d51ec9868bc82552392cb1c3e957ed27cdc91eae701c49c2216105b73b");
   expect(body.match(/^## /gm)).toHaveLength(8);
   expect(body.match(/^### /gm)).toHaveLength(18);
   const images = Array.from(body.matchAll(/!\[([^\]]+)\]\(([^)]+)\)/g));
@@ -40,8 +42,11 @@ test("November survey preserves source prose, animated GIFs and the archived edi
     const bytes = readFileSync(path.resolve(root, path.dirname(current.source), match[2]));
     expect(sha256(bytes)).toBe(novemberSurveyImageHashes[index]);
     if (index > 0) {
-      expect(match[2]).toMatch(/\.gif$/);
-      expect(bytes.subarray(0, 6).toString()).toBe("GIF89a");
+      expect(match[2]).toMatch(/\.png$/);
+      expect(bytes.subarray(0, 8)).toEqual(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+      for (let offset = 8; offset < bytes.length; offset += bytes.readUInt32BE(offset) + 12) {
+        expect(bytes.subarray(offset + 4, offset + 8).toString()).not.toBe("acTL");
+      }
     }
   });
   const archive = pages.find(page => page.source === "00-preface/2026-original.md")!;
@@ -72,7 +77,7 @@ test("November survey preserves source prose, animated GIFs and the archived edi
 
 for (const width of [1440, 390]) {
   for (const theme of ["light", "dark"] as const) {
-    test(`November survey animated charts at ${width}px in ${theme} theme`, async ({ page }) => {
+    test(`November survey static charts at ${width}px in ${theme} theme`, async ({ page }) => {
       test.setTimeout(120_000);
       const errors: string[] = [];
       page.on("pageerror", error => errors.push(error.message));
@@ -108,17 +113,17 @@ for (const width of [1440, 390]) {
         const response = await page.request.get((await image.getAttribute("src"))!);
         expect(response.status()).toBe(200);
         expect(sha256(await response.body())).toBe(novemberSurveyImageHashes[index]);
-        if (index > 0) expect(response.headers()["content-type"]).toContain("image/gif");
+        if (index > 0) expect(response.headers()["content-type"]).toContain("image/png");
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       }
-      const animatedImage = content.locator("img").nth(1);
-      await animatedImage.scrollIntoViewIfNeeded();
-      // Canvas drawImage reads a GIF's default frame, not its displayed animation frame.
-      const initialFrame = sha256(await animatedImage.screenshot());
-      await expect.poll(async () => sha256(await animatedImage.screenshot()), { timeout: 10_000 }).not.toBe(initialFrame);
-      await animatedImage.click();
+      await expect(content.locator('img[src$=".gif"]')).toHaveCount(0);
+      const staticImage = content.locator("img").nth(1);
+      await staticImage.scrollIntoViewIfNeeded();
+      const initialFrame = sha256(await staticImage.screenshot());
+      expect(sha256(await staticImage.screenshot())).toBe(initialFrame);
+      await staticImage.click();
       await expect(page.getByRole("dialog", { name: "图片预览" })).toBeVisible();
-      await expect(page.locator(".image-viewer > img")).toHaveAttribute("src", /\.gif$/);
+      await expect(page.locator(".image-viewer > img")).toHaveAttribute("src", /\.png$/);
       await page.getByRole("button", { name: "关闭图片预览" }).click();
       await content.locator("img").nth(11).scrollIntoViewIfNeeded();
       await page.screenshot({ path: `test-results/survey-november-last-chart-${width}-${theme}.png` });
