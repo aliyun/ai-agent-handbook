@@ -208,6 +208,8 @@ for (const width of [1440, 390]) {
       await page.locator(".case-index a").click();
       const content = page.locator(".vp-doc");
       await expect(content.locator("h1")).toHaveText(article.title);
+      await expect(page.locator(".VPDocFooter a.prev")).toHaveAttribute("href", /\/cases\/rsi\/$/);
+      await expect(page.locator(".VPDocFooter a.next")).toHaveAttribute("href", /\/outlook\/$/);
       await expect(content.locator("h2")).toHaveCount(8);
       await expect(content.locator("h3")).toHaveCount(4);
       await expect(content.locator("img")).toHaveCount(9);
@@ -344,7 +346,7 @@ for (const width of [1440, 390]) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       expect(await page.locator("html").evaluate(el => el.classList.contains("dark"))).toBe(theme === "dark");
       await expect(page.locator(".VPDocFooter a.prev")).toHaveAttribute("href", /\/cases\/agent-usage-experience\/$/);
-      await expect(page.locator(".VPDocFooter a.next")).toHaveAttribute("href", /\/outlook\/$/);
+      await expect(page.locator(".VPDocFooter a.next")).toHaveAttribute("href", /\/cases\/rsi\/$/);
       expect(errors).toEqual([]);
     });
   }
