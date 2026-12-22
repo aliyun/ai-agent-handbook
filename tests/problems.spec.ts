@@ -18,8 +18,12 @@ for (const width of [1440, 390]) {
     ), challengesLink!)).toBe(true);
     await entry.click();
     await expect(page.locator(".vp-doc h1")).toHaveText("Agent 工程问题库");
-    await expect(page.locator('.vp-doc a[href*="/problems/q01-refund-timeout.html"]')).toHaveCount(3);
-    await page.locator(".vp-doc").getByRole("link", { name: title, exact: true }).click();
+    const catalog = page.locator(".problem-catalog");
+    await expect(catalog.getByRole("status")).toHaveText("显示 50 / 50 个问题");
+    await expect(catalog.getByRole("listitem")).toHaveCount(50);
+    await expect(catalog.locator('a[href*="/problems/q01-refund-timeout.html"]')).toHaveCount(3);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await catalog.getByRole("link", { name: title, exact: true }).click();
     await expect(page).toHaveURL(articlePath);
     await page.reload();
     await expect(page.locator(".vp-doc h1")).toHaveText(title);
@@ -47,6 +51,49 @@ for (const width of [1440, 390]) {
     await expect(page).toHaveURL(/\/problems\/$/);
   });
 }
+
+test("the problem catalog lists all 50 IDs with resources and distinguishes unpublished answers", async ({ page }) => {
+  const response = await page.goto("problems/");
+  expect(response?.ok()).toBe(true);
+  const catalog = page.locator(".problem-catalog");
+  const entries = catalog.getByRole("listitem");
+  await expect(catalog.locator("p").first()).toContainText("50 个问题，其中 1 个已发布完整解答");
+  await expect(catalog.getByRole("heading", { level: 2 })).toHaveCount(10);
+  await expect(catalog.locator(".catalog-id")).toHaveText(
+    Array.from({ length: 50 }, (_, i) => `Q${String(i + 1).padStart(2, "0")}`),
+  );
+  await expect(catalog.getByText("待发布", { exact: true })).toHaveCount(49);
+  await expect(catalog.getByText("完整解答", { exact: true }).and(catalog.locator(".catalog-status"))).toHaveCount(1);
+  await expect(catalog.getByRole("link", { name: /^相关章节：/ })).toHaveCount(50);
+  await expect(catalog.getByRole("link", { name: "代码实战", exact: true })).toHaveCount(4);
+  await expect(entries.last()).toContainText("线上效果下降，应该回退哪个版本的配置或经验？");
+  await expect(entries.last().getByRole("link")).toHaveAttribute("href", /\/optimization\/chapter-23\.html$/);
+});
+
+test("the mobile catalog filters by number, keyword, topic, and available resources", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 850 });
+  await page.goto("problems/");
+  const catalog = page.locator(".problem-catalog");
+  const search = catalog.getByRole("searchbox", { name: "搜索工程问题" });
+  const topic = catalog.getByRole("combobox", { name: "主题" });
+  const resource = catalog.getByRole("combobox", { name: "资源" });
+  const status = catalog.getByRole("status");
+  await search.fill("ｑ０６ 中断");
+  await expect(status).toHaveText("显示 1 / 50 个问题");
+  await expect(catalog.getByRole("link", { name: "代码实战" })).toHaveAttribute("href", /\/challenges\/02-resume\/$/);
+  await resource.selectOption("answer");
+  await expect(status).toHaveText("显示 0 / 50 个问题");
+  await expect(catalog.getByText("没有匹配的问题。", { exact: false })).toBeVisible();
+  await catalog.getByRole("button", { name: "清除筛选" }).press("Enter");
+  await expect(search).toBeFocused();
+  await expect(status).toHaveText("显示 50 / 50 个问题");
+  await topic.selectOption("memory");
+  await expect(status).toHaveText("显示 5 / 50 个问题");
+  await resource.selectOption("challenge");
+  await expect(status).toHaveText("显示 1 / 50 个问题");
+  await expect(catalog.getByRole("listitem")).toContainText("Q11");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
 
 test("Q01 is searchable without becoming part of the book contents", async ({ page }) => {
   await page.goto("contents.html");
