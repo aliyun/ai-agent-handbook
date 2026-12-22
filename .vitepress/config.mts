@@ -4,6 +4,7 @@ import {
   englishReadingOrder,
   getPage,
   sidebar,
+  problemSidebar,
   englishSidebar,
   readSource,
   repository,
@@ -130,6 +131,11 @@ export default defineConfig({
     langMenuLabel: "切换语言",
     nav: [
       {
+        text: "工程问题库",
+        link: "/problems/",
+        activeMatch: "^/problems/",
+      },
+      {
         text: "代码实战",
         link: "/challenges/",
         target: "_self",
@@ -140,7 +146,7 @@ export default defineConfig({
         target: "_self",
       },
     ],
-    sidebar,
+    sidebar: { "/problems/": problemSidebar, "/": sidebar },
     outline: { level: [2, 3], label: "本章内容" },
     docFooter: { prev: "上一篇", next: "下一篇" },
     editLink: {

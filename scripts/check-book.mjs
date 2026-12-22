@@ -11,10 +11,15 @@ import {
   resolveBookLink,
   publicBookData,
 } from "../.vitepress/book.mjs";
+import { levels } from "../challenges/levels.mjs";
 
 const errors = [];
 const md = new MarkdownIt();
-const hrefs = new Set(pages.map((p) => p.href));
+const hrefs = new Set([
+  ...pages.map((p) => p.href),
+  "/challenges/",
+  ...levels.filter(level => level.status === "available").map(level => `/challenges/${level.id}/`),
+]);
 for (const part of parts) {
   for (const chapter of part.pages.filter(p => typeof p.chapter === "number")) {
     const source = chapter.sourceDirectory || chapter.source;

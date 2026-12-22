@@ -429,7 +429,26 @@ for (const part of parts) {
   }
 }
 
+const problemPages = [
+  page("problems/index.md", "problems/index"),
+  page("problems/q01-refund-timeout.md", "problems/q01-refund-timeout", { problemId: "Q01" }),
+];
+
+export const problemSidebar = [{
+  text: "工程问题库",
+  items: problemPages.map(p => ({
+    text: p.problemId ? `${p.problemId} · ${p.title}` : "问题索引",
+    link: p.href,
+  })),
+}];
+
 export const extraPages = [
+  ...problemPages,
+  ...problemPages.map(p => page("en/" + p.source, "en/" + p.route, {
+    locale: "en",
+    originalSource: p.source,
+    translationPending: true,
+  })),
   page("website/index.md", "index", { title: "从模型能力到可靠的 Agent 系统" }),
   page("website/contents.md", "contents"),
   page("website/reading-guide.md", "reading-guide"),
