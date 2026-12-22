@@ -19,7 +19,7 @@ for (const width of [1440, 390]) {
     await entry.click();
     await expect(page.locator(".vp-doc h1")).toHaveText("Agent 工程问题库");
     await expect(page.locator('.vp-doc a[href*="/problems/q01-refund-timeout.html"]')).toHaveCount(3);
-    await page.locator(".vp-doc").getByRole("link", { name: title }).click();
+    await page.locator(".vp-doc").getByRole("link", { name: title, exact: true }).click();
     await expect(page).toHaveURL(articlePath);
     await page.reload();
     await expect(page.locator(".vp-doc h1")).toHaveText(title);
