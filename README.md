@@ -15,7 +15,7 @@ AI Agent Handbook 是面向开发者的开源工程指南，关注 Agent 如何�
 | 🎓 [系统学习](https://aliyun.github.io/ai-agent-handbook/contents.html) | 已上线 | 阅读白皮书，沿架构、构建、运行、治理、调优到企业实践，理解怎样构建可靠的 Agent 系统。 |
 | 🚨[工程问题库](https://aliyun.github.io/ai-agent-handbook/problems/) | 新上线 | 按症状搜题，例如「任务中断」或「Token 飙升」。首批 50 个问题提供快速排查建议和章节索引，其中 5 个已有完整解答。 |
 | 🔋 失败案例库 | 待上线 | 计划收录经脱敏的故障复盘，说明失败如何发生、如何止损，以及怎样验证改动有效。 |
-| 🧪 [在线工程实验](https://aliyun.github.io/ai-agent-handbook/challenges/) | 已上线，原「代码实战」 | 在浏览器里修改 Agent 的处理逻辑，运行测试并查看结果。现有 4 个实验：退款超时、断点恢复、记忆边界和调用成本。 |
+| 🧪 [在线工程实验](https://aliyun.github.io/ai-agent-handbook/challenges/) | 已上线 | 在浏览器里修改 Agent 的处理逻辑，运行测试并查看结果。现有 4 个实验：退款超时、断点恢复、记忆边界和调用成本。 |
 | 🧲 工程工具与技能 | 待上线 | 计划整理可复用的工具、模板与 Agent 技能，帮助开发者把工程方法用在自己的项目里。 |
 
 🎮 [游戏闯关：海底世界](https://aliyun.github.io/ai-agent-handbook/games/) 3分钟一局，谁玩谁解压。
