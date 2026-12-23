@@ -9,6 +9,8 @@ title: Agent 工程问题库
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { withBase } from 'vitepress'
+import { answers } from './answers.mjs'
+import { triage } from './triage.mjs'
 
 const chapters = {
   '04': '/build/chapter-04.html',
@@ -102,17 +104,6 @@ const groups = [
   ] },
 ]
 
-const resources = {
-  Q01: {
-    answer: '/problems/q01-refund-timeout.html',
-    challenge: '/challenges/01-refund-timeout/',
-    checklist: '/problems/q01-refund-timeout.html#c01',
-  },
-  Q06: { challenge: '/challenges/02-resume/' },
-  Q11: { challenge: '/challenges/03-memory/' },
-  Q31: { challenge: '/challenges/04-efficiency/' },
-}
-
 const icons = {
   search: 'M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0',
   all: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
@@ -130,14 +121,25 @@ const icons = {
   book: 'M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15',
   down: 'm6 9 6 6 6-6',
 }
-const entries = groups.flatMap(group => group.entries.map(([id, title, chapter]) => ({
-  id, title, chapter, topic: group.id, label: group.label, ...resources[id],
-})))
+const entries = groups.flatMap(group => group.entries.map(([id, title, chapter]) => {
+  const [keywords, hint] = triage[id]
+  const article = answers[id]
+  const answer = article && `/problems/${article.slug}.html`
+  const terms = [id, title, group.label, keywords, hint, article?.checklist, article?.test]
+  return {
+    id, title, chapter, topic: group.id, label: group.label, hint, answer,
+    checklist: answer && `${answer}#${article.checklist}`,
+    regression: answer && `${answer}#${article.test}`,
+    challenge: article?.challenge && `/challenges/${article.challenge}/`,
+    searchable: terms.join(' ').normalize('NFKC').toLowerCase(),
+  }
+}))
 const topics = [{ id: '', label: '全部问题', count: entries.length },
   ...groups.map(({ id, label, entries }) => ({ id, label, count: entries.length }))]
 const query = ref('')
 const topic = ref('')
 const resource = ref('')
+const expanded = ref(null)
 const currentPage = ref(1)
 const searchInput = ref(null)
 const resultTitle = ref(null)
@@ -147,14 +149,14 @@ const category = computed(() => topics.find(item => item.id === topic.value).lab
 const matches = computed(() => {
   const terms = query.value.normalize('NFKC').toLowerCase().trim().split(/\s+/).filter(Boolean)
   return entries.filter(item => {
-    const text = `${item.id} ${item.title} ${item.label}`.normalize('NFKC').toLowerCase()
     return (!topic.value || item.topic === topic.value) && (!resource.value || item[resource.value]) &&
-      terms.every(term => text.includes(term))
+      terms.every(term => item.searchable.includes(term))
   })
 })
 const pageCount = computed(() => Math.ceil(matches.value.length / pageSize))
 const visibleEntries = computed(() => matches.value.slice((currentPage.value - 1) * pageSize, currentPage.value * pageSize))
 watch([query, topic, resource], () => { currentPage.value = 1 }, { flush: 'sync' })
+watch([query, topic, resource, currentPage], () => { expanded.value = null })
 function changePage(page) {
   currentPage.value = page
   resultTitle.value?.focus({ preventScroll: true })
@@ -185,10 +187,10 @@ onUnmounted(() => window.removeEventListener('keydown', focusCatalogSearch, true
     <div class="catalog-intro">
       <p class="catalog-eyebrow"><span>AI AGENT HANDBOOK</span><span class="catalog-divider" aria-hidden="true"></span><span class="catalog-field">FIELD GUIDE</span></p>
       <h1 id="catalog-title">工程问题库</h1>
-      <p class="catalog-lead">从一个具体问题出发，查阅工程解法、动手实验和检查清单。</p>
+      <p class="catalog-lead">展开「先查什么」快速排查，或按资源筛选完整解答、实战和测试。</p>
       <label class="catalog-search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.search" /></svg>
-        <input ref="searchInput" v-model="query" type="search" aria-label="搜索工程问题" aria-keyshortcuts="Control+K Meta+K" placeholder="搜索问题，如退款超时、记忆冲突、多 Agent 协作">
+        <input ref="searchInput" v-model="query" type="search" aria-label="搜索工程问题" aria-keyshortcuts="Control+K Meta+K" placeholder="搜退款超时、记忆冲突或题号">
         <kbd aria-hidden="true">{{ shortcut }}</kbd>
       </label>
     </div>
@@ -213,6 +215,7 @@ onUnmounted(() => window.removeEventListener('keydown', focusCatalogSearch, true
             <option value="">全部资源</option>
             <option value="answer">完整解答</option>
             <option value="challenge">代码实战</option>
+            <option value="regression">回归测试</option>
             <option value="checklist">检查清单</option>
           </select>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.down" /></svg>
@@ -229,9 +232,14 @@ onUnmounted(() => window.removeEventListener('keydown', focusCatalogSearch, true
             <a class="catalog-question" :href="withBase(item.answer || chapters[item.chapter])" :aria-describedby="item.answer ? undefined : `related-${item.id}`">{{ item.title }}</a>
             <div class="catalog-meta">
               <span>{{ item.label }}</span>
+              <button type="button" :aria-expanded="expanded === item.id" :aria-controls="`hint-${item.id}`" @click="expanded = expanded === item.id ? null : item.id">
+                先查什么<svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.down" /></svg>
+              </button>
               <a v-if="item.challenge" :href="withBase(item.challenge)"><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.challenge" /></svg>代码实战</a>
+              <a v-if="item.regression" :href="withBase(item.regression)">回归测试</a>
               <a v-if="item.checklist" :href="withBase(item.checklist)"><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.evaluation" /></svg>检查清单</a>
             </div>
+            <p v-show="expanded === item.id" :id="`hint-${item.id}`" class="catalog-hint">{{ item.hint }}</p>
           </div>
           <span v-if="item.answer" class="catalog-resource">完整解答</span>
           <span v-else class="catalog-resource" :id="`related-${item.id}`"><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.book" /></svg><span class="catalog-sr-only">相关章节：</span>第 {{ item.chapter }} 章</span>
@@ -284,7 +292,10 @@ onUnmounted(() => window.removeEventListener('keydown', focusCatalogSearch, true
 .catalog-entry:hover :is(.catalog-question, .catalog-resource), .is-published .catalog-question { color: var(--vp-c-brand-1); }
 .catalog-meta, .catalog-meta a, .catalog-resource { display: flex; gap: 6px; align-items: center; color: var(--vp-c-text-2); font-size: 13px; }
 .catalog-meta { flex-wrap: wrap; margin-top: 7px; gap: 8px 14px; }
-.catalog-meta a { position: relative; z-index: 1; color: var(--vp-c-brand-1); }
+.catalog-meta button { display: inline-flex; gap: 2px; align-items: center; min-height: 24px; }
+.catalog-meta button[aria-expanded="true"] svg { transform: rotate(180deg); }
+.catalog-hint { position: relative; margin-top: 10px; padding: 10px 14px; border-left: 2px solid var(--vp-c-brand-1); background: var(--vp-c-bg-soft); font-size: 15px; line-height: 1.75; }
+.catalog-meta button, .catalog-meta a { position: relative; z-index: 1; color: var(--vp-c-brand-1); }
 .catalog-meta a:hover { text-decoration: underline; }
 .catalog-resource { align-self: center; white-space: nowrap; font-size: 14px; }
 .is-published .catalog-resource { padding: 4px 10px; border-radius: 4px; color: var(--vp-c-brand-1); background: var(--vp-c-brand-soft); }

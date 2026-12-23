@@ -57,7 +57,7 @@ for (const width of [1440, 390]) {
   });
 }
 
-test("the catalog paginates all 50 IDs and labels chapter links separately from the published answer", async ({ page }) => {
+test("the catalog paginates all 50 IDs and labels chapter links separately from published answers", async ({ page }) => {
   const response = await page.goto("problems/");
   expect(response?.ok()).toBe(true);
   const catalog = page.locator(".problem-catalog");
@@ -73,8 +73,11 @@ test("the catalog paginates all 50 IDs and labels chapter links separately from 
     await expect(catalog.locator(".catalog-id")).toHaveText(
       Array.from({ length: 10 }, (_, i) => `Q${String((n - 1) * 10 + i + 1).padStart(2, "0")}`),
     );
-    await expect(catalog.locator(".catalog-resource").filter({ hasText: "完整解答" })).toHaveCount(n === 1 ? 1 : 0);
-    await expect(catalog.locator(".catalog-question[aria-describedby]")).toHaveCount(n === 1 ? 9 : 10);
+    const published = [2, 2, 0, 1, 0][n - 1];
+    await expect(catalog.locator(".catalog-resource").filter({ hasText: "完整解答" })).toHaveCount(published);
+    await expect(catalog.getByRole("button", { name: "先查什么" })).toHaveCount(10);
+    for (const hint of await catalog.locator(".catalog-hint").allTextContents()) expect(hint.trim()).toBeTruthy();
+    await expect(catalog.locator(".catalog-question[aria-describedby]")).toHaveCount(10 - published);
   }
   const last = catalog.getByRole("link", { name: "线上效果下降，应该回退哪个版本的配置或经验？" });
   await expect(last).toHaveAttribute("href", /\/optimization\/chapter-23\.html$/);
@@ -89,7 +92,11 @@ test("the catalog paginates all 50 IDs and labels chapter links separately from 
   const resource = catalog.getByRole("combobox", { name: "筛选资源" });
   await resource.selectOption("challenge");
   await expect(catalog.locator(".catalog-id")).toHaveText(["Q01", "Q06", "Q11", "Q31"]);
-  await resource.selectOption("checklist");
+  for (const type of ["checklist", "regression", "answer"]) {
+    await resource.selectOption(type);
+    await expect(catalog.locator(".catalog-id")).toHaveText(["Q01", "Q06", "Q11", "Q16", "Q31"]);
+  }
+  await search.fill("退款超时");
   await expect(catalog.getByRole("link", { name: "检查清单" })).toHaveAttribute("href", /q01-refund-timeout\.html#c01$/);
 });
 
@@ -111,6 +118,9 @@ test("the mobile catalog scrolls its categories and combines search and resource
   await expect(status).toHaveText("1 个问题");
   await expect(catalog.getByRole("link", { name: "代码实战" })).toHaveAttribute("href", /\/challenges\/02-resume\/$/);
   await resource.selectOption("answer");
+  await expect(status).toHaveText("1 个问题");
+  await expect(catalog.locator(".catalog-question")).toHaveAttribute("href", /q06-resume\.html$/);
+  await search.fill("Q07");
   await expect(status).toHaveText("0 个问题");
   await expect(catalog.getByText("没有匹配的问题。", { exact: false })).toBeVisible();
   await catalog.getByRole("button", { name: "清除筛选" }).press("Enter");
@@ -147,4 +157,85 @@ test("Q01 language switch leads to an honest untranslated landing", async ({ pag
   await page.getByRole("link", { name: "Read Q01 in Chinese" }).click();
   await expect(page).toHaveURL(articlePath);
   await expect(page.locator(".vp-doc h1")).toHaveText(title);
+});
+
+test("symptom search opens a keyboard-accessible check without following a chapter link", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 850 });
+  await page.goto("problems/");
+  const catalog = page.locator(".problem-catalog");
+  const search = catalog.getByRole("searchbox");
+  await search.fill("记忆冲突");
+  const toggle = catalog.getByRole("button", { name: "先查什么" });
+  await expect(catalog.locator(".catalog-id")).toHaveText(["Q12"]);
+  await toggle.press("Space");
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator("#hint-Q12")).toBeVisible();
+  await expect(page.locator("#hint-Q12")).toContainText("有效期");
+  await expect(page).toHaveURL(/\/problems\/$/);
+  await search.fill("断点续跑");
+  await expect(page.locator("#hint-Q06")).toBeHidden();
+  await toggle.click();
+  await expect(page.locator("#hint-Q06")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+for (const [id, slug, regression, checklist, sample] of [
+  ["Q06", "q06-resume", "r07", "c02", "recoverPublication"],
+  ["Q11", "q11-memory-scope", "r08", "c03", "selectAddress"],
+  ["Q16", "q16-handoff", "r09", "c04", "checkHandoff"],
+  ["Q31", "q31-cost", "r10", "c07", "summarize"],
+]) {
+  test(`${id} links to a runnable example and review checklist`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 850 });
+    await page.goto("problems/");
+    const catalog = page.locator(".problem-catalog");
+    await catalog.getByRole("searchbox").fill(`${regression} ${checklist}`);
+    await expect(catalog.locator(".catalog-id")).toHaveText([id]);
+    const question = catalog.locator(".catalog-question");
+    const title = await question.innerText();
+    await expect(question).toHaveAttribute("href", new RegExp(`/${slug}\\.html$`));
+    await expect(catalog.getByRole("link", { name: "检查清单" })).toHaveAttribute("href", new RegExp(`/${slug}\\.html#${checklist}$`));
+    await catalog.getByRole("link", { name: "回归测试" }).click();
+    await expect(page).toHaveURL(new RegExp(`/${slug}\\.html#${regression}$`));
+    await page.reload();
+    const doc = page.locator(".vp-doc");
+    await expect(doc.locator("h1")).toHaveText(title);
+    await expect(doc.locator("pre").filter({ hasText: sample })).toBeVisible();
+    await expect(doc.locator("pre").filter({ hasText: `node --test problems/examples/${id.toLowerCase()}-${regression}.test.mjs` })).toBeVisible();
+    await expect(doc.locator(`#${regression}`)).toBeVisible();
+    await doc.getByRole("link", { name: `${checklist.toUpperCase()} 检查清单`, exact: true }).click();
+    await expect(doc.locator(`#${checklist}`)).toBeInViewport();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}
+
+test("Q31 recomputes cost per success, caps failures, and handles zero successes", async ({ page }) => {
+  await page.goto("problems/q31-cost.html");
+  const lab = page.getByRole("group", { name: "模型分流成本试算" });
+  const [retries, failures] = [lab.getByRole("slider").first(), lab.getByRole("slider").last()];
+  await expect(lab).toContainText("11.25 点");
+  await failures.press("Home");
+  await retries.press("ArrowRight");
+  await expect(lab).toContainText("与基线持平");
+  await retries.press("End");
+  await failures.press("End");
+  await expect(lab).toContainText("无法计算单位成本");
+  await retries.press("Home");
+  await expect(retries).toHaveValue("0");
+  await expect(failures).toHaveValue("0");
+  await expect(failures).toBeDisabled();
+  await expect(lab).toContainText("4.00 点");
+  const reset = lab.getByRole("button", { name: "恢复初始值" });
+  await reset.click();
+  await expect(retries).toHaveValue("5");
+  await expect(failures).toHaveValue("2");
+  await expect(lab).toContainText("11.25 点");
+  await retries.press("Home");
+  await retries.press("ArrowRight");
+  await failures.press("End");
+  await expect(failures).toHaveValue("1");
+  await reset.click();
+  await expect(retries).toHaveValue("5");
+  await expect(failures).toHaveValue("2");
+  await expect(lab).toContainText("11.25 点");
 });

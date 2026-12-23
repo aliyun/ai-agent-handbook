@@ -1,3 +1,4 @@
+import { answers } from "../problems/answers.mjs";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -430,8 +431,10 @@ for (const part of parts) {
 }
 
 const problemPages = [
-  page("problems/index.md", "problems/index"),
-  page("problems/q01-refund-timeout.md", "problems/q01-refund-timeout", { problemId: "Q01" }),
+  page("problems/index.md", "problems/index", { title: "工程问题库" }),
+  ...Object.entries(answers).map(([problemId, { slug }]) =>
+    page(`problems/${slug}.md`, `problems/${slug}`, { problemId }),
+  ),
 ];
 
 export const problemSidebar = [{
