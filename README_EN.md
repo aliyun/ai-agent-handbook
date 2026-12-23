@@ -2,27 +2,27 @@
 
 [中文](./README.md) | English
 
-AI Agent Handbook is an open-source engineering guide for developers taking agents from prototypes to production. Read the white paper to learn the lifecycle, look up a symptom when something goes wrong, or run an experiment in your browser to test a change. Alibaba Cloud and the open-source community maintain the project together.
+AI Agent Handbook is an open-source engineering guide for developers taking agents from prototypes to production. Alibaba Cloud and the community maintain it together. Read the white paper for a structured introduction, look up a symptom in the Engineering Problem Library, or test a fix in your browser.
 
-[Visit the English reading site](https://aliyun.github.io/ai-agent-handbook/en/) · [Give feedback](https://github.com/aliyun/ai-agent-handbook/issues)
+[Read online in English](https://aliyun.github.io/ai-agent-handbook/en/) · [Download the English and Chinese PDFs](https://github.com/aliyun/ai-agent-handbook/releases/tag/V1.0.0)
 
-Read offline: [English PDF](https://github.com/aliyun/ai-agent-handbook/releases/download/V1.0.0/AI-Agent-Handbook-EN-V1.0.0-20261210.pdf) · [Chinese PDF](https://github.com/aliyun/ai-agent-handbook/releases/download/V1.0.0/AI-Agent-Handbook-ZH-V1.0.0-20261210.pdf) · [Release notes](https://github.com/aliyun/ai-agent-handbook/releases/tag/V1.0.0).
+## Project Architecture
 
-## Project map
+![The five areas of AI Agent Handbook: Systematic Learning, Engineering Problem Library, Failure Case Library, Online Engineering Labs, and Engineering Tools & Skills. Feedback from real engineering work informs future updates.](./public/handbook-map.svg)
 
 | Area | Status | Where to start |
 | --- | --- | --- |
-| [Systematic Learning](https://aliyun.github.io/ai-agent-handbook/en/contents.html) | Available in English and Chinese | Read the white paper on architecture, building, runtime, governance, optimization, and enterprise practice. |
-| [Engineering Problem Library](https://aliyun.github.io/ai-agent-handbook/problems/) | Newly launched · Chinese | Search by symptom, such as interrupted tasks or rising token usage. The initial index contains 50 questions with triage tips and chapter links; 5 have full answers. |
-| Failure Case Library | Planned | Sanitized incident write-ups that explain what failed, how teams contained the impact, and how they verified their fixes. |
-| [Online Engineering Labs](https://aliyun.github.io/ai-agent-handbook/challenges/) | Available in Chinese · formerly Code Challenges | Edit agent logic in your browser and run tests on four scenarios: refund timeouts, checkpoint recovery, memory scope, and call costs. |
-| Engineering Tools & Skills | Planned | Reusable tools, templates, and agent skills for applying these methods to your own projects. |
+| [Systematic Learning](https://aliyun.github.io/ai-agent-handbook/en/contents.html) | Available | Learn how to build reliable agent systems, from architecture and building through runtime, governance, optimization, and enterprise practice. |
+| [Engineering Problem Library](https://aliyun.github.io/ai-agent-handbook/problems/) | Newly launched · Chinese only | Search by symptom, such as interrupted tasks or a spike in token usage. All 50 questions in the first batch have triage tips and links to relevant chapters; 5 have full answers. |
+| Failure Case Library | Planned | Redacted incident reviews that explain what went wrong, how teams contained the impact, and how they verified the fix. |
+| [Online Engineering Labs](https://aliyun.github.io/ai-agent-handbook/challenges/) | Available · Chinese only | Edit agent logic in your browser, run tests, and inspect the results. The four labs cover refund timeouts, checkpoint recovery, memory scope, and call costs. |
+| Engineering Tools & Skills | Planned | Reusable tools, templates, and agent skills to help you apply these methods in your own projects. |
 
-[View the bilingual project diagram](./public/handbook-map.svg) · [Play the AgentLoop ocean game (Chinese)](https://aliyun.github.io/ai-agent-handbook/games/)
+[Play Underwater World (Chinese)](https://aliyun.github.io/ai-agent-handbook/games/) — a quick break, about three minutes per round.
 
 ---
 
-## 1. Background and Structure
+## 1. Project Background
 
 In September 2025, we published the [AI-Native Application Architecture White Paper](https://developer.aliyun.com/ebook/8479). It examined the full DevOps lifecycle of AI-native applications—from architecture and technology choices to engineering practice, operations, and optimization—breaking down key concepts and difficult problems while offering possible approaches. As models and agent technologies have advanced rapidly, however, attention has shifted from building agents quickly to three new challenges:
 
@@ -30,67 +30,55 @@ In September 2025, we published the [AI-Native Application Architecture White Pa
 - **Scaling:** Address stability, security, performance, and cost as agents move from isolated experiments to intelligent infrastructure that can be deployed at scale.
 - **Organization:** Move beyond isolated agents and bring them into core business processes as part of an intelligent organization.
 
-Last year's white paper can no longer fully address these needs.
+The 2025 white paper could not fully address these needs. We reworked its structure and began maintaining it as an open-source project. With current material, more real-world examples, and community contributions, the handbook helps enterprise teams choose technologies and plan projects while documenting new approaches to AI-native application architecture.
 
-We have therefore reworked its structure. With more up-to-date content, a greater share devoted to real-world practice, and a more community-driven approach, we hope to support enterprise technology selection and internal project planning. By maintaining the white paper as an open-source project, we aim to keep sharing emerging thinking and practical experience in AI-native application architecture.
+## 2. How to Use the Handbook
 
-## 2. Audience and Takeaways
+If you are building an enterprise agent for the first time, start with the white paper's [Architecture](https://aliyun.github.io/ai-agent-handbook/en/architecture/) and [Building](https://aliyun.github.io/ai-agent-handbook/en/build/) parts. If you already have a project, look up a specific symptom in the Problem Library, then follow its chapter links to understand the underlying mechanism. When a matching lab is available, use it to test your approach.
 
-This white paper is primarily for teams building and deploying enterprise agents. It can also support technology selection, architecture reviews, project proposals, and a shared vocabulary across organizations.
-
-| Reader | Recommended sections | What you will gain |
-| --- | --- | --- |
-| Agent and AI application developers | Building, Runtime, Optimization | Engineering methods for harnesses, context, state, tools, sandboxes, trajectories, and evaluation. |
-| Architects and platform engineers | Architecture, Runtime, Governance | An architecture spanning components, platform responsibilities, and the application lifecycle. |
-| Technology and engineering leaders | Architecture, Governance, Practice | Criteria for application form, maturity, investment boundaries, and production risk. |
-| Product and business leaders | Survey, Architecture, Practice | A way to identify suitable tasks, define human-agent responsibilities, and plan the path beyond pilots. |
-| Security, quality, and operations teams | Runtime, Governance, Optimization | Approaches to observation, audit, authorization, release validation, evaluation, and root-cause analysis. |
-| Researchers and ecosystem contributors | Entire white paper and Practice | First-hand enterprise problems, reusable abstractions, and open questions for further work. |
-
-By the end, you should be able to:
-
-- Choose the least complex agent architecture sufficient for the business goal, task uncertainty, and risk.
-- Distinguish model limitations from harness and systems-engineering problems.
-- Design tasks that can advance over time, recover from interruption, and finish based on verifiable evidence.
-- Provide an execution environment, state, traffic management, permissions, observability, and cost controls.
-- Build an improvement loop using traces, trajectories, golden datasets, and evaluation experiments.
-- Apply these methods to software engineering, design, operations, enterprise IT, and customer-facing use cases.
+The project continues to publish engineering write-ups after human review. You can read the relevant chapters and answers directly or add them to your agent's knowledge base for on-demand retrieval.
 
 ## 3. Table of Contents
 
-Read the full [English edition online](https://aliyun.github.io/ai-agent-handbook/en/contents.html), including all 30 chapters, both developer surveys and the practice topics. The source links below point to the Chinese Markdown files in this repository; the reading site provides corresponding English pages.
+The titles link to the English reading site. The source directories contain the Chinese Markdown files. Some newer material is available only in Chinese.
 
-| Part | Directory | Chapters | Focus |
+| Part | Source directory | Chapters | Focus |
 | --- | --- | --- | --- |
-| [Preface](./00-preface/00-preface.md) | `00-preface/` | — | The white paper's structure and background. |
-| [Putting Intelligence to Work: From Creating Intelligence to Using It Well](<./00-preface/智以致用：从造出智能，到用好智能.md>) | `00-preface/` | — | From intelligent capabilities to reliable delivery through multimodality, full-stack systems, and harness engineering. |
-| [AI Agent Developer Survey Report (November 2026)](./00-preface/2026-agent-survey-report.md) | `00-preface/` | — | Enterprise development, production adoption, architecture choices, toolchains, governance, and evaluation. |
-| [2026 Agent Developer Survey Report (January–July)](./00-preface/2026-original.md) | `00-preface/` | — | Survey data and analysis from January through July, retained for comparison. |
-| [Architecture](./01-architecture/) | `01-architecture/` | 1–2 | Define the system, select an application form, assess maturity, and establish a reference architecture. |
-| [Building](./02-build/) | `02-build/` | 3–6 | Organize tasks, information, and actions around the harness. |
-| [Runtime](./03-run/) | `03-run/` | 7–12 | From reliable single-agent execution to asynchronous and distributed multi-agent systems. |
-| [Governance](./04-governance/) | `04-governance/` | 13–16 | Make operations visible, behavior bounded, assets manageable, and release behavior testable. |
-| [Optimization](./05-optimization/) | `05-optimization/` | 17–24 | Continuous improvement of both models and agents. |
-| [Practice](./06-case-study/) | `06-case-study/` | 25–29, Jev topic, Personal Agent topic, FDE topic, Agent Usage Experience topic, and RSI topic | Enterprise cases, domain applications, agent infrastructure, structured decisions, Personal Agent observations, FDE engineering practices, agent usage experience, and RSI architecture selection and tuning (Chinese edition). |
-| [Conclusion and Outlook](./07-conclusion/) | `07-conclusion/` | 30 | From Agentic Application to Agentic OS. |
+| [Preface](https://aliyun.github.io/ai-agent-handbook/en/preface.html) | [`00-preface/`](./00-preface/) | — | The white paper's structure and background. |
+| [Putting Intelligence to Work: From Creating Intelligence to Using It Well](https://aliyun.github.io/ai-agent-handbook/en/preface/putting-intelligence-to-work.html) | [`00-preface/`](./00-preface/) | — | From model capabilities to reliable delivery at scale through multimodality, full-stack systems, and harness engineering. |
+| [AI Agent Developer Survey Report (November 2026)](https://aliyun.github.io/ai-agent-handbook/en/survey.html) | [`00-preface/`](./00-preface/) | — | Enterprise agent development, production adoption, architecture choices, toolchains, governance, and evaluation. |
+| [2026 Agent Developer Survey Report (January–July)](https://aliyun.github.io/ai-agent-handbook/en/survey/archive/2026-original.html) | [`00-preface/`](./00-preface/) | — | Survey data and analysis from January through July, retained for comparison. |
+| [Architecture](https://aliyun.github.io/ai-agent-handbook/en/architecture/) | [`01-architecture/`](./01-architecture/) | 1–2 | Define the system's core objects, identify the application form and maturity level, and establish a reference architecture. |
+| [Building](https://aliyun.github.io/ai-agent-handbook/en/build/) | [`02-build/`](./02-build/) | 3–6 | Organize tasks, information, and actions around the harness. |
+| [Runtime](https://aliyun.github.io/ai-agent-handbook/en/run/) | [`03-run/`](./03-run/) | 7–12 | Extend reliable single-agent execution to asynchronous workflows, multi-agent systems, and distributed communication. |
+| [Governance](https://aliyun.github.io/ai-agent-handbook/en/governance/) | [`04-governance/`](./04-governance/) | 13–16 | Observe execution, set boundaries on behavior, manage assets, and verify behavior before release. |
+| [Optimization](https://aliyun.github.io/ai-agent-handbook/en/optimization/) | [`05-optimization/`](./05-optimization/) | 17–24 | Build continuous improvement loops for both models and agents. |
+| [Practice](https://aliyun.github.io/ai-agent-handbook/en/cases/) | [`06-case-study/`](./06-case-study/) | 25–29, plus special topics on Decision Models, Personal Agents, FDE, Agent Usage Experience, and [RSI (Chinese only)](https://aliyun.github.io/ai-agent-handbook/cases/rsi/) | Enterprise cases, domain applications, emerging agent infrastructure, structured decision-making, Personal Agent observations, FDE engineering practices, agent usage experience, and RSI architecture selection and tuning. |
+| [Conclusion and Outlook](https://aliyun.github.io/ai-agent-handbook/en/outlook/) | [`07-conclusion/`](./07-conclusion/) | 30 | From agentic applications to an Agentic OS. |
 
 ## 4. Roadmap
 
-We will continue to update the white paper, Problem Library, and online labs. The Failure Case Library and Engineering Tools & Skills are still in preparation. Planned work includes:
+We will continue to update the white paper, Engineering Problem Library, and Online Engineering Labs. The Failure Case Library and Engineering Tools & Skills are still in preparation. Our next priorities are:
 
-- **More answers and case studies:** Publish full answers to more common questions and use first-hand examples to explain trade-offs and failure modes.
-- **Hands-on cloud experiences:** Create reproducible online exercises for sandboxes, runtimes, AI gateways, state storage, observability, and evaluation.
-- **Deeper governance coverage:** Track enterprise needs in identity, prompt-injection defense, data egress, audit, asset registration, versioning, and pre-release simulation.
-- **Stronger evaluation methods:** Expand coverage of task success rates, trajectory evaluation, LLM-as-Judge, golden datasets, bad-case regression, online experiments, and quality–cost trade-offs.
-- **Ongoing technical updates:** Revisit conclusions as models, harnesses, protocols, runtimes, multi-agent systems, and Agentic OS evolve.
+- **More answers and case studies:** Publish full answers to more common engineering questions and use first-hand examples to explain architectural trade-offs and failure modes.
+- **Hands-on cloud exercises:** Design reproducible exercises that let readers test sandboxes, runtimes, AI gateways, state storage, observability, and evaluation using cloud resources.
+- **Deeper governance coverage:** Address enterprise needs around identity and permissions, prompt-injection defense, data egress, auditing, asset registration, version governance, and pre-release simulation.
+- **More evaluation methods and examples:** Cover task success rates, trajectory evaluation, LLM-as-a-judge, golden datasets, regression tests based on known failures, online experiments, and cost–quality trade-offs.
+- **Ongoing technical updates:** Track advances in models, harnesses, protocols, runtimes, multi-agent systems, and agentic operating systems, and revise guidance that no longer applies.
 
 ### Contributing
 
-Developers, architects, researchers, enterprise teams, and product practitioners are welcome to contribute. You can open an Issue to report an error or suggest a topic; submit a Pull Request to improve a chapter, figure, or reference; share a sanitized case study or postmortem; or contribute reproducible code, cloud exercises, datasets, and experiments.
+We welcome contributions from developers, architects, researchers, enterprise engineering teams, and product practitioners. You can:
 
-Please respect authorship and permission boundaries. Remove or obtain authorization for enterprise data, customer information, internal-system details, and security-sensitive material before contributing.
+- [Open an issue](https://github.com/aliyun/ai-agent-handbook/issues) to report a factual error, ambiguous terminology, or a broken link, or to suggest a topic.
+- [Submit a pull request](https://github.com/aliyun/ai-agent-handbook/pulls) to improve a chapter, correct content, refine figures, or add references.
+- Share sanitized engineering practices, incident postmortems, evaluation methods, or architectural trade-offs.
+- Contribute reproducible code, hands-on cloud walkthroughs, datasets, or experiment designs.
+- Help standardize terminology, review technical content and case studies, or translate material.
 
-We welcome universities and other educational institutions to co-build an enterprise Agent curriculum. To discuss collaboration, contact max_0928 on WeChat and mention “curriculum collaboration.”
+Respect authorship and licensing. Before submitting material involving enterprise data, customer information, internal systems, or security-sensitive details, remove sensitive information as needed and confirm you have permission to share what remains.
+
+We welcome universities and other educational institutions to help develop an enterprise agent curriculum. To discuss collaboration, contact `max_0928` on WeChat and mention “curriculum collaboration” (共建).
 
 ## 5. Contributors
 
@@ -105,5 +93,5 @@ Thanks to everyone who has helped with architecture, writing, case studies, and 
 | Runtime | Qingjie Zhao, Shibo Li, Qingshan Lin, Xiaomeng Huang, Tianyi Zhang, Yuanxiao Zhao, Xiao Sun, Zhen Song, Qingda Hu, Zunfei Liu, Tong Zhu, Huafeng Yu, Xin Luo, Keqing Kong |
 | Governance | Changjun Xiao, Yang Zhou, Lei Zhang, Fang Wang, Haibin Zhang, Shuyi Cheng, Ziming Liu, Zihao Rao, Yi Ren, Yong Yang, Shuo Wang, Xin Ma, Yuxuan Liu, Yi Yang |
 | Optimization | Hanmeng Zhang, Shengrong Li, Yaning Wang, Jianyun Sun, Yunlei Ma, Zhen Wang, Qianyi Zheng, Hang Liu, Xin Chen, Kaisheng Gao |
-| Practice | Tao Yang, Yan Zhu, Ailin Yu, Jun Hu, Jian Jiang, Tianyi Zhang, Bin Zhao, Yuanhang Zhou, Tian Zheng, Yi Ren, Chungang Zhou,Zikang Chen, Honglei Liu, Pengcheng Huang |
+| Practice | Tao Yang, Yan Zhu, Ailin Yu, Jun Hu, Jian Jiang, Tianyi Zhang, Bin Zhao, Yuanhang Zhou, Tian Zheng, Yi Ren, Chungang Zhou, Zikang Chen, Honglei Liu, Pengcheng Huang |
 | Conclusion and Outlook | Yan Lin |
