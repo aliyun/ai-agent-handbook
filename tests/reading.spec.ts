@@ -64,12 +64,17 @@ test("November survey preserves source prose, static charts and the archived edi
   const openingRoutes = ["/preface.html", "/preface/putting-intelligence-to-work.html", current.href, archive.href];
   expect(readingOrder.slice(0, 5).map(page => page.href)).toEqual([...openingRoutes, "/architecture/"]);
   expect(sidebar[0].items.slice(1).map(item => item.link)).toEqual(openingRoutes);
-  for (const name of ["README.md", "README_EN.md"]) {
-    const readme = readSource(name);
-    const markers = ["./00-preface/智以致用", "./00-preface/2026-agent-survey-report.md", "./00-preface/2026-original.md", "./01-architecture/"];
-    const offsets = markers.map(marker => readme.indexOf(marker));
-    expect(offsets.every(offset => offset >= 0)).toBe(true);
-    expect(offsets).toEqual([...offsets].sort((a, b) => a - b));
+  const readmeLinks = {
+    "README.md": ["./00-preface/智以致用", "./00-preface/2026-agent-survey-report.md", "./00-preface/2026-original.md", "./01-architecture/"],
+    "README_EN.md": [...openingRoutes, "/architecture/"].map(route => `](https://aliyun.github.io/ai-agent-handbook/en${route})`),
+  };
+  for (const [name, markers] of Object.entries(readmeLinks)) {
+    const contents = readSource(name).split(/^## 3\. /m)[1]?.split(/^## /m)[0] || "";
+    const offsets = markers.map(marker => {
+      expect(contents, `${name} contents includes ${marker}`).toContain(marker);
+      return contents.indexOf(marker);
+    });
+    expect(offsets, `${name} reading order`).toEqual([...offsets].sort((a, b) => a - b));
   }
   expect(readSource("README.md")).toContain(`[${novemberSurveyTitle}](./00-preface/2026-agent-survey-report.md)`);
   expect(readSource("README_EN.md")).toContain("AI Agent Developer Survey Report (November 2026)");
