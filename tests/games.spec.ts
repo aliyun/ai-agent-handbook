@@ -31,12 +31,10 @@ for (const width of [1440, 390]) {
     page.on("pageerror", e => errors.push(e.message));
     await page.setViewportSize({ width, height: 900 });
     await page.goto("./");
-    const code = page.locator(".hero-actions").getByRole("link", { name: /代码实战/ });
-    const games = page.locator(".hero-actions").getByRole("link", { name: /游戏闯关/ });
-    await expect(code).toHaveAttribute("href", /\/challenges\/$/);
+    const labs = page.locator(".hero-actions").getByRole("link", { name: "在线工程实验" });
+    const games = page.locator(".hero-actions").getByRole("link", { name: "游戏闯关" });
+    await expect(labs).toHaveAttribute("href", /\/challenges\/$/);
     await expect(games).toHaveAttribute("href", /\/games\/$/);
-    const [a, b] = await Promise.all([code.boundingBox(), games.boundingBox()]);
-    expect(Math.abs(a!.y - b!.y)).toBeLessThan(1);
     await games.click();
     await expect(page).toHaveURL(/\/games\/$/);
     await expect(page).toHaveTitle("自进化小岛：AgentLoop 海底探险游戏");

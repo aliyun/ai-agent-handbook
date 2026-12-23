@@ -1,24 +1,47 @@
 <script setup>
 import { computed, ref, onMounted } from "vue";
+import { withBase } from "vitepress";
 import { useBookLocale } from "../locale";
 const { isEnglish, book, localLink } = useBookLocale();
 const last = ref(null);
 const copy = computed(() => isEnglish.value ? {
   subtitle: "From model capabilities to reliable Agent systems",
-  description: "A field guide to enterprise Agent engineering. Follow the full lifecycle—architecture, building, runtime, governance and optimization—to understand how Agents move from prototypes into production.",
-  start: "Start reading", contents: "Browse the contents", code: "Code challenges (Chinese)", games: "Games (Chinese)",
+  description: "An open-source guide to taking agents from prototypes to production. Read the white paper, look up an engineering problem, or test a fix in your browser.",
+  start: "Start reading", contents: "Browse the contents", problems: "Engineering Problem Library", labs: "Online Engineering Labs", games: "Games (Chinese)",
+  map: "Project map", diagram: "View the project diagram", available: "Available", new: "Newly launched", planned: "Planned", chinese: "Chinese",
+  learning: "Systematic Learning", learningDetail: "Follow the white paper from architecture and building to runtime, governance, optimization, and enterprise practice.", learningLink: "Explore the white paper",
+  problemsDetail: "Search by symptom and find triage steps, full answers where available, and links to the relevant chapters.", problemsLink: "Find an engineering problem",
+  labsDetail: "Edit agent logic in your browser. Run tests on refund timeouts, checkpoint recovery, memory scope, and call costs.", labsLink: "Explore the labs",
+  failures: "Failure Case Library", failuresDetail: "Sanitized incident write-ups: what failed, how teams contained the impact, and how they verified their fixes.",
+  tools: "Engineering Tools & Skills", toolsDetail: "Reusable tools, templates, and agent skills for applying engineering methods in your own projects.",
   resume: "Continue reading: ", github: "Contribute on GitHub", cover1: "Agent Engineering", cover2: "Handbook", coverBottom: "From architecture to practice",
   overview: "Book overview", chapters: "chapters across the Agent lifecycle", parts: "parts to build understanding step by step", cases: "cases from first-hand practice", update: "New practices added every week",
-  directory: "Contents", fromDevelopers: "Start with developers' real challenges", survey: "Explore the November 2026 Agent developer survey and the shared challenges of production adoption.", surveyLink: "Read the survey report →",
+  directory: "White paper contents", fromDevelopers: "Start with developers' real challenges", survey: "Explore the November 2026 Agent developer survey and the shared challenges of production adoption.", surveyLink: "Read the survey report →",
   invitation: "Let practice shape the next page.", invitationText: "Maintained by Alibaba Cloud and the community. Share corrections, suggestions and your first-hand engineering experience.", contribute: "Contribute ↗",
 } : {
   subtitle: "从模型能力，到可靠的 Agent 系统",
-  description: "一本面向企业级智能体的工程实践指南。沿着架构、构建、运行、治理与调优的完整生命周期，理解 Agent 如何从原型走向生产。",
-  start: "开始阅读", contents: "浏览全书目录", code: "代码实战", games: "游戏闯关",
+  description: "面向开发者的开源工程指南，关注 Agent 如何从原型走向生产。读白皮书建立体系，带着症状去问题库排查，或在浏览器里动手验证一个处理策略。",
+  start: "开始阅读白皮书", contents: "浏览全书目录", problems: "工程问题库", labs: "在线工程实验", games: "游戏闯关",
+  map: "项目地图", diagram: "查看项目架构图", available: "已上线", new: "新上线", planned: "待上线", chinese: "",
+  learning: "系统学习", learningDetail: "阅读白皮书，沿架构、构建、运行、治理、调优到企业实践，理解怎样构建可靠的 Agent 系统。", learningLink: "进入白皮书目录",
+  problemsDetail: "从症状出发查找高频工程问题，查看快速排查建议、已发布的完整解答和相关章节。", problemsLink: "查找工程问题",
+  labsDetail: "在浏览器里修改 Agent 逻辑并运行测试。现有退款超时、断点恢复、记忆边界和调用成本四个实验。", labsLink: "进入实验目录",
+  failures: "失败案例库", failuresDetail: "计划收录脱敏复盘，说明失败如何发生、如何止损，以及怎样验证改动有效。",
+  tools: "工程工具与技能", toolsDetail: "计划整理可复用的工具、模板和 Agent 技能，帮助开发者把工程方法用在自己的项目里。",
   resume: "继续上次阅读：", github: "在 GitHub 上参与共建", cover1: "智能体工程", cover2: "白皮书", coverBottom: "从架构到实践",
   overview: "全书概览", chapters: "个章节，涵盖 Agent 全生命周期", parts: "个篇章，循序建立认知", cases: "个案例，来自一线实践", update: "每周新增最新实践",
-  directory: "目录", fromDevelopers: "从开发者的现实出发", survey: "阅读 2026 年 11 月 Agent 开发者调研，了解工程落地的共同挑战。", surveyLink: "阅读调研报告 →",
+  directory: "白皮书篇章", fromDevelopers: "从开发者的现实出发", survey: "阅读 2026 年 11 月 Agent 开发者调研，了解工程落地的共同挑战。", surveyLink: "阅读调研报告 →",
   invitation: "让实践成为下一页的答案。", invitationText: "开源项目由阿里云与社区共同维护，欢迎反馈修改建议和您的一线实践。", contribute: "参与共建 ↗",
+});
+const areas = computed(() => {
+  const c = copy.value;
+  return [
+    { id: "learning", title: c.learning, detail: c.learningDetail, status: c.available, href: localLink("/contents.html"), label: c.learningLink },
+    { id: "problems", title: c.problems, detail: c.problemsDetail, status: c.new, href: withBase("/problems/"), label: c.problemsLink, language: c.chinese },
+    { id: "labs", title: c.labs, detail: c.labsDetail, status: c.available, href: withBase("/challenges/"), label: c.labsLink, language: c.chinese, target: "_self" },
+    { id: "failures", title: c.failures, detail: c.failuresDetail, status: c.planned },
+    { id: "tools", title: c.tools, detail: c.toolsDetail, status: c.planned },
+  ];
 });
 onMounted(() => {
   try {
@@ -37,11 +60,11 @@ onMounted(() => {
         <p class="hero-subtitle">{{ copy.subtitle }}</p>
         <p class="hero-description">{{ copy.description }}</p>
         <div class="hero-actions">
-          <a class="book-button primary" :href="localLink('/preface.html')">{{ copy.start }} <span>→</span></a>
-          <a class="book-button secondary" :href="localLink('/contents.html')">{{ copy.contents }}</a>
+          <a class="book-button primary" :href="localLink('/preface.html')">{{ copy.start }} <span aria-hidden="true">→</span></a>
+          <a v-for="area in areas.slice(1, 3)" :key="area.id" class="book-button secondary" :href="area.href" :target="area.target">{{ area.title }}{{ area.language ? ` (${area.language})` : '' }}</a>
           <div class="practice-actions">
-            <a class="book-button secondary challenge-entry" :href="localLink('/challenges/')" target="_self">{{ copy.code }} <span aria-hidden="true">→</span></a>
-            <a class="book-button secondary challenge-entry" :href="localLink('/games/')" target="_self">{{ copy.games }} <span aria-hidden="true">→</span></a>
+            <a :href="localLink('/contents.html')">{{ copy.contents }}</a>
+            <a :href="localLink('/games/')" target="_self">{{ copy.games }}</a>
           </div>
         </div>
         <a v-if="last" class="continue-reading" :href="last.href">{{ copy.resume }}{{ last.title }} <span>→</span></a>
@@ -54,6 +77,20 @@ onMounted(() => {
         <div class="cover-title">{{ copy.cover1 }}<br />{{ copy.cover2 }}</div>
         <div class="cover-orbit"><div class="orbit one" /><div class="orbit two" /><div class="orbit three" /></div>
         <div class="cover-bottom">{{ copy.coverBottom }}<br /><span>A FIELD GUIDE TO AGENT ENGINEERING</span></div>
+      </div>
+    </section>
+    <section class="project-map" aria-labelledby="project-map-title">
+      <div class="section-heading">
+        <h2 id="project-map-title">{{ copy.map }}</h2>
+        <a class="project-diagram" :href="withBase('/handbook-map.svg')" target="_blank" rel="noopener noreferrer">{{ copy.diagram }} <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="project-grid">
+        <article v-for="area in areas" :key="area.id" class="project-area" :class="{ planned: !area.href }">
+          <div class="project-status" :class="{ 'new-area': area.id === 'problems' }">{{ area.status }}<span v-if="area.language"> · {{ area.language }}</span></div>
+          <h3>{{ area.title }}</h3>
+          <p>{{ area.detail }}</p>
+          <a v-if="area.href" :href="area.href" :target="area.target">{{ area.label }} <span aria-hidden="true">→</span></a>
+        </article>
       </div>
     </section>
     <div class="book-facts" :aria-label="copy.overview">

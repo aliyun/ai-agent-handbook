@@ -568,6 +568,9 @@ export function resolveBookLink(url, source) {
   }
   if (resolved.startsWith("assets/"))
     return "/" + resolved.split("/").map(encodeURIComponent).join("/") + suffix;
+  // Relative GitHub README links can also refer to files served from the site root.
+  if (resolved.startsWith("public/"))
+    return "/" + resolved.slice("public/".length).split("/").map(encodeURIComponent).join("/") + suffix;
   return url;
 }
 

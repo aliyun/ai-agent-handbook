@@ -20,7 +20,7 @@ export default defineConfig({
   title: "AI Agent Handbook",
   titleTemplate: ":title · AI Agent Handbook",
   description:
-    "面向企业级 Agent 的开源白皮书。从架构、构建、运行到治理与调优，沿完整生命周期理解智能体工程。",
+    "面向开发者的开源 Agent 工程指南：系统阅读白皮书、按症状查工程问题、在浏览器里动手做实验。",
   lang: "zh-CN",
   locales: {
     root: { label: "简体中文", lang: "zh-CN" },
@@ -33,8 +33,14 @@ export default defineConfig({
         langMenuLabel: "Change language",
         nav: [
           { text: "Download PDF", link: "https://github.com/aliyun/ai-agent-handbook/releases/tag/V1.0.0" },
-          { text: "Code Challenges (Chinese)", link: "/challenges/", target: "_self" },
-          { text: "Games (Chinese)", link: "/games/", target: "_self" },
+          {
+            text: "Practice (Chinese)",
+            items: [
+              { text: "Engineering Problem Library", link: "/problems/" },
+              { text: "Online Engineering Labs", link: "/challenges/", target: "_self" },
+              { text: "Games", link: "/games/", target: "_self" },
+            ],
+          },
         ],
         sidebar: englishSidebar,
         outline: { level: [2, 3], label: "On this page" },
@@ -136,7 +142,7 @@ export default defineConfig({
         activeMatch: "^/problems/",
       },
       {
-        text: "代码实战",
+        text: "在线工程实验",
         link: "/challenges/",
         target: "_self",
       },
@@ -225,7 +231,7 @@ export default defineConfig({
       },
     },
     footer: {
-      message: "面向企业级 Agent 的开源白皮书",
+      message: "面向开发者的开源 Agent 工程指南",
       copyright: "Apache-2.0 · 阿里云与社区贡献者共同维护",
     },
   },

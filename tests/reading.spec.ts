@@ -1075,7 +1075,7 @@ for (const width of [1440, 390]) {
 
 for (const width of [1440, 390]) {
   for (const theme of ["light", "dark"] as const) {
-    test(`simplified homepage at ${width}px in ${theme} theme`, async ({ page }) => {
+    test(`project homepage at ${width}px in ${theme} theme`, async ({ page }) => {
       const errors: string[] = [];
       page.on("pageerror", (error) => errors.push(error.message));
       await page.setViewportSize({ width, height: 1000 });
@@ -1083,7 +1083,17 @@ for (const width of [1440, 390]) {
       await page.goto("./");
       await expect(page.locator(".hero-copy .book-eyebrow")).toHaveCount(0);
       await expect(page.locator(".hero-copy")).not.toContainText("Agent 工程开源白皮书");
-      await expect(page.locator("#parts-title")).toHaveText("目录");
+      await expect(page.locator("#parts-title")).toHaveText("白皮书篇章");
+      const map = page.getByRole("region", { name: "项目地图" });
+      await expect(map.getByRole("heading", { level: 3 })).toHaveText([
+        "系统学习", "工程问题库", "在线工程实验", "失败案例库", "工程工具与技能",
+      ]);
+      await expect(map.locator(".project-status")).toHaveText(["已上线", "新上线", "已上线", "待上线", "待上线"]);
+      await expect(map.locator(".planned").getByRole("link")).toHaveCount(0);
+      await expect(map.getByRole("link", { name: "进入白皮书目录" })).toHaveAttribute("href", /\/contents\.html$/);
+      await expect(map.getByRole("link", { name: "查找工程问题" })).toHaveAttribute("href", /\/problems\/$/);
+      await expect(map.getByRole("link", { name: "进入实验目录" })).toHaveAttribute("href", /\/challenges\/$/);
+      await expect(map.getByRole("link", { name: "查看项目架构图" })).toHaveAttribute("href", /\/handbook-map\.svg$/);
       await expect(page.locator(".book-invitation p").last()).toHaveText(
         "开源项目由阿里云与社区共同维护，欢迎反馈修改建议和您的一线实践。",
       );
@@ -1141,7 +1151,7 @@ for (const width of [1440, 390]) {
       expect(githubBox!.x + githubBox!.width).toBeLessThanOrEqual(width);
       if (width < 700) await page.locator(".VPNavBarHamburger").click();
       const nav = page.locator(width < 700 ? ".VPNavScreen" : ".VPNavBar");
-      await expect(nav.getByRole("link", { name: /代码实战/ })).toBeVisible();
+      await expect(nav.getByRole("link", { name: "在线工程实验" })).toBeVisible();
       await expect(nav.getByRole("link", { name: "游戏闯关", exact: true })).toBeVisible();
       await expect(nav.getByRole("link", { name: "GitHub 仓库" })).toBeVisible();
       await expect(nav.getByRole("switch")).toBeVisible();

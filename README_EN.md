@@ -2,19 +2,23 @@
 
 [中文](./README.md) | English
 
-Organized around the Agent application lifecycle (architecture, building, operations, governance, and optimization), this open-source project gathers practical experience, lessons learned, and insights from Alibaba Cloud, enterprise customers on the cloud, and developers in the open-source community as they bring enterprise-grade Agents into production. We add the latest practices every week and revise published content from time to time. We'd be honored if this project helps, even a little, with your own learning or your company's Agent rollout.
+AI Agent Handbook is an open-source engineering guide for developers taking agents from prototypes to production. Read the white paper to learn the lifecycle, look up a symptom when something goes wrong, or run an experiment in your browser to test a change. Alibaba Cloud and the open-source community maintain the project together.
 
-We dedicate this project to everyone contributing to the development of AI.
+[Visit the English reading site](https://aliyun.github.io/ai-agent-handbook/en/) · [Give feedback](https://github.com/aliyun/ai-agent-handbook/issues)
 
-Read offline: [Chinese PDF](https://github.com/aliyun/ai-agent-handbook/releases/download/V1.0.0/AI-Agent-Handbook-ZH-V1.0.0-20261210.pdf) · [English PDF](https://github.com/aliyun/ai-agent-handbook/releases/download/V1.0.0/AI-Agent-Handbook-EN-V1.0.0-20261210.pdf) · [Release notes](https://github.com/aliyun/ai-agent-handbook/releases/tag/V1.0.0).
+Read offline: [English PDF](https://github.com/aliyun/ai-agent-handbook/releases/download/V1.0.0/AI-Agent-Handbook-EN-V1.0.0-20261210.pdf) · [Chinese PDF](https://github.com/aliyun/ai-agent-handbook/releases/download/V1.0.0/AI-Agent-Handbook-ZH-V1.0.0-20261210.pdf) · [Release notes](https://github.com/aliyun/ai-agent-handbook/releases/tag/V1.0.0).
 
-[Read online in English](https://aliyun.github.io/ai-agent-handbook/en/)
+## Project map
 
-[Play the online challenges](https://aliyun.github.io/ai-agent-handbook/challenges/) — we've designed a few mini-games. How high can you score?
+| Area | Status | Where to start |
+| --- | --- | --- |
+| [Systematic Learning](https://aliyun.github.io/ai-agent-handbook/en/contents.html) | Available in English and Chinese | Read the white paper on architecture, building, runtime, governance, optimization, and enterprise practice. |
+| [Engineering Problem Library](https://aliyun.github.io/ai-agent-handbook/problems/) | Newly launched · Chinese | Search by symptom, such as interrupted tasks or rising token usage. The initial index contains 50 questions with triage tips and chapter links; 5 have full answers. |
+| Failure Case Library | Planned | Sanitized incident write-ups that explain what failed, how teams contained the impact, and how they verified their fixes. |
+| [Online Engineering Labs](https://aliyun.github.io/ai-agent-handbook/challenges/) | Available in Chinese · formerly Code Challenges | Edit agent logic in your browser and run tests on four scenarios: refund timeouts, checkpoint recovery, memory scope, and call costs. |
+| Engineering Tools & Skills | Planned | Reusable tools, templates, and agent skills for applying these methods to your own projects. |
 
-[Play the AgentLoop ocean game](https://aliyun.github.io/ai-agent-handbook/games/) , have fun!
-
-We welcome universities and other educational institutions to co-build an enterprise-grade Agent curriculum with us. If you are interested, please reach out on WeChat (max_0928) and mention "curriculum co-building" in your friend request.
+[View the bilingual project diagram](./public/handbook-map.svg) · [Play the AgentLoop ocean game (Chinese)](https://aliyun.github.io/ai-agent-handbook/games/)
 
 ---
 
@@ -72,9 +76,9 @@ Read the full [English edition online](https://aliyun.github.io/ai-agent-handboo
 
 ## 4. Roadmap
 
-This white paper is an open, evolving project rather than a document frozen after its first release. Planned work includes:
+We will continue to update the white paper, Problem Library, and online labs. The Failure Case Library and Engineering Tools & Skills are still in preparation. Planned work includes:
 
-- **More enterprise cases:** Add first-hand examples from engineering, operations, customer service, data, security, finance, and industry-specific workflows, including trade-offs and failure modes.
+- **More answers and case studies:** Publish full answers to more common questions and use first-hand examples to explain trade-offs and failure modes.
 - **Hands-on cloud experiences:** Create reproducible online exercises for sandboxes, runtimes, AI gateways, state storage, observability, and evaluation.
 - **Deeper governance coverage:** Track enterprise needs in identity, prompt-injection defense, data egress, audit, asset registration, versioning, and pre-release simulation.
 - **Stronger evaluation methods:** Expand coverage of task success rates, trajectory evaluation, LLM-as-Judge, golden datasets, bad-case regression, online experiments, and quality–cost trade-offs.
@@ -85,6 +89,8 @@ This white paper is an open, evolving project rather than a document frozen afte
 Developers, architects, researchers, enterprise teams, and product practitioners are welcome to contribute. You can open an Issue to report an error or suggest a topic; submit a Pull Request to improve a chapter, figure, or reference; share a sanitized case study or postmortem; or contribute reproducible code, cloud exercises, datasets, and experiments.
 
 Please respect authorship and permission boundaries. Remove or obtain authorization for enterprise data, customer information, internal-system details, and security-sensitive material before contributing.
+
+We welcome universities and other educational institutions to co-build an enterprise Agent curriculum. To discuss collaboration, contact max_0928 on WeChat and mention “curriculum collaboration.”
 
 ## 5. Contributors
 

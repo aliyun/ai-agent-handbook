@@ -1,5 +1,5 @@
 ---
-description: 按主题浏览 50 个 Agent 工程问题，查找已发布的解答、相关章节和代码实战。
+description: 按主题浏览 50 个 Agent 工程问题，查找已发布的解答、相关章节和在线工程实验。
 layout: page
 sidebar: false
 pageClass: problem-field-guide
@@ -214,7 +214,7 @@ onUnmounted(() => window.removeEventListener('keydown', focusCatalogSearch, true
           <select v-model="resource" aria-label="筛选资源">
             <option value="">全部资源</option>
             <option value="answer">完整解答</option>
-            <option value="challenge">代码实战</option>
+            <option value="challenge">在线工程实验</option>
             <option value="regression">回归测试</option>
             <option value="checklist">检查清单</option>
           </select>
@@ -235,7 +235,7 @@ onUnmounted(() => window.removeEventListener('keydown', focusCatalogSearch, true
               <button type="button" :aria-expanded="expanded === item.id" :aria-controls="`hint-${item.id}`" @click="expanded = expanded === item.id ? null : item.id">
                 先查什么<svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.down" /></svg>
               </button>
-              <a v-if="item.challenge" :href="withBase(item.challenge)"><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.challenge" /></svg>代码实战</a>
+              <a v-if="item.challenge" :href="withBase(item.challenge)"><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.challenge" /></svg>在线工程实验</a>
               <a v-if="item.regression" :href="withBase(item.regression)">回归测试</a>
               <a v-if="item.checklist" :href="withBase(item.checklist)"><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.evaluation" /></svg>检查清单</a>
             </div>

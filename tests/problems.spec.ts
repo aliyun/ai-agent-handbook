@@ -10,7 +10,7 @@ for (const width of [1440, 390]) {
     if (width < 700) await page.locator(".VPNavBarHamburger").click();
     const nav = page.locator(width < 700 ? ".VPNavScreen" : ".VPNavBar");
     const entry = nav.getByRole("link", { name: "工程问题库", exact: true });
-    const challenges = nav.getByRole("link", { name: "代码实战", exact: true });
+    const challenges = nav.getByRole("link", { name: "在线工程实验", exact: true });
     await expect(challenges).toBeVisible();
     const challengesLink = await challenges.elementHandle();
     expect(await entry.evaluate((node, other) => Boolean(
@@ -116,7 +116,7 @@ test("the mobile catalog scrolls its categories and combines search and resource
   expect(await catalog.locator(".catalog-topic-list").evaluate(el => el.scrollWidth > el.clientWidth)).toBe(true);
   await search.fill("ｑ０６ 中断");
   await expect(status).toHaveText("1 个问题");
-  await expect(catalog.getByRole("link", { name: "代码实战" })).toHaveAttribute("href", /\/challenges\/02-resume\/$/);
+  await expect(catalog.getByRole("link", { name: "在线工程实验" })).toHaveAttribute("href", /\/challenges\/02-resume\/$/);
   await resource.selectOption("answer");
   await expect(status).toHaveText("1 个问题");
   await expect(catalog.locator(".catalog-question")).toHaveAttribute("href", /q06-resume\.html$/);

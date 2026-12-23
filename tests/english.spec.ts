@@ -195,7 +195,16 @@ for (const width of [1440, 390]) {
       await expect(page).toHaveURL(/\/en\/$/);
       await expect(page.locator("html")).toHaveAttribute("lang", "en");
       await expect(page.locator(".hero-subtitle")).toHaveText("From model capabilities to reliable Agent systems");
-      await expect(page.locator(".hero-description")).toContainText("enterprise Agent engineering");
+      await expect(page.locator(".hero-description")).toContainText("taking agents from prototypes to production");
+      const map = page.getByRole("region", { name: "Project map" });
+      await expect(map.getByRole("heading", { level: 3 })).toHaveText([
+        "Systematic Learning", "Engineering Problem Library", "Online Engineering Labs", "Failure Case Library", "Engineering Tools & Skills",
+      ]);
+      await expect(map.locator(".project-status")).toHaveText(["Available", "Newly launched · Chinese", "Available · Chinese", "Planned", "Planned"]);
+      await expect(map.locator(".planned").getByRole("link")).toHaveCount(0);
+      await expect(map.getByRole("link", { name: "Explore the white paper" })).toHaveAttribute("href", /\/en\/contents\.html$/);
+      await expect(page.locator(".hero-actions").getByRole("link", { name: "Engineering Problem Library (Chinese)" })).toHaveAttribute("href", `${process.env.SITE_BASE || "/ai-agent-handbook/"}problems/`);
+      await expect(page.locator(".hero-actions").getByRole("link", { name: "Online Engineering Labs (Chinese)" })).toHaveAttribute("href", `${process.env.SITE_BASE || "/ai-agent-handbook/"}challenges/`);
       await expect(page.locator(".book-cover")).toContainText("Agent Engineering");
       await expect(page.locator(".part-card").first()).toContainText("Architecture");
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -212,6 +221,31 @@ for (const width of [1440, 390]) {
     });
   }
 }
+
+test("the English practice menu fits at tablet width and links to the Chinese resources", async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 1000 });
+  await page.goto("en/");
+  const nav = page.locator(".VPNavBarMenu");
+  const practice = nav.getByRole("button", { name: "Practice (Chinese)", exact: true });
+  await practice.press("Enter");
+  const base = process.env.SITE_BASE || "/ai-agent-handbook/";
+  for (const [name, route] of [["Engineering Problem Library", "problems/"], ["Online Engineering Labs", "challenges/"], ["Games", "games/"]]) {
+    const link = nav.getByRole("link", { name, exact: true });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("href", base + route);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("the shared project diagram is available from both localized About pages", async ({ page }) => {
+  const asset = `${process.env.SITE_BASE || "/ai-agent-handbook/"}handbook-map.svg`;
+  await page.goto("about.html");
+  const figure = page.locator(`.vp-doc img[src="${asset}"]`);
+  await figure.scrollIntoViewIfNeeded();
+  await expect.poll(() => figure.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+  await page.goto("en/about.html");
+  await expect(page.getByRole("link", { name: "View the bilingual project diagram" })).toHaveAttribute("href", asset);
+});
 
 test("English contents, corresponding chapter anchors and local search", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });

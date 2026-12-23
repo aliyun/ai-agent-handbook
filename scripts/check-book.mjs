@@ -76,9 +76,10 @@ for (const page of pages) {
                 path.dirname(page.source),
                 decodeURIComponent(target),
               );
-          if (!existsSync(file))
+          const isPublicFile = target.startsWith("/") && existsSync(path.join(root, "public", decodeURIComponent(target)));
+          if (!existsSync(file) && !isPublicFile)
             errors.push(`${page.source}: missing ${original}`);
-          else if (attr === "href" && !target.startsWith("/assets/"))
+          else if (attr === "href" && !target.startsWith("/assets/") && !isPublicFile)
             errors.push(
               `${page.source}: link has no public route: ${original}`,
             );

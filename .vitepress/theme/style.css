@@ -252,13 +252,100 @@ html[data-reading-size="large"] {
 }
 .practice-actions {
   display: flex;
-  gap: 12px;
+  gap: 10px 20px;
   flex-wrap: wrap;
   width: 100%;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--vp-c-text-2);
 }
-.book-button.challenge-entry {
-  gap: 8px;
-  white-space: nowrap;
+.practice-actions a:hover,
+.project-diagram:hover,
+.project-area a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.project-map {
+  border-top: 1px solid var(--vp-c-divider);
+  padding: 34px 0 50px;
+}
+.project-map .section-heading {
+  align-items: baseline;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-bottom: 20px;
+}
+.project-diagram,
+.project-area a {
+  color: var(--vp-c-brand-1);
+  font-size: 13px;
+  font-weight: 600;
+}
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+}
+.project-area {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 10px;
+  padding: 20px;
+  background: var(--vp-c-bg-elv);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+}
+.project-area.planned {
+  grid-column: span 3;
+  background: transparent;
+  border-style: dashed;
+}
+.project-status {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+  line-height: 20px;
+}
+.project-status.new-area {
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+.project-area h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.project-area p {
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.project-area a {
+  margin-top: auto;
+  padding: 8px 0 0;
+}
+.book-home a:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 4px;
+}
+@media (max-width: 700px) {
+  .project-map {
+    padding: 24px 0 36px;
+  }
+  .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .project-area,
+  .project-area.planned {
+    grid-column: auto;
+    padding: 16px;
+  }
 }
 .continue-reading {
   display: block;
