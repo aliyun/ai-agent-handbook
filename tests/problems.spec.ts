@@ -73,7 +73,7 @@ test("the catalog paginates all 50 IDs and labels chapter links separately from 
     await expect(catalog.locator(".catalog-id")).toHaveText(
       Array.from({ length: 10 }, (_, i) => `Q${String((n - 1) * 10 + i + 1).padStart(2, "0")}`),
     );
-    const published = [2, 2, 0, 1, 0][n - 1];
+    const published = [3, 2, 2, 2, 2][n - 1];
     await expect(catalog.locator(".catalog-resource").filter({ hasText: "完整解答" })).toHaveCount(published);
     await expect(catalog.getByRole("button", { name: "先查什么" })).toHaveCount(10);
     for (const hint of await catalog.locator(".catalog-hint").allTextContents()) expect(hint.trim()).toBeTruthy();
@@ -94,7 +94,12 @@ test("the catalog paginates all 50 IDs and labels chapter links separately from 
   await expect(catalog.locator(".catalog-id")).toHaveText(["Q01", "Q06", "Q11", "Q31"]);
   for (const type of ["checklist", "regression", "answer"]) {
     await resource.selectOption(type);
-    await expect(catalog.locator(".catalog-id")).toHaveText(["Q01", "Q06", "Q11", "Q16", "Q31"]);
+    await expect(catalog.getByRole("status")).toHaveText("11 个问题");
+    await expect(catalog.locator(".catalog-id")).toHaveText([
+      "Q01", "Q04", "Q06", "Q11", "Q16", "Q21", "Q26", "Q31", "Q36", "Q41",
+    ]);
+    await pager.getByRole("button", { name: "第 2 页" }).click();
+    await expect(catalog.locator(".catalog-id")).toHaveText(["Q46"]);
   }
   await search.fill("退款超时");
   await expect(catalog.getByRole("link", { name: "检查清单" })).toHaveAttribute("href", /q01-refund-timeout\.html#c01$/);
@@ -159,6 +164,30 @@ test("Q01 language switch leads to an honest untranslated landing", async ({ pag
   await expect(page.locator(".vp-doc h1")).toHaveText(title);
 });
 
+test("new symptom terms find Q04 and its English switch target is not indexed as a translation", async ({ page, request }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("problems/");
+  const catalog = page.locator(".problem-catalog");
+  await catalog.getByRole("searchbox").fill("缺少参数");
+  await expect(catalog.locator(".catalog-id")).toHaveText(["Q04"]);
+  await catalog.locator(".catalog-question").click();
+  await page.locator(".VPNavBarTranslations button").click();
+  await page.locator(".VPNavBarTranslations").getByRole("link", { name: "English", exact: true }).click();
+  await expect(page).toHaveURL(/\/en\/problems\/q04-tool-arguments\.html$/);
+  await expect(page.locator(".vp-doc")).toContainText("has not yet been translated");
+  const landing = await request.get(page.url());
+  expect(await landing.text()).toMatch(/<meta name="robots" content="noindex">/);
+  await page.getByRole("link", { name: "Read Q04 in Chinese" }).click();
+  await expect(page).toHaveURL(/\/problems\/q04-tool-arguments\.html$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
+
+  const response = await request.get("sitemap.xml");
+  expect(response.ok()).toBe(true);
+  const sitemap = await response.text();
+  expect(sitemap).toContain("/problems/q04-tool-arguments.html</loc>");
+  expect(sitemap).not.toContain("/en/problems/q04-tool-arguments.html");
+});
+
 test("symptom search opens a keyboard-accessible check without following a chapter link", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 850 });
   await page.goto("problems/");
@@ -180,10 +209,16 @@ test("symptom search opens a keyboard-accessible check without following a chapt
 });
 
 for (const [id, slug, regression, checklist, sample] of [
+  ["Q04", "q04-tool-arguments", "r11", "c10", "resolveOrder"],
   ["Q06", "q06-resume", "r07", "c02", "recoverPublication"],
   ["Q11", "q11-memory-scope", "r08", "c03", "selectAddress"],
   ["Q16", "q16-handoff", "r09", "c04", "checkHandoff"],
+  ["Q21", "q21-approval", "r12", "c05", "claim"],
+  ["Q26", "q26-trace", "r13", "c06", "tracePath"],
   ["Q31", "q31-cost", "r10", "c07", "summarize"],
+  ["Q36", "q36-eval-sampling", "r14", "c08", "selectCases"],
+  ["Q41", "q41-replay", "r15", "c09", "replay"],
+  ["Q46", "q46-skill-evidence", "r16", "c11", "skillEvidence"],
 ]) {
   test(`${id} links to a runnable example and review checklist`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 850 });

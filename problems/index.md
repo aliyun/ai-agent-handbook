@@ -187,7 +187,7 @@ onUnmounted(() => window.removeEventListener('keydown', focusCatalogSearch, true
     <div class="catalog-intro">
       <p class="catalog-eyebrow"><span>AI AGENT HANDBOOK</span><span class="catalog-divider" aria-hidden="true"></span><span class="catalog-field">FIELD GUIDE</span></p>
       <h1 id="catalog-title">工程问题库</h1>
-      <p class="catalog-lead">展开「先查什么」快速排查，或按资源筛选完整解答、实战和测试。</p>
+      <p class="catalog-lead">展开「先查什么」快速排查，或按资源筛选：{{ Object.keys(answers).length }} 篇完整解答、回归测试、检查清单和在线工程实验。</p>
       <label class="catalog-search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.search" /></svg>
         <input ref="searchInput" v-model="query" type="search" aria-label="搜索工程问题" aria-keyshortcuts="Control+K Meta+K" placeholder="搜退款超时、记忆冲突或题号">

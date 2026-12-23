@@ -137,7 +137,7 @@ export function bookMarkdown(md) {
         if (token.type === "image")
           token.attrSet(
             "src",
-            resolveBookLink(token.attrGet("src"), page.source),
+            resolveBookLink(token.attrGet("src"), page.originalSource === "README_EN.md" ? page.originalSource : page.source),
           );
         if (token.children) walk(token.children);
       }

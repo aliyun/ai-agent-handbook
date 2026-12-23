@@ -243,14 +243,15 @@ test("the English practice menu fits at tablet width and links to the Chinese re
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test("the shared project diagram is available from both localized About pages", async ({ page }) => {
+test("the shared project diagram loads inline on both localized About pages", async ({ page }) => {
   const asset = `${process.env.SITE_BASE || "/ai-agent-handbook/"}handbook-map.svg`;
-  await page.goto("about.html");
-  const figure = page.locator(`.vp-doc img[src="${asset}"]`);
-  await figure.scrollIntoViewIfNeeded();
-  await expect.poll(() => figure.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
-  await page.goto("en/about.html");
-  await expect(page.getByRole("link", { name: "View the bilingual project diagram" })).toHaveAttribute("href", asset);
+  for (const [route, alt] of [["about.html", /五个板块/], ["en/about.html", /five areas/]] as const) {
+    await page.goto(route);
+    const figure = page.locator(`.vp-doc img[src="${asset}"]`);
+    await expect(figure).toHaveAttribute("alt", alt);
+    await figure.scrollIntoViewIfNeeded();
+    await expect.poll(() => figure.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+  }
 });
 
 test("English contents, corresponding chapter anchors and local search", async ({ page }) => {

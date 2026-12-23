@@ -3,6 +3,7 @@ import {
   readingOrder,
   englishReadingOrder,
   getPage,
+  pages,
   sidebar,
   problemSidebar,
   englishSidebar,
@@ -15,6 +16,9 @@ import { splitEnglishArticle } from "./search.mjs";
 const base = process.env.SITE_BASE || "/ai-agent-handbook/";
 if (!base.startsWith("/") || !base.endsWith("/"))
   throw new Error("SITE_BASE must start and end with /");
+
+// Keep language-switch landings available without advertising them as translations.
+const pendingUrls = new Set(pages.filter(page => page.translationPending).map(page => page.href.slice(1)));
 
 export default defineConfig({
   title: "AI Agent Handbook",
@@ -89,6 +93,17 @@ export default defineConfig({
   sitemap: {
     hostname:
       process.env.SITE_URL || "https://aliyun.github.io/ai-agent-handbook/",
+    transformItems(items) {
+      return items.filter(({ url }) => !pendingUrls.has(url)).map(item => {
+        if (!item.links?.some(({ url }) => pendingUrls.has(url))) return item;
+        const links = item.links.filter(({ url }) => !pendingUrls.has(url));
+        return { ...item, links: links.length > 1 ? links : undefined };
+      });
+    },
+  },
+  transformHead({ pageData }) {
+    if (getPage(pageData.relativePath)?.translationPending)
+      return [["meta", { name: "robots", content: "noindex" }]];
   },
   markdown: {
     math: true,
