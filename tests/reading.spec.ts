@@ -1093,7 +1093,8 @@ for (const width of [1440, 390]) {
       await expect(map.getByRole("link", { name: "进入白皮书目录" })).toHaveAttribute("href", /\/contents\.html$/);
       await expect(map.getByRole("link", { name: "查找工程问题" })).toHaveAttribute("href", /\/problems\/$/);
       await expect(map.getByRole("link", { name: "进入实验目录" })).toHaveAttribute("href", /\/challenges\/$/);
-      await expect(map.getByRole("link", { name: "查看项目架构图" })).toHaveAttribute("href", /\/handbook-map\.svg$/);
+      await expect(map.locator(".section-heading a")).toHaveCount(0);
+      await expect(page.locator(".book-home a[href$='handbook-map.svg']")).toHaveCount(0);
       await expect(page.locator(".book-invitation p").last()).toHaveText(
         "开源项目由阿里云与社区共同维护，欢迎反馈修改建议和您的一线实践。",
       );
@@ -1112,18 +1113,18 @@ for (const width of [1440, 390]) {
       await expect(siteTitle).toHaveAttribute("href", process.env.SITE_BASE || "/ai-agent-handbook/");
       await expect(page.locator("#book-title")).toContainText("AI Agent");
       await expect(page.locator("#book-title")).toContainText("Handbook");
-      const cover = page.locator(".book-cover");
-      await expect(cover).not.toContainText(/BUILD|RUN|HANDBOOK|AI AGENT/);
-      await expect(cover.locator(".cover-title")).toHaveText("智能体工程白皮书");
-      await expect(cover.locator(".cover-orbit")).toHaveText("");
-      await expect(cover.locator(".orbit-center")).toHaveCount(0);
-      if (width >= 700) {
-        await expect(cover).toBeVisible();
-        expect(await cover.locator(".cover-title").evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBe(36);
-        const [coverBox, titleBox] = await Promise.all([cover.boundingBox(), cover.locator(".cover-title").boundingBox()]);
-        expect(titleBox!.x).toBeGreaterThanOrEqual(coverBox!.x);
-        expect(titleBox!.x + titleBox!.width).toBeLessThanOrEqual(coverBox!.x + coverBox!.width);
-      }
+      const architecture = page.getByRole("figure", { name: "项目架构" });
+      await expect(architecture).toBeVisible();
+      await expect(architecture.locator(".architecture-area")).toHaveText(await map.getByRole("heading", { level: 3 }).allTextContents());
+      await expect(architecture.locator(".architecture-status")).toHaveText(["已上线", "新上线", "已上线", "待上线", "待上线"]);
+      await expect(architecture.locator("a")).toHaveCount(0);
+      await expect(architecture).toContainText("实践反馈与新案例");
+      const [diagramBox, copyBox] = await Promise.all([
+        architecture.boundingBox(), page.locator(".hero-copy").boundingBox(),
+      ]);
+      expect(diagramBox!.x + diagramBox!.width).toBeLessThanOrEqual(width);
+      if (width >= 700) expect(diagramBox!.x).toBeGreaterThan(copyBox!.x + copyBox!.width);
+      else expect(diagramBox!.y).toBeGreaterThan(copyBox!.y + copyBox!.height);
       for (const name of ["全书目录", "阅读指南", "开发者调研", "关于本书"]) {
         await expect(page.locator(".VPNav").getByRole("link", { name, exact: true })).toHaveCount(0);
       }

@@ -205,7 +205,13 @@ for (const width of [1440, 390]) {
       await expect(map.getByRole("link", { name: "Explore the white paper" })).toHaveAttribute("href", /\/en\/contents\.html$/);
       await expect(page.locator(".hero-actions").getByRole("link", { name: "Engineering Problem Library (Chinese)" })).toHaveAttribute("href", `${process.env.SITE_BASE || "/ai-agent-handbook/"}problems/`);
       await expect(page.locator(".hero-actions").getByRole("link", { name: "Online Engineering Labs (Chinese)" })).toHaveAttribute("href", `${process.env.SITE_BASE || "/ai-agent-handbook/"}challenges/`);
-      await expect(page.locator(".book-cover")).toContainText("Agent Engineering");
+      const architecture = page.getByRole("figure", { name: "Project architecture" });
+      await expect(architecture).toBeVisible();
+      await expect(architecture.locator(".architecture-area")).toHaveText(await map.getByRole("heading", { level: 3 }).allTextContents());
+      await expect(architecture.locator(".architecture-status")).toHaveText(["Available", "New", "Available", "Planned", "Planned"]);
+      await expect(architecture).toContainText("Field feedback and new cases");
+      await expect(map.locator(".section-heading a")).toHaveCount(0);
+      await expect(page.locator(".book-home a[href$='handbook-map.svg']")).toHaveCount(0);
       await expect(page.locator(".part-card").first()).toContainText("Architecture");
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await page.screenshot({ path: `test-results/english-home-${width}-${theme}.png` });
