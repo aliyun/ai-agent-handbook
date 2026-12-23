@@ -11,4 +11,5 @@ export const answers = {
   Q36: { slug: 'q36-eval-sampling', test: 'r14', checklist: 'c08' },
   Q41: { slug: 'q41-replay', test: 'r15', checklist: 'c09' },
   Q46: { slug: 'q46-skill-evidence', test: 'r16', checklist: 'c11' },
+  Q55: { slug: 'q55-rag-retrieval', test: 'r17', checklist: 'c12' },
 }

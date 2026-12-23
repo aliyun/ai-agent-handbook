@@ -1,5 +1,5 @@
 ---
-description: 按主题浏览 50 个 Agent 工程问题，查找已发布的解答、相关章节和在线工程实验。
+description: 按故障现象查找 Agent 工程问题、排查建议、原始来源和已发布解答。
 layout: page
 sidebar: false
 pageClass: problem-field-guide
@@ -7,356 +7,729 @@ title: Agent 工程问题库
 ---
 
 <script setup>
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { withBase } from 'vitepress'
+import catalog from './catalog.json'
 import { answers } from './answers.mjs'
-import { triage } from './triage.mjs'
 
-const chapters = {
-  '04': '/build/chapter-04.html',
-  '05': '/build/chapter-05.html',
-  '06': '/build/chapter-06.html',
-  '08': '/run/chapter-08.html',
-  '09': '/run/chapter-09/overview.html',
-  10: '/run/chapter-10/overview.html',
-  11: '/run/chapter-11.html',
-  12: '/run/chapter-12.html',
-  13: '/governance/chapter-13.html',
-  14: '/governance/chapter-14.html',
-  16: '/governance/chapter-16.html',
-  17: '/optimization/chapter-17/overview.html',
-  21: '/optimization/chapter-21.html',
-  22: '/optimization/chapter-22.html',
-  23: '/optimization/chapter-23.html',
+const { asOf, icons, order, topics, sources, questions } = catalog
+const unique = values => [...new Set(values.filter(Boolean))]
+const normalize = value => String(value ?? '').normalize('NFKC').toLowerCase().trim()
+const byId = (a, b) => a.id.localeCompare(b.id, 'en', { numeric: true })
+const issueChannel = 'GitHub Issues'
+const communityChannels = ['阿里云开发者社区', '魔搭社区', '稀土掘金', 'V2EX', 'CSDN', '博客园']
+const preferredChannels = [issueChannel, ...communityChannels, 'Dify 社区']
+const quickChannels = [['', '全部'], [issueChannel, 'GitHub'], ['阿里云开发者社区', '阿里云开发者社区'], ['魔搭社区', '魔搭社区'], ['稀土掘金', '掘金'], ['V2EX', 'V2EX']]
+const records = Object.values(sources)
+const projects = unique(records.map(record => record.project)).sort((a, b) => a.localeCompare(b, 'en'))
+const availableChannels = unique(records.map(record => record.channel))
+const channels = unique([...preferredChannels.filter(channel => availableChannels.includes(channel)), ...availableChannels])
+const allTopics = [{ name: '', icon: 'all' }, ...topics]
+const recommendations = new Map(order.map((suffix, i) => [`Q${suffix}`, i]))
+const submitHref = 'https://github.com/aliyun/ai-agent-handbook/issues/new'
+
+function sourceHref(value) {
+  if (typeof value !== 'string') return undefined
+  try {
+    const url = new URL(value)
+    if (url.protocol === 'https:' && !url.username && !url.password) return url.href
+  } catch { /* Show the source label without a link. */ }
 }
 
-// Keep IDs explicit so regrouping or insertion does not change published references.
-const groups = [
-  { id: 'tools', label: '任务与工具调用', entries: [
-    ['Q01', '退款请求超时，能再发一次吗？', '04'],
-    ['Q02', '为什么 Agent 反复执行同一步却没有进展？', '04'],
-    ['Q03', '工具返回成功，怎样确认业务真的完成？', '06'],
-    ['Q04', '工具缺少必填参数，应该追问还是中止？', '06'],
-    ['Q05', '哪些失败值得重试，哪些应立即停止？', '04'],
-  ] },
-  { id: 'recovery', label: '长任务与恢复', entries: [
-    ['Q06', '任务中断后，怎样接着执行且不重复发布报告？', '10'],
-    ['Q07', '哪些状态应写入持久存储？', '08'],
-    ['Q08', '进程重启后怎样沿用原任务的剩余时间？', '10'],
-    ['Q09', '用户取消了任务，已经在执行的步骤怎么办？', '10'],
-    ['Q10', '同一条任务消息到达两次，如何避免重复处理？', '12'],
-  ] },
-  { id: 'memory', label: '上下文与记忆', entries: [
-    ['Q11', '用户只改这一次地址，怎样避免污染长期记忆？', '05'],
-    ['Q12', '旧偏好与新指令冲突时，怎样判断哪条有效？', '08'],
-    ['Q13', '为什么给了更多上下文却漏掉关键约束？', '05'],
-    ['Q14', '如何在检索时隔离不同客户的记忆？', '08'],
-    ['Q15', '压缩历史消息后，怎样检查重要信息有没有丢失？', '05'],
-  ] },
-  { id: 'multi-agent', label: '多 Agent 协作', entries: [
-    ['Q16', '多个 Agent 交接时为什么会漏掉原始要求？', '11'],
-    ['Q17', '哪些任务交给单个 Agent 更合适？', '11'],
-    ['Q18', '两个 Agent 输出相反结论，谁来裁决？', '11'],
-    ['Q19', '下游读到了旧版本产物，如何识别？', '11'],
-    ['Q20', '多个子任务互相等待，如何定位阻塞点？', '12'],
-  ] },
-  { id: 'permissions', label: '安全与权限', entries: [
-    ['Q21', '需要人工批准的操作，怎样保证执行内容与批准内容一致？', '14'],
-    ['Q22', '工具权限是否超过当前任务所需？', '14'],
-    ['Q23', '用户撤销授权后，排队中的任务怎么办？', '14'],
-    ['Q24', '外部文档中的指令应该如何与任务指令隔离？', '14'],
-    ['Q25', '多个 Agent 共用工具时，怎样区分各自动作的责任人？', '14'],
-  ] },
-  { id: 'diagnostics', label: '可观测与诊断', entries: [
-    ['Q26', '一次请求跨多个 Agent，如何串起完整轨迹？', '13'],
-    ['Q27', '如何区分模型慢、工具慢和排队慢？', '13'],
-    ['Q28', '工具查到了正确数据，为什么最终回答仍然错？', '13'],
-    ['Q29', '怎样定位一次异常的 Token 消耗？', '13'],
-    ['Q30', '如何在不记录敏感原文的情况下保留排障证据？', '13'],
-  ] },
-  { id: 'performance', label: '成本与性能', entries: [
-    ['Q31', '便宜模型引入返工后，每个成功任务还省钱吗？', '17'],
-    ['Q32', '主模型异常时，哪些任务可以降级？', '09'],
-    ['Q33', '按步骤切换模型，怎样验证路由判断是否可靠？', '09'],
-    ['Q34', '批量推理漏了一条工单，需要整批重跑吗？', '17'],
-    ['Q35', '比较两个模型时，如何同时约束效果、成本与延迟？', '17'],
-  ] },
-  { id: 'evaluation', label: '评测与数据集', entries: [
-    ['Q36', '如何从线上工单选出第一批评测样本？', '21'],
-    ['Q37', '评测集里的标准答案出错了，如何发现？', '21'],
-    ['Q38', '如何识别 Agent 猜对答案却用错证据？', '16'],
-    ['Q39', '怎样防止用于优化的样本混进最终测试集？', '21'],
-    ['Q40', '自动评分与人工判断冲突时，如何复核？', '16'],
-  ] },
-  { id: 'regression', label: '失败分析与回归', entries: [
-    ['Q41', '一条线上失败轨迹，怎样变成可重复的回归用例？', '22'],
-    ['Q42', '如何区分偶发失败和稳定缺陷？', '22'],
-    ['Q43', '多个问题同时出现，应该优先修哪一个？', '22'],
-    ['Q44', '修正提示词后，如何确认旧问题没有复发？', '22'],
-    ['Q45', '评测环境发生变化，如何判断旧用例仍有效？', '22'],
-  ] },
-  { id: 'evolution', label: 'Agent 自进化', entries: [
-    ['Q46', '如何证明新的 Skill 真的被调用了？', '23'],
-    ['Q47', '总体成功率上涨，但关键场景退化，应该发布吗？', '23'],
-    ['Q48', '同等预算下，反馈迭代比独立尝试更有效吗？', '23'],
-    ['Q49', '经验库越来越大，如何判断哪些经验该停用？', '23'],
-    ['Q50', '线上效果下降，应该回退哪个版本的配置或经验？', '23'],
-  ] },
-]
-
-const icons = {
-  search: 'M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0',
-  all: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
-  tools: 'M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18',
-  recovery: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
-  memory: 'M3 6a9 3.5 0 1 0 18 0 9 3.5 0 1 0-18 0v12c0 5 18 5 18 0V6M3 12c0 5 18 5 18 0',
-  'multi-agent': 'M9 3h6v5H9zM2 16h7v5H2zM15 16h7v5h-7zM12 8v4m-7 4v-4h14v4',
-  permissions: 'M12 2l9 4v5q-1 8-9 11-8-3-9-11V6zM8 11l3 3 5-5',
-  diagnostics: 'M2 12h5l3-9 4 18 3-9h5',
-  performance: 'M4 3v17h17M8 15l5-6 4 3 5-7',
-  evaluation: 'M9 5h12M9 12h12M9 19h12M2 5l1.5 1.5L6 3M2 12l1.5 1.5L6 10M2 19l1.5 1.5L6 17',
-  regression: 'M4 3h16v18H4zM8 8h8M8 12h4M8 16h7',
-  evolution: 'M11 3q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9M20 2v6m-3-3h6',
-  challenge: 'M9 3h6M10 3v7L4 20q0 1 2 1h12q2 0 2-1l-6-10V3M8 14h8',
-  book: 'M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15',
-  down: 'm6 9 6 6 6-6',
+function chapterHref(value) {
+  if (typeof value === 'string' && /^\/(?!\/)[a-z0-9/_-]+\.html(?:#[\p{L}\d_-]+)?$/iu.test(value)) return withBase(value)
 }
-const entries = groups.flatMap(group => group.entries.map(([id, title, chapter]) => {
-  const [keywords, hint] = triage[id]
-  const article = answers[id]
-  const answer = article && `/problems/${article.slug}.html`
-  const terms = [id, title, group.label, keywords, hint, article?.checklist, article?.test]
-  return {
-    id, title, chapter, topic: group.id, label: group.label, hint, answer,
-    checklist: answer && `${answer}#${article.checklist}`,
-    regression: answer && `${answer}#${article.test}`,
-    challenge: article?.challenge && `/challenges/${article.challenge}/`,
-    searchable: terms.join(' ').normalize('NFKC').toLowerCase(),
+
+function sourceName(source) {
+  if (source.channel === issueChannel && source.number) {
+    const project = source.project === 'Microsoft Agent Framework' ? 'MS Agent Framework' : source.project
+    return `${project} #${source.number}`
   }
+  if (source.channel === '魔搭社区') return `魔搭 · ${source.label}`
+  if (['CSDN', '稀土掘金', 'V2EX', '博客园', 'Dify 社区'].includes(source.channel)) return `${source.channel} · ${source.label}`
+  if (source.channel === '事故复盘') return `${source.label} 复盘`
+  return source.label
+}
+
+const entries = questions.map(question => {
+  const article = answers[question.id]
+  const answer = article && withBase(`/problems/${article.slug}.html`)
+  const evidence = question.refs.map(({ key, rel }) => {
+    const source = sources[key]
+    return { ...source, key, rel, name: sourceName(source), href: sourceHref(source.url) }
+  })
+  return {
+    ...question, evidence, answer,
+    chapter: chapterHref(question.chapterHref),
+    regression: article?.test && { label: article.test.toUpperCase(), href: `${answer}#${article.test}` },
+    checklist: article?.checklist && { label: article.checklist.toUpperCase(), href: `${answer}#${article.checklist}` },
+    lab: article?.challenge && withBase(`/challenges/${article.challenge}/`),
+    searchable: normalize([
+      question.id, question.title, question.topic, question.terms, question.first, question.test,
+      article?.checklist, article?.test,
+      ...question.alias.flatMap(alias => [alias.id, alias.title, alias.test]),
+      ...evidence.flatMap(source => [source.label, source.channel, source.project, source.note, source.kind, source.rel, source.repo, source.number]),
+    ].join(' ')),
+  }
+})
+const byLookupId = new Map(entries.flatMap(item => [[item.id, item], ...item.alias.map(alias => [alias.id, item])]))
+const matchesEvidence = (source, project, channel) => (!project || source.project === project) && (!channel || source.channel === channel)
+const coverage = channels.map(name => ({
+  name, sources: records.filter(source => source.channel === name).length,
+  questions: entries.filter(item => item.evidence.some(source => source.channel === name)).length,
 }))
-const topics = [{ id: '', label: '全部问题', count: entries.length },
-  ...groups.map(({ id, label, entries }) => ({ id, label, count: entries.length }))]
+const github = records.filter(source => source.channel === issueChannel)
+const githubRepos = unique(github.map(source => source.repo)).length
+const githubQuestions = coverage.find(channel => channel.name === issueChannel)?.questions ?? 0
+const directGithubQuestions = entries.filter(item => item.evidence.some(source => source.channel === issueChannel && source.rel === '故障报告')).length
+const communitySources = records.filter(source => communityChannels.includes(source.channel)).length
+const communityQuestions = entries.filter(item => item.evidence.some(source => communityChannels.includes(source.channel))).length
+const sampleSources = records.filter(source => source.origin === '分层抽样').length
+const materialKinds = unique(records.map(source => source.kind)).length
+const indirectRelations = ['相邻案例', '对照背景', '用户提问', '选题提案']
+
+const resources = { answer: '完整解答', challenge: '在线工程实验', regression: '回归测试', checklist: '检查清单' }
+const interactive = ref(false)
 const query = ref('')
 const topic = ref('')
+const project = ref('')
+const channel = ref('')
 const resource = ref('')
-const expanded = ref(null)
+const sort = ref('rec')
 const currentPage = ref(1)
+const expanded = ref('')
 const searchInput = ref(null)
 const resultTitle = ref(null)
-const shortcut = ref('⌘ K')
 const pageSize = 10
-const category = computed(() => topics.find(item => item.id === topic.value).label)
-const matches = computed(() => {
-  const terms = query.value.normalize('NFKC').toLowerCase().trim().split(/\s+/).filter(Boolean)
-  return entries.filter(item => {
-    return (!topic.value || item.topic === topic.value) && (!resource.value || item[resource.value]) &&
-      terms.every(term => item.searchable.includes(term))
-  })
+const queryTerms = computed(() => normalize(query.value).split(/\s+/).filter(Boolean))
+const anyEvidenceFilter = computed(() => Boolean(project.value || channel.value))
+const sameEvidence = source => matchesEvidence(source, project.value, channel.value)
+const filtered = computed(() => entries.filter(item =>
+  (!anyEvidenceFilter.value || item.evidence.some(sameEvidence))
+  && (!resource.value || Boolean(item[resource.value === 'challenge' ? 'lab' : resource.value]))
+  && queryTerms.value.every(term => /^q\d{2}$/.test(term)
+    ? byLookupId.get(term.toUpperCase()) === item
+    : item.searchable.includes(term)),
+))
+const topicCounts = computed(() => {
+  const counts = new Map([['', filtered.value.length]])
+  for (const item of filtered.value) counts.set(item.topic, (counts.get(item.topic) ?? 0) + 1)
+  return counts
 })
-const pageCount = computed(() => Math.ceil(matches.value.length / pageSize))
-const visibleEntries = computed(() => matches.value.slice((currentPage.value - 1) * pageSize, currentPage.value * pageSize))
-watch([query, topic, resource], () => { currentPage.value = 1 }, { flush: 'sync' })
-watch([query, topic, resource, currentPage], () => { expanded.value = null })
-function changePage(page) {
-  currentPage.value = page
+const matched = computed(() => filtered.value.filter(item => !topic.value || item.topic === topic.value).sort((a, b) => {
+  if (sort.value === 'count') return b.evidence.length - a.evidence.length || byId(a, b)
+  if (sort.value === 'id') return byId(a, b)
+  return (recommendations.get(a.id) ?? order.length) - (recommendations.get(b.id) ?? order.length) || byId(a, b)
+}))
+const pageCount = computed(() => Math.ceil(matched.value.length / pageSize))
+const visibleRows = computed(() => matched.value.slice((currentPage.value - 1) * pageSize, currentPage.value * pageSize).map(item => {
+  let eligible = item.evidence.filter(sameEvidence)
+  if (!anyEvidenceFilter.value) {
+    eligible = eligible.filter(source => !['仅索引片段', '原帖未核'].includes(source.verification))
+    const community = eligible.findIndex(source => communityChannels.includes(source.channel))
+    if (community > 1) eligible = [eligible[0], eligible[community], ...eligible.slice(1, community), ...eligible.slice(community + 1)]
+  }
+  return { item, sources: eligible.slice(0, 2), alias: item.alias.find(aliasMatchesQuery) }
+}))
+const activeFilters = computed(() => [topic.value, project.value, channel.value, resources[resource.value], query.value.trim() && `“${query.value.trim()}”`].filter(Boolean))
+
+function aliasMatchesQuery(alias) {
+  return queryTerms.value.includes(normalize(alias.id)) || (queryTerms.value.length > 0 && normalize(alias.title) === normalize(query.value))
+}
+
+watch([query, topic, project, channel, resource, sort], () => {
+  currentPage.value = 1
+  expanded.value = ''
+}, { flush: 'sync' })
+
+function focusResults() {
   resultTitle.value?.focus({ preventScroll: true })
   resultTitle.value?.scrollIntoView({ block: 'start' })
 }
-function resetFilters() {
-  query.value = ''
-  topic.value = ''
-  resource.value = ''
+
+function changePage(page) {
+  if (page < 1 || page > pageCount.value || page === currentPage.value) return
+  currentPage.value = page
+  expanded.value = ''
+  focusResults()
+}
+
+function updateQuery(value) {
+  query.value = value
+  const url = new URL(window.location.href)
+  if (value.trim()) url.searchParams.set('q', value.trim())
+  else url.searchParams.delete('q')
+  if (questionFromHash(readHash(url))) url.hash = ''
+  lastLocation = url.search + url.hash
+  if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url)
+}
+
+function handleSearchInput(event) {
+  if (!event.isComposing && !event.target.composing) updateQuery(event.target.value)
+}
+
+function clearSearch() {
+  updateQuery('')
   searchInput.value?.focus()
 }
+
+function resetFilters(focusSearch = true) {
+  topic.value = ''
+  project.value = ''
+  channel.value = ''
+  resource.value = ''
+  updateQuery('')
+  if (focusSearch) searchInput.value?.focus()
+}
+
+function chooseTopic(name) {
+  topic.value = name
+  focusResults()
+}
+
+function toggleHint(id) {
+  expanded.value = expanded.value === id ? '' : id
+}
+
+const legacyTopics = {
+  'catalog-tools': '任务与工具调用',
+  'catalog-recovery': '长任务与恢复',
+  '工具调用与任务恢复': '任务与工具调用',
+  'catalog-memory': '上下文与记忆',
+  'catalog-multi-agent': '多 Agent 协作',
+  'catalog-permissions': '安全与权限',
+  'catalog-diagnostics': '观测与诊断',
+  'catalog-performance': '成本与模型路由',
+  'catalog-evaluation': '评测与回归',
+  'catalog-regression': '评测与回归',
+  'catalog-evolution': 'Skill 与自进化',
+}
+
+function readHash(url) {
+  try { return decodeURIComponent(url.hash.slice(1)) } catch { return '' }
+}
+
+function questionFromHash(hash) {
+  if (hash === 'q01-·-退款请求超时-agent-能再发一次吗') return 'Q01'
+  const id = /^(?:(?:hint|related)-)?(q\d{2})$/i.exec(hash)?.[1].toUpperCase()
+  return byLookupId.has(id) ? id : ''
+}
+
+let lastLocation = ''
+function applyLocation() {
+  const url = new URL(window.location.href)
+  const locationKey = url.search + url.hash
+  if (locationKey === lastLocation) return
+  lastLocation = locationKey
+  const hash = readHash(url)
+  const hashId = questionFromHash(hash)
+  topic.value = !url.searchParams.has('q') && Object.hasOwn(legacyTopics, hash) ? legacyTopics[hash] : ''
+  project.value = ''
+  channel.value = ''
+  resource.value = ''
+  const value = url.searchParams.get('q') ?? hashId
+  query.value = value
+  const id = normalize(value).toUpperCase()
+  const item = byLookupId.get(id)
+  if (item && (hashId || id !== item.id)) expanded.value = item.id
+  if (hashId || topic.value) nextTick(focusResults)
+}
+
+const drawer = ref(null)
+const closeButton = ref(null)
+const drawerItem = ref(null)
+const isMethod = ref(false)
+let opener = null
+let focusAfterClose = null
+const drawerEvidence = computed(() => (drawerItem.value?.evidence ?? []).slice().sort((a, b) => Number(sameEvidence(b)) - Number(sameEvidence(a))))
+const drawerMatchedCount = computed(() => drawerEvidence.value.filter(sameEvidence).length)
+
+async function openDrawer(event, item = null) {
+  const dialog = drawer.value
+  if (!dialog.open) opener = event.currentTarget
+  drawerItem.value = item
+  isMethod.value = !item
+  await nextTick()
+  if (!dialog.open) dialog.showModal()
+  dialog.scrollTop = 0
+  closeButton.value?.focus({ preventScroll: true })
+}
+
+function closeDrawer() { drawer.value?.close() }
+function onDrawerClose() {
+  if (focusAfterClose) focusAfterClose()
+  else if (opener?.isConnected) opener.focus({ preventScroll: true })
+  else resultTitle.value?.focus({ preventScroll: true })
+  opener = null
+  focusAfterClose = null
+}
+
+function browseChannel(name) {
+  resetFilters(false)
+  channel.value = name
+  focusAfterClose = focusResults
+  closeDrawer()
+}
+
+function clickBackdrop(event) {
+  if (event.target !== drawer.value) return
+  const rect = drawer.value.getBoundingClientRect()
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeDrawer()
+}
+
+function sourceMetadata(source) {
+  const state = { open: '未关闭（核查时）', closed: '已关闭（核查时）' }[source.state]
+  return unique([source.channel, source.kind, source.project, source.date, state, source.origin]).join(' · ')
+}
+
 function focusCatalogSearch(event) {
-  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+  if (event.defaultPrevented || event.isComposing || drawer.value?.open) return
+  const editing = event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')
+  const slash = event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey && !editing
+  const platformShortcut = (event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'k'
+  if (slash || platformShortcut) {
     event.preventDefault()
     event.stopImmediatePropagation()
     searchInput.value?.focus()
+  } else if (event.key === 'Escape' && event.target === searchInput.value && query.value) {
+    event.preventDefault()
+    clearSearch()
   }
 }
+
 onMounted(() => {
-  shortcut.value = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'
+  applyLocation()
+  // Do not accept input until the static page has its client event handlers.
+  interactive.value = true
+  window.addEventListener('hashchange', applyLocation)
+  window.addEventListener('popstate', applyLocation)
   window.addEventListener('keydown', focusCatalogSearch, true)
 })
-onUnmounted(() => window.removeEventListener('keydown', focusCatalogSearch, true))
+onBeforeUnmount(() => {
+  window.removeEventListener('hashchange', applyLocation)
+  window.removeEventListener('popstate', applyLocation)
+  window.removeEventListener('keydown', focusCatalogSearch, true)
+})
 </script>
 
-<main class="problem-catalog">
+<main id="home" class="problem-catalog">
   <section class="catalog-hero" aria-labelledby="catalog-title">
     <div class="catalog-intro">
-      <p class="catalog-eyebrow"><span>AI AGENT HANDBOOK</span><span class="catalog-divider" aria-hidden="true"></span><span class="catalog-field">FIELD GUIDE</span></p>
+      <div class="catalog-eyebrow"><span>AI AGENT HANDBOOK</span><span class="catalog-divider" aria-hidden="true"></span><span>FIELD GUIDE</span></div>
+      <span id="agent-工程问题库" class="catalog-anchor"></span>
       <h1 id="catalog-title">工程问题库</h1>
-      <p class="catalog-lead">展开「先查什么」快速排查，或按资源筛选：{{ Object.keys(answers).length }} 篇完整解答、回归测试、检查清单和在线工程实验。</p>
-      <label class="catalog-search">
+      <p class="catalog-lead">从故障现象找到排查方法，回到原始案例验证判断。</p>
+      <div class="catalog-search" role="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.search" /></svg>
-        <input ref="searchInput" v-model="query" type="search" aria-label="搜索工程问题" aria-keyshortcuts="Control+K Meta+K" placeholder="搜退款超时、记忆冲突或题号">
-        <kbd aria-hidden="true">{{ shortcut }}</kbd>
-      </label>
+        <input id="query" ref="searchInput" :disabled="!interactive" v-model="query" @input="handleSearchInput" type="search" autocomplete="off" aria-label="搜索工程问题" aria-keyshortcuts="/ Control+K Meta+K" placeholder="搜索问题、报错信息、项目名或题号">
+        <button v-if="query" class="catalog-clear" type="button" :disabled="!interactive" aria-label="清空搜索" @click="clearSearch">×</button>
+        <kbd v-else aria-hidden="true">/</kbd>
+      </div>
+      <div class="catalog-facts">
+        <span><strong>{{ entries.length }}</strong> 道工程题</span><i aria-hidden="true"></i>
+        <span><strong>{{ projects.length }}</strong> 个项目与平台</span><i aria-hidden="true"></i>
+        <span><strong>{{ records.length }}</strong> 条来源</span>
+        <button type="button" :disabled="!interactive" aria-haspopup="dialog" @click="openDrawer($event)">查看依据 <span aria-hidden="true">↗</span></button>
+      </div>
     </div>
     <img class="catalog-plate" :src="withBase('/problem-field-guide.svg')" width="440" height="258" alt="">
   </section>
+
   <div class="catalog-grid">
     <aside class="catalog-topics" aria-label="问题分类">
       <h2>问题分类</h2>
       <div class="catalog-topic-list">
-        <button v-for="item in topics" :key="item.id" type="button" :aria-pressed="topic === item.id" @click="topic = item.id">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons[item.id || 'all']" /></svg>
-          {{ item.label }} <small aria-hidden="true">{{ item.count }}</small>
+        <button v-for="item in allTopics" :key="item.name" type="button" :disabled="!interactive" :aria-pressed="topic === item.name" @click="chooseTopic(item.name)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons[item.icon]" /></svg>
+          {{ item.name || '全部问题' }} <small aria-hidden="true">{{ topicCounts.get(item.name) ?? 0 }}</small>
         </button>
       </div>
+      <button class="catalog-sidebar-note" type="button" :disabled="!interactive" aria-haspopup="dialog" @click="openDrawer($event)"><strong>这些问题从哪来？ <span aria-hidden="true">↗</span></strong>查看来源依据和选题方法</button>
     </aside>
     <section class="catalog-results" aria-labelledby="catalog-category">
+      <span v-for="(_, anchor) in legacyTopics" :id="anchor" :key="anchor" class="catalog-anchor"></span>
+      <span id="q01-·-退款请求超时-agent-能再发一次吗" class="catalog-anchor"></span>
       <div class="catalog-bar">
-        <h2 ref="resultTitle" tabindex="-1" id="catalog-category">{{ category }}</h2>
-        <span role="status">{{ matches.length }} 个问题</span>
-        <label class="catalog-resource-filter">
-          <select v-model="resource" aria-label="筛选资源">
-            <option value="">全部资源</option>
-            <option value="answer">完整解答</option>
-            <option value="challenge">在线工程实验</option>
-            <option value="regression">回归测试</option>
-            <option value="checklist">检查清单</option>
-          </select>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.down" /></svg>
-        </label>
+        <div class="catalog-heading">
+          <h2 id="catalog-category" ref="resultTitle" tabindex="-1">{{ topic || '全部问题' }}</h2>
+          <span role="status">{{ matched.length }} 题</span>
+        </div>
+        <div class="catalog-filters">
+          <label class="catalog-pick catalog-pick-mobile">
+            <select :disabled="!interactive" id="cat" v-model="topic" aria-label="问题分类">
+              <option v-for="item in allTopics" :key="item.name" :value="item.name">{{ item.name || '全部分类' }}</option>
+            </select>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.down" /></svg>
+          </label>
+          <label class="catalog-pick" :class="{ 'is-active': project }">
+            <select :disabled="!interactive" id="project" v-model="project" aria-label="按项目筛选">
+              <option value="">全部项目</option>
+              <option v-for="name in projects" :key="name" :value="name">{{ name }}</option>
+            </select>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.down" /></svg>
+          </label>
+          <label class="catalog-pick" :class="{ 'is-active': channel }">
+            <select :disabled="!interactive" id="channel" v-model="channel" aria-label="按来源筛选">
+              <option value="">全部来源</option>
+              <option v-for="name in channels" :key="name" :value="name">{{ name }}</option>
+            </select>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.down" /></svg>
+          </label>
+          <label class="catalog-pick" :class="{ 'is-active': resource }">
+            <select :disabled="!interactive" id="resource" v-model="resource" aria-label="筛选资源">
+              <option value="">全部资源</option>
+              <option v-for="(label, value) in resources" :key="value" :value="value">{{ label }}</option>
+            </select>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.down" /></svg>
+          </label>
+          <label class="catalog-pick">
+            <select :disabled="!interactive" id="order" v-model="sort" aria-label="排序方式">
+              <option value="rec">推荐排序</option>
+              <option value="id">题号升序</option>
+              <option value="count">来源数量</option>
+            </select>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.down" /></svg>
+          </label>
+        </div>
       </div>
-      <div v-if="!matches.length" class="catalog-empty">
-        <p>没有匹配的问题。试试其他编号或关键词，或放宽筛选条件。</p>
-        <button type="button" @click="resetFilters">清除筛选</button>
+      <div class="catalog-shortcuts" role="group" aria-label="常用来源">
+        <span aria-hidden="true">常用来源</span>
+        <button v-for="[name, label] in quickChannels" :key="name" type="button" :disabled="!interactive" :aria-pressed="channel === name" @click="channel = name">{{ label }}</button>
       </div>
-      <ul v-else class="catalog-list" role="list">
-        <li v-for="item in visibleEntries" :key="item.id" class="catalog-entry" :class="{ 'is-published': item.answer }">
+      <div v-if="activeFilters.length" class="catalog-selection">
+        <span>{{ activeFilters.join(' · ') }}</span>
+        <button type="button" :disabled="!interactive" @click="resetFilters()">清除筛选 <span aria-hidden="true">×</span></button>
+      </div>
+      <div v-if="!matched.length" class="catalog-empty">
+        <p><strong>没有符合这些条件的问题</strong></p>
+        <p>项目与来源须对应同一条材料。试试换个搜索词，或减少一个筛选条件。</p>
+        <button type="button" :disabled="!interactive" @click="resetFilters()">查看全部 {{ entries.length }} 题</button>
+      </div>
+      <div v-else class="catalog-titles">
+        <span>编号</span><span>工程问题</span>
+        <span>问题来源 <button type="button" :disabled="!interactive" aria-label="了解证据类型" aria-haspopup="dialog" @click="openDrawer($event)"><span aria-hidden="true">ⓘ</span></button></span>
+      </div>
+      <ul v-if="matched.length" class="catalog-list" role="list">
+        <li v-for="{ item, sources: shown, alias } in visibleRows" :key="item.id" :id="item.id" class="catalog-entry" :class="{ 'is-published': item.answer }">
           <span class="catalog-id">{{ item.id }}</span>
           <div class="catalog-body">
-            <a class="catalog-question" :href="withBase(item.answer || chapters[item.chapter])" :aria-describedby="item.answer ? undefined : `related-${item.id}`">{{ item.title }}</a>
+            <a v-if="item.answer" class="catalog-question" :href="item.answer">{{ item.title }}</a>
+            <button v-else type="button" :disabled="!interactive" class="catalog-question" :aria-expanded="expanded === item.id" :aria-controls="`hint-${item.id}`" @click="toggleHint(item.id)">{{ item.title }}</button>
             <div class="catalog-meta">
-              <span>{{ item.label }}</span>
-              <button type="button" :aria-expanded="expanded === item.id" :aria-controls="`hint-${item.id}`" @click="expanded = expanded === item.id ? null : item.id">
-                先查什么<svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.down" /></svg>
-              </button>
-              <a v-if="item.challenge" :href="withBase(item.challenge)"><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.challenge" /></svg>在线工程实验</a>
-              <a v-if="item.regression" :href="withBase(item.regression)">回归测试</a>
-              <a v-if="item.checklist" :href="withBase(item.checklist)"><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.evaluation" /></svg>检查清单</a>
+              <span>{{ item.topic }}</span><i aria-hidden="true"></i>
+              <button class="catalog-toggle" type="button" :disabled="!interactive" :aria-expanded="expanded === item.id" :aria-controls="`hint-${item.id}`" @click="toggleHint(item.id)">先查什么 <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.down" /></svg></button>
+              <a v-if="item.answer" class="catalog-resource catalog-badge" :href="item.answer">完整解答</a>
+              <a v-if="item.checklist" :href="item.checklist.href">{{ item.checklist.label }} 检查清单</a>
+              <a v-if="item.regression" :href="item.regression.href">{{ item.regression.label }} 回归测试</a>
+              <a v-if="item.lab" :href="item.lab">在线工程实验</a>
+              <a v-if="!item.answer && item.chapter" :href="item.chapter">相关章节</a>
+              <span v-if="item.advanced" class="catalog-badge catalog-gold">进阶</span>
+              <span v-if="alias" class="catalog-badge catalog-gold">含旧题 {{ alias.id }}</span>
             </div>
-            <p v-show="expanded === item.id" :id="`hint-${item.id}`" class="catalog-hint">{{ item.hint }}</p>
           </div>
-          <span v-if="item.answer" class="catalog-resource">完整解答</span>
-          <span v-else class="catalog-resource" :id="`related-${item.id}`"><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.book" /></svg><span class="catalog-sr-only">相关章节：</span>第 {{ item.chapter }} 章</span>
+          <div class="catalog-sources">
+            <span class="catalog-source-label">来源</span>
+            <div v-for="(source, index) in shown" :key="source.key" class="catalog-source-line">
+              <a v-if="source.href" :href="source.href" target="_blank" rel="noopener noreferrer" :title="`${source.rel} · ${source.note}`">{{ source.name }} <span class="catalog-external" aria-hidden="true">↗</span></a>
+              <span v-else>{{ source.name }}</span>
+              <small v-if="['仅索引片段', '原帖未核'].includes(source.verification)">{{ source.verification }}</small>
+              <button v-if="index === shown.length - 1 && item.evidence.length > shown.length" class="catalog-more" type="button" :disabled="!interactive" :aria-label="`查看 ${item.id} 的全部 ${item.evidence.length} 条来源`" aria-haspopup="dialog" @click="openDrawer($event, item)">+{{ item.evidence.length - shown.length }}</button>
+            </div>
+          </div>
+          <button class="catalog-arrow" type="button" :disabled="!interactive" :aria-label="`查看 ${item.id} 来源详情`" aria-haspopup="dialog" @click="openDrawer($event, item)"><span aria-hidden="true">›</span></button>
+          <div v-show="expanded === item.id" :id="`hint-${item.id}`" class="catalog-hint">
+            <p><strong>先查什么</strong>{{ item.first }}</p>
+            <p><strong>建议验证</strong>{{ item.test }}</p>
+            <p v-if="item.regression" class="catalog-hint-note">已发布的可运行示例另见 <a :href="item.regression.href">{{ item.regression.label }} 回归测试</a>。</p>
+            <p v-else class="catalog-hint-note">这是一项建议，本题未提供已发布的可运行测试。</p>
+            <details v-for="old in item.alias" :key="old.id" :open="aliasMatchesQuery(old) || undefined">
+              <summary>合并收录 · {{ old.id }} {{ old.title }}</summary>
+              <p><strong>建议验证</strong>{{ old.test }}</p>
+            </details>
+            <a class="catalog-share" :href="withBase(`/problems/?q=${item.id}`)" target="_self">本题链接</a>
+          </div>
         </li>
       </ul>
-      <nav v-if="pageCount > 1" class="catalog-pager" aria-label="问题分页">
-        <button v-for="page in pageCount" :key="page" type="button" :aria-label="`第 ${page} 页`" :aria-current="page === currentPage ? 'page' : undefined" @click="changePage(page)">{{ page }}</button>
+      <nav v-if="pageCount" class="catalog-pager" aria-label="问题分页">
+        <span>共 {{ matched.length }} 题</span>
+        <div>
+          <button type="button" :disabled="!interactive || currentPage === 1" @click="changePage(currentPage - 1)">上一页</button>
+          <button v-for="page in pageCount" :key="page" type="button" :disabled="!interactive" :aria-label="`第 ${page} 页`" :aria-current="page === currentPage ? 'page' : undefined" @click="changePage(page)">{{ page }}</button>
+          <button type="button" :disabled="!interactive || currentPage === pageCount" @click="changePage(currentPage + 1)">下一页</button>
+        </div>
       </nav>
     </section>
   </div>
+
+  <footer class="catalog-footer">
+    <p>AI Agent Handbook <span aria-hidden="true">·</span> 阿里云与社区贡献者共同维护</p>
+    <button type="button" :disabled="!interactive" aria-haspopup="dialog" @click="openDrawer($event)">问题来源与维护方法 <span aria-hidden="true">↗</span></button>
+    <a :href="submitHref" target="_blank" rel="noopener noreferrer">提交工程问题 <span aria-hidden="true">↗</span></a>
+  </footer>
+
+  <dialog ref="drawer" class="catalog-drawer" aria-labelledby="catalog-dialog-title" @close="onDrawerClose" @click="clickBackdrop">
+    <div class="catalog-modal-head">
+      <span class="catalog-eyebrow">{{ isMethod ? 'FIELD GUIDE  /  选题方法' : `${drawerItem?.id ?? ''}  /  ${drawerItem?.topic ?? ''}` }}</span>
+      <button ref="closeButton" class="catalog-close" type="button" :disabled="!interactive" aria-label="关闭" @click="closeDrawer">×</button>
+    </div>
+    <div v-if="isMethod" class="catalog-modal">
+      <h2 id="catalog-dialog-title">这些问题从哪里来？</h2>
+      <p>选题资料整理于 {{ asOf }}。{{ materialKinds }} 类材料，按链接去重共 {{ records.length }} 条。同一份材料可用于多道题；各条材料分别注明查阅范围。附件快照不代表已回看原帖。</p>
+      <div class="catalog-explanation">
+        <strong>读懂来源标记</strong>
+        <p>「故障报告」描述与本题相同的核心失效环节；「相邻案例」只覆盖部分现象；「用户提问」不代表平台已确认根因。文档、研究和复盘用于理解工程机制或后果。Issue 已关闭不等于问题已修复，也不代表当前版本仍会复现。</p>
+      </div>
+      <h3>按来源浏览</h3>
+      <p>来源指材料发布在哪里，项目指材料涉及的产品、代码库或平台。组合筛选时，同一条材料须同时满足两个条件。按来源数量排序使用每题引用总数，并非发生频率。</p>
+      <div class="catalog-source-directory">
+        <button v-for="entry in coverage" :key="entry.name" type="button" :disabled="!interactive" @click="browseChannel(entry.name)">{{ entry.name }} <small>{{ entry.sources }} 条 · {{ entry.questions }} 题</small></button>
+      </div>
+      <h3>证据覆盖到了哪里？</h3>
+      <p>{{ github.length }} 条 GitHub Issues 来自 {{ githubRepos }} 个仓库，关联 {{ githubQuestions }} 题；其中 {{ directGithubQuestions }} 题至少有一条 GitHub 报告对应核心症状。社区材料也可能只是问答、背景或方法参考。</p>
+      <p>阿里云开发者社区、魔搭社区、掘金、V2EX、CSDN 和博客园提供 {{ communitySources }} 条材料，涉及 {{ communityQuestions }} 题。部分魔搭帖仅查阅到索引片段，已在对应材料中标明。</p>
+      <p>按附件的选题记录，初始样本来自 10 个仓库在 2026 年 11 月 23 日至 12 月 22 日期间的公开 Issue，后续按缺口补查。本页引用了其中 {{ sampleSources }} 条样本和 {{ records.length - sampleSources }} 条补查材料。补查包含历史报告；这些数字不是发生率，链接数也不等于独立事故数。</p>
+      <h3>建议怎样滚动更新</h3>
+      <ol>
+        <li>每周收集新增、重开的 Issue 和社区原帖。按失效步骤、触发条件和修复方法去重，转帖追溯首发。</li>
+        <li>每两周用独立案例和最小复现核对。排查路径相同就补证据，不同再立新题，证据有限的风险注明边界。</li>
+        <li>每月核查受影响版本、关闭原因、失效链接和读者反馈，用新故障回测排查建议。</li>
+      </ol>
+      <p>内部工单、生产日志和持续用户回访尚未接入。欢迎提交版本、最小输入、预期和实际结果，请先去除身份信息与密钥。</p>
+      <div class="catalog-drawer-actions"><a class="catalog-outline" :href="submitHref" target="_blank" rel="noopener noreferrer">提交案例 <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div v-else-if="drawerItem" class="catalog-modal">
+      <h2 id="catalog-dialog-title">{{ drawerItem.title }}</h2>
+      <h3>问题来源 · {{ drawerEvidence.length }} 条</h3>
+      <p>材料用于提炼或复核本题，不一定描述同一故障。原帖只代表当时的环境，验收步骤由手册编辑设计。</p>
+      <p v-if="anyEvidenceFilter">{{ drawerMatchedCount }} 条符合当前项目与来源筛选，已排在前面；下方仍显示本题全部材料。</p>
+      <ul class="catalog-evidence" role="list">
+        <li v-for="source in drawerEvidence" :key="source.key" class="catalog-ref">
+          <h4>
+            <a v-if="source.href" :href="source.href" target="_blank" rel="noopener noreferrer">{{ source.name }} <span class="catalog-external" aria-hidden="true">↗</span></a>
+            <span v-else>{{ source.name }}</span>
+            <span class="catalog-badge" :class="{ 'catalog-gold': indirectRelations.includes(source.rel) }">{{ source.rel }}</span>
+          </h4>
+          <p>{{ source.note }}</p>
+          <small>{{ sourceMetadata(source) }} · {{ source.verification }}<template v-if="source.checked"> {{ source.checked }}</template></small>
+          <small v-if="source.scope">查阅范围：{{ source.scope }}</small>
+        </li>
+      </ul>
+      <div class="catalog-drawer-actions">
+        <button type="button" :disabled="!interactive" class="catalog-outline" @click="openDrawer($event)">查看来源说明</button>
+        <button type="button" :disabled="!interactive" @click="closeDrawer">返回</button>
+      </div>
+    </div>
+  </dialog>
 </main>
-<footer class="catalog-footer">AI Agent Handbook <span aria-hidden="true">·</span> <a href="https://github.com/aliyun/ai-agent-handbook">阿里云与社区贡献者共同维护</a></footer>
 
 <style scoped>
-.problem-catalog { max-width: 1200px; margin: auto; padding: 0 40px; font: 16px/1.65 var(--vp-font-family-base); }
-.problem-catalog svg { width: 1.1em; height: 1.1em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
-.problem-catalog :is(button, a, select):focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px; }
-.catalog-hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 36px; align-items: center; padding: 43px 0 38px; border-bottom: 1px solid var(--field-guide-line); }
+.problem-catalog {
+  --guide-line: var(--field-guide-line, var(--vp-c-divider));
+  --guide-green: var(--vp-c-brand-1);
+  --guide-dim: var(--vp-c-text-2);
+  --guide-tone: var(--vp-c-bg-soft);
+  --guide-surface: var(--vp-c-bg-elv);
+  --guide-tint: var(--vp-c-brand-soft);
+  --guide-gold: #895815;
+  --guide-sand: #f6ecd8;
+  --guide-search-line: #92afa4;
+  width: min(1220px, 92%);
+  margin: auto;
+  font: 15px/1.7 var(--vp-font-family-base);
+  color-scheme: light;
+}
+:global(.dark .problem-catalog) {
+  --guide-gold: #f2c88b;
+  --guide-sand: #3d3323;
+  --guide-search-line: #5b786b;
+  color-scheme: dark;
+}
+.problem-catalog :is(a, button, select, summary):focus-visible { outline: 2px solid var(--guide-green); outline-offset: 3px; }
+.problem-catalog :is(a, button):hover { color: var(--guide-green); }
+.problem-catalog a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.problem-catalog svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.catalog-hero, .catalog-results, .catalog-entry, .catalog-heading h2, .catalog-anchor { scroll-margin-top: calc(var(--vp-nav-height) + 16px); }
+.catalog-anchor { display: block; }
+.catalog-hero { display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; gap: 30px; padding: 37px 0 32px; border-bottom: 1px solid var(--guide-line); }
 .catalog-intro { min-width: 0; }
-.catalog-eyebrow { display: flex; align-items: center; gap: 12px; color: var(--vp-c-brand-1); font: 600 12px/1.6 var(--vp-font-family-base); letter-spacing: 2px; }
-.catalog-divider { width: 28px; height: 1px; background: currentColor; opacity: .65; }
-.catalog-hero h1 { margin: 11px 0; font-size: clamp(40px, 3.7vw, 54px); line-height: 1.35; letter-spacing: -1.2px; font-weight: 600; }
-.catalog-lead { color: var(--vp-c-text-2); }
-.catalog-plate { width: 100%; height: auto; max-width: 438px; justify-self: end; }
-:global(.dark) .catalog-plate { filter: brightness(.85); }
-.catalog-search { display: flex; align-items: center; gap: 13px; max-width: 571px; height: 54px; margin-top: 26px; padding: 0 17px; color: var(--vp-c-brand-1); background: var(--vp-c-bg-elv); border: 1px solid #9dada4; border-radius: 6px; font-size: 19px; box-shadow: 0 3px 9px rgb(21 62 43 / 2%); }
-.catalog-search:focus-within { border-color: var(--vp-c-brand-1); box-shadow: 0 0 0 3px var(--vp-c-brand-soft); }
-.catalog-search input { min-width: 0; flex: 1; outline: none; font-size: 16px; color: var(--vp-c-text-1); }
-.catalog-search input::placeholder { color: var(--vp-c-text-2); }
-.catalog-search kbd { flex: none; border: 1px solid var(--field-guide-line); padding: 4px 7px; border-radius: 4px; background: var(--vp-c-bg); color: var(--vp-c-text-2); font: 13px Arial, sans-serif; }
-.catalog-grid { display: grid; grid-template-columns: 235px minmax(0, 1fr); gap: 54px; margin: 37px 0 74px; }
-.catalog-topics { border-right: 1px solid var(--field-guide-line); padding-right: 30px; }
-.catalog-topics h2 { font-size: 16px; font-weight: 600; line-height: 36px; margin-bottom: 14px; }
-.catalog-topic-list { display: grid; gap: 3px; margin-left: -10px; }
-.catalog-topic-list button { display: flex; align-items: center; gap: 11px; border-radius: 5px; padding: 9px 10px; font-size: 15px; line-height: 1.6; text-align: left; color: var(--vp-c-text-2); }
-.catalog-topic-list small { margin-left: auto; font-size: 13px; font-variant-numeric: tabular-nums; }
-.catalog-topic-list button:is([aria-pressed='true'], :hover) { background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); }
-.catalog-topic-list [aria-pressed='true'] { font-weight: 600; }
-.catalog-bar { display: flex; align-items: center; gap: 11px; padding-bottom: 14px; border-bottom: 1px solid var(--field-guide-line); }
-.catalog-bar h2 { font-size: 23px; font-weight: 600; line-height: 1.55; scroll-margin-top: calc(var(--vp-nav-height) + 16px); }
-.catalog-bar [role='status'] { flex: none; color: var(--vp-c-text-2); font-size: 14px; }
-.catalog-resource-filter { position: relative; margin-left: auto; font-size: 14px; }
-.catalog-resource-filter select { appearance: none; border: 1px solid var(--field-guide-line); border-radius: 5px; padding: 6px 32px 6px 13px; line-height: 22px; background: var(--vp-c-bg); color: var(--vp-c-text-1); color-scheme: light; }
-:global(.dark) .catalog-resource-filter select { color-scheme: dark; }
-.catalog-resource-filter svg { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none; }
-.catalog-entry { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 19px 3px; border-bottom: 1px solid var(--field-guide-line); }
-.catalog-id { color: var(--vp-c-brand-1); font: 18px Georgia, serif; font-variant-numeric: tabular-nums; }
-.catalog-question { display: block; width: fit-content; font-size: 17px; font-weight: 550; line-height: 1.6; }
-.catalog-question::after { position: absolute; inset: 0; content: ''; }
-.catalog-entry:hover :is(.catalog-question, .catalog-resource), .is-published .catalog-question { color: var(--vp-c-brand-1); }
-.catalog-meta, .catalog-meta a, .catalog-resource { display: flex; gap: 6px; align-items: center; color: var(--vp-c-text-2); font-size: 13px; }
-.catalog-meta { flex-wrap: wrap; margin-top: 7px; gap: 8px 14px; }
-.catalog-meta button { display: inline-flex; gap: 2px; align-items: center; min-height: 24px; }
-.catalog-meta button[aria-expanded="true"] svg { transform: rotate(180deg); }
-.catalog-hint { position: relative; margin-top: 10px; padding: 10px 14px; border-left: 2px solid var(--vp-c-brand-1); background: var(--vp-c-bg-soft); font-size: 15px; line-height: 1.75; }
-.catalog-meta button, .catalog-meta a { position: relative; z-index: 1; color: var(--vp-c-brand-1); }
-.catalog-meta a:hover { text-decoration: underline; }
-.catalog-resource { align-self: center; white-space: nowrap; font-size: 14px; }
-.is-published .catalog-resource { padding: 4px 10px; border-radius: 4px; color: var(--vp-c-brand-1); background: var(--vp-c-brand-soft); }
-.catalog-empty { padding: 24px 0; color: var(--vp-c-text-2); }
-.catalog-empty button { margin-top: 10px; color: var(--vp-c-brand-1); text-decoration: underline; }
-.catalog-pager { display: flex; justify-content: center; gap: 7px; margin-top: 28px; }
-.catalog-pager button { min-width: 34px; height: 34px; border: 1px solid var(--field-guide-line); border-radius: 4px; font-size: 14px; }
-.catalog-pager button:hover { color: var(--vp-c-brand-1); }
-.catalog-pager [aria-current='page'] { background: #276b57; color: white; border-color: transparent; }
-.catalog-pager [aria-current='page']:hover { color: white; }
-.catalog-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.catalog-footer { padding: 30px 16px; border-top: 1px solid var(--field-guide-line); color: var(--vp-c-text-2); font-size: 13px; text-align: center; }
-.catalog-footer span { margin: 0 6px; }
-.catalog-footer a:hover { text-decoration: underline; }
-@media (max-width: 1180px) { .catalog-grid { gap: 34px; } }
-@media (max-width: 970px) {
-  .problem-catalog { padding: 0 25px; }
-  .catalog-hero { grid-template-columns: 1.7fr 1fr; gap: 10px; }
-  .catalog-grid { grid-template-columns: 190px minmax(0, 1fr); gap: 28px; }
-  .catalog-topics { padding-right: 14px; }
-  .catalog-entry { grid-template-columns: 37px minmax(0, 1fr) auto; gap: 7px; }
-  .catalog-question { font-size: 16px; }
-  .catalog-bar h2 { font-size: 21px; }
+.catalog-eyebrow { display: flex; align-items: center; gap: 12px; color: var(--guide-green); font: 650 11px/1.5 var(--vp-font-family-mono); letter-spacing: 1.65px; }
+.catalog-divider { width: 38px; height: 1px; background: currentColor; opacity: .65; }
+.catalog-hero h1 { margin: 9px 0 8px; font-size: clamp(40px, 3.8vw, 54px); line-height: 1.27; letter-spacing: -1.5px; font-weight: 700; }
+.catalog-lead { font-size: 16px; color: var(--guide-dim); }
+.catalog-plate { width: 100%; max-width: 404px; height: auto; justify-self: end; margin-right: 4%; }
+:global(.dark .problem-catalog .catalog-plate) { filter: brightness(.88); }
+.catalog-search { display: flex; align-items: center; gap: 12px; height: 50px; max-width: 624px; margin-top: 21px; padding: 0 14px; border: 1px solid var(--guide-search-line); border-radius: 9px; background: var(--guide-surface); box-shadow: 0 3px 6px #162b2404; }
+.catalog-search:focus-within { border-color: var(--guide-green); box-shadow: 0 0 0 3px var(--guide-tint); }
+.catalog-search svg { width: 21px; height: 21px; color: var(--guide-green); }
+.catalog-search input { min-width: 0; flex: 1; height: 100%; outline: none; font: inherit; color: var(--vp-c-text-1); }
+.catalog-search input::placeholder { color: var(--guide-dim); opacity: 1; }
+.catalog-search input::-webkit-search-cancel-button { display: none; }
+.catalog-search kbd { border: 1px solid var(--guide-line); border-radius: 5px; color: var(--guide-dim); font: 14px/23px var(--vp-font-family-mono); text-align: center; width: 25px; flex: none; background: var(--vp-c-bg); }
+.catalog-clear { min-width: 26px; font-size: 22px; line-height: 1; color: var(--guide-dim); }
+.catalog-facts { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 12px; color: var(--guide-dim); font-size: 13px; }
+.catalog-facts strong { color: var(--vp-c-text-1); font: 650 14px var(--vp-font-family-mono); }
+.catalog-facts i { height: 11px; width: 1px; background: var(--guide-line); }
+.catalog-facts button { color: var(--guide-green); }
+.catalog-grid { display: grid; grid-template-columns: 218px minmax(0, 1fr); gap: 37px; margin: 31px 0 65px; }
+.catalog-topics { border-right: 1px solid var(--guide-line); padding-right: 20px; }
+.catalog-topics h2 { margin: 5px 0 15px; font-size: 14px; font-weight: 650; }
+.catalog-topic-list { display: grid; gap: 3px; }
+.catalog-topic-list button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border-radius: 6px; text-align: left; font-size: 14px; color: var(--guide-dim); }
+.catalog-topic-list small { margin-left: auto; font: 13px var(--vp-font-family-mono); }
+.catalog-topic-list button:hover { background: var(--guide-tone); }
+.catalog-topic-list [aria-pressed='true'], .catalog-shortcuts [aria-pressed='true'] { background: var(--guide-tint); color: var(--guide-green); font-weight: 650; }
+.catalog-sidebar-note { width: 100%; border-top: 1px solid var(--guide-line); margin-top: 15px; padding: 19px 0; text-align: left; color: var(--guide-dim); font-size: 12px; }
+.catalog-sidebar-note strong { display: block; color: var(--guide-green); font-size: 14px; margin-bottom: 4px; }
+.catalog-bar, .catalog-heading, .catalog-filters { display: flex; align-items: center; }
+.catalog-bar { justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.catalog-heading { gap: 12px; }
+.catalog-heading h2 { font-size: 23px; line-height: 1.55; font-weight: 660; letter-spacing: -.4px; }
+.catalog-heading [role='status'] { color: var(--guide-dim); font-size: 13px; white-space: nowrap; }
+.catalog-filters { gap: 9px; }
+.catalog-pick { display: block; position: relative; max-width: 205px; min-width: 0; }
+.catalog-pick-mobile { display: none; }
+.catalog-pick select { display: block; appearance: none; max-width: 100%; padding: 6px 31px 6px 12px; color: var(--vp-c-text-1); background: var(--guide-surface); border: 1px solid var(--guide-line); border-radius: 7px; font-size: 13px; line-height: 22px; text-overflow: ellipsis; cursor: pointer; }
+.catalog-pick svg { position: absolute; right: 11px; top: 50%; transform: translateY(-50%); width: 13px; height: 13px; color: var(--guide-dim); pointer-events: none; }
+.catalog-pick select:hover, .catalog-pick.is-active select { border-color: var(--guide-green); color: var(--guide-green); }
+.catalog-pick :is(#project, #channel) { width: 138px; }
+.catalog-pick.is-active :is(#project, #channel) { width: auto; min-width: 130px; }
+.catalog-shortcuts, .catalog-selection { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 11px 0 16px; color: var(--guide-dim); font-size: 13px; }
+.catalog-shortcuts > span { margin-right: 4px; font-size: 12px; }
+.catalog-shortcuts button { padding: 4px 10px; border-radius: 6px; white-space: nowrap; }
+.catalog-shortcuts button:not([aria-pressed='true']):hover, .catalog-pager button:not(:disabled, [aria-current]):hover { background: var(--guide-tone); }
+.catalog-selection { justify-content: space-between; margin-top: 0; padding: 8px 12px; border-radius: 6px; background: var(--guide-tint); color: var(--guide-green); }
+.catalog-selection > span, .catalog-ref p { overflow-wrap: anywhere; }
+.catalog-selection button { flex: none; }
+.catalog-selection button:hover, .catalog-facts button:hover, .catalog-meta button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.catalog-titles, .catalog-entry { display: grid; grid-template-columns: 51px minmax(0, 1fr) minmax(190px, 29%) 24px; align-items: center; gap: 12px; padding: 0 10px; }
+.catalog-titles { padding-block: 8px; border-top: 1px solid var(--guide-line); border-radius: 5px 5px 0 0; background: var(--guide-tone); color: var(--guide-dim); font-size: 12px; font-weight: 570; }
+.catalog-titles button { min-width: 22px; }
+.catalog-entry { padding-block: 17px; border-bottom: 1px solid var(--guide-line); }
+.catalog-entry:hover { background: var(--guide-surface); }
+.catalog-id { align-self: start; padding-top: 4px; color: var(--guide-green); font: 500 15px var(--vp-font-family-mono); }
+.catalog-question { display: block; width: fit-content; text-align: left; font-weight: 600; font-size: 16px; line-height: 1.55; }
+.catalog-question:hover { text-decoration: underline; text-underline-offset: 4px; }
+.catalog-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; color: var(--guide-dim); font-size: 12.5px; line-height: 1.65; }
+.catalog-meta > i { height: 12px; border-left: 1px solid var(--guide-line); }
+.catalog-meta :is(button, a) { color: var(--guide-green); }
+.catalog-toggle { display: inline-flex; gap: 3px; align-items: center; }
+.catalog-toggle svg { width: 13px; height: 13px; }
+.catalog-toggle[aria-expanded='true'] svg { transform: rotate(180deg); }
+.catalog-badge { display: inline-block; padding: 2px 7px; border-radius: 4px; background: var(--guide-tint); color: var(--guide-green); font-size: 11.5px; line-height: 1.6; white-space: nowrap; }
+.catalog-gold { background: var(--guide-sand); color: var(--guide-gold); }
+.catalog-sources { display: grid; gap: 5px; color: var(--guide-dim); font-size: 12.5px; line-height: 1.45; }
+.catalog-source-label { display: none; font-size: 11px; }
+.catalog-source-line { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.catalog-source-line a { color: var(--guide-green); overflow-wrap: anywhere; }
+.catalog-external { font-size: 12px; opacity: .8; }
+.catalog-more { padding: 0 6px; border: 1px solid var(--guide-line); border-radius: 5px; color: var(--guide-dim); font: 12px/19px var(--vp-font-family-mono); }
+.catalog-arrow { align-self: start; color: var(--guide-dim); font-size: 22px; line-height: 25px; }
+.catalog-hint { grid-column: 2 / -1; padding: 11px 15px; border-left: 2px solid var(--guide-green); background: var(--guide-tone); font-size: 14px; line-height: 1.75; }
+.catalog-hint p + p, .catalog-hint details { margin-top: 6px; }
+.catalog-hint strong { margin-right: .7em; color: var(--guide-green); }
+.catalog-hint a, .catalog-hint summary { color: var(--guide-green); }
+.catalog-hint summary { cursor: pointer; }
+.catalog-hint-note, .catalog-share { color: var(--guide-dim); font-size: 13px; }
+.catalog-share { display: inline-block; margin-top: 6px; }
+.catalog-pager { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-top: 21px; color: var(--guide-dim); font-size: 13px; }
+.catalog-pager div { display: flex; gap: 3px; }
+.catalog-pager button { min-width: 31px; padding: 4px 9px; border-radius: 5px; }
+.catalog-pager button[aria-current='page'] { background: var(--guide-green); color: var(--vp-c-bg); }
+.catalog-pager button:disabled { cursor: default; opacity: .5; }
+.catalog-empty { padding: 56px 10px; text-align: center; color: var(--guide-dim); }
+.catalog-empty p + p { margin: 8px 0; }
+.catalog-empty button { color: var(--guide-green); text-decoration: underline; }
+.catalog-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px; padding: 24px 0 32px; border-top: 1px solid var(--guide-line); color: var(--guide-dim); font-size: 13px; }
+.catalog-footer p { margin-right: auto; }
+.catalog-footer p span { margin: 0 5px; }
+.catalog-drawer { position: fixed; inset: 0; margin: auto; width: min(645px, 93vw); max-height: 89dvh; padding: 0; border: 1px solid var(--guide-line); border-radius: 15px; background: var(--guide-surface); color: var(--vp-c-text-1); box-shadow: 0 25px 75px #142d2530; overflow: auto; overscroll-behavior: contain; }
+.catalog-drawer::backdrop { background: #102c2680; }
+:global(body:has(.catalog-drawer[open])) { overflow: hidden; }
+.catalog-modal-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 28px; border-bottom: 1px solid var(--guide-line); background: var(--guide-surface); }
+.catalog-close { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border: 1px solid var(--guide-line); border-radius: 50%; font-size: 21px; line-height: 1; }
+.catalog-modal { padding: 23px 28px 30px; }
+.catalog-modal h2 { margin-bottom: 14px; font-size: 24px; font-weight: 660; line-height: 1.5; }
+.catalog-modal h3 { margin: 20px 0 6px; font-size: 16px; font-weight: 650; }
+.catalog-modal p, .catalog-modal ol { color: var(--guide-dim); font-size: 14px; line-height: 1.8; }
+.catalog-modal p + p, .catalog-modal ol li + li { margin-top: 7px; }
+.catalog-modal ol { margin: 5px 0 12px; padding-left: 20px; }
+.catalog-explanation { margin: 15px 0; padding: 15px 18px; border-radius: 9px; background: var(--guide-tint); }
+.catalog-explanation strong { color: var(--guide-green); }
+.catalog-explanation p { margin-top: 4px; color: var(--vp-c-text-1); }
+.catalog-source-directory { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 14px 0; }
+.catalog-source-directory button { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px; padding: 8px 10px; border: 1px solid var(--guide-line); border-radius: 7px; text-align: left; font-size: 13px; overflow-wrap: anywhere; }
+.catalog-source-directory button:hover { border-color: var(--guide-green); }
+.catalog-source-directory small, .catalog-ref small { color: var(--guide-dim); font-size: 12px; }
+.catalog-ref { padding: 14px 0; border-bottom: 1px solid var(--guide-line); }
+.catalog-ref h4 { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 10px; margin-bottom: 4px; font-weight: 600; }
+.catalog-ref a { color: var(--guide-green); overflow-wrap: anywhere; }
+.catalog-ref small { display: block; margin-top: 3px; line-height: 1.6; }
+.catalog-drawer-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 18px; font-size: 14px; color: var(--guide-green); }
+.catalog-outline { padding: 7px 12px; border: 1px solid var(--guide-line); border-radius: 7px; font-weight: 570; }
+@media (max-width: 1080px) {
+  .catalog-grid { grid-template-columns: 188px minmax(0, 1fr); gap: 22px; }
+  .catalog-topics { padding-right: 12px; }
+  .catalog-topic-list button { gap: 6px; padding: 8px; font-size: 13px; }
+  .catalog-titles, .catalog-entry { grid-template-columns: 42px minmax(0, 1fr) 29% 20px; gap: 8px; padding-inline: 5px; }
+  .catalog-sources { font-size: 12px; }
+  .catalog-heading h2 { font-size: 20px; }
+  .catalog-pick { max-width: 154px; }
+  .catalog-hero { padding-top: 28px; }
+  .catalog-plate { margin: 0; }
 }
-@media (max-width: 800px) {
-  .problem-catalog { padding: 0 20px; }
-  .catalog-grid { display: block; margin-top: 20px; }
-  .catalog-topics { padding: 0; border: 0; }
-  .catalog-topics h2 { display: none; }
-  .catalog-topic-list { display: flex; overflow: auto; gap: 6px; margin: 0 -20px 22px; padding: 3px 20px 5px; scrollbar-width: none; }
-  .catalog-topic-list button { flex: none; white-space: nowrap; font-size: 14px; gap: 6px; padding: 6px 10px; border: 1px solid var(--field-guide-line); }
-  .catalog-topic-list small { display: none; }
-  .catalog-hero { display: block; position: relative; padding: 34px 0 22px; }
-  .catalog-eyebrow { font-size: 11px; letter-spacing: 1.3px; }
-  .catalog-plate { position: absolute; width: 160px; right: 0; top: 17px; pointer-events: none; }
-  .catalog-hero h1 { font-size: 39px; margin: 10px 0 15px; }
-  .catalog-lead { font-size: 15px; }
-  .catalog-search { max-width: none; margin-top: 18px; height: 48px; padding: 0 12px; gap: 10px; }
-  .catalog-search kbd { display: none; }
+@media (max-width: 890px) {
+  .catalog-grid { display: block; margin: 22px 0 45px; }
+  .catalog-topics { display: none; }
+  .catalog-pick-mobile { display: block; }
+  .catalog-filters { flex-wrap: wrap; gap: 6px; }
+  .catalog-hero { grid-template-columns: 1.6fr 1fr; gap: 15px; }
+  .catalog-lead { font-size: 14px; }
+  .catalog-facts { gap: 9px; }
+  .catalog-pick { max-width: 135px; }
+  .catalog-pick.is-active :is(#project, #channel) { min-width: 0; }
 }
-@media (max-width: 560px) {
-  .catalog-plate { width: 112px; top: 19px; right: -6px; }
-  .catalog-hero { padding-top: 24px; }
-  .catalog-eyebrow :is(.catalog-divider, .catalog-field) { display: none; }
-  .catalog-hero h1 { font-size: 33px; margin: 5px 0 13px; }
-  .catalog-lead, .catalog-search input::placeholder { font-size: 14px; }
-  .catalog-bar { gap: 8px; padding-bottom: 11px; }
-  .catalog-bar h2 { font-size: 19px; }
-  .catalog-bar [role='status'] { font-size: 13px; }
-  .catalog-resource-filter select { font-size: 13px; padding: 4px 26px 4px 8px; }
-  .catalog-resource-filter svg { right: 6px; }
-  .catalog-entry { grid-template-columns: 35px minmax(0, 1fr); padding: 16px 0; }
-  .catalog-id { font-size: 16px; }
-  .catalog-resource { grid-column: 2; justify-self: start; font-size: 13px; }
-  .is-published .catalog-resource { padding: 2px 7px; }
-  .catalog-entry:not(.is-published) .catalog-resource { margin-top: -4px; }
-  .catalog-meta { margin-top: 5px; gap: 5px 10px; }
-  .catalog-footer { font-size: 12px; }
+@media (max-width: 720px) {
+  .problem-catalog { width: 91%; }
+  .catalog-hero { position: relative; display: block; padding: 25px 0 18px; }
+  .catalog-eyebrow { gap: 7px; font-size: 10px; letter-spacing: 1.25px; }
+  .catalog-divider { width: 22px; }
+  .catalog-hero h1 { margin: 8px 0 12px; font-size: 34px; letter-spacing: -.9px; }
+  .catalog-lead { max-width: 63%; font-size: 13px; line-height: 1.65; }
+  .catalog-plate { position: absolute; top: 16%; right: 0; width: 35%; max-width: 160px; pointer-events: none; }
+  .catalog-search { max-width: none; margin-top: 19px; height: 44px; padding: 0 10px; gap: 8px; }
+  .catalog-search input { font-size: 16px; }
+  .catalog-search input::placeholder { font-size: 14px; }
+  .catalog-facts { gap: 5px 9px; font-size: 12px; }
+  .catalog-facts strong { font-size: 13px; }
+  .catalog-search kbd, .catalog-titles { display: none; }
+  .catalog-bar { display: block; }
+  .catalog-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-top: 10px; }
+  .catalog-pick { max-width: none; }
+  .catalog-pick select, .catalog-pick :is(#project, #channel), .catalog-pick.is-active :is(#project, #channel) { width: 100%; min-width: 0; padding: 6px 17px 6px 7px; line-height: 21px; font-size: 12.5px; }
+  .catalog-pick svg { right: 5px; width: 11px; height: 11px; }
+  .catalog-shortcuts { gap: 4px; margin: 10px 0; font-size: 12px; }
+  .catalog-shortcuts button { padding: 5px 6px; }
+  .catalog-shortcuts > span { display: none; }
+  .catalog-entry { grid-template-columns: 39px minmax(0, 1fr) 22px; padding: 15px 0 16px; gap: 7px 4px; }
+  .catalog-entry:first-child { border-top: 1px solid var(--guide-line); }
+  .catalog-id { font-size: 14px; padding-top: 3px; }
+  .catalog-question { font-size: 15.5px; }
+  .catalog-meta { gap: 4px 7px; font-size: 12px; }
+  .catalog-arrow { grid-row: 1; grid-column: 3; }
+  .catalog-sources { grid-row: 2; grid-column: 2 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 9px; }
+  .catalog-source-label { display: block; }
+  .catalog-hint { padding: 8px 10px; font-size: 13px; }
+  .catalog-pager, .catalog-footer { font-size: 12px; }
+  .catalog-pager div { gap: 1px; }
+  .catalog-pager button { min-width: 26px; padding-inline: 5px; }
+  .catalog-footer p { flex-basis: 100%; }
+  .catalog-modal-head { padding: 12px 17px; }
+  .catalog-modal { padding: 17px; }
+  .catalog-modal h2 { font-size: 21px; }
 }
-@media (max-width: 370px) {
-  .catalog-plate { width: 91px; }
-  .catalog-bar { flex-wrap: wrap; }
+@media (max-width: 385px) {
+  .catalog-hero h1 { font-size: 31px; }
+  .catalog-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .catalog-facts { gap: 5px 7px; }
 }
 </style>

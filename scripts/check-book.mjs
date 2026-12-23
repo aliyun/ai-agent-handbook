@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readdirSync, existsSync } from "node:fs";
+import { readdirSync, existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import MarkdownIt from "markdown-it";
 import {
@@ -12,6 +12,7 @@ import {
   publicBookData,
 } from "../.vitepress/book.mjs";
 import { levels } from "../challenges/levels.mjs";
+import { answers } from "../problems/answers.mjs";
 
 const errors = [];
 const md = new MarkdownIt();
@@ -20,6 +21,47 @@ const hrefs = new Set([
   "/challenges/",
   ...levels.filter(level => level.status === "available").map(level => `/challenges/${level.id}/`),
 ]);
+const catalog = JSON.parse(readFileSync(path.join(root, "problems/catalog.json"), "utf8"));
+const topics = new Set(catalog.topics.map(({ name }) => name));
+const primaryIds = new Set(catalog.questions.map(({ id }) => id));
+const aliasIds = new Set();
+const seenSources = new Set();
+assert.equal(topics.size, catalog.topics.length, "Catalog topics must be unique");
+assert.equal(primaryIds.size, catalog.questions.length, "Catalog question IDs must be unique");
+for (const { id, title, topic, first, test, chapterHref, refs, alias } of catalog.questions) {
+  assert.match(id, /^Q\d{2}$/);
+  assert.ok(topics.has(topic), `${id}: unknown topic ${topic}`);
+  assert.ok([title, first, test].every(text => typeof text === "string" && text.trim()), `${id}: missing triage guidance`);
+  if (chapterHref) assert.ok(hrefs.has(chapterHref), `${id}: unknown chapter ${chapterHref}`);
+  for (const entry of alias) {
+    assert.match(entry.id, /^Q\d{2}$/);
+    assert.ok(!primaryIds.has(entry.id) && !aliasIds.has(entry.id), `Duplicate catalog alias: ${entry.id}`);
+    assert.ok(entry.title.trim() && entry.test.trim(), `${entry.id}: legacy symptom and check are required`);
+    aliasIds.add(entry.id);
+  }
+  assert.equal(new Set(refs.map(({ key }) => key)).size, refs.length, `${id}: duplicate source references`);
+  for (const { key, rel } of refs) {
+    assert.ok(Object.hasOwn(catalog.sources, key) && rel.trim(), `${id}: invalid source reference ${key}`);
+    seenSources.add(key);
+  }
+}
+for (const id of catalog.order) assert.ok(primaryIds.has(`Q${id}`), `Unknown featured question Q${id}`);
+assert.equal(new Set(catalog.order).size, catalog.order.length, "Featured questions must be unique");
+const sourceUrls = new Set();
+for (const [key, source] of Object.entries(catalog.sources)) {
+  const url = new URL(source.url);
+  assert.equal(url.protocol, "https:", `${key}: only HTTPS sources are permitted`);
+  assert.ok(!url.username && !url.password, `${key}: source URL must not contain credentials`);
+  assert.ok(seenSources.has(key) && source.channel.trim() && source.project.trim() && source.label.trim(), `${key}: unused or unlabeled source`);
+  assert.ok(!sourceUrls.has(url.href), `${key}: duplicate source URL`);
+  sourceUrls.add(url.href);
+}
+for (const [id, answer] of Object.entries(answers)) {
+  assert.ok(primaryIds.has(id), `${id}: registered answer must be a primary catalog entry`);
+  assert.ok(hrefs.has(`/problems/${answer.slug}.html`), `${id}: no public answer route`);
+  assert.ok(hrefs.has(`/en/problems/${answer.slug}.html`), `${id}: no English landing route`);
+  assert.ok(existsSync(path.join(root, "problems/examples", `${id.toLowerCase()}-${answer.test}.test.mjs`)), `${id}: missing regression example`);
+}
 for (const part of parts) {
   for (const chapter of part.pages.filter(p => typeof p.chapter === "number")) {
     const source = chapter.sourceDirectory || chapter.source;
