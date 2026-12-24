@@ -36,10 +36,6 @@ function sourceHref(value) {
   } catch { /* Show the source label without a link. */ }
 }
 
-function chapterHref(value) {
-  if (typeof value === 'string' && /^\/(?!\/)[a-z0-9/_-]+\.html(?:#[\p{L}\d_-]+)?$/iu.test(value)) return withBase(value)
-}
-
 function sourceName(source) {
   if (source.channel === issueChannel && source.number) {
     const project = source.project === 'Microsoft Agent Framework' ? 'MS Agent Framework' : source.project
@@ -60,12 +56,6 @@ const entries = questions.map(question => {
   })
   return {
     ...question, evidence, answer,
-    chapter: chapterHref(question.chapterHref),
-    regression: article?.test && { label: article.test.toUpperCase(), href: `${answer}#${article.test}` },
-    checklist: article?.checklist && { label: article.checklist.toUpperCase(), href: `${answer}#${article.checklist}` },
-    lab: article?.labAnchor
-      ? { href: `${answer}#${article.labAnchor}`, label: '页内实验' }
-      : article?.challenge && { href: withBase(`/challenges/${article.challenge}/`), label: '在线工程实验' },
     searchable: normalize([
       question.id, question.title, question.topic, question.terms, question.first, question.test,
       article?.checklist, article?.test,
@@ -90,16 +80,13 @@ const sampleSources = records.filter(source => source.origin === '分层抽样')
 const materialKinds = unique(records.map(source => source.kind)).length
 const indirectRelations = ['相邻案例', '对照背景', '用户提问', '选题提案']
 
-const resources = { lab: '工程实验（含页内实验）', regression: '回归测试', checklist: '检查清单' }
 const interactive = ref(false)
 const query = ref('')
 const topic = ref('')
 const project = ref('')
 const channel = ref('')
-const resource = ref('')
 const sort = ref('id')
 const currentPage = ref(1)
-const expanded = ref('')
 const searchInput = ref(null)
 const resultTitle = ref(null)
 const pageSize = 10
@@ -108,7 +95,6 @@ const anyEvidenceFilter = computed(() => Boolean(project.value || channel.value)
 const sameEvidence = source => matchesEvidence(source, project.value, channel.value)
 const filtered = computed(() => entries.filter(item =>
   (!anyEvidenceFilter.value || item.evidence.some(sameEvidence))
-  && (!resource.value || Boolean(item[resource.value]))
   && queryTerms.value.every(term => /^q\d{2}$/.test(term)
     ? byLookupId.get(term.toUpperCase()) === item
     : item.searchable.includes(term)),
@@ -131,17 +117,12 @@ const visibleRows = computed(() => matched.value.slice((currentPage.value - 1) *
     const community = eligible.findIndex(source => communityChannels.includes(source.channel))
     if (community > 1) eligible = [eligible[0], eligible[community], ...eligible.slice(1, community), ...eligible.slice(community + 1)]
   }
-  return { item, sources: eligible.slice(0, 2), alias: item.alias.find(aliasMatchesQuery) }
+  return { item, sources: eligible.slice(0, 2) }
 }))
-const activeFilters = computed(() => [topic.value, project.value, channel.value, resources[resource.value], query.value.trim() && `“${query.value.trim()}”`].filter(Boolean))
+const activeFilters = computed(() => [topic.value, project.value, channel.value, query.value.trim() && `“${query.value.trim()}”`].filter(Boolean))
 
-function aliasMatchesQuery(alias) {
-  return queryTerms.value.includes(normalize(alias.id)) || (queryTerms.value.length > 0 && normalize(alias.title) === normalize(query.value))
-}
-
-watch([query, topic, project, channel, resource, sort], () => {
+watch([query, topic, project, channel, sort], () => {
   currentPage.value = 1
-  expanded.value = ''
 }, { flush: 'sync' })
 
 function focusResults() {
@@ -152,7 +133,6 @@ function focusResults() {
 function changePage(page) {
   if (page < 1 || page > pageCount.value || page === currentPage.value) return
   currentPage.value = page
-  expanded.value = ''
   focusResults()
 }
 
@@ -179,7 +159,6 @@ function resetFilters(focusSearch = true) {
   topic.value = ''
   project.value = ''
   channel.value = ''
-  resource.value = ''
   updateQuery('')
   if (focusSearch) searchInput.value?.focus()
 }
@@ -187,10 +166,6 @@ function resetFilters(focusSearch = true) {
 function chooseTopic(name) {
   topic.value = name
   focusResults()
-}
-
-function toggleHint(id) {
-  expanded.value = expanded.value === id ? '' : id
 }
 
 const legacyTopics = {
@@ -228,12 +203,7 @@ function applyLocation() {
   topic.value = !url.searchParams.has('q') && Object.hasOwn(legacyTopics, hash) ? legacyTopics[hash] : ''
   project.value = ''
   channel.value = ''
-  resource.value = ''
-  const value = url.searchParams.get('q') ?? hashId
-  query.value = value
-  const id = normalize(value).toUpperCase()
-  const item = byLookupId.get(id)
-  if (item && (hashId || id !== item.id)) expanded.value = item.id
+  query.value = url.searchParams.get('q') ?? hashId
   if (hashId || topic.value) nextTick(focusResults)
 }
 
@@ -320,10 +290,10 @@ onBeforeUnmount(() => {
       <div class="catalog-eyebrow"><span>AI AGENT HANDBOOK</span><span class="catalog-divider" aria-hidden="true"></span><span>FIELD GUIDE</span></div>
       <span id="agent-工程问题库" class="catalog-anchor"></span>
       <h1 id="catalog-title">工程问题库</h1>
-      <p class="catalog-lead">每题都有完整解答和验证方法，可按需查找实验、回归测试和检查清单。</p>
+      <p class="catalog-lead">每题都有完整解答和验证方法，点击题目即可阅读。</p>
       <div class="catalog-search" role="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.search" /></svg>
-        <input id="query" ref="searchInput" :disabled="!interactive" v-model="query" @input="handleSearchInput" type="search" autocomplete="off" aria-label="搜索工程问题" aria-keyshortcuts="/ Control+K Meta+K" placeholder="搜索问题、报错信息、项目名或题号">
+        <input id="query" ref="searchInput" :disabled="!interactive" v-model="query" @input="handleSearchInput" type="search" autocomplete="off" aria-label="搜索工程问题" aria-keyshortcuts="/ Control+K Meta+K" placeholder="搜索问题或报错信息">
         <button v-if="query" class="catalog-clear" type="button" :disabled="!interactive" aria-label="清空搜索" @click="clearSearch">×</button>
         <kbd v-else aria-hidden="true">/</kbd>
       </div>
@@ -375,13 +345,6 @@ onBeforeUnmount(() => {
             </select>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.down" /></svg>
           </label>
-          <label class="catalog-pick" :class="{ 'is-active': resource }">
-            <select :disabled="!interactive" id="resource" v-model="resource" aria-label="筛选资源">
-              <option value="">全部资源</option>
-              <option v-for="(label, value) in resources" :key="value" :value="value">{{ label }}</option>
-            </select>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.down" /></svg>
-          </label>
           <label class="catalog-pick">
             <select :disabled="!interactive" id="order" v-model="sort" aria-label="排序方式">
               <option value="id">题号升序</option>
@@ -410,22 +373,11 @@ onBeforeUnmount(() => {
         <span>问题来源</span>
       </div>
       <ul v-if="matched.length" class="catalog-list" role="list">
-        <li v-for="{ item, sources: shown, alias } in visibleRows" :key="item.id" :id="item.id" class="catalog-entry" :class="{ 'is-published': item.answer }">
+        <li v-for="{ item, sources: shown } in visibleRows" :key="item.id" :id="item.id" class="catalog-entry">
           <span class="catalog-id">{{ item.id }}</span>
           <div class="catalog-body">
-            <a v-if="item.answer" class="catalog-question" :href="item.answer">{{ item.title }}</a>
-            <button v-else type="button" :disabled="!interactive" class="catalog-question" :aria-expanded="expanded === item.id" :aria-controls="`hint-${item.id}`" @click="toggleHint(item.id)">{{ item.title }}</button>
-            <div class="catalog-meta">
-              <span>{{ item.topic }}</span><i aria-hidden="true"></i>
-              <button class="catalog-toggle" type="button" :disabled="!interactive" :aria-expanded="expanded === item.id" :aria-controls="`hint-${item.id}`" @click="toggleHint(item.id)">先查什么 <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.down" /></svg></button>
-              <a v-if="item.answer" class="catalog-resource catalog-badge" :href="item.answer">完整解答</a>
-              <a v-if="item.checklist" :href="item.checklist.href">{{ item.checklist.label }} 检查清单</a>
-              <a v-if="item.regression" :href="item.regression.href">{{ item.regression.label }} 回归测试</a>
-              <a v-if="item.lab" :href="item.lab.href">{{ item.lab.label }}</a>
-              <a v-if="!item.answer && item.chapter" :href="item.chapter">相关章节</a>
-              <span v-if="item.advanced" class="catalog-badge catalog-gold">进阶</span>
-              <span v-if="alias" class="catalog-badge catalog-gold">含旧题 {{ alias.id }}</span>
-            </div>
+            <a class="catalog-question" :href="item.answer">{{ item.title }}</a>
+            <div class="catalog-meta">{{ item.topic }}</div>
           </div>
           <div class="catalog-sources">
             <span class="catalog-source-label">来源</span>
@@ -437,17 +389,6 @@ onBeforeUnmount(() => {
             </div>
           </div>
           <button class="catalog-arrow" type="button" :disabled="!interactive" :aria-label="`查看 ${item.id} 来源详情`" aria-haspopup="dialog" @click="openDrawer($event, item)"><span aria-hidden="true">›</span></button>
-          <div v-show="expanded === item.id" :id="`hint-${item.id}`" class="catalog-hint">
-            <p><strong>先查什么</strong>{{ item.first }}</p>
-            <p><strong>建议验证</strong>{{ item.test }}</p>
-            <p v-if="item.regression" class="catalog-hint-note">已发布的可运行示例另见 <a :href="item.regression.href">{{ item.regression.label }} 回归测试</a>。</p>
-            <p v-else class="catalog-hint-note">这是一项建议，本题未提供已发布的可运行测试。</p>
-            <details v-for="old in item.alias" :key="old.id" :open="aliasMatchesQuery(old) || undefined">
-              <summary>合并收录 · {{ old.id }} {{ old.title }}</summary>
-              <p><strong>建议验证</strong>{{ old.test }}</p>
-            </details>
-            <a class="catalog-share" :href="withBase(`/problems/?q=${item.id}`)" target="_self">本题链接</a>
-          </div>
         </li>
       </ul>
       <nav v-if="pageCount" class="catalog-pager" aria-label="问题分页">
@@ -597,7 +538,7 @@ onBeforeUnmount(() => {
 .catalog-selection { justify-content: space-between; margin-top: 0; padding: 8px 12px; border-radius: 6px; background: var(--guide-tint); color: var(--guide-green); }
 .catalog-selection > span, .catalog-ref p { overflow-wrap: anywhere; }
 .catalog-selection button { flex: none; }
-.catalog-selection button:hover, .catalog-meta button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.catalog-selection button:hover { text-decoration: underline; text-underline-offset: 4px; }
 .catalog-titles, .catalog-entry { display: grid; grid-template-columns: 51px minmax(0, 1fr) minmax(190px, 29%) 24px; align-items: center; gap: 12px; padding: 0 10px; }
 .catalog-titles { padding-block: 8px; border-top: 1px solid var(--guide-line); border-radius: 5px 5px 0 0; background: var(--guide-tone); color: var(--guide-dim); font-size: 12px; font-weight: 570; }
 .catalog-entry { padding-block: 17px; border-bottom: 1px solid var(--guide-line); }
@@ -605,12 +546,7 @@ onBeforeUnmount(() => {
 .catalog-id { align-self: start; padding-top: 4px; color: var(--guide-green); font: 500 15px var(--vp-font-family-mono); }
 .catalog-question { display: block; width: fit-content; text-align: left; font-weight: 600; font-size: 16px; line-height: 1.55; }
 .catalog-question:hover { text-decoration: underline; text-underline-offset: 4px; }
-.catalog-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; color: var(--guide-dim); font-size: 12.5px; line-height: 1.65; }
-.catalog-meta > i { height: 12px; border-left: 1px solid var(--guide-line); }
-.catalog-meta :is(button, a) { color: var(--guide-green); }
-.catalog-toggle { display: inline-flex; gap: 3px; align-items: center; }
-.catalog-toggle svg { width: 13px; height: 13px; }
-.catalog-toggle[aria-expanded='true'] svg { transform: rotate(180deg); }
+.catalog-meta { margin-top: 6px; color: var(--guide-dim); font-size: 12.5px; line-height: 1.65; }
 .catalog-badge { display: inline-block; padding: 2px 7px; border-radius: 4px; background: var(--guide-tint); color: var(--guide-green); font-size: 11.5px; line-height: 1.6; white-space: nowrap; }
 .catalog-gold { background: var(--guide-sand); color: var(--guide-gold); }
 .catalog-sources { display: grid; gap: 5px; color: var(--guide-dim); font-size: 12.5px; line-height: 1.45; }
@@ -620,13 +556,6 @@ onBeforeUnmount(() => {
 .catalog-external { font-size: 12px; opacity: .8; }
 .catalog-more { padding: 0 6px; border: 1px solid var(--guide-line); border-radius: 5px; color: var(--guide-dim); font: 12px/19px var(--vp-font-family-mono); }
 .catalog-arrow { align-self: start; color: var(--guide-dim); font-size: 22px; line-height: 25px; }
-.catalog-hint { grid-column: 2 / -1; padding: 11px 15px; border-left: 2px solid var(--guide-green); background: var(--guide-tone); font-size: 14px; line-height: 1.75; }
-.catalog-hint p + p, .catalog-hint details { margin-top: 6px; }
-.catalog-hint strong { margin-right: .7em; color: var(--guide-green); }
-.catalog-hint a, .catalog-hint summary { color: var(--guide-green); }
-.catalog-hint summary { cursor: pointer; }
-.catalog-hint-note, .catalog-share { color: var(--guide-dim); font-size: 13px; }
-.catalog-share { display: inline-block; margin-top: 6px; }
 .catalog-pager { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-top: 21px; color: var(--guide-dim); font-size: 13px; }
 .catalog-pager div { display: flex; gap: 3px; }
 .catalog-pager button { min-width: 31px; padding: 4px 9px; border-radius: 5px; }
@@ -710,11 +639,10 @@ onBeforeUnmount(() => {
   .catalog-entry:first-child { border-top: 1px solid var(--guide-line); }
   .catalog-id { font-size: 14px; padding-top: 3px; }
   .catalog-question { font-size: 15.5px; }
-  .catalog-meta { gap: 4px 7px; font-size: 12px; }
+  .catalog-meta { font-size: 12px; }
   .catalog-arrow { grid-row: 1; grid-column: 3; }
   .catalog-sources { grid-row: 2; grid-column: 2 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 9px; }
   .catalog-source-label { display: block; }
-  .catalog-hint { padding: 8px 10px; font-size: 13px; }
   .catalog-pager, .catalog-footer { font-size: 12px; }
   .catalog-pager div { gap: 1px; }
   .catalog-pager button { min-width: 26px; padding-inline: 5px; }

@@ -24,6 +24,8 @@ for (const width of [1440, 390]) {
     await expect(catalog.locator(".catalog-id")).toHaveCount(10);
     await expect(catalog.locator(".catalog-id").first()).toHaveText("Q01");
     await expect(catalog.getByRole("combobox", { name: "排序方式" })).toHaveValue("id");
+    await expect(catalog.getByRole("combobox", { name: "筛选资源", includeHidden: true })).toHaveCount(0);
+    await expect(catalog.getByRole("searchbox")).toHaveAttribute("placeholder", "搜索问题或报错信息");
     await expect(catalog.getByRole("button", { name: /查看依据|了解证据类型|这些问题从哪来/, includeHidden: true })).toHaveCount(0);
     const illustration = catalog.locator(".catalog-plate");
     await expect(illustration).toHaveAttribute("src", /\/problem-field-guide\.svg$/);
@@ -86,9 +88,10 @@ test("the catalog paginates all 50 IDs and links every question to its full answ
       const path = "/problems/" + answers[id].slug + ".html";
       const href = await row.locator(".catalog-question").getAttribute("href");
       expect(href?.endsWith(path)).toBe(true);
-      await expect(row.getByRole("link", { name: "完整解答" })).toHaveAttribute("href", href!);
     }
-    await expect(catalog.getByRole("button", { name: "先查什么", exact: true })).toHaveCount(10);
+    await expect(entries.locator(".catalog-meta")).toHaveCount(10);
+    await expect(entries.locator(".catalog-meta").locator("a, button, .catalog-badge")).toHaveCount(0);
+    await expect(entries.getByRole("button", { name: "先查什么", includeHidden: true })).toHaveCount(0);
   }
   await sort.selectOption("rec");
   await expect(catalog.locator(".catalog-id").first()).toHaveText("Q55");
@@ -100,25 +103,14 @@ test("the catalog paginates all 50 IDs and links every question to its full answ
   await expect(catalog.locator(".catalog-id")).toHaveText(["Q50"]);
   await search.clear();
   await expect(pager.getByRole("button", { name: "第 1 页" })).toHaveAttribute("aria-current", "page");
-  const resource = catalog.getByRole("combobox", { name: "筛选资源" });
-  await expect(resource.locator("option")).toHaveText(["全部资源", "工程实验（含页内实验）", "回归测试", "检查清单"]);
-  await resource.selectOption("lab");
-  await expect(catalog.locator(".catalog-id")).toHaveText(["Q01", "Q06", "Q11", "Q31", "Q55"]);
-  await expect(catalog.getByRole("link", { name: "在线工程实验", exact: true })).toHaveCount(4);
-  await expect(catalog.locator("#Q55").getByRole("link", { name: "页内实验", exact: true })).toHaveAttribute("href", /q55-rag-retrieval\.html#lab$/);
-  for (const [type, key, count] of [["checklist", "checklist", 31], ["regression", "test", 28]] as const) {
-    await resource.selectOption(type);
-    const expected = ids.filter(id => answers[id][key]);
-    expect(expected).toHaveLength(count);
-    await expect(catalog.getByRole("status")).toHaveText(expected.length + " 题");
-    for (let start = 0; start < expected.length; start += 10) {
-      if (start) await pager.getByRole("button", { name: "第 " + (start / 10 + 1) + " 页" }).click();
-      await expect(catalog.locator(".catalog-id")).toHaveText(expected.slice(start, start + 10));
-    }
-  }
-  await resource.selectOption("");
-  await search.fill("退款超时");
-  await expect(catalog.getByRole("link", { name: "C01 检查清单", exact: true })).toHaveAttribute("href", /q01-refund-timeout\.html#c01$/);
+  await catalog.getByRole("combobox", { name: "按项目筛选" }).selectOption("AI Agent Handbook");
+  await expect(catalog.locator(".catalog-id")).toHaveText(["Q47", "Q48"]);
+  await expect(catalog.locator(".catalog-meta")).toHaveText(["部署与发布", "Skill 与自进化"]);
+  await expect(catalog.locator("#Q47 .catalog-sources")).toContainText("提案 #40");
+  await catalog.locator("#Q47 .catalog-question").click();
+  await expect(page).toHaveURL(/q47-release-regressions\.html$/);
+  await expect(page.locator(".vp-doc").getByRole("link", { name: "R29 回归测试", exact: true })).toHaveAttribute("href", "#r29");
+  await expect(page.locator(".vp-doc").getByRole("link", { name: "C26 检查清单", exact: true })).toHaveAttribute("href", "#c26");
 });
 
 test("new release and checklist anchors open directly with ordered question navigation", async ({ page }) => {
@@ -140,13 +132,12 @@ test("new release and checklist anchors open directly with ordered question navi
   await expect(page.getByRole("link", { name: "Read Q47 in Chinese" })).toHaveAttribute("href", /q47-release-regressions\.html$/);
 });
 
-test("the mobile catalog combines search, category, and resource filters in dark mode", async ({ page }) => {
+test("the mobile catalog combines search and category filters in dark mode", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 850 });
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("problems/");
   const catalog = page.locator(".problem-catalog");
   const search = catalog.getByRole("searchbox", { name: "搜索工程问题" });
-  const resource = catalog.getByRole("combobox", { name: "筛选资源" });
   const status = catalog.getByRole("status");
   await expect(search).toBeEnabled();
   const themeSwitch = page.locator(".VPNavBar").getByRole("switch");
@@ -158,33 +149,30 @@ test("the mobile catalog combines search, category, and resource filters in dark
   await expect(category).toBeVisible();
   await search.fill("ｑ０６ 中断");
   await expect(status).toHaveText("1 题");
-  await expect(catalog.getByRole("link", { name: "在线工程实验" })).toHaveAttribute("href", /\/challenges\/02-resume\/$/);
-  await resource.selectOption("lab");
-  await expect(status).toHaveText("1 题");
   await expect(catalog.locator(".catalog-question")).toHaveAttribute("href", /q06-resume\.html$/);
-  await search.fill("Q07");
+  await category.selectOption("上下文与记忆");
   await expect(status).toHaveText("0 题");
   await expect(catalog.getByText("没有符合这些条件的问题")).toBeVisible();
-  await catalog.getByRole("button", { name: "清除筛选" }).press("Enter");
-  await expect(search).toBeFocused();
-  await expect(status).toHaveText("50 题");
-  await category.selectOption("上下文与记忆");
-  await expect(category).toHaveValue("上下文与记忆");
-  await expect(catalog.locator(".catalog-id").filter({ hasText: "Q11" })).toHaveCount(1);
-  await resource.selectOption("lab");
+  await search.fill("Q11");
   await expect(status).toHaveText("1 题");
   await expect(catalog.locator(".catalog-id")).toHaveText(["Q11"]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await catalog.getByRole("button", { name: "清除筛选" }).press("Enter");
+  await expect(search).toBeFocused();
+  await expect(status).toHaveText("50 题");
 });
 
-test("legacy IDs continue to reach a triage entry from a shared search URL", async ({ page }) => {
-  await page.goto("problems/?q=Q08");
+test("legacy IDs still find their answer through shared search and hash URLs", async ({ page }) => {
   const catalog = page.locator(".problem-catalog");
-  await expect(catalog.getByRole("searchbox")).toHaveValue("Q08");
-  await expect(catalog.locator(".catalog-id")).toHaveText(["Q05"]);
-  await expect(catalog.locator(".catalog-entry")).toContainText("Q08");
-  await page.reload();
-  await expect(catalog.locator(".catalog-id")).toHaveText(["Q05"]);
+  for (const url of ["problems/?q=Q08", "problems/#hint-Q08"]) {
+    await page.goto(url);
+    await expect(catalog.getByRole("searchbox")).toHaveValue("Q08");
+    await expect(catalog.locator(".catalog-id")).toHaveText(["Q05"]);
+    await expect(catalog.locator(".catalog-question")).toHaveAttribute("href", /q05-retry-budget\.html$/);
+    await expect(catalog.locator(".catalog-meta")).not.toContainText("Q08");
+  }
+  await catalog.locator(".catalog-question").click();
+  await expect(page).toHaveURL(/q05-retry-budget\.html$/);
 });
 
 test("project and source filters must match the same reference", async ({ page }) => {
@@ -260,23 +248,17 @@ test("new symptom terms find Q04 and its English switch target is not indexed as
   expect(sitemap).not.toContain("/en/problems/q04-tool-arguments.html");
 });
 
-test("symptom search opens a keyboard-accessible check without following a chapter link", async ({ page }) => {
+test("a symptom result opens the full answer from the keyboard", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 850 });
   await page.goto("problems/");
   const catalog = page.locator(".problem-catalog");
-  const search = catalog.getByRole("searchbox");
-  await search.fill("记忆冲突");
-  const toggle = catalog.getByRole("button", { name: "先查什么" });
-  const row = catalog.locator(".catalog-entry").filter({ has: page.locator(".catalog-id", { hasText: "Q11" }) });
-  await expect(row).toBeVisible();
-  await row.getByRole("button", { name: "先查什么" }).press("Space");
-  await expect(row.getByRole("button", { name: "先查什么" })).toHaveAttribute("aria-expanded", "true");
-  await expect(page.locator("#hint-Q11")).toBeVisible();
-  await expect(page).toHaveURL(/\/problems\/(?:\?|$)/);
-  await search.fill("断点续跑");
-  await expect(page.locator("#hint-Q06")).toBeHidden();
-  await toggle.click();
-  await expect(page.locator("#hint-Q06")).toBeVisible();
+  await catalog.getByRole("searchbox").fill("记忆冲突");
+  const question = catalog.locator("#Q11 .catalog-question");
+  await expect(question).toBeVisible();
+  await question.press("Enter");
+  await expect(page).toHaveURL(/q11-memory-scope\.html$/);
+  await page.locator(".vp-doc").getByRole("link", { name: "R08 回归测试", exact: true }).click();
+  await expect(page.locator("#r08")).toBeInViewport();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
@@ -302,11 +284,14 @@ for (const [id, slug, regression, checklist, sample] of [
     const question = catalog.locator(".catalog-question");
     const title = await question.innerText();
     await expect(question).toHaveAttribute("href", new RegExp(`/${slug}\\.html$`));
-    await expect(catalog.getByRole("link", { name: `${checklist.toUpperCase()} 检查清单`, exact: true })).toHaveAttribute("href", new RegExp(`/${slug}\\.html#${checklist}$`));
-    await catalog.getByRole("link", { name: `${regression.toUpperCase()} 回归测试`, exact: true }).click();
+    await question.click();
+    const doc = page.locator(".vp-doc");
+    await expect(doc.locator("h1")).toHaveText(title);
+    if (id === "Q06") await expect(doc.getByRole("link", { name: "在线实验", exact: true })).toHaveAttribute("href", /\/challenges\/02-resume\/$/);
+    if (id === "Q55") await expect(doc.getByRole("link", { name: "排查实验", exact: true })).toHaveAttribute("href", "#lab");
+    await doc.getByRole("link", { name: `${regression.toUpperCase()} 回归测试`, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`/${slug}\\.html#${regression}$`));
     await page.reload();
-    const doc = page.locator(".vp-doc");
     await expect(doc.locator("h1")).toHaveText(title);
     await expect(doc.locator("pre").filter({ hasText: sample })).toBeVisible();
     await expect(doc.locator("pre").filter({ hasText: `node --test problems/examples/${id.toLowerCase()}-${regression}.test.mjs` })).toBeVisible();
