@@ -270,7 +270,11 @@ test("both localized About pages show the updated four-area project map", async 
     await expect(figure).toHaveAttribute("alt", alt);
     await figure.scrollIntoViewIfNeeded();
     await expect.poll(() => figure.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
-    await expect(article.locator("table").first().locator("tbody td:first-child")).toHaveText([...areas]);
+    const areaCells = article.locator("table").first().locator("tbody td:first-child");
+    // The Chinese README adds decorative icons before the unchanged area names.
+    await expect.poll(async () => (await areaCells.allTextContents()).map(text =>
+      text.trim().replace(/^\p{Extended_Pictographic}\uFE0F?\s+/u, ""),
+    )).toEqual([...areas]);
     await expect(article).not.toContainText(removed);
   }
 });
