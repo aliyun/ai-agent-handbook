@@ -4,7 +4,7 @@
 
 AI Agent Handbook 是面向开发者的开源工程指南，关注 Agent 如何从原型走向生产。项目由阿里云与社区共同维护：想系统学习，可以读白皮书；遇到具体故障，可以先查问题库；想验证一个处理策略，可以直接在浏览器里做实验。
 
-[进入阅读站](https://aliyun.github.io/ai-agent-handbook/) · [下载中英文 PDF](https://github.com/aliyun/ai-agent-handbook/releases/tag/V1.0.0) 
+[阅读站](https://aliyun.github.io/ai-agent-handbook/) · [下载中英文 PDF](https://github.com/aliyun/ai-agent-handbook/releases/tag/V1.0.0) 
 
 ## 项目架构
 
