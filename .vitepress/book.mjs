@@ -439,27 +439,36 @@ const problemPages = [
   ...problemReadingOrder,
 ];
 
-const catalog = JSON.parse(readFileSync(path.join(root, "problems/catalog.json"), "utf8"));
-const problemById = new Map(problemReadingOrder.map(p => [p.problemId, p]));
-export const problemSidebar = [
-  { text: "工程问题库", items: [{ text: "问题索引", link: problemPages[0].href }] },
-  ...catalog.topics.map(({ name }) => ({
-    text: name,
-    collapsed: true,
-    items: catalog.questions.filter(q => q.topic === name).map(({ id }) => {
-      const p = problemById.get(id);
-      return { text: id + " · " + p.title, link: p.href };
-    }),
-  })),
-];
+const englishProblemPages = problemPages.map(p => page("en/" + p.source, "en/" + p.route, {
+  locale: "en",
+  originalSource: p.source,
+  originalHref: p.href,
+  ...(p.problemId ? { problemId: p.problemId } : { title: "Engineering Problem Library" }),
+}));
+export const englishProblemReadingOrder = englishProblemPages.filter(p => p.problemId);
+
+const catalog = JSON.parse(readSource("problems/catalog.json"));
+const englishCatalog = JSON.parse(readSource("problems/catalog-en.json"));
+function makeProblemSidebar(problemPages, labels, title, indexTitle) {
+  const problemById = new Map(problemPages.filter(p => p.problemId).map(p => [p.problemId, p]));
+  return [
+    { text: title, items: [{ text: indexTitle, link: problemPages[0].href }] },
+    ...catalog.topics.map(({ name }) => ({
+      text: labels[name] ?? name,
+      collapsed: true,
+      items: catalog.questions.filter(q => q.topic === name).map(({ id }) => {
+        const p = problemById.get(id);
+        return { text: `${id} · ${p.title}`, link: p.href };
+      }),
+    })),
+  ];
+}
+export const problemSidebar = makeProblemSidebar(problemPages, {}, "工程问题库", "问题索引");
+export const englishProblemSidebar = makeProblemSidebar(englishProblemPages, englishCatalog.topics, "Engineering Problem Library", "Problem index");
 
 export const extraPages = [
   ...problemPages,
-  ...problemPages.map(p => page("en/" + p.source, "en/" + p.route, {
-    locale: "en",
-    originalSource: p.source,
-    translationPending: true,
-  })),
+  ...englishProblemPages,
   page("website/index.md", "index", { title: "从模型能力到可靠的 Agent 系统" }),
   page("website/contents.md", "contents"),
   page("website/reading-guide.md", "reading-guide"),
@@ -486,6 +495,7 @@ for (const pending of readingOrder.filter(p => p.chapter === "rsi")) {
 export const englishSnapshot = JSON.parse(readFileSync(path.join(root, "en/book.json"), "utf8"));
 export const englishReadingOrder = englishSnapshot.pages.map(record => page(record.source, record.route, { ...record, locale: "en" }));
 const englishByOriginalHref = new Map(englishReadingOrder.map(p => [p.originalHref, p]));
+const englishProblemByOriginalHref = new Map(englishProblemPages.map(p => [p.originalHref, p]));
 export const pages = [...readingOrder, ...extraPages, ...englishReadingOrder];
 export const bySource = new Map(pages.map((p) => [p.source, p]));
 export const byRoute = new Map(pages.map((p) => [p.route + ".md", p]));
@@ -547,6 +557,27 @@ export const englishSidebar = sidebar.map(translateSidebar).filter(Boolean);
 
 export function getPage(relativePath) {
   return bySource.get(relativePath) || byRoute.get(relativePath);
+}
+
+// Keep cross-references in English when the linked page and section both exist.
+// A chapter or section absent from the published English snapshot stays in Chinese.
+export function resolveEnglishProblemLink(url, source) {
+  const resolved = resolveBookLink(url, source);
+  if (!resolved?.startsWith("/") || resolved.startsWith("//")) return resolved;
+  const boundary = resolved.search(/[?#]/);
+  const href = boundary < 0 ? resolved : resolved.slice(0, boundary);
+  const suffix = boundary < 0 ? "" : resolved.slice(boundary);
+  const problem = englishProblemByOriginalHref.get(href);
+  if (problem) return problem.href + suffix;
+  const chapter = englishByOriginalHref.get(href);
+  if (!chapter) return resolved;
+  const hash = suffix.indexOf("#");
+  if (hash >= 0) {
+    let anchor;
+    try { anchor = decodeURIComponent(suffix.slice(hash + 1)); } catch { return resolved; }
+    if (!chapter.headers?.some(heading => heading.slug === anchor)) return resolved;
+  }
+  return chapter.href + suffix;
 }
 
 export function resolveBookLink(url, source) {

@@ -13,7 +13,7 @@ AI Agent Handbook is an open-source engineering guide for developers taking agen
 | Area | Status | Where to start |
 | --- | --- | --- |
 | [Handbook](https://aliyun.github.io/ai-agent-handbook/en/contents.html) | Available | Learn how to build reliable agent systems, from architecture and development through runtime, governance, optimization, and enterprise practice. |
-| [Engineering Problem Library](https://aliyun.github.io/ai-agent-handbook/problems/) | Available · Chinese only | Find answers to 51 questions in 12 categories by symptom, question ID, project, or source. Every question includes a full answer and a way to verify the fix. Selected answers also include interactive labs, runnable regression tests, or checklists. |
+| [Engineering Problem Library](https://aliyun.github.io/ai-agent-handbook/en/problems/) | Available in English and Chinese | Find answers to 51 questions in 12 categories by symptom, question ID, project, or source. Every question includes a full answer and a way to verify the fix. Selected answers also include interactive demos, runnable regression tests, or checklists. |
 | [Online Engineering Labs](https://aliyun.github.io/ai-agent-handbook/challenges/) | Available · Chinese only | Edit agent logic in your browser, run tests, and inspect the results. The four labs cover refund timeouts, checkpoint recovery, memory scope, and call costs. |
 | Toolkit & Skills | Planned | Reusable tools, templates, and agent skills to help you apply these methods in your own projects. |
 

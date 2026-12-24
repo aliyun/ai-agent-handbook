@@ -1,4 +1,5 @@
-import { getPage, resolveBookLink } from "./book.mjs";
+import { resolve } from "node:path";
+import { getPage, readSource, resolveBookLink, resolveEnglishProblemLink, root } from "./book.mjs";
 
 // Keep previously published section links valid when editorial wording or numbering changes.
 // Keys are stable public page URLs and the current generated heading IDs.
@@ -108,6 +109,33 @@ export const legacyHeadingIds = {
 };
 
 export function bookMarkdown(md) {
+  const problemAliases = Symbol("problem-heading-aliases");
+  function alternateHeadingId(page, tokens, index, env) {
+    if (!page?.problemId) return;
+    if (!env[problemAliases]) {
+      const source = page.locale === "en" ? page.originalSource : `en/${page.source}`;
+      // Use the same parser and slug rules for both languages. Explicit,
+      // shared resource IDs stay canonical; only distinct headings need aliases.
+      const current = tokens.filter(token => token.type === "heading_open");
+      const body = readSource(source).replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, "");
+      const alternate = md.parse(body, { path: resolve(root, source), relativePath: source })
+        .filter(token => token.type === "heading_open");
+      const ids = new Set(current.map(token => token.attrGet("id")));
+      const aliases = new Map();
+      if (current.length === alternate.length && current.every((token, i) => token.tag === alternate[i].tag)) {
+        for (const [i, token] of current.entries()) {
+          const id = alternate[i].attrGet("id");
+          if (id && !ids.has(id)) {
+            aliases.set(token, id);
+            ids.add(id);
+          }
+        }
+      }
+      env[problemAliases] = aliases;
+    }
+    return env[problemAliases].get(tokens[index]);
+  }
+
   const htmlBlock = md.renderer.rules.html_block;
   md.renderer.rules.html_block = (tokens, index, options, env, self) => {
     const html = htmlBlock ? htmlBlock(tokens, index, options, env, self) : tokens[index].content;
@@ -121,7 +149,9 @@ export function bookMarkdown(md) {
       : self.renderToken(tokens, index, options);
     const page = getPage(env.relativePath || "");
     const oldId = legacyHeadingIds[page?.href]?.[tokens[index].attrGet("id")];
-    return html + (oldId ? `<span id="${md.utils.escapeHtml(oldId)}"></span>` : "");
+    const alternateId = alternateHeadingId(page, tokens, index, env);
+    return html + [oldId, alternateId].filter(Boolean)
+      .map(id => `<span id="${md.utils.escapeHtml(id)}"></span>`).join("");
   };
 
   md.core.ruler.after("inline", "book-links", (state) => {
@@ -132,7 +162,9 @@ export function bookMarkdown(md) {
         if (token.type === "link_open")
           token.attrSet(
             "href",
-            resolveBookLink(token.attrGet("href"), page.originalSource || page.source),
+            page.locale === "en" && page.problemId
+              ? resolveEnglishProblemLink(token.attrGet("href"), page.source)
+              : resolveBookLink(token.attrGet("href"), page.originalSource || page.source),
           );
         if (token.type === "image")
           token.attrSet(

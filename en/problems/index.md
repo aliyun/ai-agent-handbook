@@ -1,9 +1,21 @@
 ---
-search: false
+description: Browse agent engineering problems by symptom, with full answers, verification methods, and original sources.
+layout: page
+sidebar: false
+pageClass: problem-field-guide
+title: Engineering Problem Library
 ---
 
-# Agent Engineering Problems
+<script setup>
+import ProblemCatalog from '../../.vitepress/theme/components/ProblemCatalog.vue'
+</script>
 
-This collection is currently available in Chinese only and is not included in the released English edition.
+<ProblemCatalog locale="en">
 
-[Browse the Chinese problem index](/problems/) · [Browse the English handbook](/en/contents.html)
+<template #title>
+
+# Engineering Problem Library {#catalog-title}
+
+</template>
+
+</ProblemCatalog>

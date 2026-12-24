@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { load } from "cheerio";
-import { pages, root } from "../.vitepress/book.mjs";
+import { englishProblemReadingOrder, englishReadingOrder, pages, root } from "../.vitepress/book.mjs";
 import { legacyHeadingIds } from "../.vitepress/markdown.mjs";
 import { levels } from "../challenges/levels.mjs";
 import { answers } from "../problems/answers.mjs";
@@ -76,19 +76,133 @@ for (const page of checkedPages) {
 }
 const sitemap = load(readFileSync(path.join(output, "sitemap.xml"), "utf8"), { xmlMode: true });
 const indexedPaths = new Set(sitemap("loc").toArray().map(el => new URL(sitemap(el).text()).pathname));
-for (const [id, { slug, test, checklist, challenge, labAnchor }] of Object.entries(answers)) {
-  const route = `problems/${slug}.html`;
-  const $ = document(path.join(output, route));
-  const headings = $(".vp-doc :header");
-  assert.ok(headings.toArray().some(el => $(el).text().includes("验证方法")), `${id}: missing rendered verification method`);
-  for (const anchor of [test, checklist, labAnchor].filter(Boolean)) {
-    assert.equal(headings.filter(`[id="${anchor}"]`).length, 1, `${id}: missing or duplicate rendered resource #${anchor}`);
+const alternatePaths = new Set(sitemap('[rel="alternate"][href]').toArray()
+  .map(el => new URL(sitemap(el).attr("href")).pathname));
+const withBase = href => base + href.slice(1);
+const pageDocument = href => document(fileFor(withBase(href)));
+const hasNoindex = $ => $("head meta[name]").toArray().some(el =>
+  /^(?:robots|googlebot|bingbot)$/i.test($(el).attr("name")) &&
+  /(?:^|[\s,])(?:noindex|none)(?:$|[\s,])/i.test($(el).attr("content") ?? ""),
+);
+const englishProblems = new Map(englishProblemReadingOrder.map(page => [page.problemId, page]));
+const problemRoutes = new Set(["/problems/", ...Object.values(answers).map(({ slug }) => `/problems/${slug}.html`)]);
+const translatedChapters = new Map(englishReadingOrder.filter(page =>
+  page.chapter != null && !page.translationPending && page.href === "/en" + page.originalHref,
+).map(page => [page.href, page]));
+const han = /\p{Script=Han}/u;
+const cleanText = text => text.replace(/\u200b/g, "").replace(/\s+/g, " ").trim();
+function checkIndexedPair(original, translated, $en) {
+  assert.ok(indexedPaths.has(withBase(original)), `Sitemap omits ${original}`);
+  assert.ok(indexedPaths.has(withBase(translated)), `Sitemap omits ${translated}`);
+  assert.ok(!hasNoindex($en), `${translated}: published translation must not be noindex`);
+  assert.match($en("html").attr("lang") ?? "", /^en(?:-|$)/i, `${translated}: wrong rendered language`);
+}
+for (const page of pages.filter(page => page.translationPending && !page.href.startsWith("/en/problems/"))) {
+  const pathname = withBase(page.href);
+  assert.ok(hasNoindex(pageDocument(page.href)), `${page.href}: pending translation must remain noindex`);
+  assert.ok(!indexedPaths.has(pathname) && !alternatePaths.has(pathname), `${page.href}: pending translation must be absent from sitemap entries and alternates`);
+}
+
+function articleDestinations($, href, english = false) {
+  const urls = new Set();
+  for (const el of $(".vp-doc a[href]:not(.header-anchor), .vp-doc img[src]").toArray()) {
+    const raw = $(el).attr("href") ?? $(el).attr("src");
+    const url = new URL(raw, new URL(withBase(href), origin));
+    if (english && url.origin === origin && url.pathname.startsWith(base)) {
+      const pathname = "/" + url.pathname.slice(base.length);
+      assert.ok(!problemRoutes.has(pathname), `${href}: untranslated cross-problem link ${raw}`);
+      const chapter = translatedChapters.get(pathname);
+      if (pathname.startsWith("/en/problems/") && problemRoutes.has(pathname.slice(3))) {
+        url.pathname = withBase(pathname.slice(3));
+      } else if (chapter && (!url.hash || chapter.headers?.some(heading => heading.slug === decodeURIComponent(url.hash.slice(1))))) {
+        url.pathname = withBase(chapter.originalHref);
+      }
+    }
+    urls.add(url.href);
   }
-  if (challenge) assert.ok(existsSync(path.join(output, "challenges", challenge, "index.html")), `${id}: missing standalone lab`);
-  const landing = document(path.join(output, "en", route));
-  assert.equal(landing('meta[name="robots"]').attr("content"), "noindex", `${id}: English landing must not be indexed`);
-  assert.ok(landing(`.vp-doc a[href="${base}${route}"]`).length, `${id}: English landing must link to the Chinese answer`);
-  assert.ok(indexedPaths.has(base + route) && !indexedPaths.has(base + "en/" + route), `${id}: sitemap must list only the Chinese answer`);
+  return [...urls].sort();
+}
+function headingIds($, heading) {
+  return [$(heading).attr("id"), ...$(heading).children("span[id]").toArray().map(el => $(el).attr("id"))].filter(Boolean).sort();
+}
+function codeBlocks($, language) {
+  return $(`.vp-doc div.language-${language} pre`).toArray().map(el => $(el).text().trim());
+}
+function checklistSize($, headings, anchor) {
+  const section = headings.filter(`[id="${anchor}"]`).nextUntil(":header");
+  return section.find("li, input[type=checkbox]").filter((_, el) =>
+    el.tagName === "li" || !$(el).closest("li").length,
+  ).length + section.find("pre").toArray()
+    .flatMap(el => $(el).text().match(/^\s*[-*+] \[[ xX]\] \S/gm) ?? []).length;
+}
+for (const [id, { slug, test, checklist, challenge, labAnchor }] of Object.entries(answers)) {
+  const route = `/problems/${slug}.html`;
+  const translated = `/en${route}`;
+  const $ = pageDocument(route);
+  const $en = pageDocument(translated);
+  checkIndexedPair(route, translated, $en);
+  const headings = $(".vp-doc :header");
+  const englishHeadings = $en(".vp-doc :header");
+  assert.ok(headings.toArray().some(el => $(el).text().includes("验证方法")), `${id}: missing rendered verification method`);
+  assert.deepEqual(englishHeadings.toArray().map(el => el.tagName), headings.toArray().map(el => el.tagName), `${id}: rendered heading structure differs`);
+  for (const [i, heading] of headings.toArray().entries()) {
+    const englishHeading = englishHeadings.get(i);
+    const label = cleanText($en(englishHeading).text());
+    assert.ok(label && !han.test(label), `${id}: missing or untranslated English heading at position ${i + 1}`);
+    assert.deepEqual(headingIds($en, englishHeading), headingIds($, heading), `${id}: missing rendered heading ID or language-switch alias at position ${i + 1}`);
+  }
+  const title = englishProblems.get(id)?.title;
+  assert.ok(title && $en("title").text().includes(title), `${id}: rendered title does not match the English page registry`);
+  assert.deepEqual(articleDestinations($en, translated, true), articleDestinations($, route), `${id}: rendered link or image destinations differ`);
+  for (const anchor of [test, checklist, labAnchor].filter(Boolean)) {
+    for (const [language, collection] of [["Chinese", headings], ["English", englishHeadings]])
+      assert.equal(collection.filter(`[id="${anchor}"]`).length, 1, `${id}: missing or duplicate ${language} rendered resource #${anchor}`);
+  }
+  if (test) {
+    const command = `node --test problems/examples/${id.toLowerCase()}-${test}.test.mjs`;
+    assert.ok($en(".vp-doc pre").toArray().some(el => $en(el).text().trim() === command), `${id}: missing rendered English regression command`);
+    const snippets = codeBlocks($, "js");
+    assert.ok(snippets.length, `${id}: missing Chinese rendered code include`);
+    assert.deepEqual(codeBlocks($en, "js"), snippets, `${id}: rendered English code include differs`);
+  }
+  if (checklist) {
+    const size = checklistSize($, headings, checklist);
+    assert.ok(size > 0, `${id}: missing Chinese rendered checklist contents`);
+    assert.equal(checklistSize($en, englishHeadings, checklist), size, `${id}: missing or incomplete English rendered checklist`);
+  }
+  if (labAnchor) {
+    const lab = englishHeadings.filter(`[id="${labAnchor}"]`).nextUntil(":header");
+    assert.ok(lab.find("button, input, select").length, `${id}: missing embedded English lab controls`);
+  }
+  if (challenge) {
+    assert.ok(existsSync(path.join(output, "challenges", challenge, "index.html")), `${id}: missing standalone lab`);
+    assert.ok($en(`.vp-doc a[href="${withBase(`/challenges/${challenge}/`)}"]`).length, `${id}: missing English link to the standalone lab`);
+  }
+}
+
+const $index = pageDocument("/problems/");
+const $englishIndex = pageDocument("/en/problems/");
+checkIndexedPair("/problems/", "/en/problems/", $englishIndex);
+const indexTitle = cleanText($englishIndex(".problem-catalog h1").text());
+assert.ok(indexTitle && !han.test(indexTitle), "Problems index: missing rendered English catalog title");
+const indexIds = $ => $(".problem-catalog [id]").toArray().map(el => $(el).attr("id"));
+// The heading has a locale-specific legacy slug; the catalog controls,
+// category links and visible question IDs are shared deep-link targets.
+const titleAliases = new Set(["agent-工程问题库", "agent-engineering-problems"]);
+assert.deepEqual(indexIds($englishIndex).filter(id => !titleAliases.has(id)).sort(),
+  indexIds($index).filter(id => !titleAliases.has(id)).sort(), "Problems index: shared rendered anchors differ");
+const rowIds = $ => $(".problem-catalog .catalog-entry[id]").toArray().map(el => $(el).attr("id"));
+const ids = rowIds($index);
+assert.ok(ids.length, "Problems index: missing rendered catalog entries");
+assert.deepEqual(rowIds($englishIndex), ids, "Problems index: initial rendered question IDs differ");
+for (const id of ids) {
+  const entry = englishProblems.get(id);
+  const link = $englishIndex(`.catalog-entry[id="${id}"] a.catalog-question`);
+  assert.ok(entry && link.length === 1, `Problems index: missing English answer link for ${id}`);
+  assert.equal(link.attr("href"), withBase(entry.href), `Problems index: wrong English answer route for ${id}`);
+  const title = cleanText(link.text());
+  const expectedTitle = cleanText(entry.title.replace(new RegExp(`^${id}\\s*[:·–—-]\\s*`), ""));
+  assert.equal(title, expectedTitle, `Problems index: English question title differs from the registered answer for ${id}`);
 }
 
 for (const level of levels) {

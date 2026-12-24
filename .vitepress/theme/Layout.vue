@@ -1,9 +1,9 @@
 <script setup>
 import DefaultTheme from "vitepress/theme";
-import { useData, withBase } from "vitepress";
+import { useData } from "vitepress";
 import ReaderTools from "./components/ReaderTools.vue";
 import { useBookLocale } from "./locale";
-const { isEnglish } = useBookLocale();
+const { isEnglish, localLink } = useBookLocale();
 const { frontmatter } = useData();
 </script>
 
@@ -13,10 +13,10 @@ const { frontmatter } = useData();
       <span v-if="frontmatter.pageClass === 'problem-field-guide'" class="field-guide-wordmark">AI Agent Handbook</span>
     </template>
     <template #nav-bar-content-before>
-      <a v-if="frontmatter.pageClass === 'problem-field-guide'" class="field-guide-handbook-link" :href="withBase('/contents.html')">工程手册</a>
+      <a v-if="frontmatter.pageClass === 'problem-field-guide'" class="field-guide-handbook-link" :href="localLink('/contents.html')">{{ isEnglish ? 'Handbook' : '工程手册' }}</a>
     </template>
     <template #nav-screen-content-before>
-      <a v-if="frontmatter.pageClass === 'problem-field-guide'" class="field-guide-handbook-link-mobile" :href="withBase('/contents.html')">工程手册</a>
+      <a v-if="frontmatter.pageClass === 'problem-field-guide'" class="field-guide-handbook-link-mobile" :href="localLink('/contents.html')">{{ isEnglish ? 'Handbook' : '工程手册' }}</a>
     </template>
     <template #doc-before><ReaderTools /></template>
     <template #doc-after>

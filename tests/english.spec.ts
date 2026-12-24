@@ -5,7 +5,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { load } from "cheerio";
-import { pages, readingOrder, englishReadingOrder, englishSnapshot, englishSidebar, root } from "../.vitepress/book.mjs";
+import { pages, readingOrder, englishReadingOrder, problemReadingOrder, englishProblemReadingOrder, englishSnapshot, englishSidebar, root } from "../.vitepress/book.mjs";
 
 const sha = (value: string | Buffer) => createHash("sha256").update(value).digest("hex");
 const chapter = englishReadingOrder.find(page => page.originalHref === "/architecture/chapter-01.html")!;
@@ -168,14 +168,22 @@ for (const width of [1440, 390]) {
   });
 }
 
-test("English search index includes every translated reading article", async () => {
+test("English search index includes every translated reading article and all 51 problem details", async () => {
+  expect(englishProblemReadingOrder).toHaveLength(51);
+  expect(englishProblemReadingOrder.map(page => [page.problemId, page.href])).toEqual(
+    problemReadingOrder.map(page => [page.problemId, "/en" + page.href]),
+  );
   const directory = path.join(root, ".vitepress/dist/assets/chunks");
   const file = readdirSync(directory).find(name => name.startsWith("@localSearchIndexen."))!;
   const index = JSON.parse((await import(pathToFileURL(path.join(directory, file)).href)).default);
   const indexedPages = new Set(Object.values(index.documentIds).map((id: string) => id.split("#")[0]));
   const base = process.env.SITE_BASE || "/ai-agent-handbook/";
-  for (const article of englishReadingOrder) expect(indexedPages.has(base + article.href.slice(1))).toBe(true);
-  expect(index.documentCount).toBeGreaterThan(englishReadingOrder.length);
+  expect(indexedPages.has(base + "en/problems/"), "Engineering Problem Library search entry").toBe(true);
+  const articles = [...englishReadingOrder, ...englishProblemReadingOrder];
+  for (const article of articles) {
+    expect(indexedPages.has(base + article.href.slice(1)), article.href).toBe(true);
+  }
+  expect(index.documentCount).toBeGreaterThan(articles.length);
 });
 
 for (const width of [1440, 390]) {
@@ -200,10 +208,12 @@ for (const width of [1440, 390]) {
       await expect(map.getByRole("heading", { level: 3 })).toHaveText([
         "Systematic Learning", "Engineering Problem Library", "Online Engineering Labs", "Failure Case Library", "Engineering Tools & Skills",
       ]);
-      await expect(map.locator(".project-status")).toHaveText(["Available", "Newly launched · Chinese", "Available · Chinese", "Planned", "Planned"]);
+      await expect(map.locator(".project-status")).toHaveText(["Available", "Newly launched", "Available · Chinese", "Planned", "Planned"]);
       await expect(map.locator(".planned").getByRole("link")).toHaveCount(0);
       await expect(map.getByRole("link", { name: "Explore the white paper" })).toHaveAttribute("href", /\/en\/contents\.html$/);
-      await expect(page.locator(".hero-actions").getByRole("link", { name: "Engineering Problem Library (Chinese)" })).toHaveAttribute("href", `${process.env.SITE_BASE || "/ai-agent-handbook/"}problems/`);
+      const problemsHref = `${process.env.SITE_BASE || "/ai-agent-handbook/"}en/problems/`;
+      await expect(map.locator(".project-area").filter({ has: page.getByRole("heading", { name: "Engineering Problem Library", exact: true }) }).getByRole("link")).toHaveAttribute("href", problemsHref);
+      await expect(page.locator(".hero-actions").getByRole("link", { name: "Engineering Problem Library", exact: true })).toHaveAttribute("href", problemsHref);
       await expect(page.locator(".hero-actions").getByRole("link", { name: "Online Engineering Labs (Chinese)" })).toHaveAttribute("href", `${process.env.SITE_BASE || "/ai-agent-handbook/"}challenges/`);
       const architecture = page.getByRole("figure", { name: "Project architecture" });
       await expect(architecture).toBeVisible();
@@ -228,14 +238,19 @@ for (const width of [1440, 390]) {
   }
 }
 
-test("the English practice menu fits at tablet width and links to the Chinese resources", async ({ page }) => {
+test("the English Practice menu fits at tablet width and links to the correct locales", async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 1000 });
   await page.goto("en/");
   const nav = page.locator(".VPNavBarMenu");
-  const practice = nav.getByRole("button", { name: "Practice (Chinese)", exact: true });
+  const practice = nav.getByRole("button", { name: "Practice", exact: true });
   await practice.press("Enter");
   const base = process.env.SITE_BASE || "/ai-agent-handbook/";
-  for (const [name, route] of [["Engineering Problem Library", "problems/"], ["Online Engineering Labs", "challenges/"], ["Games", "games/"]]) {
+  const items = [
+    ["Engineering Problem Library", "en/problems/"],
+    ["Online Engineering Labs (Chinese)", "challenges/"],
+    ["Games (Chinese)", "games/"],
+  ];
+  for (const [name, route] of items) {
     const link = nav.getByRole("link", { name, exact: true });
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute("href", base + route);

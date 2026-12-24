@@ -3,7 +3,14 @@ import { load } from "cheerio";
 // The verified English articles retain HTML and stable heading IDs. VitePress's
 // default search splitter only recognizes headings with a hash-only anchor.
 export function splitEnglishArticle(file, html) {
-  if (!file.replaceAll("\\", "/").includes("/en/") || !html.includes("translated-article")) return;
+  const route = file.replaceAll("\\", "/");
+  // Give the catalog one searchable landing result; its Vue-generated rows
+  // are covered by the separately indexed answers.
+  if (route.endsWith("/en/problems/index.md") && html.trim()) return [{
+    titles: ["Engineering Problem Library"],
+    text: "Browse agent engineering problems by symptom, question ID, project, or source. Find full answers, regression tests, and ways to verify a fix.",
+  }];
+  if (!route.includes("/en/") || !html.includes("translated-article")) return;
   const $ = load(html);
   const article = $(".translated-article");
   const sections = [];

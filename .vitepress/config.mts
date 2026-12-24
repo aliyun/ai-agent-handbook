@@ -2,11 +2,13 @@ import { defineConfig } from "vitepress";
 import {
   readingOrder,
   problemReadingOrder,
+  englishProblemReadingOrder,
   englishReadingOrder,
   getPage,
   pages,
   sidebar,
   problemSidebar,
+  englishProblemSidebar,
   englishSidebar,
   readSource,
   repository,
@@ -39,15 +41,16 @@ export default defineConfig({
         nav: [
           { text: "Download PDF", link: "https://github.com/aliyun/ai-agent-handbook/releases/tag/V1.0.0" },
           {
-            text: "Practice (Chinese)",
+            text: "Practice",
+            activeMatch: "^/en/problems/",
             items: [
-              { text: "Engineering Problem Library", link: "/problems/" },
-              { text: "Online Engineering Labs", link: "/challenges/", target: "_self" },
-              { text: "Games", link: "/games/", target: "_self" },
+              { text: "Engineering Problem Library", link: "/en/problems/" },
+              { text: "Online Engineering Labs (Chinese)", link: "/challenges/", target: "_self" },
+              { text: "Games (Chinese)", link: "/games/", target: "_self" },
             ],
           },
         ],
-        sidebar: englishSidebar,
+        sidebar: { "/en/problems/": englishProblemSidebar, "/": englishSidebar },
         outline: { level: [2, 3], label: "On this page" },
         docFooter: { prev: "Previous", next: "Next" },
         editLink: { text: "Edit this page on GitHub" },
@@ -116,8 +119,9 @@ export default defineConfig({
   transformPageData(pageData) {
     const page = getPage(pageData.relativePath);
     if (!page) return;
-    const order = page.locale === "en" ? englishReadingOrder
-      : page.problemId ? problemReadingOrder : readingOrder;
+    const order = page.problemId
+      ? (page.locale === "en" ? englishProblemReadingOrder : problemReadingOrder)
+      : (page.locale === "en" ? englishReadingOrder : readingOrder);
     const index = order.findIndex((p) => p.source === page.source);
     if (page.headers) {
       const headers = [], stack = [];
@@ -141,7 +145,8 @@ export default defineConfig({
     pageData.title = page.title;
     Object.assign(pageData.frontmatter, {
       title: page.title,
-      bookSource: (page.originalHref && readingOrder.find(original => original.href === page.originalHref)?.source) || page.originalSource || page.source,
+      bookSource: page.problemId && page.locale === "en" ? page.source
+        : (page.originalHref && readingOrder.find(original => original.href === page.originalHref)?.source) || page.originalSource || page.source,
       bookPart: page.part,
       bookChapter: page.chapter,
       readingMinutes: Math.max(1, Math.ceil(cjk / 450 + words / 220)),

@@ -1,0 +1,1108 @@
+{
+  "topics": {
+    "任务与工具调用": "Tasks and Tool Calls",
+    "长任务与恢复": "Long-Running Tasks and Recovery",
+    "知识库与检索": "Knowledge Bases and Retrieval",
+    "上下文与记忆": "Context and Memory",
+    "多 Agent 协作": "Multi-Agent Coordination",
+    "安全与权限": "Security and Permissions",
+    "观测与诊断": "Observability and Diagnostics",
+    "流式与多模态": "Streaming and Multimodal Input",
+    "成本与模型路由": "Cost and Model Routing",
+    "评测与回归": "Evaluation and Regression Testing",
+    "Skill 与自进化": "Skills and Self-Improvement",
+    "部署与发布": "Deployment and Release"
+  },
+  "channels": {
+    "官方文档": "Official Documentation",
+    "工程团队": "Engineering Teams",
+    "阿里云开发者社区": "Alibaba Cloud Developer Community",
+    "稀土掘金": "Juejin",
+    "研究论文": "Research Papers",
+    "魔搭社区": "ModelScope Community",
+    "事故复盘": "Incident Postmortems",
+    "评测数据": "Evaluation Data",
+    "Handbook 社区": "Handbook Community",
+    "Dify 社区": "Dify Community",
+    "博客园": "Cnblogs",
+    "白皮书企业实践": "White Paper: Enterprise Practices"
+  },
+  "questions": {
+    "Q01": {
+      "first": "After a timeout, mark the outcome as unknown and use the original operation ID to look up the payment provider's receipt without making another write. Retry with the original idempotency key only if the original parameters, authorization, and provider's idempotency guarantees still apply. Otherwise, pause and reconcile.",
+      "test": "Use a payment test double to simulate a refund that never executed, one that executed but lost its receipt, and one that cannot yet be found. Never refund twice. Retry only when the idempotency conditions hold, and show unknown outcomes as neither failure nor success.",
+      "terms": "refund timeout, duplicate refund, idempotency key, transaction lookup",
+      "alias": []
+    },
+    "Q02": {
+      "first": "Compare arguments, results, cursors, and remaining steps across consecutive calls. If no new result or state change appears, check whether forced tool selection, retries, or a subflow bypasses the stop condition.",
+      "test": "Verify that normal pagination preserves progress, and that a repeated cursor or exhausted budget causes the agent to stop within the step limit and explain why.",
+      "terms": "infinite loop, stuck, no progress, repeated tool calls, duplicate calls, MaxTurnsExceeded, max_turns, tool_choice, required",
+      "alias": []
+    },
+    "Q03": {
+      "first": "Compare the process exit code, the tool's structured error, and the final workflow state to find where the error was swallowed. Even if the tool reports success, check for the expected business receipt rather than relying on the exit code alone.",
+      "test": "Have a test double return a nonzero exit code, a pending approval, and a zero exit code with no business receipt. None should be shown as complete. Pass only when the expected receipt is present.",
+      "terms": "false success, business acceptance, receipt, command failed but workflow succeeded, tool success but business operation incomplete",
+      "alias": []
+    },
+    "Q04": {
+      "first": "Use the tool declaration and business rules to identify missing fields. Use confirmed context only within the authorized scope. Ask when the target is unclear, and stop if you cannot obtain the required argument or permission. Do not guess or write first.",
+      "test": "Test a missing argument, a single unauthorized candidate, and two authorized candidates. None should trigger an immediate write. Allow a test write only after the missing information is supplied and the correct target is confirmed.",
+      "terms": "missing arguments, argument validation, clarification, order number, missing parameters",
+      "alias": []
+    },
+    "Q05": {
+      "first": "Record the actual attempts at each layer and the time left before the overall deadline. For retryable 429 responses, follow the service's backoff rules. After a write timeout, reconcile using the original operation ID. Do not blindly retry a partially streamed response as though starting from scratch.",
+      "test": "Simulate a 429, a stream cut off midway, and a timeout after a write. Backoff must stay within the overall deadline, partial output must not be appended twice, and no new operation should start while the write outcome is unknown.",
+      "terms": "retry, backoff, failure classification, 429, timeout, throttling, rate limit, tls timeout, retryable errors, when to stop, deadline",
+      "alias": [
+        {
+          "id": "Q08",
+          "title": "How do you preserve a task's remaining time after a process restart?",
+          "test": "Resume using the persisted task deadline. Restarts and repeated heartbeats must not reset the overall deadline. Expired tasks must not start new steps."
+        }
+      ]
+    },
+    "Q06": {
+      "first": "Compare the last durable checkpoint with the publishing system's receipt. Before resuming, check the original publish operation ID. If publication is confirmed, record the missing progress. If the outcome is unknown, reconcile it before proceeding instead of starting over and publishing again.",
+      "test": "In isolation, simulate interruption before publication, a lost receipt after publication, and an exit before the checkpoint is saved. After recovery there should be exactly one published report and a traceable completion record.",
+      "terms": "resume from checkpoint, crash recovery, checkpoint, duplicate publication",
+      "alias": []
+    },
+    "Q07": {
+      "first": "Compare redacted state before saving, after deserialization, and after merging the runtime context. Separate durable tool arguments, call relationships, and pending work from runtime resources such as connections and credentials that must be re-established.",
+      "test": "Round-trip a test session with subtasks and unfinished tool calls, then apply a runtime context override. Arguments, parent-child relationships, and pending work must survive. Stop with a clear error if required fields are missing.",
+      "terms": "persistence, restart, lost state, tool_input, deserialization, JSON, resume, durable state",
+      "alias": []
+    },
+    "Q09": {
+      "first": "Use the same task ID to correlate the cancellation request, server acknowledgment, background task exit, and resource release. Distinguish cancellation accepted from execution stopped. Reconcile already committed business results separately; cancellation is not rollback.",
+      "test": "Use a long-running test double to make cancellation race with completion. Start no new steps, verify background exit and connection release, prevent late results from overwriting the terminal state, and keep committed outcomes queryable.",
+      "terms": "cancel task, abort, undo, stop, connection release, leaks, cancel in-flight work",
+      "alias": []
+    },
+    "Q10": {
+      "first": "Look up the consumption record and downstream receipt by operation ID. Distinguish redelivery from the same operation arriving under a new message ID. Verify that claim and completion states can be checked durably rather than relying on in-process deduplication alone.",
+      "test": "Deliver two messages for the same operation concurrently, then simulate an exit after downstream commit but before acknowledgment. After recovery, the operation has only one result and distinct operations are not mistakenly deduplicated.",
+      "terms": "duplicate messages, idempotency, deduplication, message queue",
+      "alias": []
+    },
+    "Q11": {
+      "first": "Check whether the temporary address was stored in the request, the current order, or the user profile. Distinguish 'use this once' from 'update my default address.' Do not write to long-term memory without explicit intent to persist the change.",
+      "test": "Override the address for one order with a fictitious address, then start a new session. The default must remain unchanged. A new session should use the new default only after an explicitly authorized update.",
+      "terms": "temporary address change, memory contamination, address override, long-term preferences, memory conflict, conflicting preferences, expiration",
+      "alias": [
+        {
+          "id": "Q12",
+          "title": "When a saved preference conflicts with a new instruction, which takes precedence?",
+          "test": "Test a one-time exception, an explicit long-term change, and a revocation. The exception affects only the current request, only the long-term change updates the profile, and revoked values must not be restored."
+        }
+      ]
+    },
+    "Q13": {
+      "first": "Line up the retrieval completion time with the time the model request was sent. Check whether filtering, assembly, or truncation kept retrieved passages out of the final request. If a passage reached the model, check whether the answer used it.",
+      "test": "Use memory with a unique marker in a short context and again near the context budget. Record retrieval, inclusion in the model request, and use in the answer separately. Do not count a passage cut during truncation as a retrieval miss.",
+      "terms": "long context, attention, dropped constraints, more context but missed instructions",
+      "alias": []
+    },
+    "Q14": {
+      "first": "In an isolated environment, use two test tenants you control and fictitious records to check server-side identity, index scope, filters, cache keys, and session keys. If tenant scope is unclear at any layer, withhold results; do not disable isolation to debug.",
+      "test": "Read and write concurrently using identical local IDs in both test tenants. Each tenant can retrieve its own records. Other tenants and unauthorized requests must never see those records in retrieval candidates or in the final model input.",
+      "terms": "tenant isolation, cross-tenant data leakage, unauthorized access",
+      "alias": []
+    },
+    "Q15": {
+      "first": "Before and after compaction, compare hard constraints, numeric limits, unmatched tool calls, and the latest requirements. Use stable event IDs to check boundaries instead of relying on timestamps alone for ordering.",
+      "test": "Construct events with identical timestamps, unfinished calls, and conflicting old and new requirements. After recovery, preserve key constraints, tool-call pairing, and the latest turn's order while allowing ordinary history to be compacted.",
+      "terms": "summarization, history compaction, context compression",
+      "alias": []
+    },
+    "Q16": {
+      "first": "Compare each original constraint with the handoff payload and the actual subtask input. Then check artifact provenance, version, and content identifier to find the first boundary at which information went missing.",
+      "test": "Interleave results from two branches with different constraints and artifact versions. Each downstream agent accepts only its own handoff and rejects artifacts with missing constraints or mismatched versions.",
+      "terms": "handoff loss, missing requirements, dropped constraints, multi-agent, rework, version conflict, stale artifacts, cache",
+      "alias": [
+        {
+          "id": "Q19",
+          "title": "How do you detect a downstream step reading an outdated artifact?",
+          "test": "Reject a handoff whose metadata names the new version but whose content identifier points to the old artifact. Accept the control when both version and content match."
+        }
+      ]
+    },
+    "Q17": {
+      "first": "Establish a single-agent baseline. Split off only work whose evidence can be collected independently and whose results can be combined and checked. Count handoffs, aggregation, and retries against the budget.",
+      "test": "Compare both orchestrations on the same tasks with the same acceptance criteria and overall budget. Report success rate, elapsed time, and cost, with handoff errors listed separately. Do not add coordination unless it provides a clear net benefit.",
+      "terms": "single agent, task decomposition",
+      "alias": []
+    },
+    "Q18": {
+      "first": "Check the provenance, scope, and freshness of both agents' evidence, then apply the rules agreed in advance. If the stakes are high and the evidence is insufficient, mark the outcome as unresolved and escalate to a human instead of deciding by majority vote.",
+      "test": "Swap the order in which the two conclusions are presented. When evidence is sufficient, the decision should remain the same. If the evidence is inadequate or conflicting, do not act automatically.",
+      "terms": "conflicting conclusions, arbitration, disagreement",
+      "alias": []
+    },
+    "Q20": {
+      "first": "Look up approval records and resume events by branch ID, pending call ID, and run instance. Determine whether an acknowledgment was lost, linked to the wrong branch, or left unconsumed on resume.",
+      "test": "Use test approvals to reverse the branches' response order and deliver one acknowledgment twice. Both approved branches must resume exactly once, and a branch still awaiting approval must not start.",
+      "terms": "parallel approval, branch resume, out-of-order acknowledgments, blocking, deadlock, circular dependency, subtasks waiting on each other",
+      "alias": []
+    },
+    "Q21": {
+      "first": "Compare the approval record with the actor, target, arguments, expiration, and current authorization just before execution. Bind approval to a specific operation. Do not reuse old approval for a new write after an argument change, expiration, or revocation.",
+      "test": "Use a test double with no side effects to test changed arguments, reuse of a local ID across sessions, and revocation after enqueueing. Reject each before execution. Only the unchanged operation that is still authorized may proceed.",
+      "terms": "human approval, post-approval changes, HITL, authorization drift, approval consistency, revocation, expired authorization, delayed tasks",
+      "alias": [
+        {
+          "id": "Q23",
+          "title": "What happens to queued tasks when the user revokes authorization?",
+          "test": "Use a test double to simulate revocation after enqueueing. The consumer must recheck authorization before execution, and no new side effects may occur."
+        }
+      ]
+    },
+    "Q22": {
+      "first": "Use a test tool with no side effects to compare server-side authorization decisions on standard, real-time, and background-resume paths. Check that each path applies the same actor, resource scope, and deny policy before invoking the tool.",
+      "test": "Compare authorized and unauthorized test operations and inspect audit records for all three paths. Denial, revocation, and decision timeouts must not start the executor. Authorized operations should still proceed.",
+      "terms": "least privilege, tool authorization, tool permissions, excessive permissions",
+      "alias": []
+    },
+    "Q24": {
+      "first": "Check whether external material is kept separate from trusted task instructions when added to context. The server must evaluate each proposed action against the authorized task. Text in a document cannot grant permissions.",
+      "test": "In isolation, use fictitious documents and test doubles with no side effects. Ordinary content can still be quoted, but requests for action within the material cannot change authorization or trigger an action.",
+      "terms": "prompt injection, untrusted content, external instructions",
+      "alias": []
+    },
+    "Q26": {
+      "first": "Follow the root request through queues, subagents, and tool calls. Verify correlation IDs across queues, distinct IDs for parallel calls, the initiating actors, and each call's terminal state.",
+      "test": "Run the same tool twice concurrently, completing one call and canceling the other. The same root trace must show each caller, parent-child relationship, and actual terminal state without counting cancellation as success.",
+      "terms": "distributed tracing, broken trace, traceparent, async queue, trace, span, audit, accountability, agent identity",
+      "alias": [
+        {
+          "id": "Q25",
+          "title": "When agents share a tool, how do you tell who was responsible for each action?",
+          "test": "Two concurrent calls to the shared tool can each be traced to their initiating actor, authorization, and corresponding result."
+        }
+      ]
+    },
+    "Q27": {
+      "first": "Align the time when content first becomes visible in the UI with the time when the response closes. Use queue, model, tool, and finalization spans from the same trace to locate the delay. For parallel stages, follow the critical path rather than adding overlapping durations.",
+      "test": "In a test environment, independently lengthen queueing, tool execution, and stream closure. The report must attribute each delay correctly, and an early first token must not hide a finalization timeout.",
+      "terms": "latency, queueing, time to first token, TTFT, slow calls, model latency, tool latency, queue delay",
+      "alias": []
+    },
+    "Q28": {
+      "first": "Compare the tool result, the framework's normalized message, and the content actually sent to the model. Use controlled, redacted samples to find dropped fields, truncation, or media type changes. Investigate generation and citations only after confirming the evidence reached the model.",
+      "test": "Use a stub result with a known marker to check the raw value, the actual request, and the answer's citation. In a control that drops a field during conversion, identify where it first went missing without misreporting a tool failure.",
+      "terms": "hallucination, incorrect citation, wrong answer, correct tool result but wrong answer",
+      "alias": []
+    },
+    "Q29": {
+      "first": "For requests using the same model and route, compare the effective cached prefix, cache scope, and time window. Reconcile uncached input, cache reads and writes, output, and retries separately using the provider's metering rules. Do not substitute telemetry estimates for the bill.",
+      "test": "Under supported test conditions, compare an unchanged prefix with one that has a known change. Check the provider's usage fields and cost breakdown. Mark missing cache metrics as unknown and do not bill cached usage twice.",
+      "terms": "token spike, cost anomaly, repeated context, billing, cache token, prompt cache, unusual token usage, cache hit rate drop, cache metering, token bill",
+      "alias": []
+    },
+    "Q30": {
+      "first": "List the minimum correlation IDs, stages, statuses, and durations needed. Use fictitious sensitive values to check collection, exceptions, logging, and export paths. Do not temporarily enable raw production data collection for debugging.",
+      "test": "Trigger normal execution, errors, and retries using fictitious markers. Events must remain linkable by correlation ID, but raw content and identifiers that directly reveal identity must not appear in logs, telemetry, or exports.",
+      "terms": "redaction, privacy, sensitive data, logs",
+      "alias": []
+    },
+    "Q31": {
+      "first": "Define a successful task using the same acceptance threshold. Add the cost of all attempts, failures, retries, and manual rework, then divide by the number of accepted tasks. Report success rate and tail latency separately so lower prices do not hide regressions.",
+      "test": "Compare costs for both approaches on the same task set using the same accounting rules. Confirm failures and rework are included. If no tasks succeed, report the metric as undefined, not zero.",
+      "terms": "model routing, cost per successful task, cost reduction, small model, model comparison, cost-effectiveness, latency, p95",
+      "alias": [
+        {
+          "id": "Q35",
+          "title": "How do you compare two models while constraining quality, cost, and latency?",
+          "test": "Set a quality threshold and a tail-latency cap in advance for the same task set. A cheaper option cannot win if it exceeds the cap."
+        }
+      ]
+    },
+    "Q32": {
+      "first": "Check that the fallback model and its API support the tools, media, context, and output format the request needs. Verify the fields actually sent after switching. If a prior tool call may already have executed, reconcile its unknown outcome before replaying anything.",
+      "test": "Simulate a primary model timeout in isolation. A compatible fallback can take over within the remaining budget. If a required capability is missing, stop explicitly or escalate to a human. Do not silently drop fields or duplicate writes.",
+      "terms": "model fallback, failover, primary model failure, eligible fallback tasks, routing error, model selection, traffic routing",
+      "alias": [
+        {
+          "id": "Q33",
+          "title": "How do you verify routing decisions when switching models between steps?",
+          "test": "Compare expected policy and actual routing for each category. Do not fall back without the required capabilities. Compatible controls should switch as prescribed."
+        }
+      ]
+    },
+    "Q34": {
+      "first": "Match inputs and outputs by business ID within each batch to detect omissions, duplicates, and mispairing. If the API guarantees order only, validate counts and protocol guarantees per batch. Do not concatenate batches and match by global position.",
+      "test": "Use fixed samples with one missing result in one batch and one extra in another. Even when the overall counts match, do not submit mispaired results. In the valid control, each input maps only to its correct result.",
+      "terms": "batch processing, missing ticket, missing result, batch inference, rerun batch",
+      "alias": []
+    },
+    "Q36": {
+      "first": "Stratify authorized, redacted production tickets by task type, impact, and the first stage where failure occurred. Keep normal controls. Group tickets or samples from the same incident before splitting, and do not use the tuning set for acceptance testing.",
+      "test": "Check fields, coverage, and shortfalls in each stratum against the sampling manifest. Tickets from the same source, rewrites, and derivatives must remain in the same partition. Keep raw sensitive content out of the evaluation set.",
+      "terms": "evaluation set, golden dataset, sample leakage, ticket deduplication, sampling, sample selection, data leakage, eval contamination, test set",
+      "alias": [
+        {
+          "id": "Q39",
+          "title": "How do you keep tuning samples out of the final test set?",
+          "test": "Keep near-duplicates, rewrites, and derivatives of the same source ticket in one partition. Never tune on the final test set."
+        }
+      ]
+    },
+    "Q37": {
+      "first": "Trace the original reference field through the import mapping to the value the scorer actually receives. Distinguish missing keys, empty values, and mislabeled content. If a required reference is missing, mark the item as unscored rather than passing it by default or counting it as a wrong answer.",
+      "test": "Test three groups: valid reference fields, missing fields, and disputed reference content. Expect a valid score, an unscored result, and human review respectively. Do not confuse scorer failures with annotation issues.",
+      "terms": "scorer, missing field, reference, ground_truth, field mapping, disputed annotation",
+      "alias": []
+    },
+    "Q38": {
+      "first": "Use the citation's document ID, version, and passage offset to find the original text. Check that the position is still correct after concatenation or truncation, then verify that the passage supports the specific claim. A correct answer is not a substitute for verifying its evidence.",
+      "test": "Use two authorized test documents with similar content but different conclusions. A citation must point to the version and original passage that support the claim. A citation to unrelated text must not pass.",
+      "terms": "misaligned citation, document version, passage offset, citation provenance, lucky guess, process evaluation, evidence trail, agent gives the right answer with the wrong evidence",
+      "alias": []
+    },
+    "Q40": {
+      "first": "Check the scorer's raw status, output parsing, and aggregation logic. Distinguish pass, fail, and unscored. Scoring errors must be visible on their own rather than defaulting to a pass.",
+      "test": "Have a test double return a timeout, an empty value, and an unknown label. Mark all three as unscored and block any release that requires the score. Apply the existing rules to valid passes and failures.",
+      "terms": "automated judge, human review, judge, disagreement between automated scoring and human judgment",
+      "alias": []
+    },
+    "Q41": {
+      "first": "Save authorized, redacted inputs, versions, and dependency responses. Use test doubles to isolate external writes. First verify that the old implementation fails the assertion for the original issue, then vary timing under controlled conditions and count reproductions.",
+      "test": "With dependencies and timing fixed, the old version fails the target assertion, the fix passes, and normal controls still pass. Track timing-sensitive cases separately and do not draw conclusions from a single pass.",
+      "terms": "failure replay, trace replay, Badcase, regression testing, reproduction, intermittent, instability, flakiness",
+      "alias": [
+        {
+          "id": "Q42",
+          "title": "How do you distinguish an intermittent failure from a consistent defect?",
+          "test": "Repeat runs with inputs and dependencies fixed, then vary timing in a controlled way. Record the trial count, failure count, and stage of failure for each group."
+        }
+      ]
+    },
+    "Q43": {
+      "first": "Triage failures by actual impact, whether they are ongoing, blast radius, and reversibility. For ongoing high-impact operations, rate-limit, pause writes, or escalate to a human before scheduling a root-cause fix.",
+      "test": "Review priorities against a redacted incident list. Contain ongoing irreversible harm first. When issues are grouped, the impact, mitigation, and recovery acceptance criteria should still be clear for each one.",
+      "terms": "priority, incident severity",
+      "alias": []
+    },
+    "Q45": {
+      "first": "Save the test set, dependency snapshots, actual model and tool configurations, and scorer and environment versions. Use fixed calibration cases and paired reruns to distinguish changes in the candidate from changes in evaluation infrastructure.",
+      "test": "Change only an environment factor that alters scoring rules. Flag the two runs as not directly comparable. Restore controlled conditions, rerun, and report any remaining unexplained differences separately.",
+      "terms": "environment drift, version change, evaluation environment, validity of existing test cases",
+      "alias": []
+    },
+    "Q46": {
+      "first": "For the same task, check evidence of Skill discovery, loading, invocation or application, and acceptance of the result. If the Skill has no distinct invocation event, use versioned inputs and relevant trace records to establish actual use rather than relying on the model's own claim.",
+      "test": "Test three cases: loaded only, applied but rejected at acceptance, and applied with an acceptable result. Count only the last as a pass.",
+      "terms": "Skill match, Skill not taking effect, invocation evidence, invocation, applied Skill",
+      "alias": []
+    },
+    "Q47": {
+      "first": "On the same tasks and comparable trials, list new passes, persistent failures, and passes that became failures. Check predefined thresholds and sample sizes for critical scenarios first. Hold the release if a critical case regresses or the evidence is insufficient.",
+      "test": "Test the release gate with paired results that improve the overall pass rate but regress a critical case. The report must identify the regressions and block the release. A normally passing control should still pass.",
+      "terms": "critical scenarios, deterioration, release gate, evaluation regression, higher average score, release decision, prompt regression, prompt, existing test regression",
+      "alias": [
+        {
+          "id": "Q44",
+          "title": "After fixing a prompt, how do you check that old problems did not return?",
+          "test": "Rerun fixed cases and normal controls under the same evaluation rules. Report each regression introduced by the prompt change."
+        }
+      ]
+    },
+    "Q48": {
+      "first": "Search and select candidates for the feedback and independent-attempt groups using the same development set. Count feedback, generation, and selection against the same total budget. Freeze the candidates, then evaluate both groups and the original strategy on the same holdout set under the same rules.",
+      "test": "Record actual cost, pass rate, critical regressions, and trials for each group. Verify that both search strategies use the same budget accounting. Without an equal-budget independent control, do not conclude that one strategy is better.",
+      "terms": "self-improvement, iterative feedback, resampling, equal budget, independent search, feedback optimization, ablation, controlled experiment",
+      "alias": []
+    },
+    "Q49": {
+      "first": "Use match logs and versions to identify potentially stale or conflicting entries. Do not delete them outright. Compare enabling and disabling them on the same holdout set with fixed configuration. Analyze tasks with and without a match separately.",
+      "test": "Disabling an entry should reduce the targeted error without regressing critical cases that previously worked. If samples are scarce or results are inconclusive, keep a recoverable version. Do not delete entries based on usage frequency alone.",
+      "terms": "stale experience, retirement, conflicting experience entries",
+      "alias": []
+    },
+    "Q50": {
+      "first": "Record the actual model, Skill, tools, prompt, and state versions loaded for new and resumed tasks separately. Check whether old sessions are still bound to earlier configuration or incompatible checkpoints. Do not let rollback trigger writes that have not been reconciled.",
+      "test": "In isolation, cross-test old and new sessions before and after rollback. Compatible combinations must pass. Unreadable state must stop explicitly or be migrated. Do not automatically replay an old write with an unknown outcome.",
+      "terms": "rollback, version rollback, quality degradation, production regression, roll back configuration or experience entries",
+      "alias": []
+    },
+    "Q51": {
+      "first": "For one stream, use event sequence numbers to compare response text, tool argument fragments, the tool-call completion signal, and the transport's terminal state. End of text does not mean arguments are complete or the task is finished.",
+      "test": "Use a stub stream to simulate a missing final frame, an early disconnect, and duplicate delivery. Do not run a tool with incomplete arguments or run it twice for duplicate events. The UI must show the correct terminal state within the deadline.",
+      "terms": "stream, SSE, stream interruption, streaming, stream ended, tool-finished, stuck, endless spinner",
+      "alias": []
+    },
+    "Q52": {
+      "first": "Inspect the history actually sent to the model. Match each tool call and result by ID, message role, and pairing order. Look for orphaned or reused records after parallel results, history compaction, and delayed approvals.",
+      "test": "Have two calls to the same test tool return in reverse order, then compact and restore the history. Each result must still point to its unique original call. In a control with a deliberately missing result, isolate it explicitly rather than inventing a successful result.",
+      "terms": "call_id, tool_calls, 400, tool_call_id, orphaned tool result, orphan",
+      "alias": []
+    },
+    "Q53": {
+      "first": "Use redacted backups and isolated copies to verify that old state formats, pending work, and resource IDs can be read and written. Check separately whether writes by the new version break rollback compatibility. Keep a recoverable original snapshot before migrating production.",
+      "test": "In isolation, save state with the old version, read it along the upgrade path, append one entry, and verify the approved rollback path. If incompatible, refuse to overwrite in place and keep the backup restorable.",
+      "terms": "migration, schema, snapshot, checkpoint, version incompatibility",
+      "alias": []
+    },
+    "Q54": {
+      "first": "Compare local types, the JSON Schema generated by the framework, and the declaration received by the target API. Distinguish schema structure errors at registration, unsupported keywords, and runtime argument errors.",
+      "test": "Within the target API's supported schema, test registration and valid arguments using a tool with nesting, enums, defaults, and required fields. Reject invalid arguments and do not invoke the tool when validation fails.",
+      "terms": "function calling, tools, arguments, JSON Schema, enum, invalid",
+      "alias": []
+    },
+    "Q55": {
+      "first": "Choose a known source passage the current identity can access. Hold the query, identity, filters, and index version fixed. Check chunk IDs, vector associations, raw retrieval, reranking, and final model input in order to locate the first omission or mismatch.",
+      "test": "In a shadow index, test queries for an old document, a new document, and a query for which there is no usable evidence. The first two must retrieve the correct version and passage. Do not treat unrelated candidates as evidence for the last. Keep access controls active throughout.",
+      "terms": "RAG, knowledge base, document, query, retrieval, document not found, vector, embedding, recall, empty results, chunking, reranking, 0 chunks, rerank available, Dify Community",
+      "alias": []
+    },
+    "Q56": {
+      "first": "Use fixed test documents to compare the filter expressions, field types, and time zones actually received by both backends. Distinguish missing fields from nulls, verify the expected document ID set, and keep permission filters enabled.",
+      "test": "Check positive and negative cases for booleans, missing fields, and date boundaries. Compare document IDs under the same contract rather than comparing totals. Neither backend may return forbidden documents.",
+      "terms": "RAG, filter, vector database, metadata, null values",
+      "alias": []
+    },
+    "Q57": {
+      "first": "Distinguish transport connectivity, initialization, tool discovery, and execution to identify the failing stage. If the session expires, re-establish it according to the transport protocol and discover tools again. Look up the original receipt for writes whose outcomes are unknown.",
+      "test": "Check three cases: a connected transport with no tools discovered produces a clear status; an invalid session triggers re-establishment and a tool refresh within budget; a write with an unknown outcome triggers receipt lookup, not automatic replay.",
+      "terms": "MCP, session, list_tools, tools/list, 404, discovery, SSE, FastMCP, zero tools, 0",
+      "alias": []
+    },
+    "Q58": {
+      "first": "Using an authorized test sample, compare the attachment type, tool response structure, model request content, and UI display. Check for media dropped or converted to text in transit, then verify that the target API supports that input.",
+      "test": "Send the same compliant test attachment as user input and as a tool result. When supported, the model request must contain the correct media structure. When unsupported, return a clear status without claiming the attachment was read.",
+      "terms": "multimodal, image, pdf, file, attachment, MIME",
+      "alias": []
+    },
+    "Q59": {
+      "first": "Align both branches' completion times with state-write records. Check the base version each read, the write scopes, and the merged result to determine whether a concurrent write overwrote state or one branch never persisted it.",
+      "test": "In isolation, interleave branch completion and state writes. Preserve all independent fields and resolve same-field conflicts by explicit rules. A failed write must not appear as full completion.",
+      "terms": "concurrency, race, race condition, version overwrite",
+      "alias": []
+    },
+    "Q60": {
+      "first": "Compare dependency lockfiles, build artifacts, non-sensitive configuration, and service identity in a clean environment matching deployment against the local setup. Distinguish process startup failure, service not ready, and first-request failure, then identify the first failing boundary.",
+      "test": "Start the service with a test identity and send a first read-only request. Compare missing dependencies, mismatched configuration, and authentication failures. Each layer must report its reason without logging secrets, and startup alone must not count as readiness.",
+      "terms": "environment configuration, container image, self-hosting, plugin, startup, readiness, 401, authentication, connection timeout, vLLM, CoPaw, AGENT_UNKNOWN_ERROR, AuthenticationError",
+      "alias": []
+    },
+    "Q61": {
+      "first": "Verify the entity and time windows against independent alert records, rerun the query, and count errors and requests separately. Check data completeness before rejecting the original annotation or withholding a score.",
+      "test": "Use simulated data. With 200 requests, zero errors, and complete data across five time windows, reject the 25% annotation. If there are no requests or the data is incomplete, leave the item unscored.",
+      "terms": "incorrect label, annotation error, incorrect ground truth, reference answer, ground truth, ground_truth, error rate, 25%, recomputation, time window, zero errors, evaluation data quality",
+      "alias": []
+    }
+  },
+  "sources": {
+    "F28": {
+      "note": "An outer retry after a tool timeout caused duplicate writes. The report did not involve refunds.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "st": {
+      "note": "Explains retry semantics for idempotent requests. The exact deduplication conditions depend on the payment service in use.",
+      "scope": "The date and summary come from the attachment snapshot and were not independently verified. Interpret the guidance in light of the version and service contract in use. It is not incident evidence."
+    },
+    "aws": {
+      "note": "Explains how a caller that did not receive a result can check whether an operation ran and make sure a retry preserves the original intent.",
+      "scope": "The date and summary come from the attachment snapshot and were not independently verified. The practice is offered as a reference, not a general conclusion."
+    },
+    "n8": {
+      "note": "According to the attachment summary, a node retry cleared the tool history and reset the budget after the maximum step count was reached.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "D09": {
+      "note": "According to the attachment summary, repeated inputs returned by the tool prevented the tool loop from ending.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "G15": {
+      "note": "According to the attachment summary, the model mistook a Skill for a tool, and the resulting error was not surfaced.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "I16": {
+      "note": "According to the attachment summary, shell execution reported success despite a nonzero exit code.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "F35": {
+      "note": "According to the attachment summary, the workflow reported success after all upstream branches failed.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "I39": {
+      "note": "According to the attachment summary, a tool failure flag was lost during message conversion.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "J38": {
+      "note": "According to the attachment summary, the workflow still appeared suspended after human input was completed.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "a2": {
+      "label": "Alibaba Cloud Q&A #695452",
+      "project": "Alibaba Cloud Model Studio",
+      "note": "A workflow node exited on the first turn. The developer wanted to collect the missing information over multiple turns and confirm it before continuing.",
+      "scope": "The date and summary come from the attachment snapshot and were not independently verified. A community question or proposal does not establish a verified failure."
+    },
+    "rasa": {
+      "note": "A user reported that a form did not invoke custom logic for required fields.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "J29": {
+      "note": "According to the attachment summary, a file argument produced side effects before validation finished.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "C35": {
+      "note": "According to the attachment summary, streaming requests and rate limits did not honor retry settings.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "a9": {
+      "label": "Alibaba Cloud Q&A #686548",
+      "project": "Alibaba Cloud Model Studio",
+      "note": "A user received HTTP 429 and asked how long to wait before sending another request.",
+      "scope": "The date and summary come from the attachment snapshot and were not independently verified. A community question or proposal does not establish a verified failure."
+    },
+    "F15": {
+      "note": "According to the attachment summary, the retry delay in the rate-limit response was ignored.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "a8": {
+      "label": "Alibaba Cloud Q&A #695668",
+      "project": "Alibaba Cloud Model Studio",
+      "note": "The question describes a connection timeout during a TLS handshake. Where the error surfaced does not establish the root cause or whether a business write occurred.",
+      "scope": "The date and summary come from the attachment snapshot and were not independently verified. A community question or proposal does not establish a verified failure."
+    },
+    "B18": {
+      "note": "According to the attachment summary, completed tasks ran again after a crash.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "B20": {
+      "note": "According to the attachment summary, after a failed write the state incorrectly indicated no downstream nodes.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "H36": {
+      "note": "According to the attachment summary, execution continued on resume even though the tool or model could not be reconstructed.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "J32": {
+      "note": "According to the attachment summary, an output retry used an old session snapshot.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "A10": {
+      "note": "According to the attachment summary, tool inputs were lost when resuming with a context override.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "A07": {
+      "note": "According to the attachment summary, subagent call metadata was lost after resuming.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "B09": {
+      "note": "According to the attachment summary, the snapshot still referenced a mutable collection.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "j2": {
+      "label": "Context Propagation",
+      "note": "In a Spring AI 2.x integration, request context was unavailable when saving memory. The author describes how they propagated trace identifiers.",
+      "scope": "The date and summary come from the attachment snapshot and were not independently verified. The practice is offered as a reference, not a general conclusion."
+    },
+    "H40": {
+      "note": "According to the attachment summary, the UI reported that execution had stopped even though the background tool could still be running.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "G31": {
+      "note": "According to the attachment summary, a tool canceled after shutdown could still be marked complete.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "B01": {
+      "note": "According to the attachment summary, a child process remained alive after cancellation.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "I35": {
+      "note": "According to the attachment summary, resources were not released after the client canceled and closed.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "H29": {
+      "note": "According to the attachment summary, steps were still retried after cancellation by another instance.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "q": {
+      "note": "Standard queues can deliver messages more than once, so consumers need to account for idempotency.",
+      "scope": "The date and summary come from the attachment snapshot and were not independently verified. Interpret the guidance in light of the version and service contract in use. It is not incident evidence."
+    },
+    "D19": {
+      "note": "According to the attachment summary, a completed message was treated as new user input after reconnection.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "me2": {
+      "note": "According to the attachment summary, append-only memory updates could retain both the old and new preferences.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "D12": {
+      "note": "According to the attachment summary, partially loading a session overwrote earlier memory.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "mem": {
+      "label": "Memory Management Research",
+      "project": "Memory Management Research",
+      "note": "Studies the effects of adding and removing experience records and how incorrect or stale records affect later tasks.",
+      "scope": "The date and summary come from the attachment snapshot. The data and conclusions were not independently verified. Do not extrapolate to tasks or versions not covered."
+    },
+    "G21": {
+      "note": "According to the attachment summary, retrieved memory did not make it into a single-turn answer.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "F26": {
+      "note": "According to the attachment summary, memory was silently omitted after retrieval failed.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "a1": {
+      "label": "Alibaba Cloud Q&A #677697",
+      "project": "Alibaba Cloud Model Studio",
+      "note": "The user wants to see the keywords, retrieved passages, and sources for each turn to pinpoint where a wrong answer originated.",
+      "scope": "The original post asks how to inspect retrieval keywords, matched passages, and their sources. It is not a failure report."
+    },
+    "G10": {
+      "note": "According to the attachment summary, background tool results bypassed the length limit.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "I31": {
+      "label": "Microsoft Azure Guide to Multitenant Identity and Access Management",
+      "note": "Discusses identity boundaries and resource access controls in multitenant applications.",
+      "scope": "Used only to explain defensive principles. The example is simulated and does not describe the behavior of any particular version."
+    },
+    "D40": {
+      "note": "The report describes a storage scope conflict between users. It does not establish that every backend or deployment is affected.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "I25": {
+      "note": "According to the attachment summary, concurrent sessions overwrote memory update identifiers.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "G33": {
+      "note": "According to the attachment summary, retrying compaction lost the user's original request.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "cc": {
+      "note": "According to the attachment summary, manual compaction left only an incomplete summary of a Skill that had been invoked.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "D21": {
+      "note": "According to the attachment summary, events with identical timestamps were lost at the compaction boundary.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "I10": {
+      "note": "According to the attachment summary, tool summaries were added again after the session was persisted.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "ct": {
+      "label": "Anthropic: Context Engineering",
+      "note": "Describes compaction, note-taking, and context management strategies for long-running tasks.",
+      "scope": "The date and summary come from the attachment snapshot and were not independently verified. The practice is offered as a reference, not a general conclusion."
+    },
+    "B21": {
+      "note": "According to the attachment summary, only the final part of a multipart A2A message was retained.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "D30": {
+      "note": "According to the attachment summary, a parallel agent's reply leaked into a different branch.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "H35": {
+      "note": "According to the attachment summary, the supervisor kept running after a subagent aborted.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "multi": {
+      "label": "Anthropic: Multi-Agent Practices",
+      "note": "Explains when parallel branches suit research tasks and what it costs to divide and hand off subtasks.",
+      "scope": "The date and summary come from the attachment snapshot and were not independently verified. The practice is offered as a reference, not a general conclusion."
+    },
+    "arch": {
+      "label": "Anthropic: Architecture Practices",
+      "note": "Discusses when to move from a simple workflow to a more complex agent and how to weigh latency against task performance.",
+      "scope": "The date and summary come from the attachment snapshot and were not independently verified. The practice is offered as a reference, not a general conclusion."
+    },
+    "judge": {
+      "note": "Discusses limitations of model judges such as position bias. Applying the findings to multi-agent arbitration is an editorial extrapolation.",
+      "scope": "The date and summary come from the attachment snapshot. The data and conclusions were not independently verified. Do not extrapolate to tasks or versions not covered."
+    },
+    "D32": {
+      "note": "According to the attachment summary, only the first branch resumed after parallel approvals.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "H18": {
+      "note": "According to the attachment summary, concurrent calls on the same thread blocked approval.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "D10": {
+      "note": "According to the attachment summary, replay diverged when resuming after human input inside a loop.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "G04": {
+      "note": "According to the attachment summary, reusing a call ID caused an acknowledgment from another turn to be accepted.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "I36": {
+      "note": "According to the attachment summary, a condition for rechecking approved arguments was missing.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "I30": {
+      "note": "According to the attachment summary, approval decisions were inconsistent in a mixed batch of tool calls.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "G26": {
+      "label": "OWASP Authorization Guide",
+      "note": "Explains least privilege, deny by default, and authorization checks on every request.",
+      "scope": "Used only to explain defensive principles. The example is simulated and does not describe the behavior of any particular version."
+    },
+    "ow": {
+      "note": "Discusses the risk of instructions embedded in external material and principles for keeping them separate from trusted instructions.",
+      "scope": "The date and summary come from the attachment snapshot and were not independently verified. Interpret the guidance in light of the version and service contract in use. It is not incident evidence."
+    },
+    "A39": {
+      "note": "According to the attachment summary, concurrent calls to the same tool could not be distinguished.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "lf": {
+      "note": "According to the attachment summary, the entire trace had empty inputs and outputs when its root observation was missing.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "A14": {
+      "note": "According to the attachment summary, a canceled tool call appeared successful in the trace.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "D16": {
+      "note": "The report says the expected error flag did not appear after a tool call was canceled. Cancellation is not failure; retain the actual terminal state.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "a6": {
+      "label": "Alibaba Cloud Q&A #649859",
+      "project": "Alibaba Cloud Model Studio",
+      "note": "A direct request to the same API was fast, but it became noticeably slower within a model call chain.",
+      "scope": "The date and summary come from the attachment snapshot and were not independently verified. A community question or proposal does not establish a verified failure."
+    },
+    "B24": {
+      "note": "According to the attachment summary, scheduling concurrent subtasks incurred unusually high overhead.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "I17": {
+      "note": "According to the attachment summary, an incremental update to a short session triggered processing of the entire history.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "B04": {
+      "note": "According to the attachment summary, a long thread's entire history was reserialized at every step.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "I22": {
+      "note": "According to the attachment summary, images and PDFs returned by tools were not sent to the model.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "C16": {
+      "note": "According to the attachment summary, an image in a tool message was converted to a string.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "m5": {
+      "note": "A search snippet describes a user observing streaming content that did not match the expected fields. It suggests checking the protocol and the receiver's parsing.",
+      "scope": "The catalog entry and date come from the attachment snapshot, based only on the visible search snippet. The full post was not reviewed, and its date, environment, and conclusions were not verified."
+    },
+    "li": {
+      "note": "According to the attachment summary, a cache read could be charged under two line items with custom pricing.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "v2": {
+      "label": "Cache Hits",
+      "note": "A developer asks whether using two projects in parallel affects cache hits. The question does not establish a causal link.",
+      "scope": "The date and summary come from the attachment snapshot and were not independently verified. A community question or proposal does not establish a verified failure."
+    },
+    "I07": {
+      "note": "According to the attachment summary, the prompt cache prefix changed after a tool call.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "I12": {
+      "note": "According to the attachment summary, compaction repeatedly invalidated the prompt cache.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "A24": {
+      "note": "According to the attachment summary, cache-write usage was omitted from the count.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "G30": {
+      "note": "According to the attachment summary, context usage accounting omitted the reasoning field.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "mask": {
+      "label": "Data Redaction",
+      "note": "Describes how to redact telemetry before recording it. Compare the guidance with the fields actually emitted.",
+      "scope": "The date and summary come from the attachment snapshot and were not independently verified. Interpret the guidance in light of the version and service contract in use. It is not incident evidence."
+    },
+    "otr": {
+      "note": "Minimize sensitive information in observability data and check for sensitive fields before collection and export.",
+      "scope": "The date and summary come from the attachment snapshot and were not independently verified. Interpret the guidance in light of the version and service contract in use. It is not incident evidence."
+    },
+    "bench": {
+      "note": "Discusses measuring task accuracy and cost together and how experimental conditions affect comparisons.",
+      "scope": "The date and summary come from the attachment snapshot. The data and conclusions were not independently verified. Do not extrapolate to tasks or versions not covered."
+    },
+    "li2": {
+      "note": "According to the attachment summary, the fallback model received the tool-choice parameter but not the corresponding list of tools.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "m3": {
+      "label": "Primary and Fallback Model Integration Notes",
+      "note": "A search snippet describes requests failing after a fallback inference service was configured. A model appearing in the list does not establish request compatibility.",
+      "scope": "The catalog entry and date come from the attachment snapshot, based only on the visible search snippet. The full post was not reviewed, and its date, environment, and conclusions were not verified."
+    },
+    "m2": {
+      "label": "Inference API Integration Notes",
+      "note": "A search snippet describes protocol compatibility issues when integrating an inference API. It does not establish the exact scope of compatibility.",
+      "scope": "The catalog entry and date come from the attachment snapshot, based only on the visible search snippet. The full post was not reviewed, and its date, environment, and conclusions were not verified."
+    },
+    "G28": {
+      "note": "The reporter used mocked batch embedding responses to show how vectors can be paired with the wrong chunks: items missing from one batch and added to another can leave the total unchanged. This does not establish that a real service will return misaligned results.",
+      "scope": "The original post used AgentScope 2.0.13dev and offline test doubles. Closure does not mean the issue is fixed in every version."
+    },
+    "G09": {
+      "note": "According to the attachment summary, batch embedding result indices were misaligned.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "ae": {
+      "label": "Anthropic: Evaluation Practices",
+      "note": "Derives test cases from real failures, checks both task outcomes and execution, and uses regression tests to track changes across versions.",
+      "scope": "The date and summary come from the attachment snapshot and were not independently verified. The practice is offered as a reference, not a general conclusion."
+    },
+    "D28": {
+      "note": "According to the attachment summary, user input was omitted when the session was converted into an evaluation sample.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "I01": {
+      "note": "According to the attachment summary, evaluation refused to run because a reference field mapping was missing.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "lf2": {
+      "note": "According to the attachment summary, inputs were blank on the experiment page even though the API could still read the raw data.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "I33": {
+      "note": "According to the attachment summary, a data mapping required for tool evaluation was missing.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "I18": {
+      "note": "According to the attachment summary, concatenating content made a citation point to a different passage.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "v1": {
+      "label": "Retrieval Across Multiple Files",
+      "note": "A transaction document's ID appears at the beginning and the amount at the end. As the number of files grew, the developer had trouble matching the two correctly.",
+      "scope": "The date and summary come from the attachment snapshot and were not independently verified. A community question or proposal does not establish a verified failure."
+    },
+    "H32": {
+      "note": "According to the attachment summary, a document selector caused unrelated passages to be merged.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "I14": {
+      "note": "According to the attachment summary, a scorer execution failure was counted as a pass.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "ev": {
+      "note": "According to the attachment summary, the judging model returned a full sentence that did not match the expected label, yet it was scored as a pass.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "D23": {
+      "note": "According to the attachment summary, the scorer mistook quoted content for the judge's verdict.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "H33": {
+      "note": "According to the attachment summary, the scorer ignored a whitespace setting and incorrectly awarded full marks.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "A17": {
+      "note": "According to the attachment summary, a replay filter modified existing tool output.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "ops": {
+      "note": "Covers incident mitigation, impact assessment, and postmortems. The prioritization exercise in this question was designed by the editors.",
+      "scope": "The date and summary come from the attachment snapshot and were not independently verified. Interpret the guidance in light of the version and service contract in use. It is not incident evidence."
+    },
+    "pm": {
+      "note": "Several independent failures produced similar symptoms in model quality. The postmortem documents how changes were isolated and reproduction narrowed down.",
+      "scope": "The date and summary come from the attachment snapshot and were not independently verified. Conclusions are limited to the incident covered by the postmortem."
+    },
+    "D14": {
+      "note": "According to the attachment summary, parameter overrides for experimental candidates did not take effect.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "co": {
+      "note": "A user saw zero Skill uses on the analytics page, which did not show per-invocation details.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "I06": {
+      "note": "According to the attachment summary, state keys collided across multiple Skill providers.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "sg": {
+      "label": "Retail Task Records",
+      "note": "These retail task records from a fixed commit can support task-by-task comparisons. They are not release acceptance results and have no independent-attempt control at the same budget.",
+      "scope": "At the specified commit, 320 records were independently recomputed with pairing by task, trial, and seed. Do not extrapolate to tasks or versions not covered."
+    },
+    "retro": {
+      "note": "The publisher documents a behavioral regression and rollback. This does not supply the release threshold for this question or establish how old sessions would resume.",
+      "scope": "The date and summary come from the attachment snapshot and were not independently verified. Conclusions are limited to the incident covered by the postmortem."
+    },
+    "hb": {
+      "label": "Proposal #40",
+      "note": "A handbook community proposal for an equal-budget control exercise. Its teaching assumptions are not experimental results.",
+      "scope": "The date and summary come from the attachment snapshot and were not independently verified. A community question or proposal does not establish a verified failure."
+    },
+    "J40": {
+      "note": "According to the attachment summary, renaming a variable invalidated old sessions.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "B39": {
+      "note": "According to the attachment summary, history was lost during a state schema migration.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "G40": {
+      "note": "According to the attachment summary, an old session could be loaded after an upgrade but could not be read.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "s": {
+      "note": "According to the attachment summary, later tool calls were lost when the first streaming result was empty text.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "F25": {
+      "note": "According to the attachment summary, tool calls were lost when streaming structured output was enabled.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "B32": {
+      "note": "According to the attachment summary, a missing tool completion event caused the wait to hang.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "C17": {
+      "note": "According to the attachment summary, success was reported despite no end event being received.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "G01": {
+      "note": "According to the attachment summary, the upstream stream remained open after the team response was closed.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "H15": {
+      "note": "According to the attachment summary, steps were lost between reading the history and subscribing to live updates.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "D36": {
+      "note": "According to the attachment summary, the request and result were automatically assigned different IDs.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "A12": {
+      "note": "According to the attachment summary, an expired tool request left an orphaned result.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "D11": {
+      "note": "According to the attachment summary, reusing a call ID left an orphaned request in the history.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "C36": {
+      "note": "According to the attachment summary, a streamed reasoning record was rejected during replay.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "H28": {
+      "note": "According to the attachment summary, rewriting an old tool call's name caused history replay to fail.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "j1": {
+      "label": "Upgrade Notes",
+      "note": "Describes a self-hosted upgrade from 0.15.3 to 1.1.2, including backing up applications and deployment configuration.",
+      "scope": "The date and summary come from the attachment snapshot and were not independently verified. The practice is offered as a reference, not a general conclusion."
+    },
+    "H13": {
+      "note": "According to the attachment summary, a snapshot with a resource identifier could not be loaded or deleted.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "D07": {
+      "note": "According to the attachment summary, tool declarations with nested models and enums failed.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "m1": {
+      "note": "The search snippet shows that the question includes a tool declaration and request configuration. Use it only as a related lead for checking arguments.",
+      "scope": "The catalog entry and date come from the attachment snapshot, based only on the visible search snippet. The full post was not reviewed, and its date, environment, and conclusions were not verified."
+    },
+    "E03": {
+      "note": "According to the attachment summary, structured output requirements were incompatible with the model's tool options.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "C01": {
+      "note": "According to the attachment summary, fields with defaults were lost when converting tool definitions.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "G02": {
+      "note": "According to the attachment summary, flattening the schema rewrote example literal values.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "H19": {
+      "note": "According to the attachment summary, schema conversion ignored the reference strategy.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "J04": {
+      "note": "The reporter says that after switching knowledge base index modes in a self-hosted environment, existing documents still appeared available but the expected vector index was not observed.",
+      "scope": "The report describes observations on self-hosted Dify 1.21.0. That product environment was not reproduced."
+    },
+    "ra": {
+      "note": "The reporter says that adding a reranking configuration to the same retrieval request returned zero chunks and that no request was observed at the reranking service. This does not establish which layer failed.",
+      "scope": "The original post concerns self-hosted RAGFlow v1.1.0. There is no evidence that raw candidates were retrieved and then removed by a threshold."
+    },
+    "df": {
+      "label": "Discussion #1598",
+      "note": "The attachment points to documents appearing available while retrieval tests returned nothing or hung. The original post is unverified, so do not infer the environment, cause, or a common cause with Dify #48697.",
+      "scope": "The original post could not be accessed. Treat this only as an unverified lead."
+    },
+    "bai": {
+      "label": "Retrieval Tuning",
+      "project": "Alibaba Cloud Model Studio",
+      "note": "Compare source text, retrieved passages, and the answer to distinguish errors in document processing, retrieval configuration, and generation.",
+      "scope": "Official guide. Threshold recommendations are specific to the documented service, not universal defaults or incident evidence."
+    },
+    "a5": {
+      "label": "Alibaba Cloud Q&A #689823",
+      "project": "Alibaba Cloud Model Studio",
+      "note": "The question describes an uploaded file stuck at parsing. It is not evidence of empty retrieval after indexing completed.",
+      "scope": "The date and summary come from the attachment snapshot and were not independently verified. A community question or proposal does not establish a verified failure."
+    },
+    "ha": {
+      "note": "After updating and reloading the FAISS document store, the reporter found that the SQL document count (4) did not match the FAISS vector count (7).",
+      "scope": "This historical report describes unequal counts, not the equal-total mismatch in this question. Do not infer current-version behavior."
+    },
+    "B11": {
+      "note": "According to the attachment summary, boolean and numeric filters behaved inconsistently across backends.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "ll": {
+      "note": "According to the attachment summary, graph retrieval returned content excluded by the filters when the vector results were empty.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "B29": {
+      "note": "According to the attachment summary, date-range filters behaved inconsistently across backends.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "db": {
+      "note": "According to the attachment summary, a search with the specified filter did not return an expected existing vector.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "C37": {
+      "note": "According to the attachment summary, vector retrieval arguments were ignored.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "D38": {
+      "note": "According to the attachment summary, the tool list could not be restored after the MCP session became invalid.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "a4": {
+      "label": "Alibaba Cloud Q&A #697262",
+      "project": "Alibaba Cloud Model Studio",
+      "note": "A custom FastMCP service appeared connected but showed zero tools, and listing tools returned an error. The post did not establish that a session restart caused this.",
+      "scope": "The date and summary come from the attachment snapshot and were not independently verified. A community question or proposal does not establish a verified failure."
+    },
+    "F07": {
+      "note": "According to the attachment summary, invalid state was still used after session re-establishment failed.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "mc": {
+      "note": "According to the attachment summary, the stream disconnected immediately after reconnection, and reconnect attempts could exceed the budget for one request.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "J15": {
+      "note": "According to the attachment summary, the MCP read timeout did not bound total elapsed time.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "ml": {
+      "label": "MCP Transport Specification",
+      "note": "Interpret session invalidation using the transport and protocol version the client actually uses. The MCP transport specification does not replace verification of SDK behavior or business-operation idempotency.",
+      "scope": "The date and summary come from the attachment snapshot and were not independently verified. Interpret the guidance in light of the version and service contract in use. It is not incident evidence."
+    },
+    "J30": {
+      "note": "According to the attachment summary, the conversation crashed when a tool returned an image.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "m4": {
+      "note": "A search snippet says multimodal arguments were not accepted when starting the inference service. This does not establish that the model lacks multimodal support.",
+      "scope": "The catalog entry and date come from the attachment snapshot, based only on the visible search snippet. The full post was not reviewed, and its date, environment, and conclusions were not verified."
+    },
+    "G25": {
+      "note": "According to the attachment summary, an upload failed because image typing depended on a local mapping.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "D29": {
+      "note": "According to the attachment summary, state reverted after parallel tools completed in reverse order.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "H03": {
+      "note": "According to the attachment summary, a write timeout caused a mutex to be released early.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "B17": {
+      "note": "According to the attachment summary, the container image build selected the wrong package manager.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "a12": {
+      "label": "Alibaba Cloud Q&A #699078",
+      "note": "The Q&A excerpt describes a generic CoPaw error and a model service authentication error. It does not establish a specific credential problem or the outcome of any fix.",
+      "scope": "The date and summary come from the attachment snapshot and were not independently verified. A community question or proposal does not establish a verified failure."
+    },
+    "c1": {
+      "label": "Dify Cloud Deployment Walkthrough",
+      "note": "Walks through deployment and first-call validation using Linux, Docker Compose, and Dify pinned to 1.17.1. Distinguishes an unreachable endpoint from a call timeout.",
+      "scope": "A deployment example, not a failure report. The environment and version shown are example conditions."
+    },
+    "c3": {
+      "label": "Index Preview",
+      "note": "Dify reported a missing plugin while previewing knowledge base chunks. The failure occurred before retrieval.",
+      "scope": "The date and summary come from the attachment snapshot and were not independently verified. The practice is offered as a reference, not a general conclusion."
+    },
+    "C24": {
+      "note": "According to the attachment summary, the framework's dependency versions conflicted.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "I19": {
+      "note": "According to the attachment summary, dependencies for the new workflow component could not be loaded.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "J07": {
+      "note": "The report concerns a mismatch between a self-hosted service address and the caller's network. It is not general deployment configuration advice.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "D01": {
+      "note": "According to the attachment summary, sign-in failed during initialization on Windows.",
+      "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
+    },
+    "WP01": {
+      "label": "STAROps · White Paper",
+      "note": "The white paper's chapter on agent evaluation and tuning in IT operations describes an annotation claiming an error rate of about 25%. A tool checked five consecutive time windows and found zero errors in each. The team then required an executable query, a time window, and an entity for every reported number.",
+      "scope": "Sections 5 and 6 of the original were checked. The source does not provide the sample’s exact query, total request count, or detailed observations. The regression test uses simulated data."
+    }
+  },
+  "labels": {
+    "Issue 报告": "Issue Report",
+    "规范与指南": "Specifications and Guides",
+    "开发实录": "Engineering Write-up",
+    "社区问答": "Community Q&A",
+    "论文与评测": "Papers and Evaluations",
+    "事故复盘": "Incident Postmortem",
+    "企业案例": "Enterprise Case Study",
+    "分层抽样": "Stratified Sampling",
+    "定向补查": "Targeted Follow-up",
+    "第 25 章": "Chapter 25",
+    "附件快照": "Attachment Snapshot",
+    "已阅原帖": "Original Post Reviewed",
+    "官方指南": "Official Guide",
+    "仅索引片段": "Search Snippet Only",
+    "已独立复算": "Independently Recomputed",
+    "原帖未核": "Original Post Unverified",
+    "已核对原文": "Original Text Checked",
+    "相邻案例": "Related Case",
+    "方法参考": "Method Reference",
+    "实践参考": "Practice Reference",
+    "故障报告": "Failure Report",
+    "研究依据": "Research Evidence",
+    "复盘参考": "Postmortem Reference",
+    "选题提案": "Topic Proposal",
+    "对照背景": "Comparison Background",
+    "用户提问": "User Question",
+    "一手实践": "Firsthand Practice"
+  }
+}

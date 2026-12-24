@@ -11,7 +11,7 @@ const copy = computed(() => isEnglish.value ? {
   map: "Project map", architecture: "Project architecture", outcome: "Solve real engineering problems", feedback: "Field feedback and new cases",
   available: "Available", new: "Newly launched", shortNew: "New", planned: "Planned", chinese: "Chinese",
   learning: "Systematic Learning", learningDetail: "Follow the white paper from architecture and building to runtime, governance, optimization, and enterprise practice.", learningLink: "Explore the white paper",
-  problemsDetail: "Search by symptom and find triage steps, full answers where available, and links to the relevant chapters.", problemsLink: "Find an engineering problem",
+  problemsDetail: "Search by symptom and find full answers, ways to verify a fix, and links to the relevant chapters.", problemsLink: "Find an engineering problem",
   labsDetail: "Edit agent logic in your browser. Run tests on refund timeouts, checkpoint recovery, memory scope, and call costs.", labsLink: "Explore the labs",
   failures: "Failure Case Library", failuresDetail: "Sanitized incident write-ups: what failed, how teams contained the impact, and how they verified their fixes.",
   tools: "Engineering Tools & Skills", toolsDetail: "Reusable tools, templates, and agent skills for applying engineering methods in your own projects.",
@@ -39,7 +39,7 @@ const areas = computed(() => {
   const c = copy.value;
   return [
     { id: "learning", title: c.learning, detail: c.learningDetail, status: c.available, href: localLink("/contents.html"), label: c.learningLink },
-    { id: "problems", title: c.problems, detail: c.problemsDetail, status: c.new, href: withBase("/problems/"), label: c.problemsLink, language: c.chinese },
+    { id: "problems", title: c.problems, detail: c.problemsDetail, status: c.new, href: localLink("/problems/"), label: c.problemsLink },
     { id: "labs", title: c.labs, detail: c.labsDetail, status: c.available, href: withBase("/challenges/"), label: c.labsLink, language: c.chinese, target: "_self" },
     { id: "failures", title: c.failures, detail: c.failuresDetail, status: c.planned },
     { id: "tools", title: c.tools, detail: c.toolsDetail, status: c.planned },

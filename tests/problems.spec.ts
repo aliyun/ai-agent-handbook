@@ -1,8 +1,17 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+import { englishProblemReadingOrder } from "../.vitepress/book.mjs";
 import { answers } from "../problems/answers.mjs";
 
 const title = "退款请求超时，Agent 能再发一次吗？";
 const articlePath = /\/problems\/q01-refund-timeout\.html$/;
+const base = process.env.SITE_BASE || "/ai-agent-handbook/";
+const englishProblem = (id: string) => englishProblemReadingOrder.find(article => article.problemId === id)!;
+
+async function switchProblemLanguage(page: Page, language: string) {
+  const translations = page.locator(".VPNavBarTranslations");
+  await translations.getByRole("button").click();
+  await translations.getByRole("link", { name: language, exact: true }).click();
+}
 
 for (const width of [1440, 390]) {
   test(`problem library opens before code challenges in ${width}px navigation`, async ({ page }) => {
@@ -113,6 +122,99 @@ test("the catalog paginates all 51 IDs and links every question to its full answ
   await expect(page.locator(".vp-doc").getByRole("link", { name: "C26 检查清单", exact: true })).toHaveAttribute("href", "#c26");
 });
 
+test("the English directory paginates all 51 translated questions in reading order", async ({ page }) => {
+  const response = await page.goto("en/problems/");
+  expect(response?.ok()).toBe(true);
+  const catalog = page.locator(".problem-catalog");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(catalog.locator("#catalog-title")).toHaveText(/engineering problem(?:s| library)/i);
+  await expect(catalog.getByRole("status")).toHaveText(/\b51\b.*\b(?:questions|problems|results)\b/i);
+  await expect(catalog.locator(".catalog-topic-list button")).toHaveCount(13);
+  await expect(catalog.locator("#order")).toHaveValue("id");
+  const pager = catalog.locator(".catalog-pager");
+  const pageSize = 10;
+  for (let offset = 0; offset < englishProblemReadingOrder.length; offset += pageSize) {
+    const number = offset / pageSize + 1;
+    const button = pager.getByRole("button").filter({ hasText: new RegExp(`^${number}$`) });
+    if (offset) await button.click();
+    await expect(button).toHaveAttribute("aria-current", "page");
+    const articles = englishProblemReadingOrder.slice(offset, offset + pageSize);
+    await expect(catalog.locator(".catalog-id")).toHaveText(articles.map(article => article.problemId));
+    for (const article of articles) {
+      const question = catalog.locator(`#${article.problemId} .catalog-question`);
+      await expect(question).toHaveAttribute("href", base + article.href.slice(1));
+      await expect(question).toHaveText(/\p{Script=Latin}/u);
+      await expect(question).not.toHaveText(/\p{Script=Han}/u);
+    }
+  }
+  const last = englishProblem("Q61");
+  await catalog.locator("#Q61 .catalog-question").click();
+  await expect(page).toHaveURL(base + last.href.slice(1));
+  await expect(page.locator(".vp-doc h1")).toHaveText(last.title);
+  await expect(page.locator(".vp-doc #r34")).toBeVisible();
+  await expect(page.locator(".pager-link.next")).toHaveCount(0);
+});
+
+test("the English evidence drawer keeps the original source and prioritizes the matching reference", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto("en/problems/?q=Q55");
+  const catalog = page.locator(".problem-catalog");
+  await catalog.locator("#project").selectOption("AgentScope");
+  await catalog.locator("#channel").selectOption("GitHub Issues");
+  await expect(catalog.locator(".catalog-id")).toHaveText(["Q55"]);
+  const row = catalog.locator("#Q55");
+  const opener = row.locator(".catalog-arrow");
+  await opener.press("Enter");
+  const drawer = page.getByRole("dialog");
+  await expect(drawer).toBeVisible();
+  await expect(drawer.getByRole("button", { name: /close/i })).toBeFocused();
+  await expect(drawer.locator("#catalog-dialog-title")).toHaveText(await row.locator(".catalog-question").innerText());
+  const refs = drawer.locator(".catalog-ref");
+  await expect(refs).toHaveCount(8);
+  const source = refs.first();
+  await expect(source.getByRole("link", { name: /AgentScope #4233/ })).toHaveAttribute("href", "https://github.com/agentscope-ai/agentscope/issues/4233");
+  await expect(source.locator(".catalog-badge")).toHaveText(/(?:fault|failure|issue|report)/i);
+  await expect(source.locator("p")).toContainText(/embedding/i);
+  await expect(source.locator("p")).not.toHaveText(/\p{Script=Han}/u);
+  await page.keyboard.press("Escape");
+  await expect(drawer).toBeHidden();
+  await expect(opener).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("English symptom queries, test IDs, and legacy URLs find the right localized answers", async ({ page }) => {
+  await page.goto("en/problems/");
+  const catalog = page.locator(".problem-catalog");
+  const search = catalog.getByRole("searchbox");
+  for (const [query, id] of [
+    ["refund timeout", "Q01"],
+    ["missing arguments", "Q04"],
+    ["R07 C02", "Q06"],
+    ["0 chunks", "Q55"],
+    ["incorrect ground truth", "Q61"],
+  ]) {
+    await search.fill(query);
+    await expect(catalog.locator(`#${id} .catalog-question`)).toHaveAttribute("href", base + englishProblem(id).href.slice(1));
+    await expect.poll(() => new URL(page.url()).searchParams.get("q")).toBe(query);
+  }
+  await page.reload();
+  await expect(search).toHaveValue("incorrect ground truth");
+  await expect(catalog.locator("#Q61 .catalog-question")).toBeVisible();
+  await search.fill("zz-no-matching-engineering-problem-zz");
+  await expect(catalog.locator(".catalog-empty")).toBeVisible();
+  await expect(catalog.locator(".catalog-question")).toHaveCount(0);
+  await search.press("Escape");
+  await expect(search).toHaveValue("");
+  await expect.poll(() => new URL(page.url()).searchParams.has("q")).toBe(false);
+
+  for (const [url, query] of [["en/problems/?q=ｑ０８", "ｑ０８"], ["en/problems/#hint-Q08", "Q08"]]) {
+    await page.goto(url);
+    await expect(search).toHaveValue(query);
+    await expect(catalog.locator(".catalog-id")).toHaveText(["Q05"]);
+    await expect(catalog.locator(".catalog-question")).toHaveAttribute("href", base + englishProblem("Q05").href.slice(1));
+  }
+});
+
 test("Q61 is searchable and links to the original case and its regression on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 850 });
   await page.goto("problems/");
@@ -149,9 +251,6 @@ test("Q61 is searchable and links to the original case and its regression on mob
   await expect(page).toHaveURL(/q37-reference-mapping\.html$/);
   await article.locator("a[href$='q61-reference-evidence.html']").click();
   await expect(page).toHaveURL(/q61-reference-evidence\.html$/);
-  await page.goto("en/problems/q61-reference-evidence.html");
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
-  await expect(article.getByRole("link", { name: "Read Q61 in Chinese" })).toHaveAttribute("href", /\/problems\/q61-reference-evidence\.html$/);
 });
 
 test("new release and checklist anchors open directly with ordered question navigation", async ({ page }) => {
@@ -162,15 +261,15 @@ test("new release and checklist anchors open directly with ordered question navi
   await expect(page.locator(".vp-doc pre").filter({ hasText: "node --test problems/examples/q47-r29.test.mjs" })).toBeVisible();
   await page.locator(".pager-link.next").click();
   await expect(page).toHaveURL(/q48-equal-budget\.html$/);
-  await page.locator(".pager-link.prev").click();
+  const previous = page.locator(".pager-link.prev");
+  // The client updates the URL before the next page's pager has rendered.
+  await expect(previous).toHaveAttribute("href", /q47-release-regressions\.html$/);
+  await previous.click();
   await expect(page).toHaveURL(/q47-release-regressions\.html$/);
   await page.goto("problems/q53-state-migration.html#c29");
   await expect(page.locator("#c29")).toHaveText(/C29/);
   await expect(page.locator("#sources")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.goto("en/problems/q47-release-regressions.html");
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
-  await expect(page.getByRole("link", { name: "Read Q47 in Chinese" })).toHaveAttribute("href", /q47-release-regressions\.html$/);
 });
 
 test("the mobile catalog combines search and category filters in dark mode", async ({ page }) => {
@@ -253,40 +352,67 @@ test("Q01 is searchable without becoming part of the book contents", async ({ pa
   await expect(page.locator(".vp-doc h1")).toHaveText(title);
 });
 
-test("Q01 language switch leads to an honest untranslated landing", async ({ page }) => {
+test("English Q01 opens directly at R01, has localized footer navigation, and switches languages at the same anchor", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("problems/q01-refund-timeout.html");
-  await page.locator(".VPNavBarTranslations button").click();
-  await page.locator(".VPNavBarTranslations").getByRole("link", { name: "English", exact: true }).click();
-  await expect(page).toHaveURL(/\/en\/problems\/q01-refund-timeout\.html$/);
-  await expect(page.locator(".vp-doc")).toContainText("has not yet been translated");
-  await page.getByRole("link", { name: "Read Q01 in Chinese" }).click();
-  await expect(page).toHaveURL(articlePath);
-  await expect(page.locator(".vp-doc h1")).toHaveText(title);
+  const q01 = englishProblem("Q01");
+  const q02 = englishProblem("Q02");
+  const englishPath = base + q01.href.slice(1);
+  const chinesePath = base + q01.originalHref.slice(1);
+  const response = await page.goto(q01.href.slice(1) + "#r01");
+  expect(response?.ok()).toBe(true);
+  const article = page.locator(".vp-doc");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(article.locator("h1")).toHaveText(q01.title);
+  await expect(article.locator("#r01")).toBeVisible();
+  await expect(article.locator("pre").filter({ hasText: "node --test problems/examples/q01-r01.test.mjs" })).toBeVisible();
+  await expect(page.locator(".pager-link.prev")).toHaveCount(0);
+  const next = page.locator(".pager-link.next");
+  await expect(next).toHaveAttribute("href", base + q02.href.slice(1));
+  await expect(next.locator(".desc")).toHaveText(/\bnext\b/i);
+  await expect(next.locator(".title")).toContainText(q02.title);
+
+  await switchProblemLanguage(page, "简体中文");
+  await expect(page).toHaveURL(chinesePath + "#r01");
+  await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
+  await expect(article.locator("h1")).toHaveText(title);
+  await expect(article.locator("#r01")).toBeVisible();
+  await switchProblemLanguage(page, "English");
+  await expect(page).toHaveURL(englishPath + "#r01");
+  await expect(article.locator("h1")).toHaveText(q01.title);
+  await expect(article.locator("#r01")).toBeVisible();
+
+  await next.click();
+  await expect(page).toHaveURL(base + q02.href.slice(1));
+  await expect(article.locator("h1")).toHaveText(q02.title);
+  const previous = page.locator(".pager-link.prev");
+  await expect(previous).toHaveAttribute("href", englishPath);
+  await expect(previous.locator(".desc")).toHaveText(/\bprevious\b/i);
+  await previous.click();
+  await expect(page).toHaveURL(englishPath);
 });
 
-test("new symptom terms find Q04 and its English switch target is not indexed as a translation", async ({ page, request }) => {
+test("Chinese symptom search finds Q04 and both language versions are published in the sitemap", async ({ page, request }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("problems/");
   const catalog = page.locator(".problem-catalog");
   await catalog.getByRole("searchbox").fill("缺少参数");
   await expect(catalog.locator(".catalog-id")).toHaveText(["Q04"]);
   await catalog.locator(".catalog-question").click();
-  await page.locator(".VPNavBarTranslations button").click();
-  await page.locator(".VPNavBarTranslations").getByRole("link", { name: "English", exact: true }).click();
-  await expect(page).toHaveURL(/\/en\/problems\/q04-tool-arguments\.html$/);
-  await expect(page.locator(".vp-doc")).toContainText("has not yet been translated");
-  const landing = await request.get(page.url());
-  expect(await landing.text()).toMatch(/<meta name="robots" content="noindex">/);
-  await page.getByRole("link", { name: "Read Q04 in Chinese" }).click();
-  await expect(page).toHaveURL(/\/problems\/q04-tool-arguments\.html$/);
-  await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
+  const translated = englishProblem("Q04");
+  await expect(page).toHaveURL(base + translated.originalHref.slice(1));
+  await switchProblemLanguage(page, "English");
+  await expect(page).toHaveURL(base + translated.href.slice(1));
+  const landing = await page.reload();
+  expect(landing?.ok()).toBe(true);
+  await expect(page.locator(".vp-doc h1")).toHaveText(translated.title);
+  await expect(page.locator('meta[name="robots"][content*="noindex" i]')).toHaveCount(0);
 
   const response = await request.get("sitemap.xml");
   expect(response.ok()).toBe(true);
-  const sitemap = await response.text();
-  expect(sitemap).toContain("/problems/q04-tool-arguments.html</loc>");
-  expect(sitemap).not.toContain("/en/problems/q04-tool-arguments.html");
+  const locs = Array.from((await response.text()).matchAll(/<loc>([^<]+)<\/loc>/g), ([, loc]) => loc);
+  const englishLoc = locs.find(loc => loc.endsWith(translated.href));
+  expect(englishLoc).toBeDefined();
+  expect(locs).toContain(englishLoc!.slice(0, -translated.href.length) + translated.originalHref);
 });
 
 test("a symptom result opens the full answer from the keyboard", async ({ page }) => {
@@ -343,7 +469,7 @@ for (const [id, slug, regression, checklist, sample] of [
   });
 }
 
-test("Q55 separates three retrieval failures and preserves the permission controls", async ({ page, request }) => {
+test("Q55 separates three retrieval failures and preserves the permission controls", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 850 });
   await page.goto("problems/q55-rag-retrieval.html");
   const lab = page.getByRole("group", { name: "本地排查实验" });
@@ -375,12 +501,24 @@ test("Q55 separates three retrieval failures and preserves the permission contro
   await checklist.getByRole("button", { name: "清空勾选" }).click();
   await expect(checklist.getByRole("status")).toHaveText("手动验收 0 / 5");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.goto("en/problems/q55-rag-retrieval.html");
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
-  await page.getByRole("link", { name: "Read Q55 in Chinese" }).click();
-  await expect(page).toHaveURL(/\/ai-agent-handbook\/problems\/q55-rag-retrieval\.html$/);
-  const sitemap = await request.get("sitemap.xml");
-  expect(await sitemap.text()).not.toContain("/en/problems/q55-rag-retrieval.html");
+});
+
+test("the English Q55 lab translates the displayed passage without changing the regression checks", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto("en/problems/q55-rag-retrieval.html#lab");
+  const lab = page.getByRole("group", { name: "Local retrieval lab" });
+  const checks = lab.getByRole("list", { name: "Automated regression results" });
+  await lab.getByRole("button", { name: "Chunks and vectors mispaired" }).press("Space");
+  const evidence = lab.locator("p.evidence");
+  await expect(evidence).toContainText("A-04");
+  await expect(evidence).toContainText("maintenance every Monday");
+  await expect(checks.getByText("Fail", { exact: true })).toHaveCount(1);
+  await lab.getByRole("button", { name: "Apply fix and rerun checks" }).click();
+  await expect(evidence).toContainText("A-03");
+  await expect(evidence).toContainText("Songqiao Station");
+  await expect(checks.getByText("Pass", { exact: true })).toHaveCount(6);
+  await expect(checks.getByRole("listitem").filter({ hasText: "Wrong tenant, same role" })).toContainText("Abstain");
+  await expect(checks.getByRole("listitem").filter({ hasText: "Same tenant, wrong role" })).toContainText("Abstain");
 });
 
 test("Q31 recomputes cost per success, caps failures, and handles zero successes", async ({ page }) => {
