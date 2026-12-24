@@ -8,15 +8,16 @@ AI Agent Handbook is an open-source engineering guide for developers taking agen
 
 ## Project Architecture
 
-![The five areas of AI Agent Handbook: Systematic Learning, Engineering Problem Library, Failure Case Library, Online Engineering Labs, and Engineering Tools & Skills. Feedback from real engineering work informs future updates.](./public/handbook-map.svg)
+![The AI Agent Handbook project map: Handbook, Problems, Labs, and Toolkit & Skills help developers solve engineering problems. Feedback and new cases inform future updates.](./public/handbook-project-map.webp)
 
 | Area | Status | Where to start |
 | --- | --- | --- |
-| [Systematic Learning](https://aliyun.github.io/ai-agent-handbook/en/contents.html) | Available | Learn how to build reliable agent systems, from architecture and building through runtime, governance, optimization, and enterprise practice. |
-| [Engineering Problem Library](https://aliyun.github.io/ai-agent-handbook/problems/) | Available · Chinese only | Browse 50 questions in 12 categories by symptom, question ID, project, or source. Every question includes a full answer and a way to verify the fix. Selected answers also include interactive labs, runnable regression tests, or checklists. |
-| Failure Case Library | Planned | Redacted incident reviews that explain what went wrong, how teams contained the impact, and how they verified the fix. |
+| [Handbook](https://aliyun.github.io/ai-agent-handbook/en/contents.html) | Available | Learn how to build reliable agent systems, from architecture and development through runtime, governance, optimization, and enterprise practice. |
+| [Engineering Problem Library](https://aliyun.github.io/ai-agent-handbook/problems/) | Available · Chinese only | Find answers to 51 questions in 12 categories by symptom, question ID, project, or source. Every question includes a full answer and a way to verify the fix. Selected answers also include interactive labs, runnable regression tests, or checklists. |
 | [Online Engineering Labs](https://aliyun.github.io/ai-agent-handbook/challenges/) | Available · Chinese only | Edit agent logic in your browser, run tests, and inspect the results. The four labs cover refund timeouts, checkpoint recovery, memory scope, and call costs. |
-| Engineering Tools & Skills | Planned | Reusable tools, templates, and agent skills to help you apply these methods in your own projects. |
+| Toolkit & Skills | Planned | Reusable tools, templates, and agent skills to help you apply these methods in your own projects. |
+
+If you use the handbook to solve an engineering problem, share what worked or contribute a sanitized case to inform future updates.
 
 [Play Underwater World (Chinese)](https://aliyun.github.io/ai-agent-handbook/games/) — a quick break, about three minutes per round.
 
@@ -58,7 +59,7 @@ The titles link to the English reading site. The source directories contain the 
 
 ## 4. Roadmap
 
-We will continue to update the white paper, Engineering Problem Library, and Online Engineering Labs. The Failure Case Library and Engineering Tools & Skills are still in preparation. Our next priorities are:
+We will continue to update the white paper, Engineering Problem Library, and Online Engineering Labs. Toolkit & Skills is still in preparation. Our next priorities are:
 
 - **More answers and case studies:** Publish full answers to more common engineering questions and use first-hand examples to explain architectural trade-offs and failure modes.
 - **Hands-on cloud exercises:** Design reproducible exercises that let readers test sandboxes, runtimes, AI gateways, state storage, observability, and evaluation using cloud resources.

@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-23",
+  "asOf": "2026-12-24",
   "topics": [
     {
       "name": "任务与工具调用",
@@ -920,7 +920,7 @@
         }
       ],
       "alias": [],
-      "terms": "错标 真值 标注错误 评测集里的标准答案出错了，如何发现？",
+      "terms": "评分器 缺少字段 reference ground_truth 字段映射 标注争议",
       "advanced": false,
       "chapterHref": "/optimization/chapter-21.html"
     },
@@ -1561,6 +1561,23 @@
       "alias": [],
       "terms": "环境配置 镜像 自托管 插件 启动 就绪 401 鉴权 连接超时 vLLM CoPaw AGENT_UNKNOWN_ERROR AuthenticationError",
       "advanced": false
+    },
+    {
+      "id": "Q61",
+      "title": "如果评测集里的标准答案本身就是错的，如何发现？",
+      "topic": "评测与回归",
+      "first": "从独立告警记录核对实体与时间窗，重跑查询，分别统计错误数与请求数。先确认数据是否完整，再决定退回原标注还是暂缓评分。",
+      "test": "用模拟数据验证：五个时间窗共 200 次请求、零错误且数据完整时，退回 25% 标注；没有请求或数据不完整时暂不评分。",
+      "refs": [
+        {
+          "key": "WP01",
+          "rel": "一手实践"
+        }
+      ],
+      "alias": [],
+      "terms": "错标 真值 标注错误 评测集里的标准答案出错了，如何发现？ 参考答案 ground truth ground_truth 错误率 25% 重算 时间窗口 零错误 评测数据质量",
+      "advanced": false,
+      "chapterHref": "/cases/chapter-25/aiops-agent-evaluation.html"
     }
   ],
   "sources": {
@@ -3837,6 +3854,18 @@
       "state": "open",
       "scope": "日期、状态与摘要沿用附件快照，未独立核查或复现。关闭不等于已修复；不据此判断当前版本。",
       "verification": "附件快照"
+    },
+    "WP01": {
+      "channel": "白皮书企业实践",
+      "kind": "企业案例",
+      "label": "STAROps · 白皮书",
+      "origin": "第 25 章",
+      "project": "STAROps",
+      "note": "《智能体：运维领域的智能体评测和调优实践》记录了一条错误率约 25% 的标注，工具回查连续五个时间窗，错误数均为零。团队随后要求每个数字附带可执行查询、时间窗和实体。",
+      "url": "https://aliyun.github.io/ai-agent-handbook/cases/chapter-25/aiops-agent-evaluation.html#评测集的质量检查",
+      "checked": "2026-12-24",
+      "verification": "已核对原文",
+      "scope": "核对原文第五、六节。原文未附该样本的具体查询、请求总数或观测明细；回归测试使用模拟数据。"
     }
   },
   "order": [

@@ -18,7 +18,7 @@ const normalize = value => String(value ?? '').normalize('NFKC').toLowerCase().t
 const byId = (a, b) => a.id.localeCompare(b.id, 'en', { numeric: true })
 const issueChannel = 'GitHub Issues'
 const communityChannels = ['阿里云开发者社区', '魔搭社区', '稀土掘金', 'V2EX', 'CSDN', '博客园']
-const preferredChannels = [issueChannel, ...communityChannels, 'Dify 社区']
+const preferredChannels = [issueChannel, '白皮书企业实践', ...communityChannels, 'Dify 社区']
 const quickChannels = [['', '全部'], [issueChannel, 'GitHub'], ['阿里云开发者社区', '阿里云开发者社区'], ['魔搭社区', '魔搭社区'], ['稀土掘金', '掘金'], ['V2EX', 'V2EX']]
 const records = Object.values(sources)
 const projects = unique(records.map(record => record.project)).sort((a, b) => a.localeCompare(b, 'en'))
@@ -418,7 +418,7 @@ onBeforeUnmount(() => {
       <p>选题资料整理于 {{ asOf }}。{{ materialKinds }} 类材料，按链接去重共 {{ records.length }} 条。同一份材料可用于多道题；各条材料分别注明查阅范围。附件快照不代表已回看原帖。</p>
       <div class="catalog-explanation">
         <strong>读懂来源标记</strong>
-        <p>「故障报告」描述与本题相同的核心失效环节；「相邻案例」只覆盖部分现象；「用户提问」不代表平台已确认根因。文档、研究和复盘用于理解工程机制或后果。Issue 已关闭不等于问题已修复，也不代表当前版本仍会复现。</p>
+        <p>「故障报告」描述与本题相同的核心失效环节；「相邻案例」只覆盖部分现象；「用户提问」不代表平台已确认根因。「一手实践」来自团队在白皮书中公开的案例，题目会区分原文事实与手册提供的模拟验证示例。文档、研究和复盘用于理解工程机制或后果。Issue 已关闭不等于问题已修复，也不代表当前版本仍会复现。</p>
       </div>
       <h3>按来源浏览</h3>
       <p>来源指材料发布在哪里，项目指材料涉及的产品、代码库或平台。组合筛选时，同一条材料须同时满足两个条件。按来源数量排序使用每题引用总数，并非发生频率。</p>
@@ -431,7 +431,7 @@ onBeforeUnmount(() => {
       <p>按附件的选题记录，初始样本来自 10 个仓库在 2026 年 11 月 23 日至 12 月 22 日期间的公开 Issue，后续按缺口补查。本页引用了其中 {{ sampleSources }} 条样本和 {{ records.length - sampleSources }} 条补查材料。补查包含历史报告；这些数字不是发生率，链接数也不等于独立事故数。</p>
       <h3>建议怎样滚动更新</h3>
       <ol>
-        <li>每周收集新增、重开的 Issue 和社区原帖。按失效步骤、触发条件和修复方法去重，转帖追溯首发。</li>
+        <li>每周收集新增、重开的 Issue 和社区原帖，核对白皮书新收录的企业实践。按失效步骤、触发条件和修复方法去重，转帖追溯首发。</li>
         <li>每两周用独立案例和最小复现核对。排查路径相同就补证据，不同再立新题，证据有限的风险注明边界。</li>
         <li>每月核查受影响版本、关闭原因、失效链接和读者反馈，用新故障回测排查建议。</li>
       </ol>

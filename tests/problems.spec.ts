@@ -20,7 +20,7 @@ for (const width of [1440, 390]) {
     await entry.click();
     const catalog = page.locator(".problem-catalog");
     await expect(catalog.getByRole("heading", { level: 1 })).toHaveText("工程问题库");
-    await expect(catalog.getByRole("status")).toHaveText("50 题");
+    await expect(catalog.getByRole("status")).toHaveText("51 题");
     await expect(catalog.locator(".catalog-id")).toHaveCount(10);
     await expect(catalog.locator(".catalog-id").first()).toHaveText("Q01");
     await expect(catalog.getByRole("combobox", { name: "排序方式" })).toHaveValue("id");
@@ -65,7 +65,7 @@ for (const width of [1440, 390]) {
   });
 }
 
-test("the catalog paginates all 50 IDs and links every question to its full answer", async ({ page }) => {
+test("the catalog paginates all 51 IDs and links every question to its full answer", async ({ page }) => {
   const response = await page.goto("problems/");
   expect(response?.ok()).toBe(true);
   const catalog = page.locator(".problem-catalog");
@@ -75,9 +75,9 @@ test("the catalog paginates all 50 IDs and links every question to its full answ
   const sort = catalog.getByRole("combobox", { name: "排序方式" });
   await expect(sort).toHaveValue("id");
   const excluded = new Set([8, 12, 19, 23, 25, 33, 35, 39, 42, 44]);
-  const ids = Array.from({ length: 60 }, (_, i) => i + 1)
+  const ids = Array.from({ length: 61 }, (_, i) => i + 1)
     .filter(n => !excluded.has(n)).map(n => `Q${String(n).padStart(2, "0")}`);
-  for (let n = 1; n <= 5; n++) {
+  for (let n = 1; n <= Math.ceil(ids.length / 10); n++) {
     const button = pager.getByRole("button", { name: `第 ${n} 页` });
     if (n > 1) await button.click();
     await expect(button).toHaveAttribute("aria-current", "page");
@@ -89,7 +89,7 @@ test("the catalog paginates all 50 IDs and links every question to its full answ
       const href = await row.locator(".catalog-question").getAttribute("href");
       expect(href?.endsWith(path)).toBe(true);
     }
-    await expect(entries.locator(".catalog-meta")).toHaveCount(10);
+    await expect(entries.locator(".catalog-meta")).toHaveCount(ids.slice((n - 1) * 10, n * 10).length);
     await expect(entries.locator(".catalog-meta").locator("a, button, .catalog-badge")).toHaveCount(0);
     await expect(entries.getByRole("button", { name: "先查什么", includeHidden: true })).toHaveCount(0);
   }
@@ -111,6 +111,47 @@ test("the catalog paginates all 50 IDs and links every question to its full answ
   await expect(page).toHaveURL(/q47-release-regressions\.html$/);
   await expect(page.locator(".vp-doc").getByRole("link", { name: "R29 回归测试", exact: true })).toHaveAttribute("href", "#r29");
   await expect(page.locator(".vp-doc").getByRole("link", { name: "C26 检查清单", exact: true })).toHaveAttribute("href", "#c26");
+});
+
+test("Q61 is searchable and links to the original case and its regression on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 850 });
+  await page.goto("problems/");
+  const catalog = page.locator(".problem-catalog");
+  const search = catalog.getByRole("searchbox");
+  await search.fill("标准答案出错了");
+  await expect(catalog.locator(".catalog-id")).toHaveText(["Q61"]);
+  await search.clear();
+  await catalog.getByRole("combobox", { name: "按来源筛选" }).selectOption("白皮书企业实践");
+  await catalog.getByRole("combobox", { name: "按项目筛选" }).selectOption("STAROps");
+  await expect(catalog.locator(".catalog-id")).toHaveText(["Q61"]);
+  const row = catalog.locator("#Q61");
+  const source = row.getByRole("link", { name: "STAROps · 白皮书" });
+  const href = new URL((await source.getAttribute("href"))!);
+  expect(href.pathname).toMatch(/\/cases\/chapter-25\/aiops-agent-evaluation\.html$/);
+  expect(decodeURIComponent(href.hash)).toBe("#评测集的质量检查");
+  const opener = row.getByRole("button", { name: "查看 Q61 来源详情" });
+  await opener.click();
+  const drawer = page.getByRole("dialog");
+  await expect(drawer).toContainText("一手实践");
+  await expect(drawer).toContainText("已核对原文");
+  await page.keyboard.press("Escape");
+  await expect(opener).toBeFocused();
+  await row.locator(".catalog-question").click();
+  await expect(page).toHaveURL(/q61-reference-evidence\.html$/);
+  const article = page.locator(".vp-doc");
+  await article.getByRole("link", { name: "R34 回归测试", exact: true }).click();
+  await expect(page).toHaveURL(/#r34$/);
+  await expect(article.locator("#r34")).toBeVisible();
+  await expect(article.locator("pre").filter({ hasText: "node --test problems/examples/q61-r34.test.mjs" })).toBeVisible();
+  await expect(article.locator("a[href*='aiops-agent-evaluation.html#']")).toHaveCount(2);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await article.getByRole("link", { name: "Q37", exact: true }).click();
+  await expect(page).toHaveURL(/q37-reference-mapping\.html$/);
+  await article.locator("a[href$='q61-reference-evidence.html']").click();
+  await expect(page).toHaveURL(/q61-reference-evidence\.html$/);
+  await page.goto("en/problems/q61-reference-evidence.html");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+  await expect(article.getByRole("link", { name: "Read Q61 in Chinese" })).toHaveAttribute("href", /\/problems\/q61-reference-evidence\.html$/);
 });
 
 test("new release and checklist anchors open directly with ordered question navigation", async ({ page }) => {
@@ -159,7 +200,7 @@ test("the mobile catalog combines search and category filters in dark mode", asy
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await catalog.getByRole("button", { name: "清除筛选" }).press("Enter");
   await expect(search).toBeFocused();
-  await expect(status).toHaveText("50 题");
+  await expect(status).toHaveText("51 题");
 });
 
 test("legacy IDs still find their answer through shared search and hash URLs", async ({ page }) => {
@@ -198,7 +239,7 @@ test("project and source filters must match the same reference", async ({ page }
   await expect(catalog.locator(".catalog-id")).toHaveCount(0);
   await catalog.getByRole("button", { name: "清除筛选" }).click();
   await expect(catalog.getByRole("searchbox")).toBeFocused();
-  await expect(catalog.getByRole("status")).toHaveText("50 题");
+  await expect(catalog.getByRole("status")).toHaveText("51 题");
 });
 
 test("Q01 is searchable without becoming part of the book contents", async ({ page }) => {

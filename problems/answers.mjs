@@ -50,4 +50,5 @@ export const answers = {
   Q58: { slug: 'q58-tool-media' },
   Q59: { slug: 'q59-concurrent-state', test: 'r33' },
   Q60: { slug: 'q60-deployment-smoke', checklist: 'c31' },
+  Q61: { slug: 'q61-reference-evidence', test: 'r34' },
 }
