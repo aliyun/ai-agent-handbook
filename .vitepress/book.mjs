@@ -430,20 +430,28 @@ for (const part of parts) {
   }
 }
 
+export const problemReadingOrder = Object.keys(answers).sort().map(problemId => {
+  const { slug } = answers[problemId];
+  return page(`problems/${slug}.md`, `problems/${slug}`, { problemId });
+});
 const problemPages = [
   page("problems/index.md", "problems/index", { title: "工程问题库" }),
-  ...Object.entries(answers).map(([problemId, { slug }]) =>
-    page(`problems/${slug}.md`, `problems/${slug}`, { problemId }),
-  ),
+  ...problemReadingOrder,
 ];
 
-export const problemSidebar = [{
-  text: "工程问题库",
-  items: problemPages.map(p => ({
-    text: p.problemId ? `${p.problemId} · ${p.title}` : "问题索引",
-    link: p.href,
+const catalog = JSON.parse(readFileSync(path.join(root, "problems/catalog.json"), "utf8"));
+const problemById = new Map(problemReadingOrder.map(p => [p.problemId, p]));
+export const problemSidebar = [
+  { text: "工程问题库", items: [{ text: "问题索引", link: problemPages[0].href }] },
+  ...catalog.topics.map(({ name }) => ({
+    text: name,
+    collapsed: true,
+    items: catalog.questions.filter(q => q.topic === name).map(({ id }) => {
+      const p = problemById.get(id);
+      return { text: id + " · " + p.title, link: p.href };
+    }),
   })),
-}];
+];
 
 export const extraPages = [
   ...problemPages,

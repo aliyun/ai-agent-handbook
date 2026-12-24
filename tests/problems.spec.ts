@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { answers } from "../problems/answers.mjs";
 
 const title = "退款请求超时，Agent 能再发一次吗？";
 const articlePath = /\/problems\/q01-refund-timeout\.html$/;
@@ -38,7 +39,8 @@ for (const width of [1440, 390]) {
     await expect(page.locator(".vp-doc h1")).toHaveText(title);
     await expect(page.locator(".vp-doc")).toContainText("先查原退款，不要换键重发");
     await expect(page.locator(".vp-doc pre").filter({ hasText: "async function recoverRefund" })).toBeVisible();
-    await expect(page.locator(".pager-link")).toHaveCount(0);
+    await expect(page.locator(".pager-link.prev")).toHaveCount(0);
+    await expect(page.locator(".pager-link.next")).toHaveAttribute("href", /\/problems\/q02-tool-loop\.html$/);
     const timeline = page.getByRole("table", { name: "Agent 所见与支付侧结果的时间线" });
     const observations = timeline.locator("tbody td:nth-child(2)");
     const before = await observations.allTextContents();
@@ -61,7 +63,7 @@ for (const width of [1440, 390]) {
   });
 }
 
-test("the catalog paginates all 50 IDs and labels chapter links separately from published answers", async ({ page }) => {
+test("the catalog paginates all 50 IDs and links every question to its full answer", async ({ page }) => {
   const response = await page.goto("problems/");
   expect(response?.ok()).toBe(true);
   const catalog = page.locator(".problem-catalog");
@@ -78,6 +80,14 @@ test("the catalog paginates all 50 IDs and labels chapter links separately from 
     if (n > 1) await button.click();
     await expect(button).toHaveAttribute("aria-current", "page");
     await expect(catalog.locator(".catalog-id")).toHaveText(ids.slice((n - 1) * 10, n * 10));
+    const entries = catalog.locator(".catalog-entry");
+    for (const [index, id] of ids.slice((n - 1) * 10, n * 10).entries()) {
+      const row = entries.nth(index);
+      const path = "/problems/" + answers[id].slug + ".html";
+      const href = await row.locator(".catalog-question").getAttribute("href");
+      expect(href?.endsWith(path)).toBe(true);
+      await expect(row.getByRole("link", { name: "完整解答" })).toHaveAttribute("href", href!);
+    }
     await expect(catalog.getByRole("button", { name: "先查什么", exact: true })).toHaveCount(10);
   }
   await sort.selectOption("rec");
@@ -91,19 +101,43 @@ test("the catalog paginates all 50 IDs and labels chapter links separately from 
   await search.clear();
   await expect(pager.getByRole("button", { name: "第 1 页" })).toHaveAttribute("aria-current", "page");
   const resource = catalog.getByRole("combobox", { name: "筛选资源" });
-  await resource.selectOption("challenge");
-  await expect(catalog.locator(".catalog-id")).toHaveText(["Q01", "Q06", "Q11", "Q31"]);
-  for (const type of ["checklist", "regression", "answer"]) {
+  await expect(resource.locator("option")).toHaveText(["全部资源", "工程实验（含页内实验）", "回归测试", "检查清单"]);
+  await resource.selectOption("lab");
+  await expect(catalog.locator(".catalog-id")).toHaveText(["Q01", "Q06", "Q11", "Q31", "Q55"]);
+  await expect(catalog.getByRole("link", { name: "在线工程实验", exact: true })).toHaveCount(4);
+  await expect(catalog.locator("#Q55").getByRole("link", { name: "页内实验", exact: true })).toHaveAttribute("href", /q55-rag-retrieval\.html#lab$/);
+  for (const [type, key, count] of [["checklist", "checklist", 31], ["regression", "test", 28]] as const) {
     await resource.selectOption(type);
-    await expect(catalog.getByRole("status")).toHaveText("12 题");
-    await expect(catalog.locator(".catalog-id")).toHaveText([
-      "Q01", "Q04", "Q06", "Q11", "Q16", "Q21", "Q26", "Q31", "Q36", "Q41",
-    ]);
-    await pager.getByRole("button", { name: "第 2 页" }).click();
-    await expect(catalog.locator(".catalog-id")).toHaveText(["Q46", "Q55"]);
+    const expected = ids.filter(id => answers[id][key]);
+    expect(expected).toHaveLength(count);
+    await expect(catalog.getByRole("status")).toHaveText(expected.length + " 题");
+    for (let start = 0; start < expected.length; start += 10) {
+      if (start) await pager.getByRole("button", { name: "第 " + (start / 10 + 1) + " 页" }).click();
+      await expect(catalog.locator(".catalog-id")).toHaveText(expected.slice(start, start + 10));
+    }
   }
+  await resource.selectOption("");
   await search.fill("退款超时");
   await expect(catalog.getByRole("link", { name: "C01 检查清单", exact: true })).toHaveAttribute("href", /q01-refund-timeout\.html#c01$/);
+});
+
+test("new release and checklist anchors open directly with ordered question navigation", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto("problems/q47-release-regressions.html#r29");
+  await expect(page.locator("#r29")).toBeVisible();
+  await expect(page.locator("#verify")).toHaveText(/验证方法/);
+  await expect(page.locator(".vp-doc pre").filter({ hasText: "node --test problems/examples/q47-r29.test.mjs" })).toBeVisible();
+  await page.locator(".pager-link.next").click();
+  await expect(page).toHaveURL(/q48-equal-budget\.html$/);
+  await page.locator(".pager-link.prev").click();
+  await expect(page).toHaveURL(/q47-release-regressions\.html$/);
+  await page.goto("problems/q53-state-migration.html#c29");
+  await expect(page.locator("#c29")).toHaveText(/C29/);
+  await expect(page.locator("#sources")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.goto("en/problems/q47-release-regressions.html");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+  await expect(page.getByRole("link", { name: "Read Q47 in Chinese" })).toHaveAttribute("href", /q47-release-regressions\.html$/);
 });
 
 test("the mobile catalog combines search, category, and resource filters in dark mode", async ({ page }) => {
@@ -125,7 +159,7 @@ test("the mobile catalog combines search, category, and resource filters in dark
   await search.fill("ｑ０６ 中断");
   await expect(status).toHaveText("1 题");
   await expect(catalog.getByRole("link", { name: "在线工程实验" })).toHaveAttribute("href", /\/challenges\/02-resume\/$/);
-  await resource.selectOption("answer");
+  await resource.selectOption("lab");
   await expect(status).toHaveText("1 题");
   await expect(catalog.locator(".catalog-question")).toHaveAttribute("href", /q06-resume\.html$/);
   await search.fill("Q07");
@@ -137,7 +171,7 @@ test("the mobile catalog combines search, category, and resource filters in dark
   await category.selectOption("上下文与记忆");
   await expect(category).toHaveValue("上下文与记忆");
   await expect(catalog.locator(".catalog-id").filter({ hasText: "Q11" })).toHaveCount(1);
-  await resource.selectOption("challenge");
+  await resource.selectOption("lab");
   await expect(status).toHaveText("1 题");
   await expect(catalog.locator(".catalog-id")).toHaveText(["Q11"]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

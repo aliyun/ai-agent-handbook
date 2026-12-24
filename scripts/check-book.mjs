@@ -56,12 +56,38 @@ for (const [key, source] of Object.entries(catalog.sources)) {
   assert.ok(!sourceUrls.has(url.href), `${key}: duplicate source URL`);
   sourceUrls.add(url.href);
 }
+assert.equal(Object.keys(answers).length, primaryIds.size, "Every primary question needs a full answer");
+const resourceIds = new Set();
+const registeredExamples = [];
 for (const [id, answer] of Object.entries(answers)) {
   assert.ok(primaryIds.has(id), `${id}: registered answer must be a primary catalog entry`);
+  assert.match(answer.slug, new RegExp(`^${id.toLowerCase()}-[a-z0-9-]+$`));
   assert.ok(hrefs.has(`/problems/${answer.slug}.html`), `${id}: no public answer route`);
   assert.ok(hrefs.has(`/en/problems/${answer.slug}.html`), `${id}: no English landing route`);
-  assert.ok(existsSync(path.join(root, "problems/examples", `${id.toLowerCase()}-${answer.test}.test.mjs`)), `${id}: missing regression example`);
+  const content = readSource(`problems/${answer.slug}.md`);
+  const landing = readSource(`en/problems/${answer.slug}.md`);
+  assert.match(landing, /^---\r?\nsearch: false\r?\n---\r?\n/, `${id}: English landing must be excluded from search`);
+  for (const anchor of [answer.test, answer.checklist, answer.labAnchor].filter(Boolean)) {
+    assert.ok(content.split(/\r?\n/).some(line => /^#{2,6} /.test(line) && line.endsWith(`{#${anchor}}`)), `${id}: missing resource heading #${anchor}`);
+  }
+  for (const key of [answer.test, answer.checklist].filter(Boolean)) {
+    assert.ok(!resourceIds.has(key), id + ": duplicate resource ID " + key);
+    resourceIds.add(key);
+  }
+  if (answer.test) {
+    const file = "problems/examples/" + id.toLowerCase() + "-" + answer.test + ".test.mjs";
+    assert.ok(existsSync(path.join(root, file)), id + ": missing regression example");
+    assert.ok(content.includes("node --test " + file), id + ": missing test command");
+    registeredExamples.push(path.basename(file));
+  }
+  if (answer.challenge) {
+    assert.ok(!answer.labAnchor && hrefs.has("/challenges/" + answer.challenge + "/"), id + ": invalid lab");
+  }
 }
+assert.deepEqual(readdirSync(path.join(root, "problems/examples")).filter(file => file.endsWith(".test.mjs")).sort(),
+  registeredExamples.sort(), "Every problem regression file must be registered exactly once");
+assert.deepEqual(Object.values(answers).map(answer => answer.challenge).filter(Boolean).sort(),
+  levels.filter(level => level.status === "available").map(level => level.id).sort(), "All standalone labs must have one problem entry");
 for (const part of parts) {
   for (const chapter of part.pages.filter(p => typeof p.chapter === "number")) {
     const source = chapter.sourceDirectory || chapter.source;

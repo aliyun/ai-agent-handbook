@@ -402,7 +402,7 @@
       "refs": [
         {
           "key": "I31",
-          "rel": "故障报告"
+          "rel": "方法参考"
         },
         {
           "key": "D40",
@@ -588,12 +588,12 @@
       "id": "Q22",
       "title": "普通模式能拦住的工具，为什么实时模式还会执行？",
       "topic": "安全与权限",
-      "first": "用无副作用的测试工具对照普通、批量和实时入口的服务端授权决策。核对每条路径是否在调用前使用了同一主体、资源范围和拒绝策略。",
-      "test": "对照已授权和未授权的测试操作，检查三类入口的审计记录；拒绝决策必须先于工具执行，获准操作不被误拦。",
+      "first": "用无副作用的测试工具对照普通、实时与后台恢复入口的服务端授权决策。核对每条路径是否在调用前使用了同一主体、资源范围和拒绝策略。",
+      "test": "对照已授权和未授权的测试操作，检查三类入口的审计记录；拒绝、撤权与决策超时均不启动执行器；获准操作不被误拦。",
       "refs": [
         {
           "key": "G26",
-          "rel": "故障报告"
+          "rel": "方法参考"
         },
         {
           "key": "I30",
@@ -1123,7 +1123,7 @@
       "id": "Q48",
       "title": "同等预算下，反馈迭代比独立尝试更有效吗？",
       "topic": "Skill 与自进化",
-      "first": "在同一保留集上设置原策略基线、反馈迭代、独立尝试后筛选三组。两种搜索策略使用同一总预算与验收规则，把反馈、生成和筛选都计入，不用保留集答案挑选候选。",
+      "first": "用同一开发集分别搜索并筛选反馈组和独立尝试组，把反馈、生成和筛选都计入同一总预算。冻结候选后，把两组和原策略在同一留出集上按同一规则评测。",
       "test": "记录各组实际成本、通过率、关键退化和试次；确认两种搜索策略的预算口径相同。若没有等预算独立对照，不下相对优劣结论。",
       "refs": [
         {
@@ -2128,19 +2128,16 @@
       "verification": "附件快照"
     },
     "I31": {
-      "channel": "GitHub Issues",
-      "kind": "Issue 报告",
-      "label": "Microsoft Agent Framework #10681",
-      "origin": "分层抽样",
-      "project": "Microsoft Agent Framework",
-      "note": "报告描述非托管场景的会话隔离配置与预期不符；未据此确认跨租户数据披露。",
-      "url": "https://github.com/microsoft/agent-framework/issues/10681",
-      "date": "2026-12-09",
-      "repo": "microsoft/agent-framework",
-      "number": 10681,
-      "state": "open",
-      "scope": "日期、状态与摘要沿用附件快照，未独立核查或复现。关闭不等于已修复；不据此判断当前版本。",
-      "verification": "附件快照"
+      "channel": "官方文档",
+      "kind": "规范与指南",
+      "label": "Microsoft Azure 多租户身份与访问管理指南",
+      "project": "Microsoft Azure",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/approaches/identity",
+      "note": "讨论多租户应用中的身份边界与资源访问控制。",
+      "date": "",
+      "origin": "定向补查",
+      "scope": "仅用于解释防御原则；正文为模拟案例，不描述某版本的实现行为。",
+      "verification": "官方指南"
     },
     "D40": {
       "channel": "GitHub Issues",
@@ -2416,19 +2413,16 @@
       "verification": "附件快照"
     },
     "G26": {
-      "channel": "GitHub Issues",
-      "kind": "Issue 报告",
-      "label": "AgentScope #4993",
-      "origin": "分层抽样",
-      "project": "AgentScope",
-      "note": "报告描述实时调用路径的工具授权与预期不一致，适合提示检查调用前的策略覆盖。",
-      "url": "https://github.com/agentscope-ai/agentscope/issues/4993",
-      "date": "2026-12-22",
-      "repo": "agentscope-ai/agentscope",
-      "number": 4993,
-      "state": "open",
-      "scope": "日期、状态与摘要沿用附件快照，未独立核查或复现。关闭不等于已修复；不据此判断当前版本。",
-      "verification": "附件快照"
+      "channel": "官方文档",
+      "kind": "规范与指南",
+      "label": "OWASP 授权指南",
+      "project": "OWASP",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "note": "说明最小权限、默认拒绝和逐请求校验。",
+      "date": "",
+      "origin": "定向补查",
+      "scope": "仅用于解释防御原则；正文为模拟案例，不描述某版本的实现行为。",
+      "verification": "官方指南"
     },
     "ow": {
       "channel": "官方文档",
@@ -3062,8 +3056,8 @@
       "note": "收录的是固定提交中的零售任务记录，可作为逐任务比较的材料；不是发布验收结果，也缺少等预算独立尝试对照。",
       "date": "",
       "origin": "定向补查",
-      "scope": "日期与摘要沿用附件快照，未独立复核数据或结论；不外推到未覆盖的任务或版本。",
-      "verification": "附件快照"
+      "scope": "已在指定提交对 320 条记录按任务、试次和种子配对复算；不外推到未覆盖的任务或版本。",
+      "verification": "已独立复算"
     },
     "retro": {
       "channel": "事故复盘",

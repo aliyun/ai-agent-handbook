@@ -1,6 +1,7 @@
 import { defineConfig } from "vitepress";
 import {
   readingOrder,
+  problemReadingOrder,
   englishReadingOrder,
   getPage,
   pages,
@@ -115,7 +116,8 @@ export default defineConfig({
   transformPageData(pageData) {
     const page = getPage(pageData.relativePath);
     if (!page) return;
-    const order = page.locale === "en" ? englishReadingOrder : readingOrder;
+    const order = page.locale === "en" ? englishReadingOrder
+      : page.problemId ? problemReadingOrder : readingOrder;
     const index = order.findIndex((p) => p.source === page.source);
     if (page.headers) {
       const headers = [], stack = [];
@@ -127,7 +129,9 @@ export default defineConfig({
       }
       pageData.headers = headers;
     }
-    const link = (p) => (p ? { text: p.title, link: p.href } : false);
+    const link = (p) => p
+      ? { text: p.problemId ? `${p.problemId} · ${p.title}` : p.title, link: p.href }
+      : false;
     const source = readSource(page.source);
     const prose = source
       .replace(/```[\s\S]*?```/g, "")

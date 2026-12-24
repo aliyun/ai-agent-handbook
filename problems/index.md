@@ -63,7 +63,9 @@ const entries = questions.map(question => {
     chapter: chapterHref(question.chapterHref),
     regression: article?.test && { label: article.test.toUpperCase(), href: `${answer}#${article.test}` },
     checklist: article?.checklist && { label: article.checklist.toUpperCase(), href: `${answer}#${article.checklist}` },
-    lab: article?.challenge && withBase(`/challenges/${article.challenge}/`),
+    lab: article?.labAnchor
+      ? { href: `${answer}#${article.labAnchor}`, label: '页内实验' }
+      : article?.challenge && { href: withBase(`/challenges/${article.challenge}/`), label: '在线工程实验' },
     searchable: normalize([
       question.id, question.title, question.topic, question.terms, question.first, question.test,
       article?.checklist, article?.test,
@@ -88,7 +90,7 @@ const sampleSources = records.filter(source => source.origin === '分层抽样')
 const materialKinds = unique(records.map(source => source.kind)).length
 const indirectRelations = ['相邻案例', '对照背景', '用户提问', '选题提案']
 
-const resources = { answer: '完整解答', challenge: '在线工程实验', regression: '回归测试', checklist: '检查清单' }
+const resources = { lab: '工程实验（含页内实验）', regression: '回归测试', checklist: '检查清单' }
 const interactive = ref(false)
 const query = ref('')
 const topic = ref('')
@@ -106,7 +108,7 @@ const anyEvidenceFilter = computed(() => Boolean(project.value || channel.value)
 const sameEvidence = source => matchesEvidence(source, project.value, channel.value)
 const filtered = computed(() => entries.filter(item =>
   (!anyEvidenceFilter.value || item.evidence.some(sameEvidence))
-  && (!resource.value || Boolean(item[resource.value === 'challenge' ? 'lab' : resource.value]))
+  && (!resource.value || Boolean(item[resource.value]))
   && queryTerms.value.every(term => /^q\d{2}$/.test(term)
     ? byLookupId.get(term.toUpperCase()) === item
     : item.searchable.includes(term)),
@@ -318,7 +320,7 @@ onBeforeUnmount(() => {
       <div class="catalog-eyebrow"><span>AI AGENT HANDBOOK</span><span class="catalog-divider" aria-hidden="true"></span><span>FIELD GUIDE</span></div>
       <span id="agent-工程问题库" class="catalog-anchor"></span>
       <h1 id="catalog-title">工程问题库</h1>
-      <p class="catalog-lead">从故障现象找到排查方法，回到原始案例验证判断。</p>
+      <p class="catalog-lead">每题都有完整解答和验证方法，可按需查找实验、回归测试和检查清单。</p>
       <div class="catalog-search" role="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.search" /></svg>
         <input id="query" ref="searchInput" :disabled="!interactive" v-model="query" @input="handleSearchInput" type="search" autocomplete="off" aria-label="搜索工程问题" aria-keyshortcuts="/ Control+K Meta+K" placeholder="搜索问题、报错信息、项目名或题号">
@@ -419,7 +421,7 @@ onBeforeUnmount(() => {
               <a v-if="item.answer" class="catalog-resource catalog-badge" :href="item.answer">完整解答</a>
               <a v-if="item.checklist" :href="item.checklist.href">{{ item.checklist.label }} 检查清单</a>
               <a v-if="item.regression" :href="item.regression.href">{{ item.regression.label }} 回归测试</a>
-              <a v-if="item.lab" :href="item.lab">在线工程实验</a>
+              <a v-if="item.lab" :href="item.lab.href">{{ item.lab.label }}</a>
               <a v-if="!item.answer && item.chapter" :href="item.chapter">相关章节</a>
               <span v-if="item.advanced" class="catalog-badge catalog-gold">进阶</span>
               <span v-if="alias" class="catalog-badge catalog-gold">含旧题 {{ alias.id }}</span>

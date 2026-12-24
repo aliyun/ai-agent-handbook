@@ -6,6 +6,7 @@ import { load } from "cheerio";
 import { pages, root } from "../.vitepress/book.mjs";
 import { legacyHeadingIds } from "../.vitepress/markdown.mjs";
 import { levels } from "../challenges/levels.mjs";
+import { answers } from "../problems/answers.mjs";
 
 const checkedPages = [...pages, { href: "/challenges/" },
   ...["/games/", "/games/lighthouse.html", "/games/audit-sea.html", "/games/abyssal-sea.html", "/games/echo-theater.html"].map(href => ({ href })), ...levels
@@ -73,6 +74,23 @@ for (const page of checkedPages) {
     }
   }
 }
+const sitemap = load(readFileSync(path.join(output, "sitemap.xml"), "utf8"), { xmlMode: true });
+const indexedPaths = new Set(sitemap("loc").toArray().map(el => new URL(sitemap(el).text()).pathname));
+for (const [id, { slug, test, checklist, challenge, labAnchor }] of Object.entries(answers)) {
+  const route = `problems/${slug}.html`;
+  const $ = document(path.join(output, route));
+  const headings = $(".vp-doc :header");
+  assert.ok(headings.toArray().some(el => $(el).text().includes("验证方法")), `${id}: missing rendered verification method`);
+  for (const anchor of [test, checklist, labAnchor].filter(Boolean)) {
+    assert.equal(headings.filter(`[id="${anchor}"]`).length, 1, `${id}: missing or duplicate rendered resource #${anchor}`);
+  }
+  if (challenge) assert.ok(existsSync(path.join(output, "challenges", challenge, "index.html")), `${id}: missing standalone lab`);
+  const landing = document(path.join(output, "en", route));
+  assert.equal(landing('meta[name="robots"]').attr("content"), "noindex", `${id}: English landing must not be indexed`);
+  assert.ok(landing(`.vp-doc a[href="${base}${route}"]`).length, `${id}: English landing must link to the Chinese answer`);
+  assert.ok(indexedPaths.has(base + route) && !indexedPaths.has(base + "en/" + route), `${id}: sitemap must list only the Chinese answer`);
+}
+
 for (const level of levels) {
   const dir = path.join(output, "challenges", level.id);
   if (level.status === "planned") {
