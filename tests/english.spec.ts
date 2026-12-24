@@ -243,14 +243,20 @@ test("the English practice menu fits at tablet width and links to the Chinese re
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test("the shared project diagram loads inline on both localized About pages", async ({ page }) => {
-  const asset = `${process.env.SITE_BASE || "/ai-agent-handbook/"}handbook-map.svg`;
-  for (const [route, alt] of [["about.html", /五个板块/], ["en/about.html", /five areas/]] as const) {
+test("both localized About pages show the updated four-area project map", async ({ page }) => {
+  const asset = `${process.env.SITE_BASE || "/ai-agent-handbook/"}handbook-project-map.webp`;
+  for (const [route, alt, areas, removed] of [
+    ["about.html", /项目地图/, ["系统学习", "工程问题库", "在线工程实验", "工程工具与技能"], "失败案例库"],
+    ["en/about.html", /project map/, ["Handbook", "Engineering Problem Library", "Online Engineering Labs", "Toolkit & Skills"], "Failure Case Library"],
+  ] as const) {
     await page.goto(route);
-    const figure = page.locator(`.vp-doc img[src="${asset}"]`);
+    const article = page.locator(".vp-doc");
+    const figure = article.locator(`img[src="${asset}"]`);
     await expect(figure).toHaveAttribute("alt", alt);
     await figure.scrollIntoViewIfNeeded();
     await expect.poll(() => figure.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+    await expect(article.locator("table").first().locator("tbody td:first-child")).toHaveText([...areas]);
+    await expect(article).not.toContainText(removed);
   }
 });
 
