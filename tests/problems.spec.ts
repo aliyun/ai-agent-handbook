@@ -21,7 +21,9 @@ for (const width of [1440, 390]) {
     await expect(catalog.getByRole("heading", { level: 1 })).toHaveText("工程问题库");
     await expect(catalog.getByRole("status")).toHaveText("50 题");
     await expect(catalog.locator(".catalog-id")).toHaveCount(10);
-    await expect(catalog.locator(".catalog-id").first()).toHaveText("Q55");
+    await expect(catalog.locator(".catalog-id").first()).toHaveText("Q01");
+    await expect(catalog.getByRole("combobox", { name: "排序方式" })).toHaveValue("id");
+    await expect(catalog.getByRole("button", { name: /查看依据|了解证据类型|这些问题从哪来/, includeHidden: true })).toHaveCount(0);
     const illustration = catalog.locator(".catalog-plate");
     await expect(illustration).toHaveAttribute("src", /\/problem-field-guide\.svg$/);
     await expect.poll(() => illustration.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
@@ -66,7 +68,8 @@ test("the catalog paginates all 50 IDs and labels chapter links separately from 
   const topics = catalog.getByRole("complementary", { name: "问题分类" });
   await expect(topics.locator(".catalog-topic-list").getByRole("button")).toHaveCount(13);
   const pager = catalog.getByRole("navigation", { name: "问题分页" });
-  await catalog.getByRole("combobox", { name: "排序方式" }).selectOption("id");
+  const sort = catalog.getByRole("combobox", { name: "排序方式" });
+  await expect(sort).toHaveValue("id");
   const excluded = new Set([8, 12, 19, 23, 25, 33, 35, 39, 42, 44]);
   const ids = Array.from({ length: 60 }, (_, i) => i + 1)
     .filter(n => !excluded.has(n)).map(n => `Q${String(n).padStart(2, "0")}`);
@@ -77,9 +80,9 @@ test("the catalog paginates all 50 IDs and labels chapter links separately from 
     await expect(catalog.locator(".catalog-id")).toHaveText(ids.slice((n - 1) * 10, n * 10));
     await expect(catalog.getByRole("button", { name: "先查什么", exact: true })).toHaveCount(10);
   }
-  await catalog.getByRole("combobox", { name: "排序方式" }).selectOption("rec");
+  await sort.selectOption("rec");
   await expect(catalog.locator(".catalog-id").first()).toHaveText("Q55");
-  await catalog.getByRole("combobox", { name: "排序方式" }).selectOption("id");
+  await sort.selectOption("id");
   const search = catalog.getByRole("searchbox", { name: "搜索工程问题" });
   await page.keyboard.press("Control+k");
   await expect(search).toBeFocused();

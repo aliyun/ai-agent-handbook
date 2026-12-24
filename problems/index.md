@@ -95,7 +95,7 @@ const topic = ref('')
 const project = ref('')
 const channel = ref('')
 const resource = ref('')
-const sort = ref('rec')
+const sort = ref('id')
 const currentPage = ref(1)
 const expanded = ref('')
 const searchInput = ref(null)
@@ -329,7 +329,6 @@ onBeforeUnmount(() => {
         <span><strong>{{ entries.length }}</strong> 道工程题</span><i aria-hidden="true"></i>
         <span><strong>{{ projects.length }}</strong> 个项目与平台</span><i aria-hidden="true"></i>
         <span><strong>{{ records.length }}</strong> 条来源</span>
-        <button type="button" :disabled="!interactive" aria-haspopup="dialog" @click="openDrawer($event)">查看依据 <span aria-hidden="true">↗</span></button>
       </div>
     </div>
     <img class="catalog-plate" :src="withBase('/problem-field-guide.svg')" width="440" height="258" alt="">
@@ -344,7 +343,6 @@ onBeforeUnmount(() => {
           {{ item.name || '全部问题' }} <small aria-hidden="true">{{ topicCounts.get(item.name) ?? 0 }}</small>
         </button>
       </div>
-      <button class="catalog-sidebar-note" type="button" :disabled="!interactive" aria-haspopup="dialog" @click="openDrawer($event)"><strong>这些问题从哪来？ <span aria-hidden="true">↗</span></strong>查看来源依据和选题方法</button>
     </aside>
     <section class="catalog-results" aria-labelledby="catalog-category">
       <span v-for="(_, anchor) in legacyTopics" :id="anchor" :key="anchor" class="catalog-anchor"></span>
@@ -384,8 +382,8 @@ onBeforeUnmount(() => {
           </label>
           <label class="catalog-pick">
             <select :disabled="!interactive" id="order" v-model="sort" aria-label="排序方式">
-              <option value="rec">推荐排序</option>
               <option value="id">题号升序</option>
+              <option value="rec">推荐排序</option>
               <option value="count">来源数量</option>
             </select>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.down" /></svg>
@@ -407,7 +405,7 @@ onBeforeUnmount(() => {
       </div>
       <div v-else class="catalog-titles">
         <span>编号</span><span>工程问题</span>
-        <span>问题来源 <button type="button" :disabled="!interactive" aria-label="了解证据类型" aria-haspopup="dialog" @click="openDrawer($event)"><span aria-hidden="true">ⓘ</span></button></span>
+        <span>问题来源</span>
       </div>
       <ul v-if="matched.length" class="catalog-list" role="list">
         <li v-for="{ item, sources: shown, alias } in visibleRows" :key="item.id" :id="item.id" class="catalog-entry" :class="{ 'is-published': item.answer }">
@@ -569,7 +567,6 @@ onBeforeUnmount(() => {
 .catalog-facts { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 12px; color: var(--guide-dim); font-size: 13px; }
 .catalog-facts strong { color: var(--vp-c-text-1); font: 650 14px var(--vp-font-family-mono); }
 .catalog-facts i { height: 11px; width: 1px; background: var(--guide-line); }
-.catalog-facts button { color: var(--guide-green); }
 .catalog-grid { display: grid; grid-template-columns: 218px minmax(0, 1fr); gap: 37px; margin: 31px 0 65px; }
 .catalog-topics { border-right: 1px solid var(--guide-line); padding-right: 20px; }
 .catalog-topics h2 { margin: 5px 0 15px; font-size: 14px; font-weight: 650; }
@@ -578,8 +575,6 @@ onBeforeUnmount(() => {
 .catalog-topic-list small { margin-left: auto; font: 13px var(--vp-font-family-mono); }
 .catalog-topic-list button:hover { background: var(--guide-tone); }
 .catalog-topic-list [aria-pressed='true'], .catalog-shortcuts [aria-pressed='true'] { background: var(--guide-tint); color: var(--guide-green); font-weight: 650; }
-.catalog-sidebar-note { width: 100%; border-top: 1px solid var(--guide-line); margin-top: 15px; padding: 19px 0; text-align: left; color: var(--guide-dim); font-size: 12px; }
-.catalog-sidebar-note strong { display: block; color: var(--guide-green); font-size: 14px; margin-bottom: 4px; }
 .catalog-bar, .catalog-heading, .catalog-filters { display: flex; align-items: center; }
 .catalog-bar { justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 .catalog-heading { gap: 12px; }
@@ -600,10 +595,9 @@ onBeforeUnmount(() => {
 .catalog-selection { justify-content: space-between; margin-top: 0; padding: 8px 12px; border-radius: 6px; background: var(--guide-tint); color: var(--guide-green); }
 .catalog-selection > span, .catalog-ref p { overflow-wrap: anywhere; }
 .catalog-selection button { flex: none; }
-.catalog-selection button:hover, .catalog-facts button:hover, .catalog-meta button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.catalog-selection button:hover, .catalog-meta button:hover { text-decoration: underline; text-underline-offset: 4px; }
 .catalog-titles, .catalog-entry { display: grid; grid-template-columns: 51px minmax(0, 1fr) minmax(190px, 29%) 24px; align-items: center; gap: 12px; padding: 0 10px; }
 .catalog-titles { padding-block: 8px; border-top: 1px solid var(--guide-line); border-radius: 5px 5px 0 0; background: var(--guide-tone); color: var(--guide-dim); font-size: 12px; font-weight: 570; }
-.catalog-titles button { min-width: 22px; }
 .catalog-entry { padding-block: 17px; border-bottom: 1px solid var(--guide-line); }
 .catalog-entry:hover { background: var(--guide-surface); }
 .catalog-id { align-self: start; padding-top: 4px; color: var(--guide-green); font: 500 15px var(--vp-font-family-mono); }
