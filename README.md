@@ -2,7 +2,7 @@
 
 中文 | [English](./README_EN.md)
 
-AI Agent Handbook 是面向开发者的开源工程指南，关注 Agent 如何从原型走向生产。项目由阿里云与社区共同维护：想系统学习，可以读白皮书；遇到具体故障，可以先查问题库；想验证一个处理策略，可以直接在浏览器里做实验。
+Handbook 是面向开发者的开源工程指南，关注 Agent 的规模化生产，每周持续更新，欢迎收藏为您的 Agent 知识库。
 
 [阅读站](https://aliyun.github.io/ai-agent-handbook/) · [下载中英文 PDF](https://github.com/aliyun/ai-agent-handbook/releases/tag/V1.0.0) 
 
@@ -12,10 +12,10 @@ AI Agent Handbook 是面向开发者的开源工程指南，关注 Agent 如何�
 
 | 板块 | 状态 | 从这里开始 |
 | --- | --- | --- |
-| [系统学习](https://aliyun.github.io/ai-agent-handbook/contents.html) | 已上线 | 阅读白皮书，从架构、构建、运行、治理、调优到企业实践，理解怎样构建可靠的 Agent 系统。 |
-| [工程问题库](https://aliyun.github.io/ai-agent-handbook/problems/) | 已上线 | 按症状、题号、项目或来源查找，现有 12 类、51 题。每题都有完整解答和验证方法；部分题目附有实验、可运行的回归测试或检查清单。 |
-| [在线工程实验](https://aliyun.github.io/ai-agent-handbook/challenges/) | 已上线 | 在浏览器里修改 Agent 的处理逻辑，运行测试并查看结果。现有 4 个实验：退款超时、断点恢复、记忆边界和调用成本。 |
-| 工程工具与技能 | 待上线 | 计划整理可复用的工具、模板与 Agent 技能，帮助开发者把工程方法用在自己的项目里。 |
+|🎓 [系统学习](https://aliyun.github.io/ai-agent-handbook/contents.html) | 已上线 | 阅读白皮书，从架构、构建、运行、治理、调优到企业实践，理解怎样构建可靠的 Agent 系统。 |
+|🚨 [工程问题库](https://aliyun.github.io/ai-agent-handbook/problems/) | 已上线 | 按症状、题号、项目或来源查找，现有 12 类、51 题。每题都有完整解答和验证方法；部分题目附有实验、可运行的回归测试或检查清单。 |
+|🧪 [在线工程实验](https://aliyun.github.io/ai-agent-handbook/challenges/) | 已上线 | 在浏览器里修改 Agent 的处理逻辑，运行测试并查看结果。现有 4 个实验：退款超时、断点恢复、记忆边界和调用成本。 |
+|🧲 工程工具与技能 | 待上线 | 计划整理可复用的工具、模板与 Agent 技能，帮助开发者把工程方法用在自己的项目里。 |
 
 解决实际工程问题后，欢迎把验证过的方法和脱敏案例反馈给项目，供后续更新。
 
