@@ -10,12 +10,22 @@ const { frontmatter } = useData();
 <template>
   <DefaultTheme.Layout>
     <template #nav-bar-title-after>
+      <span v-if="frontmatter.pageClass === 'handbook-landing'" class="hb-brand">AI Agent Handbook</span>
       <span v-if="frontmatter.pageClass === 'problem-field-guide'" class="field-guide-wordmark">AI Agent Handbook</span>
     </template>
     <template #nav-bar-content-before>
+      <nav v-if="frontmatter.pageClass === 'handbook-landing'" class="hb-nav" :aria-label="isEnglish ? 'Handbook' : '手册导航'">
+        <a :href="localLink('/')" aria-current="page">{{ isEnglish ? 'Home' : '首页' }}</a>
+        <a :href="localLink('/problems/')" :aria-label="isEnglish ? 'Problems' : '工程问题库'">{{ isEnglish ? 'Problems' : '难题库' }}</a>
+        <a :href="localLink('/contents.html')">{{ isEnglish ? 'White paper' : '白皮书' }}</a>
+        <a :href="localLink('/challenges/')" target="_self" :aria-label="isEnglish ? 'Online labs (Chinese)' : '在线工程实验'">{{ isEnglish ? 'Labs' : '在线实验' }}</a>
+        <a :href="localLink('/games/')" target="_self" :aria-label="isEnglish ? 'Games (Chinese)' : '游戏闯关'">{{ isEnglish ? 'Games' : '游戏闯关' }}</a>
+        <a :href="isEnglish ? 'https://github.com/aliyun/ai-agent-handbook/blob/main/README_EN.md' : 'https://github.com/aliyun/ai-agent-handbook#readme'" target="_blank" rel="noopener noreferrer">GitHub README</a>
+      </nav>
       <a v-if="frontmatter.pageClass === 'problem-field-guide'" class="field-guide-handbook-link" :href="localLink('/contents.html')">{{ isEnglish ? 'Handbook' : '工程手册' }}</a>
     </template>
     <template #nav-screen-content-before>
+      <a v-if="frontmatter.pageClass === 'handbook-landing'" class="field-guide-handbook-link-mobile" :href="isEnglish ? 'https://github.com/aliyun/ai-agent-handbook/blob/main/README_EN.md' : 'https://github.com/aliyun/ai-agent-handbook#readme'" target="_blank" rel="noopener noreferrer">GitHub README</a>
       <a v-if="frontmatter.pageClass === 'problem-field-guide'" class="field-guide-handbook-link-mobile" :href="localLink('/contents.html')">{{ isEnglish ? 'Handbook' : '工程手册' }}</a>
     </template>
     <template #doc-before><ReaderTools /></template>
@@ -34,6 +44,18 @@ const { frontmatter } = useData();
 </template>
 
 <style>
+.hb-brand{font:bold 20px Georgia,'Times New Roman',serif;letter-spacing:-.65px;white-space:nowrap;margin-left:6px}
+.hb-nav{display:none}
+@media(min-width:1100px){
+  .handbook-landing .VPNavBarMenu{display:none!important}
+  .handbook-landing .hb-nav{display:flex;align-items:center;gap:clamp(16px,1.85vw,36px);margin:0 18px 0 clamp(16px,2vw,32px);white-space:nowrap;font-size:14px;font-weight:550;pointer-events:auto}
+  .hb-nav a{height:var(--vp-nav-height);display:flex;align-items:center}
+  .hb-nav a[aria-current],.hb-nav a:hover{color:var(--vp-c-brand-1);box-shadow:inset 0 -2px var(--vp-c-brand-1)}
+}
+@media(min-width:768px) and (max-width:1099px){.hb-brand{display:none}}
+@media(max-width:500px){.hb-brand{font-size:16px}}
+@media(max-width:355px){.hb-brand{font-size:14px}}
+
 .problem-field-guide {
   --field-guide-line: #dedfda;
   --vp-c-divider: var(--field-guide-line);

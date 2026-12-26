@@ -199,30 +199,22 @@ for (const width of [1440, 390]) {
         const appearance = await page.locator(".VPNavBarAppearance").boundingBox();
         expect(language!.x).toBeLessThan(appearance!.x);
       }
+      await expect(page.locator(".hb-host")).toHaveAttribute("data-page", "home");
       await switchLanguage(page, "English", width < 1280);
       await expect(page).toHaveURL(/\/en\/$/);
       await expect(page.locator("html")).toHaveAttribute("lang", "en");
-      await expect(page.locator(".hero-subtitle")).toHaveText("From model capabilities to reliable Agent systems");
-      await expect(page.locator(".hero-description")).toContainText("taking agents from prototypes to production");
-      const map = page.getByRole("region", { name: "Project map" });
-      await expect(map.getByRole("heading", { level: 3 })).toHaveText([
-        "Systematic Learning", "Engineering Problem Library", "Online Engineering Labs", "Failure Case Library", "Engineering Tools & Skills",
-      ]);
-      await expect(map.locator(".project-status")).toHaveText(["Available", "Newly launched", "Available · Chinese", "Planned", "Planned"]);
-      await expect(map.locator(".planned").getByRole("link")).toHaveCount(0);
-      await expect(map.getByRole("link", { name: "Explore the white paper" })).toHaveAttribute("href", /\/en\/contents\.html$/);
-      const problemsHref = `${process.env.SITE_BASE || "/ai-agent-handbook/"}en/problems/`;
-      await expect(map.locator(".project-area").filter({ has: page.getByRole("heading", { name: "Engineering Problem Library", exact: true }) }).getByRole("link")).toHaveAttribute("href", problemsHref);
-      await expect(page.locator(".hero-actions").getByRole("link", { name: "Engineering Problem Library", exact: true })).toHaveAttribute("href", problemsHref);
-      await expect(page.locator(".hero-actions").getByRole("link", { name: "Online Engineering Labs (Chinese)" })).toHaveAttribute("href", `${process.env.SITE_BASE || "/ai-agent-handbook/"}challenges/`);
-      const architecture = page.getByRole("figure", { name: "Project architecture" });
-      await expect(architecture).toBeVisible();
-      await expect(architecture.locator(".architecture-area")).toHaveText(await map.getByRole("heading", { level: 3 }).allTextContents());
-      await expect(architecture.locator(".architecture-status")).toHaveText(["Available", "New", "Available", "Planned", "Planned"]);
-      await expect(architecture).toContainText("Field feedback and new cases");
-      await expect(map.locator(".section-heading a")).toHaveCount(0);
-      await expect(page.locator(".book-home a[href$='handbook-map.svg']")).toHaveCount(0);
-      await expect(page.locator(".part-card").first()).toContainText("Architecture");
+      const base = process.env.SITE_BASE || "/ai-agent-handbook/";
+      const home = page.locator(".hb-landing");
+      await expect(home.getByRole("heading", { name: "Build agents you can rely on." })).toBeVisible();
+      await expect(home.getByRole("group", { name: "Agent Engineering Problem Map" })).toBeVisible();
+      await expect(home.getByRole("link", { name: "Explore problems", exact: true })).toHaveAttribute("href", base + "en/problems/");
+      await expect(home.getByRole("link", { name: "Read white paper", exact: true })).toHaveAttribute("href", base + "en/contents.html");
+      await expect(home.getByRole("link", { name: "Labs (Chinese)", exact: true })).toHaveAttribute("href", base + "challenges/");
+      await expect(home.getByRole("link", { name: "Games (Chinese)", exact: true })).toHaveAttribute("href", base + "games/");
+      await expect(home.getByRole("link", { name: "Table of contents", exact: true })).toHaveAttribute("href", base + "en/contents.html");
+      await expect(home.getByRole("link", { name: /Agent developer survey/ })).toHaveAttribute("href", base + "en/survey.html");
+      await expect(home.locator(".hb-part").first()).toContainText("Architecture");
+      await expect(page.locator(".VPNavBarTitle .title")).toHaveAttribute("href", base + "en/");
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await page.screenshot({ path: `test-results/english-home-${width}-${theme}.png` });
       await page.getByRole("link", { name: "Start reading" }).click();
@@ -238,9 +230,46 @@ for (const width of [1440, 390]) {
   }
 }
 
+for (const width of [390, 1100, 1440]) {
+  test(`homepage map deep link survives language navigation at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const base = process.env.SITE_BASE || "/ai-agent-handbook/";
+    const state = "?page=map&id=Q01&q=refund";
+    await page.goto(state);
+    await expect(page.locator(".details > .card-meta .qid")).toHaveText("Q01");
+    if (width === 390) {
+      await page.locator(".VPNavBarHamburger").click();
+      await page.locator(".VPNavScreenTranslations button").click();
+    } else if (width === 1100) await page.locator(".VPNavBarExtra button").first().click();
+    else await page.locator(".VPNavBarTranslations button").click();
+    const menu = page.locator(width === 390 ? ".VPNavScreenTranslations" : width === 1100 ? ".VPNavBarExtra" : ".VPNavBarTranslations");
+    const en = menu.getByRole("link", { name: "English", exact: true });
+    await expect(en).toHaveAttribute("href", base + "en/" + state);
+    await en.click();
+    await expect(page).toHaveURL(new RegExp("/en/\\?page=map&id=Q01&q=refund$"));
+    await expect(page.locator(".details > .card-meta .qid")).toHaveText("Q01");
+    await expect(page.locator(".details").getByRole("link", { name: "Full answer" })).toHaveAttribute("href", base + "en/problems/q01-refund-timeout.html");
+    await page.locator(".map-actions").getByRole("button", { name: "Home", exact: true }).click();
+    const hero = page.locator(".hero");
+    await expect(hero.getByRole("heading", { name: "AI Agent Handbook", exact: true })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    if (width === 1100) {
+      const links = page.locator(".hb-nav a");
+      const brand = (await page.locator(".VPNavBarTitle").boundingBox())!;
+      const first = (await links.first().boundingBox())!;
+      const last = (await links.last().boundingBox())!;
+      const search = (await page.locator(".VPNavBarSearch button").boundingBox())!;
+      expect(first.x).toBeGreaterThanOrEqual(brand.x + brand.width + 12);
+      expect(search.x).toBeGreaterThanOrEqual(last.x + last.width + 12);
+      expect(search.x + search.width).toBeLessThan(width);
+    }
+  });
+}
+
 test("the English Practice menu fits at tablet width and links to the correct locales", async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 1000 });
   await page.goto("en/");
+  await expect(page.locator(".hb-host")).toHaveAttribute("data-page", "home");
   const nav = page.locator(".VPNavBarMenu");
   const practice = nav.getByRole("button", { name: "Practice", exact: true });
   await practice.press("Enter");

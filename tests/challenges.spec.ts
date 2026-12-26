@@ -79,11 +79,10 @@ test("home and nav open a static level hub, levels 01 through 04 are playable", 
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.goto("./");
-  const challenge = page.locator(".hero-actions").getByRole("link", { name: "在线工程实验" });
+  const challenge = page.locator(".hb-end").getByRole("link", { name: "在线实验", exact: true });
   await expect(challenge.locator(".challenge-beta")).toHaveCount(0);
-  await expect(challenge).toHaveClass(/secondary/);
-  await expect(page.locator(".hero-actions .primary")).toHaveCount(1);
-  await expect(page.locator(".hero-actions .primary")).toContainText("开始阅读");
+  await expect(challenge).toHaveAttribute("target", "_self");
+  await expect(page.locator(".hero .ctas .primary")).toHaveText("探索难题库");
   await challenge.click();
   await expect(page.getByRole("heading", { name: "在线工程实验", exact: true })).toBeVisible();
   await expect(page.locator(".level")).toHaveCount(4);
@@ -108,20 +107,26 @@ test("home and nav open a static level hub, levels 01 through 04 are playable", 
   expect(errors).toEqual([]);
 });
 
-test("mobile home: game entry and navigation show no Beta badge in light and dark themes", async ({ page }) => {
+test("mobile home: lab entry and navigation show no Beta badge in light and dark themes", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
+  await expect(page.locator(".hb-host")).toHaveAttribute("data-page", "home");
+  const menu = page.locator(".VPNavBarHamburger");
   for (const dark of [false, true]) {
     await page.evaluate(dark => document.documentElement.classList.toggle("dark", dark), dark);
-    await expect(page.locator(".hero-actions .challenge-beta")).toHaveCount(0);
-    await page.locator(".VPNavBarHamburger").click();
+    const homeLab = page.locator(".hb-end").getByRole("link", { name: "在线实验", exact: true });
+    await expect(homeLab).toBeVisible();
+    await expect(homeLab.locator(".challenge-beta")).toHaveCount(0);
+    await menu.click();
+    await expect(menu).toHaveAttribute("aria-expanded", "true");
     const navChallenge = page.locator(".VPNavScreen").getByRole("link", { name: "在线工程实验" });
     await expect(navChallenge.locator(".challenge-beta")).toHaveCount(0);
     await expect(navChallenge).toHaveAttribute("target", "_self");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await page.locator(".VPNavBarHamburger").click();
+    await menu.click();
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
   }
-  await page.locator(".VPNavBarHamburger").click();
+  await menu.click();
   await page.locator(".VPNavScreen").getByRole("link", { name: "在线工程实验" }).click();
   await expect(page.locator(".level")).toHaveCount(4);
 });

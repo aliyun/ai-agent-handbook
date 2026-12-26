@@ -19,6 +19,7 @@ for (const width of [1440, 390]) {
   test(`problem library opens before code challenges in ${width}px navigation`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("./");
+    await expect(page.locator(".hb-host")).toHaveAttribute("data-page", "home");
     if (width < 700) await page.locator(".VPNavBarHamburger").click();
     const nav = page.locator(width < 700 ? ".VPNavScreen" : ".VPNavBar");
     const entry = nav.getByRole("link", { name: "工程问题库", exact: true });

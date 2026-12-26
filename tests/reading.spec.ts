@@ -89,8 +89,9 @@ for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 1000 });
       await page.addInitScript(value => localStorage.setItem("vitepress-theme-appearance", value), theme);
       await page.goto("");
-      await expect(page.locator('.survey-card[href$="/survey.html"]')).toContainText("2026 年 11 月");
-      await page.locator('.survey-card[href$="/survey.html"]').click();
+      const survey = page.getByRole("link", { name: /2026 年 11 月.*Agent 开发者调研/ });
+      await expect(survey).toHaveAttribute("href", /\/survey\.html$/);
+      await survey.click();
       const content = page.locator(".vp-doc");
       await expect(content.locator("h1")).toHaveText(novemberSurveyTitle);
       await expect(page.locator(".pager-link.prev")).toHaveAttribute("href", /preface\/putting-intelligence-to-work\.html$/);
@@ -1086,75 +1087,32 @@ for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 1000 });
       await page.emulateMedia({ colorScheme: theme });
       await page.goto("./");
-      await expect(page.locator(".hero-copy .book-eyebrow")).toHaveCount(0);
-      await expect(page.locator(".hero-copy")).not.toContainText("Agent 工程开源白皮书");
-      await expect(page.locator("#parts-title")).toHaveText("白皮书篇章");
-      const map = page.getByRole("region", { name: "项目地图" });
-      await expect(map.getByRole("heading", { level: 3 })).toHaveText([
-        "系统学习", "工程问题库", "在线工程实验", "失败案例库", "工程工具与技能",
-      ]);
-      await expect(map.locator(".project-status")).toHaveText(["已上线", "新上线", "已上线", "待上线", "待上线"]);
-      await expect(map.locator(".planned").getByRole("link")).toHaveCount(0);
-      await expect(map.getByRole("link", { name: "进入白皮书目录" })).toHaveAttribute("href", /\/contents\.html$/);
-      await expect(map.getByRole("link", { name: "查找工程问题" })).toHaveAttribute("href", /\/problems\/$/);
-      await expect(map.getByRole("link", { name: "进入实验目录" })).toHaveAttribute("href", /\/challenges\/$/);
-      await expect(map.locator(".section-heading a")).toHaveCount(0);
-      await expect(page.locator(".book-home a[href$='handbook-map.svg']")).toHaveCount(0);
-      await expect(page.locator(".book-invitation p").last()).toHaveText(
-        "开源项目由阿里云与社区共同维护，欢迎反馈修改建议和您的一线实践。",
-      );
-      for (const text of [
-        "开源白皮书 · 2026", "阿里云 × 社区", "2026 EDITION", "THE BOOK",
-        "找到适合你的阅读路径", "一条完整的工程主线",
-        "构建定义 Agent 如何工作，运行保障它持续工作。",
-        "治理与调优，让可靠性和效果在实践中不断提升。",
-        "这本书由阿里云与社区共同维护，欢迎分享反馈、修订与实践经验。",
-      ]) {
-        await expect(page.locator(".book-home")).not.toContainText(text);
-      }
+      const home = page.locator(".hb-landing");
+      const hero = home.locator(".hero");
+      await expect(hero.getByRole("heading", { name: "AI Agent Handbook", exact: true })).toBeVisible();
+      await expect(hero.locator(".intro h2")).toContainText("可靠的 Agent 系统");
+      const base = process.env.SITE_BASE || "/ai-agent-handbook/";
+      await expect(hero.getByRole("link", { name: "探索难题库" })).toHaveAttribute("href", base + "problems/");
+      await expect(hero.getByRole("link", { name: "阅读白皮书" })).toHaveAttribute("href", base + "contents.html");
+      const diagram = hero.getByRole("group", { name: "Agent 工程难题分布图" });
+      await expect(diagram).toBeVisible();
+      const [diagramBox, copyBox] = await Promise.all([diagram.boundingBox(), hero.locator(".intro").boundingBox()]);
+      expect(diagramBox!.x + diagramBox!.width).toBeLessThanOrEqual(width);
+      if (width >= 960) expect(diagramBox!.x).toBeGreaterThan(copyBox!.x + copyBox!.width);
+      else expect(diagramBox!.y).toBeGreaterThan(copyBox!.y + copyBox!.height);
       const siteTitle = page.locator(".VPNavBarTitle .title");
-      await expect(siteTitle).toHaveText("");
       await expect(siteTitle.getByRole("img", { name: "返回首页" })).toBeVisible();
       await expect(siteTitle).toHaveAttribute("href", process.env.SITE_BASE || "/ai-agent-handbook/");
-      await expect(page.locator("#book-title")).toContainText("AI Agent");
-      await expect(page.locator("#book-title")).toContainText("Handbook");
-      const architecture = page.getByRole("figure", { name: "项目架构" });
-      await expect(architecture).toBeVisible();
-      await expect(architecture.locator(".architecture-area")).toHaveText(await map.getByRole("heading", { level: 3 }).allTextContents());
-      await expect(architecture.locator(".architecture-status")).toHaveText(["已上线", "新上线", "已上线", "待上线", "待上线"]);
-      await expect(architecture.locator("a")).toHaveCount(0);
-      await expect(architecture).toContainText("实践反馈与新案例");
-      const [diagramBox, copyBox] = await Promise.all([
-        architecture.boundingBox(), page.locator(".hero-copy").boundingBox(),
-      ]);
-      expect(diagramBox!.x + diagramBox!.width).toBeLessThanOrEqual(width);
-      if (width >= 700) expect(diagramBox!.x).toBeGreaterThan(copyBox!.x + copyBox!.width);
-      else expect(diagramBox!.y).toBeGreaterThan(copyBox!.y + copyBox!.height);
-      for (const name of ["全书目录", "阅读指南", "开发者调研", "关于本书"]) {
-        await expect(page.locator(".VPNav").getByRole("link", { name, exact: true })).toHaveCount(0);
-      }
       await expect(page.getByRole("button", { name: "搜索全书" })).toBeVisible();
-      await expect(page.getByRole("link", { name: "开始阅读", exact: false })).toBeVisible();
-      await expect(page.getByRole("link", { name: "浏览全书目录" })).toBeVisible();
-      const heroGithub = page.locator(".hero-copy").getByRole("link", { name: /在 GitHub 上参与共建/ });
-      await expect(page.locator(".hero-copy")).not.toContainText("Star");
-      const facts = page.locator(".book-facts");
-      await expect(facts).toContainText("个章节，涵盖 Agent 全生命周期");
-      await expect(facts).not.toContainText("贯穿工程全程");
-      const caseFact = facts.locator("> div").last();
-      await expect(caseFact.locator(".facts-update")).toHaveText("每周新增最新实践");
-      const [factsBox, updateBox] = await Promise.all([facts.boundingBox(), caseFact.locator(".facts-update").boundingBox()]);
-      expect(updateBox!.x + updateBox!.width).toBeLessThanOrEqual(factsBox!.x + factsBox!.width + 1);
-      await expect(heroGithub).toBeVisible();
-      await expect(heroGithub).toHaveAttribute("href", "https://github.com/aliyun/ai-agent-handbook");
-      await expect(heroGithub).toHaveAttribute("target", "_blank");
-      await expect(heroGithub).toHaveAttribute("rel", /noopener/);
-      const [actionsBox, githubBox] = await Promise.all([
-        page.locator(".hero-actions").boundingBox(),
-        heroGithub.boundingBox(),
-      ]);
-      expect(githubBox!.y).toBeGreaterThan(actionsBox!.y + actionsBox!.height);
-      expect(githubBox!.x + githubBox!.width).toBeLessThanOrEqual(width);
+      await expect(home.locator("#parts-title")).toHaveText("白皮书篇章");
+      await expect(home.getByRole("link", { name: "开始阅读白皮书" })).toHaveAttribute("href", /\/preface\.html$/);
+      await expect(home.getByRole("link", { name: "浏览全书目录" })).toHaveAttribute("href", /\/contents\.html$/);
+      const github = home.getByRole("link", { name: "在 GitHub 上参与共建" });
+      await expect(github).toBeVisible();
+      await expect(github).toHaveAttribute("href", "https://github.com/aliyun/ai-agent-handbook");
+      await expect(github).toHaveAttribute("target", "_blank");
+      await expect(github).toHaveAttribute("rel", /noopener/);
+      await expect(page.locator(".hb-host")).toHaveAttribute("data-page", "home");
       if (width < 700) await page.locator(".VPNavBarHamburger").click();
       const nav = page.locator(width < 700 ? ".VPNavScreen" : ".VPNavBar");
       await expect(nav.getByRole("link", { name: "在线工程实验" })).toBeVisible();
@@ -1173,6 +1131,110 @@ for (const width of [1440, 390]) {
     });
   }
 }
+
+test("homepage map lookup, sources and keyboard controls", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.setViewportSize({ width: 1440, height: 950 });
+  await page.goto("./");
+  const lookup = page.getByRole("combobox", { name: "搜索难题" });
+  await lookup.focus();
+  await lookup.press("ArrowUp");
+  const last = page.getByRole("option").last();
+  await expect(last).toHaveAttribute("aria-selected", "true");
+  const lastId = await last.getAttribute("data-q");
+  await lookup.press("Enter");
+  await expect(page).toHaveURL(new RegExp(`id=${lastId}`));
+  await expect(page.locator(".details h2")).toBeFocused();
+  await page.locator(".hb-nav").getByRole("link", { name: "首页", exact: true }).click();
+  await expect(page).not.toHaveURL(/page=map/);
+  await lookup.focus();
+  await lookup.press("Escape");
+  await expect(lookup).toBeFocused();
+  await expect(lookup).toHaveAttribute("aria-expanded", "false");
+  await lookup.fill("退款超时能重试吗");
+  await expect(page.getByRole("option").first()).toHaveAttribute("data-q", "Q01");
+  await lookup.press("Enter");
+  await expect(page).toHaveURL(/page=map&id=Q01/);
+  const detail = page.locator(".details");
+  await expect(detail.getByRole("link", { name: "回归测试" })).toHaveAttribute("href", /q01-refund-timeout\.html#r01$/);
+  await expect(detail.getByRole("link", { name: "检查清单" })).toHaveAttribute("href", /q01-refund-timeout\.html#c01$/);
+  const answer = page.waitForEvent("popup");
+  await detail.getByRole("link", { name: "完整解答" }).click();
+  const answerPage = await answer;
+  await expect(answerPage).toHaveURL(/\/problems\/q01-refund-timeout\.html$/);
+  await answerPage.close();
+  await expect(detail.getByRole("link", { name: "动手实验" })).toHaveAttribute("href", /\/challenges\/01-refund-timeout\/$/);
+  const rules = page.getByRole("button", { name: "选题规则与数据来源" });
+  await rules.click();
+  const sheet = page.getByRole("dialog", { name: "选题规则与数据来源" });
+  const sources = sheet.getByRole("button", { name: /来源目录/ });
+  await sources.click();
+  await expect(sources).toBeFocused();
+  await expect(sheet.locator(".record").first()).toBeVisible();
+  await sheet.getByRole("searchbox", { name: "搜索来源" }).fill("Q01");
+  await expect(sheet.locator(".record [data-q='Q01']").first()).toBeVisible();
+  await expect(sheet.locator(".record:not(:has([data-q='Q01']))")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(sheet).toBeHidden();
+  await expect(rules).toBeFocused();
+  const expand = page.getByRole("button", { name: "全屏", exact: true });
+  await expand.click();
+  const full = page.getByRole("dialog", { name: "Agent 工程难题分布图" });
+  await expect(full.getByRole("button", { name: "退出全屏" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("/");
+  await page.keyboard.press("Control+k");
+  expect(await full.evaluate(el => el.contains(document.activeElement))).toBe(true);
+  await expect(page.locator("#localsearch-input")).toHaveCount(0);
+  await full.getByRole("button", { name: "放大", exact: true }).click();
+  await expect(full.locator(".viewport")).toHaveClass(/can-pan/);
+  await page.keyboard.press("Escape");
+  await expect(full).toBeHidden();
+  await expect(expand).toBeFocused();
+  await expect(page.locator("#localsearch-input")).toHaveCount(0);
+  await page.locator(".chart [data-node='g0']").press("Enter");
+  await expect(page.locator("#panel .list-title")).toBeFocused();
+  await expect(page.locator(".chart .beacon.lit").first()).toBeVisible();
+  await page.locator("#atlas-search").fill("zzznomatchingproblemzzz");
+  await expect(page.getByText("没有找到匹配的难题")).toBeVisible();
+  await expect(page.locator(".chart .pin.lit")).toHaveCount(0);
+  await page.goBack();
+  await expect(page).toHaveURL(/page=map&id=Q01/);
+  await expect(detail).toBeVisible();
+  await page.goForward();
+  await expect(page.locator("#atlas-search")).toHaveValue("zzznomatchingproblemzzz");
+  expect(errors).toEqual([]);
+});
+
+test("homepage compact map keeps its pins and fullscreen controls usable at 320px", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto("./");
+  await page.getByRole("button", { name: "展开图谱", exact: true }).click();
+  await expect(page).toHaveURL(/page=map$/);
+  await page.getByRole("button", { name: "全屏", exact: true }).click();
+  const full = page.getByRole("dialog", { name: "Agent 工程难题分布图" });
+  await expect(full.getByRole("button", { name: "退出全屏" })).toBeVisible();
+  await full.locator("[data-node='Q20']").click();
+  await expect(full).toBeHidden();
+  await expect(page).toHaveURL(/id=Q20$/);
+  await expect(page.locator(".details h2")).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("homepage remains navigable when JavaScript is disabled", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    const url = new URL("en/?page=map&id=Q01", baseURL);
+    await page.goto(url.href);
+    await expect(page.locator("[data-map-poster]")).toBeVisible();
+    await expect(page.locator("[data-map-poster]").getByRole("link", { name: "Browse problems" })).toHaveAttribute("href", new URL("en/problems/", baseURL).pathname);
+    await expect(page.getByRole("combobox", { name: "Search problems" })).toHaveCount(0);
+    await page.locator(".examples a[data-q='Q01']").click();
+    await expect(page).toHaveURL(/\/en\/problems\/q01-refund-timeout\.html$/);
+  } finally { await context.close(); }
+});
 
 for (const width of [1440, 390]) {
   for (const theme of ["light", "dark"] as const) {
@@ -1478,6 +1540,7 @@ for (const width of [1440, 390]) {
 for (const query of ["状态恢复", "Harness", "黄金数据集"]) {
   test(`local search: ${query}`, async ({ page }) => {
     await page.goto("./");
+    await expect(page.locator(".hb-host")).toHaveAttribute("data-page", "home");
     await page.getByRole("button", { name: "搜索全书" }).click();
     await page.locator("#localsearch-input").fill(query);
     const result = page.locator(".VPLocalSearchBox .result").first();

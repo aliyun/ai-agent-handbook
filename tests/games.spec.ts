@@ -31,8 +31,9 @@ for (const width of [1440, 390]) {
     page.on("pageerror", e => errors.push(e.message));
     await page.setViewportSize({ width, height: 900 });
     await page.goto("./");
-    const labs = page.locator(".hero-actions").getByRole("link", { name: "在线工程实验" });
-    const games = page.locator(".hero-actions").getByRole("link", { name: "游戏闯关" });
+    const links = page.locator(width === 1440 ? ".hb-nav" : ".hb-end");
+    const labs = links.getByRole("link", { name: width === 1440 ? "在线工程实验" : "在线实验", exact: true });
+    const games = links.getByRole("link", { name: "游戏闯关", exact: true });
     await expect(labs).toHaveAttribute("href", /\/challenges\/$/);
     await expect(games).toHaveAttribute("href", /\/games\/$/);
     await games.click();
