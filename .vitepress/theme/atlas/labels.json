@@ -1,0 +1,206 @@
+{
+  "Q01": [
+    "退款超时",
+    "Refund timeout"
+  ],
+  "Q02": [
+    "工具循环调用",
+    "Tool loops"
+  ],
+  "Q03": [
+    "业务假成功",
+    "False success"
+  ],
+  "Q04": [
+    "工具缺参",
+    "Missing inputs"
+  ],
+  "Q05": [
+    "超时重复写入",
+    "Retry safety"
+  ],
+  "Q06": [
+    "断点续跑",
+    "Safe resume"
+  ],
+  "Q07": [
+    "还原后丢参",
+    "Lost state"
+  ],
+  "Q09": [
+    "取消后仍运行",
+    "Cancellation"
+  ],
+  "Q10": [
+    "消息重复投递",
+    "Redelivery"
+  ],
+  "Q11": [
+    "临时地址误存",
+    "Memory scope"
+  ],
+  "Q13": [
+    "记忆命中未用",
+    "Unused recall"
+  ],
+  "Q14": [
+    "客户记忆隔离",
+    "Isolation"
+  ],
+  "Q15": [
+    "压缩丢信息",
+    "Compaction"
+  ],
+  "Q16": [
+    "交接漏要求",
+    "Handoff loss"
+  ],
+  "Q17": [
+    "单体与协作",
+    "One or many"
+  ],
+  "Q18": [
+    "结论冲突",
+    "Conflicts"
+  ],
+  "Q20": [
+    "并行审批受阻",
+    "Approvals"
+  ],
+  "Q21": [
+    "审批执行不符",
+    "Changed actions"
+  ],
+  "Q22": [
+    "实时权限失效",
+    "Live tools"
+  ],
+  "Q24": [
+    "指令注入",
+    "Injection"
+  ],
+  "Q26": [
+    "跨智能体追踪",
+    "Trace gaps"
+  ],
+  "Q27": [
+    "响应尾延迟",
+    "Tail latency"
+  ],
+  "Q28": [
+    "模型输入核对",
+    "Model inputs"
+  ],
+  "Q29": [
+    "模型费用突变",
+    "Token costs"
+  ],
+  "Q30": [
+    "日志脱敏",
+    "Safe logging"
+  ],
+  "Q31": [
+    "返工成本",
+    "Rework cost"
+  ],
+  "Q32": [
+    "备用模型适配",
+    "Fallback"
+  ],
+  "Q34": [
+    "批量错配",
+    "Batch mix-ups"
+  ],
+  "Q36": [
+    "评测抽样",
+    "Sampling"
+  ],
+  "Q37": [
+    "评分缺字段",
+    "Field mapping"
+  ],
+  "Q38": [
+    "引用错位",
+    "Bad citations"
+  ],
+  "Q40": [
+    "报错仍通过",
+    "False passes"
+  ],
+  "Q41": [
+    "失败回放",
+    "Replay"
+  ],
+  "Q43": [
+    "修复优先级",
+    "Triage"
+  ],
+  "Q45": [
+    "评测可比性",
+    "Run parity"
+  ],
+  "Q46": [
+    "技能调用验证",
+    "Skill use"
+  ],
+  "Q47": [
+    "关键场景退化",
+    "Regressions"
+  ],
+  "Q48": [
+    "等预算对照",
+    "Equal budgets"
+  ],
+  "Q49": [
+    "过期经验淘汰",
+    "Retire lessons"
+  ],
+  "Q50": [
+    "回滚后仍失败",
+    "Rollback"
+  ],
+  "Q51": [
+    "流式调用丢失",
+    "Streamed calls"
+  ],
+  "Q52": [
+    "工具回执失配",
+    "Call pairing"
+  ],
+  "Q53": [
+    "会话迁移",
+    "Migration"
+  ],
+  "Q54": [
+    "工具注册报错",
+    "Tool schema"
+  ],
+  "Q55": [
+    "入库后搜不到",
+    "Missing docs"
+  ],
+  "Q56": [
+    "过滤条件偏差",
+    "Filters"
+  ],
+  "Q57": [
+    "重连重复执行",
+    "Reconnects"
+  ],
+  "Q58": [
+    "图片不可见",
+    "Lost images"
+  ],
+  "Q59": [
+    "并发写入覆盖",
+    "Lost updates"
+  ],
+  "Q60": [
+    "部署后报错",
+    "Startup errors"
+  ],
+  "Q61": [
+    "答案错标",
+    "Bad references"
+  ]
+}

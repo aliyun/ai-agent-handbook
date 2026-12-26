@@ -1,7 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
 import { englishProblemReadingOrder } from "../.vitepress/book.mjs";
 import { answers } from "../problems/answers.mjs";
+import catalogData from "../problems/catalog.json" with { type: "json" };
 
+const ids = Object.keys(answers).sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
 const title = "退款请求超时，Agent 能再发一次吗？";
 const articlePath = /\/problems\/q01-refund-timeout\.html$/;
 const base = process.env.SITE_BASE || "/ai-agent-handbook/";
@@ -28,17 +30,17 @@ for (const width of [1440, 390]) {
     ), challengesLink!)).toBe(true);
     await entry.click();
     const catalog = page.locator(".problem-catalog");
-    await expect(catalog.getByRole("heading", { level: 1 })).toHaveText("工程问题库");
-    await expect(catalog.getByRole("status")).toHaveText("51 题");
+    await expect(catalog.getByRole("heading", { level: 1 })).toHaveText("Agent工程难题分布图");
+    await expect(catalog.getByRole("status")).toHaveText(`${ids.length} 题`);
     await expect(catalog.locator(".catalog-id")).toHaveCount(10);
     await expect(catalog.locator(".catalog-id").first()).toHaveText("Q01");
     await expect(catalog.getByRole("combobox", { name: "排序方式" })).toHaveValue("id");
     await expect(catalog.getByRole("combobox", { name: "筛选资源", includeHidden: true })).toHaveCount(0);
     await expect(catalog.getByRole("searchbox")).toHaveAttribute("placeholder", "搜索问题或报错信息");
     await expect(catalog.getByRole("button", { name: /查看依据|了解证据类型|这些问题从哪来/, includeHidden: true })).toHaveCount(0);
-    const illustration = catalog.locator(".catalog-plate");
-    await expect(illustration).toHaveAttribute("src", /\/problem-field-guide\.svg$/);
-    await expect.poll(() => illustration.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+    await expect(catalog.locator("#atlas")).toBeVisible();
+    await expect(catalog.locator(".hit.q")).toHaveCount(ids.length);
+    await expect(catalog.locator(".hit.group")).toHaveCount(catalogData.topics.length);
     if (width >= 700) {
       await expect(nav.getByRole("link", { name: "工程手册", exact: true })).toHaveAttribute("href", /\/contents\.html$/);
     }
@@ -57,7 +59,9 @@ for (const width of [1440, 390]) {
     const before = await observations.allTextContents();
     await expect(timeline).toContainText("退款已生效，回执丢失");
     const undelivered = page.getByRole("button", { name: "B · 请求未送达" });
+    await expect(undelivered).toBeEnabled();
     await undelivered.focus();
+    await expect(undelivered).toBeFocused();
     await undelivered.press("Space");
     await expect(undelivered).toHaveAttribute("aria-pressed", "true");
     await expect(timeline).toContainText("支付侧没有收到请求");
@@ -74,18 +78,15 @@ for (const width of [1440, 390]) {
   });
 }
 
-test("the catalog paginates all 51 IDs and links every question to its full answer", async ({ page }) => {
+test("the catalog paginates all IDs and links every question to its full answer", async ({ page }) => {
   const response = await page.goto("problems/");
   expect(response?.ok()).toBe(true);
   const catalog = page.locator(".problem-catalog");
   const topics = catalog.getByRole("complementary", { name: "问题分类" });
-  await expect(topics.locator(".catalog-topic-list").getByRole("button")).toHaveCount(13);
+  await expect(topics.locator(".catalog-topic-list").getByRole("button")).toHaveCount(catalogData.topics.length + 1);
   const pager = catalog.getByRole("navigation", { name: "问题分页" });
   const sort = catalog.getByRole("combobox", { name: "排序方式" });
   await expect(sort).toHaveValue("id");
-  const excluded = new Set([8, 12, 19, 23, 25, 33, 35, 39, 42, 44]);
-  const ids = Array.from({ length: 61 }, (_, i) => i + 1)
-    .filter(n => !excluded.has(n)).map(n => `Q${String(n).padStart(2, "0")}`);
   for (let n = 1; n <= Math.ceil(ids.length / 10); n++) {
     const button = pager.getByRole("button", { name: `第 ${n} 页` });
     if (n > 1) await button.click();
@@ -122,14 +123,21 @@ test("the catalog paginates all 51 IDs and links every question to its full answ
   await expect(page.locator(".vp-doc").getByRole("link", { name: "C26 检查清单", exact: true })).toHaveAttribute("href", "#c26");
 });
 
-test("the English directory paginates all 51 translated questions in reading order", async ({ page }) => {
+test("the English directory paginates all translated questions in reading order", async ({ page }) => {
   const response = await page.goto("en/problems/");
   expect(response?.ok()).toBe(true);
   const catalog = page.locator(".problem-catalog");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(catalog.locator("#catalog-title")).toHaveText(/engineering problem(?:s| library)/i);
-  await expect(catalog.getByRole("status")).toHaveText(/\b51\b.*\b(?:questions|problems|results)\b/i);
-  await expect(catalog.locator(".catalog-topic-list button")).toHaveCount(13);
+  await expect(catalog.locator("#catalog-title")).toHaveText("Engineering Problem Library");
+  await expect(catalog.locator(".catalog-plate")).toHaveAttribute("src", /\/problem-field-guide\.svg$/);
+  await expect(catalog.locator("#atlas")).toHaveCount(0);
+  await catalog.getByRole("button", { name: "Sources and catalog methodology" }).click();
+  const methodology = catalog.getByRole("dialog", { name: "Where do these questions come from?" });
+  await expect(methodology.getByRole("heading", { name: "Browse by source" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(methodology).toBeHidden();
+  await expect(catalog.getByRole("status")).toHaveText(`${ids.length} problems`);
+  await expect(catalog.locator(".catalog-topic-list button")).toHaveCount(catalogData.topics.length + 1);
   await expect(catalog.locator("#order")).toHaveValue("id");
   const pager = catalog.locator(".catalog-pager");
   const pageSize = 10;
@@ -147,11 +155,11 @@ test("the English directory paginates all 51 translated questions in reading ord
       await expect(question).not.toHaveText(/\p{Script=Han}/u);
     }
   }
-  const last = englishProblem("Q61");
-  await catalog.locator("#Q61 .catalog-question").click();
+  const last = englishProblemReadingOrder.at(-1)!;
+  await catalog.locator(`#${last.problemId} .catalog-question`).click();
   await expect(page).toHaveURL(base + last.href.slice(1));
   await expect(page.locator(".vp-doc h1")).toHaveText(last.title);
-  await expect(page.locator(".vp-doc #r34")).toBeVisible();
+  if (answers[last.problemId].test) await expect(page.locator(`.vp-doc #${answers[last.problemId].test}`)).toBeVisible();
   await expect(page.locator(".pager-link.next")).toHaveCount(0);
 });
 
@@ -299,7 +307,7 @@ test("the mobile catalog combines search and category filters in dark mode", asy
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await catalog.getByRole("button", { name: "清除筛选" }).press("Enter");
   await expect(search).toBeFocused();
-  await expect(status).toHaveText("51 题");
+  await expect(status).toHaveText(`${ids.length} 题`);
 });
 
 test("legacy IDs still find their answer through shared search and hash URLs", async ({ page }) => {
@@ -338,7 +346,7 @@ test("project and source filters must match the same reference", async ({ page }
   await expect(catalog.locator(".catalog-id")).toHaveCount(0);
   await catalog.getByRole("button", { name: "清除筛选" }).click();
   await expect(catalog.getByRole("searchbox")).toBeFocused();
-  await expect(catalog.getByRole("status")).toHaveText("51 题");
+  await expect(catalog.getByRole("status")).toHaveText(`${ids.length} 题`);
 });
 
 test("Q01 is searchable without becoming part of the book contents", async ({ page }) => {

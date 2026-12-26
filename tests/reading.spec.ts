@@ -1481,7 +1481,8 @@ for (const query of ["状态恢复", "Harness", "黄金数据集"]) {
     await page.getByRole("button", { name: "搜索全书" }).click();
     await page.locator("#localsearch-input").fill(query);
     const result = page.locator(".VPLocalSearchBox .result").first();
-    await expect(result).toBeVisible();
+    // A cold VitePress preview builds the Brotli response for the full search index on demand.
+    await expect(result).toBeVisible({ timeout: 30_000 });
     await result.click();
     await expect(page.locator(".vp-doc h1")).toBeVisible();
     expect(page.url()).toContain(

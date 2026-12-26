@@ -58,6 +58,16 @@ npm run preview
 
 阅读位置和字号只保存在读者自己的浏览器，无需登录。搜索索引随站点构建，不依赖外部搜索服务。章节按打开时加载，关闭目录链接的自动预取；Mermaid 使用 Dagre 布局，避免首次阅读额外下载大型 ELK 模块。打印功能导出当前章节；全书 PDF/EPUB 不在当前构建范围内。
 
+## 难题库分布图与每周更新
+
+中文 `/problems/` 启用分布图；英文 `/en/problems/` 保留原目录。两者复用 `ProblemCatalog.vue`。分布图在中文页面按需加载，浏览器根据正式题库绘制等高线、题目、排查要点和连线。发布仍由现有 Pages 工作流负责，无须定时任务、外部模型或密钥。
+
+1. 每周按现有规范维护 `problems/catalog.json` 的 `asOf`、`questions`、`topics` 和 `sources`，同步 `problems/catalog-en.json`、`problems/answers.mjs`、中英文解答及对应回归用例。新增独立题使用唯一题号，合并后的旧题号放在 `alias`。英文题名取自英文解答一级标题。
+2. 领域归属由 `topic` 决定，引用关系由 `refs[].key` 决定，项目归属取自对应来源。共享来源或排查要点时，详情面板列出相关题目。新题自动分配坐标，新增领域采用网格布局。图内计数随目录更新。来源目录随引用更新；初始调研只展示仓库级汇总，不把未被题库引用的逐条抽样记录纳入站点。
+3. 查看 `npm run check` 输出中的 `Review suggested checks`。新题按双语题名、`terms`、`first` 和 `test` 匹配 `.vitepress/theme/atlas/model.mjs` 中的规则，自动连线显示为虚线。未命中时保留题目、领域和来源，在详情中提示待复核。已有编辑归纳保存在 `.vitepress/theme/atlas/checks.json`，只对当前独立题生效。
+4. 需要人工确认或纠正时，在中文目录的题目对象内加 `"atlasChecks": ["receipt", "idempotency"]`。两种语言共用这组键，按此字段、既有编辑归纳、关键词匹配的顺序取值。显式空数组表示已确认无适用要点。键名见 `checks.json` 的 `key`，未知或重复的键会使检查失败。新增排查要点时同步维护中英文名、说明、短标签、布局锚点和匹配规则。
+5. 执行 `npm run check`、`npm run build`、`npm run check:build`、`npm test`。单独核对图谱可运行 `node --test scripts/problem-atlas.test.mjs`，构建后可运行 `npx playwright test tests/atlas.spec.ts`。图谱测试会在内存中增删模拟题并核对关联结果，不修改正式题库。
+
 ## 自定义域名或仓库名
 
 默认 `SITE_BASE=/ai-agent-handbook/`。若部署在独立域名根目录，构建时设置：

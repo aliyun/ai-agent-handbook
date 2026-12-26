@@ -1,9 +1,11 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { useData } from 'vitepress';
 
 const { lang } = useData();
 const scenario = ref('A');
+const interactive = ref(false);
+onMounted(() => { interactive.value = true; });
 const times = ['10:00:00', '10:00:05', '10:00:06', '10:00:08'];
 const zh = {
   controlsLabel: '切换模拟情形',
@@ -48,7 +50,7 @@ const copy = computed(() => lang.value === 'en' ? en : zh);
   <div class="refund-timeline">
     <div class="refund-controls" role="group" :aria-label="copy.controlsLabel">
       <button v-for="(item, id) in copy.cases" :key="id" type="button"
-        :aria-pressed="scenario === id" @click="scenario = id">{{ id }} · {{ item.title }}</button>
+        :disabled="!interactive" :aria-pressed="scenario === id" @click="scenario = id">{{ id }} · {{ item.title }}</button>
     </div>
     <div aria-live="polite">
       <table :aria-label="copy.tableLabel">

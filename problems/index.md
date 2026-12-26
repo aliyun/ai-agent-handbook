@@ -10,11 +10,11 @@ title: Agent 工程问题库
 import ProblemCatalog from '../.vitepress/theme/components/ProblemCatalog.vue'
 </script>
 
-<ProblemCatalog locale="zh-CN">
+<ProblemCatalog locale="zh-CN" variant="atlas">
 
 <template #title>
 
-# 工程问题库 {#catalog-title}
+# Agent工程难题分布图 {#catalog-title}
 
 </template>
 

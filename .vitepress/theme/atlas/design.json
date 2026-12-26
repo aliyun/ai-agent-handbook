@@ -1,0 +1,14 @@
+[
+  {"icon": "tools","center": [176,95],"slots": [[-105,-30],[-51,-59],[34,-50],[109,-23],[-122,13],[-72,47],[14,46],[94,29]],"color": "#5ac5ff","name": "Tasks & Tools","small": "Tool calls"},
+  {"icon": "recovery","center": [515,77],"slots": [[-112,-15],[-39,-43],[33,-38],[105,7],[-66,53],[43,44]],"color": "#a69cff","name": "Task Recovery","small": "Recovery"},
+  {"icon": "multi-agent","center": [846,99],"slots": [[-84,-29],[23,-50],[-46,42],[90,15]],"color": "#5be8c5","name": "Multi-Agent","small": "Multi-agent"},
+  {"icon": "interface","center": [1146,75],"slots": [[-54,-34],[42,41]],"color": "#f19ed7","name": "Streaming & Media","small": "Media"},
+  {"icon": "diagnostics","center": [137,270],"slots": [[-56,-34],[58,-35],[21,45]],"color": "#df9dff","name": "Observability","small": "Tracing"},
+  {"icon": "memory","center": [433,247],"slots": [[-86,-27],[34,-44],[84,32],[-48,49]],"color": "#72d4ff","name": "Context & Memory","small": "Memory"},
+  {"icon": "book","center": [766,280],"slots": [[-76,-30],[66,-44],[20,47]],"color": "#58dab8","name": "Retrieval","small": "Retrieval"},
+  {"icon": "permissions","center": [1080,246],"slots": [[-62,-45],[82,-25],[-76,39],[45,42]],"color": "#ffbb64","name": "Security","small": "Security"},
+  {"icon": "performance","center": [167,446],"slots": [[-83,-22],[17,-48],[89,24],[-45,40]],"color": "#ff9b79","name": "Cost & Routing","small": "Routing"},
+  {"icon": "evaluation","center": [515,421],"slots": [[-103,-11],[-65,-55],[23,-44],[114,-13],[-79,49],[3,54],[93,32]],"color": "#92aaff","name": "Evaluation","small": "Evaluation"},
+  {"icon": "evolution","center": [873,447],"slots": [[-81,-21],[32,-47],[60,37]],"color": "#fb8c9e","name": "Skills & Learning","small": "Skills"},
+  {"icon": "release","center": [1160,428],"slots": [[-66,-30],[49,-37],[-15,43]],"color": "#cce77b","name": "Deployment","small": "Release"}
+]

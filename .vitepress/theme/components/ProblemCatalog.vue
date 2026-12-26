@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { withBase } from 'vitepress'
 import catalog from '../../../problems/catalog.json'
 import englishCatalog from '../../../problems/catalog-en.json'
@@ -7,8 +7,9 @@ import { answers } from '../../../problems/answers.mjs'
 import { data as englishTitles } from './problemTitles.data.mjs'
 
 // Each entry page supplies its own locale and static Markdown heading.
-const props = defineProps({ locale: { type: String, default: 'zh-CN' } })
+const props = defineProps({ locale: { type: String, default: 'zh-CN' }, variant: { type: String, default: 'guide' } })
 const isEnglish = props.locale === 'en'
+const useAtlas = props.variant === 'atlas'
 const countOf = (count, singular, plural = `${singular}s`) => `${count} ${count === 1 ? singular : plural}`
 const text = isEnglish ? {
   lead: 'Open any question for a full answer and a way to verify it.',
@@ -197,6 +198,14 @@ function sourceName(source, display) {
 
 const aliasTerms = aliases => aliases.flatMap(alias => [alias.id, alias.title, alias.test])
 const evidenceTerms = source => [source.label, source.channel, source.project, source.note, source.kind, source.rel]
+const atlasData = shallowRef(null)
+const atlasStatus = ref('loading')
+const checksById = computed(() => new Map(atlasData.value?.qs.map(q => [q.i, q.keys])))
+const atlasHost = ref(null)
+const selectedCheck = ref(-1)
+let atlas
+let updatingFromMap = false
+
 const entries = questions.map(question => {
   const article = answers[question.id]
   const prefix = isEnglish ? '/en/problems/' : '/problems/'
@@ -258,10 +267,12 @@ const queryTerms = computed(() => normalize(query.value).split(/\s+/).filter(Boo
 const anyEvidenceFilter = computed(() => Boolean(project.value || channel.value))
 const sameEvidence = source => matchesEvidence(source, project.value, channel.value)
 const filtered = computed(() => entries.filter(item =>
-  (!anyEvidenceFilter.value || item.evidence.some(sameEvidence))
+  (selectedCheck.value < 0 || checksById.value.get(item.id)?.includes(selectedCheck.value))
+  && (!anyEvidenceFilter.value || item.evidence.some(sameEvidence))
   && queryTerms.value.every(term => /^q\d{2}$/.test(term)
     ? byLookupId.get(term.toUpperCase()) === item
-    : item.searchable.includes(term)),
+    : item.searchable.includes(term) || checksById.value.get(item.id)?.some(key =>
+      atlasData.value.mechanisms[key].n.some(name => normalize(name).includes(term)))),
 ))
 const topicCounts = computed(() => {
   const counts = new Map([['', filtered.value.length]])
@@ -284,11 +295,38 @@ const visibleRows = computed(() => matched.value.slice((currentPage.value - 1) *
   return { item, sources: eligible.slice(0, 2) }
 }))
 const activeFilters = computed(() => [
+  atlasData.value?.mechanisms[selectedCheck.value]?.n[Number(isEnglish)],
   topicName(topic.value), projectName(project.value), channelName(channel.value),
   query.value.trim() && `“${query.value.trim()}”`,
 ].filter(Boolean))
 
-watch([query, topic, project, channel, sort], () => {
+function mapFilter(group, check, sourceProject) {
+  // The map has already rendered this action. Send back the exact catalog
+  // membership without clearing a newly opened detail on the next Vue tick.
+  updatingFromMap = true
+  try {
+    resetFilters(false)
+    topic.value = topics[group]?.name ?? ''
+    selectedCheck.value = check
+    project.value = sourceProject
+    return matched.value.map(item => item.id)
+  } finally {
+    updatingFromMap = false
+  }
+}
+
+function syncMap() {
+  atlas?.sync({
+    ids: matched.value.map(item => item.id),
+    group: topics.findIndex(t => t.name === topic.value),
+    key: selectedCheck.value, project: project.value,
+    channel: channel.value, query: query.value.trim(),
+  })
+}
+watch([topic, selectedCheck, project, query, channel], () => {
+  if (!updatingFromMap) syncMap()
+}, { flush: 'sync' })
+watch([query, topic, project, channel, selectedCheck, sort], () => {
   currentPage.value = 1
 }, { flush: 'sync' })
 
@@ -308,7 +346,7 @@ function updateQuery(value) {
   const url = new URL(window.location.href)
   if (value.trim()) url.searchParams.set('q', value.trim())
   else url.searchParams.delete('q')
-  if (questionFromHash(readHash(url))) url.hash = ''
+  if (questionFromHash(readHash(url)) || (useAtlas && Object.hasOwn(topicAnchors, readHash(url)))) url.hash = ''
   lastLocation = url.search + url.hash
   if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url)
 }
@@ -324,6 +362,7 @@ function clearSearch() {
 
 function resetFilters(focusSearch = true) {
   topic.value = ''
+  selectedCheck.value = -1
   project.value = ''
   channel.value = ''
   updateQuery('')
@@ -360,6 +399,7 @@ function applyLocation() {
   const hash = readHash(url)
   const hashId = questionFromHash(hash)
   topic.value = !url.searchParams.has('q') && Object.hasOwn(topicAnchors, hash) ? topicAnchors[hash] : ''
+  selectedCheck.value = -1
   project.value = ''
   channel.value = ''
   query.value = url.searchParams.get('q') ?? hashId
@@ -374,6 +414,16 @@ let opener = null
 let focusAfterClose = null
 const drawerEvidence = computed(() => (drawerItem.value?.evidence ?? []).slice().sort((a, b) => Number(sameEvidence(b)) - Number(sameEvidence(a))))
 const drawerMatchedCount = computed(() => drawerEvidence.value.filter(sameEvidence).length)
+
+function openRules(event) {
+  if (!atlas) return openDrawer(event)
+  if (drawer.value?.open) {
+    focusAfterClose = () => atlas?.openMethod()
+    closeDrawer()
+  } else {
+    atlas?.openMethod()
+  }
+}
 
 async function openDrawer(event, item = null) {
   const dialog = drawer.value
@@ -414,7 +464,7 @@ function sourceMetadata(source) {
 }
 
 function focusCatalogSearch(event) {
-  if (event.defaultPrevented || event.isComposing || drawer.value?.open) return
+  if (event.defaultPrevented || event.isComposing || drawer.value?.open || atlas?.isOverlayOpen() || event.target === atlasHost.value) return
   const editing = event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')
   const slash = event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey && !editing
   const platformShortcut = (event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'k'
@@ -428,15 +478,34 @@ function focusCatalogSearch(event) {
   }
 }
 
-onMounted(() => {
+onMounted(async () => {
   applyLocation()
   // Do not accept input until the static page has its client event handlers.
   interactive.value = true
   window.addEventListener('hashchange', applyLocation)
   window.addEventListener('popstate', applyLocation)
   window.addEventListener('keydown', focusCatalogSearch, true)
+  if (!useAtlas) return
+  const host = atlasHost.value
+  try {
+    const [{ buildAtlas }, { mountAtlas }] = await Promise.all([import('../atlas/model.mjs'), import('../atlas/mount.mjs')])
+    if (!host.isConnected) return
+    atlasData.value = buildAtlas(catalog, englishCatalog, answers, englishTitles)
+    atlas = mountAtlas(host, atlasData.value, isEnglish, withBase('/'), mapFilter)
+    syncMap()
+    atlasStatus.value = 'ready'
+  } catch (error) {
+    if (!host.isConnected) return
+    atlas?.destroy()
+    atlas = undefined
+    host.shadowRoot?.replaceChildren()
+    atlasData.value = null
+    atlasStatus.value = 'unavailable'
+    console.warn('Could not load the problem atlas', error)
+  }
 })
 onBeforeUnmount(() => {
+  atlas?.destroy()
   window.removeEventListener('hashchange', applyLocation)
   window.removeEventListener('popstate', applyLocation)
   window.removeEventListener('keydown', focusCatalogSearch, true)
@@ -444,27 +513,49 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-<main id="home" class="problem-catalog" :class="{ 'catalog-en': isEnglish }">
+<main id="home" class="problem-catalog" :class="{ 'catalog-en': isEnglish, 'catalog-with-atlas': useAtlas }">
   <section class="catalog-hero" aria-labelledby="catalog-title">
     <div class="catalog-intro">
-      <div class="catalog-eyebrow"><span>AI AGENT HANDBOOK</span><span class="catalog-divider" aria-hidden="true"></span><span>FIELD GUIDE</span></div>
+      <div v-if="!useAtlas" class="catalog-eyebrow"><span>AI AGENT HANDBOOK</span><span class="catalog-divider" aria-hidden="true"></span><span>FIELD GUIDE</span></div>
       <span :id="isEnglish ? 'agent-engineering-problems' : 'agent-工程问题库'" class="catalog-anchor"></span>
       <slot name="title" />
-      <p class="catalog-lead">{{ text.lead }}</p>
-      <div class="catalog-search" role="search">
+      <p v-if="!useAtlas" class="catalog-lead">{{ text.lead }}</p>
+      <div v-if="!useAtlas" class="catalog-search" role="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.search" /></svg>
         <input id="query" ref="searchInput" :disabled="!interactive" v-model="query" @input="handleSearchInput" type="search" autocomplete="off" :aria-label="text.search" aria-keyshortcuts="/ Control+K Meta+K" :placeholder="text.searchPlaceholder">
         <button v-if="query" class="catalog-clear" type="button" :disabled="!interactive" :aria-label="text.clearSearch" @click="clearSearch">×</button>
         <kbd v-else aria-hidden="true">/</kbd>
       </div>
       <div class="catalog-facts">
-        <span><strong>{{ entries.length }}</strong> {{ text.facts[0] }}</span><i aria-hidden="true"></i>
+        <span><strong>{{ entries.length }}</strong> {{ useAtlas ? '道工程难题' : text.facts[0] }}</span><i aria-hidden="true"></i>
+        <template v-if="useAtlas"><span><strong>{{ topics.length }}</strong> 个领域</span><i aria-hidden="true"></i></template>
         <span><strong>{{ projects.length }}</strong> {{ text.facts[1] }}</span><i aria-hidden="true"></i>
         <span><strong>{{ records.length }}</strong> {{ text.facts[2] }}</span>
       </div>
     </div>
-    <img class="catalog-plate" :src="withBase('/problem-field-guide.svg')" width="440" height="258" alt="">
+    <div v-if="useAtlas" class="catalog-tools">
+      <div class="catalog-search" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="icons.search" /></svg>
+        <input id="query" ref="searchInput" :disabled="!interactive" v-model="query" @input="handleSearchInput" type="search" autocomplete="off" :aria-label="text.search" aria-keyshortcuts="/ Control+K Meta+K" :placeholder="text.searchPlaceholder">
+        <button v-if="query" class="catalog-clear" type="button" :disabled="!interactive" :aria-label="text.clearSearch" @click="clearSearch">×</button>
+        <kbd v-else aria-hidden="true">/</kbd>
+      </div>
+      <button class="catalog-rules" type="button" :disabled="!interactive" aria-haspopup="dialog" @click="openRules">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.1"/></svg>
+        选题规则与数据来源
+      </button>
+    </div>
+    <img v-if="!useAtlas" class="catalog-plate" :src="withBase('/problem-field-guide.svg')" width="440" height="258" alt="">
   </section>
+
+  <div v-if="useAtlas" ref="atlasHost" class="catalog-atlas"></div>
+  <p v-if="useAtlas && atlasStatus === 'unavailable'" class="catalog-atlas-fallback">分布图暂时无法加载，仍可搜索和浏览下方题目。</p>
+  <noscript v-if="useAtlas">
+    <details class="catalog-atlas-fallback">
+      <summary>浏览全部 {{ entries.length }} 道题（无需 JavaScript）</summary>
+      <ul><li v-for="entry in entries" :key="entry.id"><a :href="entry.answer">{{ entry.id }} · {{ entry.title }}</a></li></ul>
+    </details>
+  </noscript>
 
   <div class="catalog-grid">
     <aside class="catalog-topics" :aria-label="text.topics">
@@ -564,7 +655,7 @@ onBeforeUnmount(() => {
 
   <footer class="catalog-footer">
     <p>AI Agent Handbook <span aria-hidden="true">·</span> {{ text.maintainedBy }}</p>
-    <button type="button" :disabled="!interactive" aria-haspopup="dialog" @click="openDrawer($event)">{{ text.methodology }} <span aria-hidden="true">↗</span></button>
+    <button v-if="!useAtlas" type="button" :disabled="!interactive" aria-haspopup="dialog" @click="openRules">{{ text.methodology }} <span aria-hidden="true">↗</span></button>
     <a :href="submitHref" target="_blank" rel="noopener noreferrer">{{ text.submit }} <span aria-hidden="true">↗</span></a>
   </footer>
 
@@ -597,6 +688,7 @@ onBeforeUnmount(() => {
       <div class="catalog-drawer-actions"><a class="catalog-outline" :href="submitHref" target="_blank" rel="noopener noreferrer">{{ text.submitCase }} <span aria-hidden="true">↗</span></a></div>
     </div>
     <div v-else-if="drawerItem" class="catalog-modal">
+
       <h2 id="catalog-dialog-title">{{ drawerItem.title }}</h2>
       <h3>{{ text.problemSources(drawerEvidence.length) }}</h3>
       <p>{{ text.problemSourcesIntro }}</p>
@@ -614,7 +706,7 @@ onBeforeUnmount(() => {
         </li>
       </ul>
       <div class="catalog-drawer-actions">
-        <button type="button" :disabled="!interactive" class="catalog-outline" @click="openDrawer($event)">{{ text.viewMethod }}</button>
+        <button type="button" :disabled="!interactive" class="catalog-outline" @click="openRules">{{ text.viewMethod }}</button>
         <button type="button" :disabled="!interactive" @click="closeDrawer">{{ text.back }}</button>
       </div>
     </div>
@@ -818,5 +910,32 @@ onBeforeUnmount(() => {
   .catalog-hero h1 { font-size: 31px; }
   .catalog-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .catalog-facts { gap: 5px 7px; }
+}
+
+.catalog-with-atlas { width: min(1440px, 92%); }
+.catalog-with-atlas .catalog-hero { grid-template-columns: 1fr auto; gap: 20px; padding: 30px 0 24px; border: none; }
+.catalog-with-atlas .catalog-hero :deep(h1) { margin: 0 0 8px; font-size: clamp(32px, 2.8vw, 44px); }
+.catalog-with-atlas .catalog-facts i { height: 3px; width: 3px; border-radius: 50%; background: var(--guide-dim); }
+.catalog-tools { display: flex; gap: 16px; align-items: center; }
+.catalog-rules { display: inline-flex; color: var(--guide-green); font-weight: 600; align-items: center; gap: 6px; font-size: 14px; white-space: nowrap; }
+.catalog-rules:hover { text-decoration: underline; text-underline-offset: 4px; }
+.catalog-tools .catalog-search { margin: 0; height: 44px; width: clamp(270px, 25vw, 415px); background: var(--guide-tone); border-color: var(--guide-line); }
+.catalog-atlas-fallback { border: 1px solid var(--guide-line); border-radius: 8px; padding: 12px 16px; }
+.catalog-atlas-fallback a { color: var(--guide-green); text-decoration: underline; }
+@media (max-width: 1150px) {
+  .catalog-tools { flex-direction: column; align-items: flex-end; gap: 6px; }
+}
+@media (max-width: 810px) {
+  .catalog-with-atlas .catalog-hero { display: block; padding: 18px 0 16px; }
+  .catalog-tools { flex-direction: row; gap: 12px; margin-top: 14px; }
+  .catalog-tools .catalog-search { flex: 1; min-width: 0; height: 40px; }
+  .catalog-rules { min-height: 40px; font-size: 13px; }
+  .catalog-with-atlas .catalog-hero :deep(h1) { font-size: clamp(24px, 6.8vw, 32px); margin: 0; }
+  .catalog-with-atlas .catalog-facts { margin-top: 7px; line-height: 1.45; }
+}
+@media (max-width: 550px) {
+  .catalog-rules svg { display: none; }
+  .catalog-tools { gap: 8px; }
+  .catalog-with-atlas .catalog-facts { gap: 4px 6px; }
 }
 </style>

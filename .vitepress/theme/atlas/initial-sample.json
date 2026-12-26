@@ -1,0 +1,14 @@
+{
+"repos": [
+  ["openai/openai-agents-python",164,20],
+  ["langchain-ai/langgraph",136,36],
+  ["langchain-ai/langchain",179,13],
+  ["google/adk-python",201,31],
+  ["pydantic/pydantic-ai",2741,6],
+  ["crewAIInc/crewAI",584,30],
+  ["agentscope-ai/agentscope",280,35],
+  ["mastra-ai/mastra",706,21],
+  ["microsoft/agent-framework",86,25],
+  ["langgenius/dify",346,24]
+]
+}
