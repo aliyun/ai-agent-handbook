@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Agent Handbook · 开源 Agent 工程手册</title>
+<meta name="description" content="系统学习 Agent 工程，阅读企业实践，查找工程难题，在浏览器里动手实验。">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="home.css">
+<noscript><style>#problems .bank, #overview, .search-trigger, #theme, #menu {display:none}</style></noscript>
+<script>try{document.documentElement.dataset.theme=localStorage.handbook_theme||'light'}catch(e){}</script>
+<script defer src="icons.js"></script><script defer src="data.js"></script><script defer src="shared.js"></script><script defer src="problems/catalog-data.js"></script><script defer src="home.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<header class="bar">
+  <div class="wrap top">
+    <a class="brand" href="#home"><img src="assets/mark.svg" width="36" height="36" alt="">AI Agent Handbook</a>
+    <nav id="nav" aria-label="首页导航">
+      <a href="#home" aria-current="page">首页</a>
+      <a href="#learn">系统学习</a><a href="#cases">企业实践</a>
+      <a href="problems/" data-section="#problems">工程难题库</a><a href="#labs">在线实验</a>
+      <div class="more"><button aria-expanded="false" aria-controls="more-list" id="more">更多 <i data-icon="ChevronDown"></i></button>
+        <div id="more-list" hidden>
+          <a href="#tools">工具与技能</a><a href="#community">调研与社区</a>
+          <a data-go="games/">游戏闯关</a><a data-go="about.html">关于本书</a>
+          <a data-go="en/" lang="en">English</a>
+        </div>
+      </div>
+    </nav>
+    <div class="actions">
+      <button class="search-trigger" aria-label="搜索手册" aria-haspopup="dialog"><i data-icon="Search"></i><span>搜索手册</span><kbd>⌘ K</kbd></button>
+      <button class="circle" id="theme" title="切换深色模式" aria-label="切换深色模式"><i data-icon="Moon"></i></button>
+      <a class="circle github" href="https://github.com/aliyun/ai-agent-handbook" target="_blank" rel="noopener" aria-label="GitHub 项目仓库" title="GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .7C5.62.7.45 5.89.45 12.26c0 5.1 3.31 9.43 7.9 10.96.58.1.79-.25.79-.55v-2.16c-3.22.7-3.9-1.36-3.9-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.11-.75.4-1.26.73-1.55-2.56-.3-5.26-1.28-5.26-5.71 0-1.26.45-2.29 1.19-3.1-.12-.3-.51-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.12 11.12 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.06.75.81 1.19 1.84 1.19 3.1 0 4.44-2.71 5.41-5.29 5.7.42.36.79 1.06.79 2.14v3.2c0 .31.21.67.8.55A11.57 11.57 0 0 0 23.55 12.26C23.55 5.89 18.38.7 12 .7Z"/></svg>
+      </a>
+      <button class="circle menu" id="menu" aria-label="展开导航" aria-expanded="false" aria-controls="nav"><i data-icon="Menu"></i></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section id="home" aria-label="项目首页">
+  <div class="sky"><div class="wrap hero">
+    <div class="intro">
+      <h1>AI Agent<br><span>Handbook</span></h1>
+      <h2>从模型能力到可靠的 Agent 系统</h2>
+      <p>一本开源工程手册。结合企业案例和在线实验，系统学习如何设计、构建和优化智能体。</p>
+      <div class="cta">
+        <a class="btn primary" href="#learn"><i data-icon="BookOpen"></i>开始系统学习</a>
+        <a class="btn" href="problems/"><i data-icon="Puzzle"></i>探索工程难题</a>
+      </div>
+    </div>
+    <div class="map" role="group" aria-label="项目架构图，点击各模块可前往对应内容">
+      <div class="aura"></div>
+      <svg class="wires" aria-hidden="true" viewBox="0 0 620 460">
+        <g id="paths">
+          <path id="wire0" d="M284 199Q253 181 237 149T160 97"/>
+          <path id="wire1" d="M343 197Q376 174 391 142T462 94"/>
+          <path id="wire2" d="M270 251Q235 264 223 295T153 338"/>
+          <path id="wire3" d="M350 251Q384 267 396 296T467 336"/>
+        </g>
+        <g id="ports"></g>
+      </svg>
+      <button class="hub" id="overview" aria-haspopup="dialog" aria-label="了解项目架构"><img src="assets/book.webp" alt="AI 工程手册" fetchpriority="high"><span><i data-icon="Compass"></i>项目导览</span></button>
+      <a href="#learn" class="node n0" data-n="0"><img src="assets/icon0.webp" alt=""><strong>系统学习</strong><span class="hint">从架构读到企业实践</span></a>
+      <a href="problems/" class="node n1" data-n="1"><img src="assets/icon1.webp" alt=""><strong>工程难题库</strong><span class="hint">按现象查找问题和解法</span></a>
+      <a href="#labs" class="node n2" data-n="2"><img src="assets/icon2.webp" alt=""><strong>在线实验</strong><span class="hint">在浏览器里动手验证</span></a>
+      <a href="#tools" class="node n3" data-n="3"><img src="assets/icon3.webp" alt=""><strong>工具与技能</strong><span class="hint">了解正在筹备的工具</span><small>筹备中</small></a>
+    </div>
+  </div></div>
+  <div class="stats wrap" aria-label="手册内容概览"></div>
+</section>
+<section class="section wrap" id="learn">
+  <div class="heading"><h2>系统学习</h2><div class="links"><a data-go="contents.html"><i data-icon="ListTree"></i>全书目录</a><a href="https://github.com/aliyun/ai-agent-handbook/releases/tag/V1.0.0" target="_blank" rel="noopener"><i data-icon="Download"></i>下载 PDF</a></div></div>
+  <p class="sub">跟着白皮书的七个篇章，从理解 Agent 的工作原理，到设计和运行自己的系统。</p>
+  <div id="tabs" role="tablist" aria-label="白皮书篇章"></div>
+  <div id="chapters" role="tabpanel"></div>
+</section>
+<div class="tint"><section class="section wrap" id="cases">
+  <div class="heading"><h2>企业工程实践</h2><a data-go="cases/">全部实践</a></div>
+  <p class="sub">看看一线团队如何在真实业务中做技术选择。</p>
+  <div id="case-list"></div>
+</section></div>
+<section class="section wrap" id="problems">
+  <div class="heading"><h2>工程难题库</h2><a href="problems/">浏览全部难题</a></div>
+  <p class="sub"><span id="coverage"></span>点击领域名称或菱形筛选难题，点击圆点查看题目。</p>
+  <div class="bank"><div id="atlas-host" data-map></div>
+    <div class="results-panel"><div class="res-top"><h3 id="q-title">精选难题</h3><button id="all-q">全部 51 题</button></div><div id="q-list" aria-live="polite"></div><div id="q-pages"></div></div>
+  </div>
+</section>
+<div class="tint"><section class="section wrap" id="labs">
+  <div class="heading"><h2>在线工程实验</h2><a data-go="challenges/">实验目录</a></div>
+  <p class="sub">在浏览器里修改 Agent 的处理逻辑，运行测试，看结果有什么不同。</p>
+  <div class="experiments"></div>
+  <div class="game"><i data-icon="Gamepad2"></i><span>想换个方式体验 Agent 自进化？</span><a data-go="games/">进入海底探险游戏</a></div>
+</section></div>
+<section class="wrap tools" id="tools"><img src="assets/icon3.webp" alt="" loading="lazy"><div><h2>工程工具与技能 <small>筹备中</small></h2><p class="sub">我们正在整理可复用的工具、模板和 Agent 技能。欢迎告诉我们，你最想把哪项工程实践用到自己的项目里。</p></div><a class="btn" data-issue>提交建议</a></section>
+<section id="community" class="wrap section"><div class="heading"><h2>开发者调研与社区共建</h2></div>
+ <div class="community-box">
+  <article><i data-icon="ChartNoAxesCombined"></i><div><h3>Agent 开发者调研</h3><p>了解开发者在技术选型、系统上线和调优中遇到的挑战。</p><div class="links"><a data-go="survey.html">2026 年 11 月报告</a><a data-go="survey/archive/2026-original.html">1–7 月报告</a></div></div></article>
+  <article><i data-icon="MessagesSquare"></i><div><h3>参与开源共建</h3><p>分享脱敏后的案例和验证过的解法，或者补充你在手册里还没找到的问题。</p><div class="links"><a data-issue>反馈工程难题</a><a href="https://github.com/aliyun/ai-agent-handbook" target="_blank" rel="noopener">在 GitHub 上参与</a></div></div></article>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><a href="#home" class="brand"><img src="assets/mark.svg" width="30" height="30" alt="">AI Agent Handbook</a><span>Apache-2.0 · 阿里云与社区贡献者共同维护</span><a data-go="about.html">关于本书</a></div></footer>
+<dialog id="find" aria-label="搜索手册"><div class="findbar"><i data-icon="Search"></i><input id="query" type="search" autocomplete="off" aria-label="搜索手册内容" placeholder="搜索章节、案例、工程难题或实验"><button data-close class="circle" aria-label="关闭搜索"><i data-icon="X"></i></button></div><div id="matches" aria-live="polite"></div></dialog>
+<dialog id="guide" aria-labelledby="guide-title"><div class="dialog-title"><h2 id="guide-title">项目导览</h2><button data-close class="circle" aria-label="关闭导览"><i data-icon="X"></i></button></div>
+ <p class="sub">可以从一章白皮书开始，也可以带着具体问题来。</p>
+ <div id="guide-items"></div>
+ <div class="guide-foot">在项目中验证了解法？<a href="#community">分享你的实践</a></div></dialog>
+</body></html>

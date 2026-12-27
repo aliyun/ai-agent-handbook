@@ -15,6 +15,11 @@ const checkedPages = [...pages, { href: "/challenges/" },
 const base = process.env.SITE_BASE || "/ai-agent-handbook/";
 const output = path.join(root, ".vitepress/dist");
 const origin = "https://book.test";
+const assembled = process.argv.includes("--assembled");
+if (assembled) {
+  const manifest = JSON.parse(readFileSync(path.join(output, "handbook-ui/release.json"), "utf8"));
+  assert.equal(manifest.name, "handbook-ui");
+}
 const errors = [];
 const cache = new Map();
 function fileFor(pathname) {
@@ -54,7 +59,9 @@ for (const page of checkedPages) {
   ).toArray()) {
     const raw = $(element).attr("href") || $(element).attr("src");
     if (!raw || /^(mailto:|tel:|data:|javascript:)/.test(raw)) continue;
-    const target = new URL(raw, url);
+    let target = new URL(raw, url);
+    if (assembled && target.href.startsWith("https://aliyun.github.io/ai-agent-handbook/"))
+      target = new URL(base + target.href.slice("https://aliyun.github.io/ai-agent-handbook/".length), origin);
     if (target.origin !== origin) continue;
     const linkedFile = fileFor(target.pathname);
     if (!linkedFile || !existsSync(linkedFile)) {
@@ -189,12 +196,26 @@ const indexIds = $ => $(".problem-catalog [id]").toArray().map(el => $(el).attr(
 // The heading has a locale-specific legacy slug; the catalog controls,
 // category links and visible question IDs are shared deep-link targets.
 const titleAliases = new Set(["agent-工程问题库", "agent-engineering-problems"]);
-assert.deepEqual(indexIds($englishIndex).filter(id => !titleAliases.has(id)).sort(),
-  indexIds($index).filter(id => !titleAliases.has(id)).sort(), "Problems index: shared rendered anchors differ");
 const rowIds = $ => $(".problem-catalog .catalog-entry[id]").toArray().map(el => $(el).attr("id"));
-const ids = rowIds($index);
-assert.ok(ids.length, "Problems index: missing rendered catalog entries");
-assert.deepEqual(rowIds($englishIndex), ids, "Problems index: initial rendered question IDs differ");
+const ids = rowIds($englishIndex);
+assert.ok(ids.length, "Problems index: missing rendered English catalog entries");
+if (assembled) {
+  const $home = pageDocument("/");
+  for (const [$page, section] of [[$home, "#home"], [$index, "#library"]]) {
+    assert.equal($page(section).length, 1, `Missing standalone section ${section}`);
+    assert.equal($page('script[src$="handbook-ui/shared.js"]').length, 1, `Missing standalone script for ${section}`);
+    assert.equal($page("a[data-go]:not([href]), a[data-issue]:not([href])").length, 0, `Missing fallback link for ${section}`);
+  }
+  const zhLinks = $index("#records a.fallback-answer").toArray();
+  assert.equal(zhLinks.length, Object.keys(answers).length, "Problems index: missing static answer links");
+  for (const [id, { slug }] of Object.entries(answers)) {
+    assert.equal($index(`#records li[id="${id}"] a.fallback-answer`).attr("href"), `${slug}.html`, `Missing static answer link for ${id}`);
+  }
+} else {
+  assert.deepEqual(indexIds($englishIndex).filter(id => !titleAliases.has(id)).sort(),
+    indexIds($index).filter(id => !titleAliases.has(id)).sort(), "Problems index: shared rendered anchors differ");
+  assert.deepEqual(rowIds($index), ids, "Problems index: initial rendered question IDs differ");
+}
 for (const id of ids) {
   const entry = englishProblems.get(id);
   const link = $englishIndex(`.catalog-entry[id="${id}"] a.catalog-question`);

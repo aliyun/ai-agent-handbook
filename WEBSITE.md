@@ -21,10 +21,11 @@ npm run build
 npm run check:build
 npx playwright install chromium
 npm test
+npm run test:release
 npm run preview
 ```
 
-`check` 检查章节覆盖、地址唯一性、正文链接和图片；`check:build` 检查生成站点的每个页面、站内链接、锚点和资源；浏览器测试覆盖中文搜索、深层页面刷新、移动目录、阅读设置、图片放大和全部 Mermaid 图。输出目录是 `.vitepress/dist/`。
+`check` 检查章节覆盖、地址唯一性、正文链接和图片；`check:build` 检查生成站点的每个页面、站内链接、锚点和资源。`npm test` 在原始 VitePress 构建上运行浏览器回归；`test:release` 组装中文版首页和难题目录，再对实际上传的文件做静态和浏览器检查。在 GitHub Actions 中，现有的 `npm test` 成功后会自动执行这三步，任一步失败都不会上传站点。本地单独运行 `npm test` 不会改写站点产物；组装后若要重跑原版测试，先执行 `npm run build`。输出目录是 `.vitepress/dist/`。新版入口的模板和交互代码在 `scripts/handbook-ui/site/`，发布时从正式题库生成数据，不使用预览数据快照作为题库来源。
 
 ## GitHub Pages 首次启用
 

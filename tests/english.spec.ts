@@ -287,10 +287,19 @@ test("the English Practice menu fits at tablet width and links to the correct lo
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test("both localized About pages show the updated four-area project map", async ({ page }) => {
+test("localized About pages retain their project illustrations", async ({ page }) => {
+  const base = process.env.SITE_BASE || "/ai-agent-handbook/";
+  await page.goto("about.html");
+  const chinese = page.locator(".vp-doc");
+  for (const [name, alt] of [["handbook-guide-2026.png", /项目架构/], ["handbook-atlas-2026.webp", /难题分布图/] ] as const) {
+    const figure = chinese.locator(`img[src="${base}${name}"]`);
+    await expect(figure).toHaveAttribute("alt", alt);
+    await figure.scrollIntoViewIfNeeded();
+    await expect.poll(() => figure.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+  }
+  await expect(chinese).not.toContainText("失败案例库");
   const asset = `${process.env.SITE_BASE || "/ai-agent-handbook/"}handbook-project-map.webp`;
   for (const [route, alt, areas, removed] of [
-    ["about.html", /项目地图/, ["系统学习", "工程问题库", "在线工程实验", "工程工具与技能"], "失败案例库"],
     ["en/about.html", /project map/, ["Handbook", "Engineering Problem Library", "Online Engineering Labs", "Toolkit & Skills"], "Failure Case Library"],
   ] as const) {
     await page.goto(route);

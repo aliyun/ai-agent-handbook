@@ -2,49 +2,61 @@
 
 中文 | [English](./README_EN.md)
 
-Handbook 是面向开发者的开源工程指南，关注 Agent 的规模化生产，每周持续更新，欢迎收藏为您的 Agent 知识库。
+**从模型能力到可靠的 Agent 系统**
 
-[阅读站](https://aliyun.github.io/ai-agent-handbook/) · [下载中英文 PDF](https://github.com/aliyun/ai-agent-handbook/releases/tag/V1.0.0) 
+一本由阿里云和社区共同维护的开源工程手册。我们把构建、运行和优化 Agent 时遇到的难题，放回具体的业务场景中，讲清楚当时是怎么做的，为什么这样做，又如何验证。
 
-## 项目架构
+[在线阅读](https://aliyun.github.io/ai-agent-handbook/) · [全书目录](https://aliyun.github.io/ai-agent-handbook/contents.html) · [企业实践](https://aliyun.github.io/ai-agent-handbook/cases/) · [工程难题库](https://aliyun.github.io/ai-agent-handbook/problems/) · [在线实验](https://aliyun.github.io/ai-agent-handbook/challenges/) · [下载中英文 PDF](https://github.com/aliyun/ai-agent-handbook/releases/tag/V1.0.0)
 
-![AI Agent Handbook 项目地图：系统学习、工程问题库、在线工程实验、工程工具与技能共同服务于实际工程问题，实践反馈与新案例再补充到手册。](./public/handbook-project-map.webp)
+[![AI Agent Handbook 项目架构。以工程手册为中心，连接系统学习、工程难题库、在线实验和筹备中的工具与技能。](./public/handbook-guide-2026.png)](https://aliyun.github.io/ai-agent-handbook/)
 
-| 板块 | 状态 | 从这里开始 |
-| --- | --- | --- |
-|🎓 [系统学习](https://aliyun.github.io/ai-agent-handbook/contents.html) | 已上线 | 阅读白皮书，从架构、构建、运行、治理、调优到企业实践，理解怎样构建可靠的 Agent 系统。 |
-|🚨 [工程问题库](https://aliyun.github.io/ai-agent-handbook/problems/) | 已上线 | 按症状、题号、项目或来源查找，现有 12 类、51 题。每题都有完整解答和验证方法；部分题目附有实验、可运行的回归测试或检查清单。 |
-|🧪 [在线工程实验](https://aliyun.github.io/ai-agent-handbook/challenges/) | 已上线 | 在浏览器里修改 Agent 的处理逻辑，运行测试并查看结果。现有 4 个实验：退款超时、断点恢复、记忆边界和调用成本。 |
-|🧲 工程工具与技能 | 待上线 | 计划整理可复用的工具、模板与 Agent 技能，帮助开发者把工程方法用在自己的项目里。 |
+## 从哪里开始
 
-解决实际工程问题后，欢迎把验证过的方法和脱敏案例反馈给项目，供后续更新。
+| 你想做什么 | 建议从这里开始 |
+| --- | --- |
+| 系统学习 Agent 工程 | 从[架构篇](https://aliyun.github.io/ai-agent-handbook/architecture/)和[构建篇](https://aliyun.github.io/ai-agent-handbook/build/)读起。全书共 7 篇、30 章，适合自学、备课和组织共读。 |
+| 看看企业在生产环境里怎么做 | [21 个实践案例](https://aliyun.github.io/ai-agent-handbook/cases/)中，可以先读[吉利汽车的智能运维实践](https://aliyun.github.io/ai-agent-handbook/cases/chapter-27/geely.html)、[MiniMax 的长期记忆实践](https://aliyun.github.io/ai-agent-handbook/cases/chapter-28/minimax.html)和[滔搏体育的企业级智能体实践](https://aliyun.github.io/ai-agent-handbook/cases/chapter-28/topsports.html)。 |
+| 排查项目里遇到的问题 | 在[工程难题库](https://aliyun.github.io/ai-agent-handbook/problems/)输入报错、现象或题号，也可以按工程领域、项目和来源筛选。每道题都附有解答、验证方法和来源。 |
+| 动手验证一个想法 | 在浏览器里做[退款超时](https://aliyun.github.io/ai-agent-handbook/challenges/01-refund-timeout/)、[断点恢复](https://aliyun.github.io/ai-agent-handbook/challenges/02-resume/)、[记忆边界](https://aliyun.github.io/ai-agent-handbook/challenges/03-memory/)和[调用成本](https://aliyun.github.io/ai-agent-handbook/challenges/04-efficiency/)四个实验。修改处理逻辑，运行测试，观察结果有什么不同。 |
+| 做研究或设计课程 | 对照阅读 [2026 年 1—7 月开发者调研](https://aliyun.github.io/ai-agent-handbook/survey/archive/2026-original.html)和 [11 月开发者调研](https://aliyun.github.io/ai-agent-handbook/survey.html)，再回到案例和原始资料，找一个值得验证的问题。 |
 
-🎮 [游戏闯关：海底世界](https://aliyun.github.io/ai-agent-handbook/games/) 3分钟一局，谁玩谁解压。
+[工程工具与技能](https://aliyun.github.io/ai-agent-handbook/#tools)正在筹备。也欢迎来玩一局[海底探险](https://aliyun.github.io/ai-agent-handbook/games/)，体验 Agent 如何从一次次尝试中改进。
 
----
+## 一个问题，三种读法
 
-## 1. 项目背景
+假如你做了一个客服 Agent。用户申请退款，Agent 调用了退款接口，却迟迟没有收到回复。**这笔钱，到底退了没有？**
 
-2025年9月，我们发布了[《AI 原生应用架构白皮书》](https://developer.aliyun.com/ebook/8479)，围绕 AI 原生应用的 DevOps 全生命周期，从架构设计、技术选型、工程实践到运维优化，对概念和重难点进行体系化的拆解，并尝试提供一些解题思路。但随着模型和智能体技术的快速发展，我们发现，市场的关注度已经从快速构建智能体，转向以下三大新挑战：
+直接重试，可能多退一笔。先查订单，查不到记录，也可能是因为数据还没有同步。一个看起来很简单的超时问题，牵涉到工具调用、业务状态和任务恢复。
 
-*   工程化挑战：从概率智能到可靠生产力，Agent 能够承担关键任务。
+1. **先读原理。** [第 4 章](https://aliyun.github.io/ai-agent-handbook/build/chapter-04.html)讲任务如何拆解和推进，[第 6 章](https://aliyun.github.io/ai-agent-handbook/build/chapter-06.html)讲 Agent 执行动作后，怎样核验结果。
+2. **再看解法。** 打开 [Q01 退款请求超时，Agent 能再发一次吗？](https://aliyun.github.io/ai-agent-handbook/problems/q01-refund-timeout.html)，看看什么情况下可以重试，什么时候应该停下来对账。
+3. **最后动手试。** 进入[退款超时实验](https://aliyun.github.io/ai-agent-handbook/challenges/01-refund-timeout/)，模拟退款已经成功、回执却丢失的情况。改完逻辑再跑一遍，看看用户最终收到了几笔退款。
 
-*   规模化挑战：稳定、安全、性能、成本，从单点试验到智能基础设施，Agent 能够被大规模部署。
+## Agent 工程难题分布图
 
-*   组织化挑战：从 Agent 孤岛到智能组织，Agent 能够进入核心业务流程。
+这张图把 **12 个工程领域、51 道难题和 18 个检查项** 放在了一起。点击下图，进入工程难题库的交互图谱。以下操作在网站上完成：
 
+[![Agent 工程难题分布图。彩色等高线表示工程领域，圆点对应一道难题，金色菱形表示可以跨领域复用的检查项。](./public/handbook-atlas-2026.webp)](https://aliyun.github.io/ai-agent-handbook/problems/)
 
-2025年的那本白皮书，显然难以应对这些新的诉求。
+- **点击领域名称**，例如[评测与回归](https://aliyun.github.io/ai-agent-handbook/problems/?domain=评测与回归)，查看这个领域下的题目。
+- **点击圆点**，查看单题的排查建议、验证方法和参考来源，再进入完整解答。
+- **点击金色菱形**，例如[证据核验](https://aliyun.github.io/ai-agent-handbook/problems/?check=证据核验)，看看不同场景为什么会用到同一项检查。
 
-因此，我们重新梳理了白皮书的结构，并以开源的方式进行维护，希望通过更与时俱进的内容，更多的实践，以及更社区化的协作，为企业选型和内部立项提供参考，持续呈现 AI 原生应用架构的前沿思考和落地实践。
+有些难题来自开源项目的 GitHub Issues，有些来自阿里云开发者社区、魔搭社区、掘金、V2EX 等开发者社区，还有一些来自白皮书中的企业实践。题库共整理了 **160 条来源记录，涉及 44 个项目与平台**。同一条资料可以帮助解释多道题，题目下方会标明它与这道题的关系。
 
-## 2. 推荐使用姿势
+比如，在[《运维领域的智能体评测和调优实践》](https://aliyun.github.io/ai-agent-handbook/cases/chapter-25/aiops-agent-evaluation.html)中，STAROps 团队发现，一条标准答案写着“错误率约为 25%”。人工审阅时没有发现异常，工具重新查询了连续五个时间窗口，错误数却全部为零。
 
-第一次构建企业级 Agent，可以先从白皮书的架构篇和构建篇读起。已经在做项目，可以从一个具体症状查工程问题库，再顺着章节链接了解原理；有对应在线实验时，用它验证处理策略。
+这时能把标准答案改成 0% 吗？还得看这段时间有没有请求，取到的数据是否完整。我们把这个细节整理成了 [Q61 如果评测集里的标准答案本身就是错的，如何发现？](https://aliyun.github.io/ai-agent-handbook/problems/q61-reference-evidence.html)，并给出了可以复算的模拟样例。
 
-项目持续收录经过人工审核的工程实践。除了直接阅读，也可以把相关章节和问题解答接入自己的 Agent 知识库，按需检索。
+## 项目背景
 
-## 3. 章节目录
+2025 年 9 月，我们发布了[《AI 原生应用架构白皮书》](https://developer.aliyun.com/ebook/8479)，围绕 AI 原生应用的 DevOps 全生命周期，从架构设计、技术选型、工程实践到运维优化，对概念和重难点进行体系化的拆解。
+
+随着模型和智能体技术的快速发展，越来越多的团队开始关心，Agent 能不能承担关键任务？从一个试点扩展到多个业务场景，如何兼顾稳定性、安全、性能和成本？多个 Agent 进入企业核心流程后，又该如何与人协作？
+
+我们因此重新梳理了白皮书的结构，决定以开源的方式持续维护。企业实践里值得追问的细节，可以变成一道工程题。工程题中可以复现的场景，可以进一步做成实验。读者在实验和项目中发现的新问题，又会成为下一轮更新的起点。
+
+## 章节目录
 
 | 篇章 | 目录 | 章节范围 | 阅读重点 |
 | --- | --- | --- | --- |
@@ -60,31 +72,24 @@ Handbook 是面向开发者的开源工程指南，关注 Agent 的规模化生�
 | [实践篇](./06-case-study/) | `06-case-study/` | 第 25–29 章、决策模型专题、Personal Agent 专题、FDE 专题、Agent 使用经验专题、RSI 专题 | 企业实践、垂直场景、Agent Infra 前沿探索、结构化决策、Personal Agent 观察、FDE 工程实践、Agent 使用经验与 RSI 架构选型调优。 |
 | [总结与展望篇](./07-conclusion/) | `07-conclusion/` | 第 30 章 | 从 Agentic Application 走向 Agentic OS。 |
 
-## 4. 下一步规划
+## 接下来做什么
 
-白皮书、工程问题库和在线工程实验会持续更新。「工程工具与技能」仍在筹备。接下来的重点包括：
+- **持续补充企业实践和工程难题。** 跟进开源项目、开发者社区和企业案例，合并重复问题，补充可核查的来源、适用条件和验证方法。
+- **把更多难题做成在线实验。** 优先选择能复现、可以比较修改前后结果的场景，逐步增加沙箱、运行时、AI 网关、观测和评测等云上体验。
+- **整理工程工具与技能。** 从反复用到的检查项、回归用例和评估方法中，提炼可以带回自己项目的模板与工具。
+- **继续完善手册。** 跟进 Harness、多 Agent 协作、身份与权限、数据治理、评估与调优等领域的实践，及时修订已经不再适用的结论。
 
-- **补充工程问题和实践案例**：补全更多高频问题的解答，结合一线案例说明架构取舍与失败模式。
-- **增加云资源线上体验**：围绕沙箱、Runtime、AI 网关、状态存储、可观测和评估等关键能力，设计可复现的云上体验流程，让读者从阅读进一步走向动手验证。
-- **持续完善治理内容**：跟进身份权限、Prompt Injection 防护、数据出域、审计、资产注册、版本治理和上线前仿真等企业核心议题。
-- **持续完善评估体系**：补充任务成功率、轨迹评估、LLM-as-Judge、黄金数据集、Badcase 回归、线上实验和成本质量权衡等方法与案例。
-- **跟进技术演进**：持续吸收模型、Harness、协议、Runtime、多 Agent 和 Agentic OS 的新进展，并及时修正已经不再适用的判断。
+## 欢迎一起共建
 
-### 欢迎贡献
+如果你遇到了手册里还没有解答的问题，欢迎[提交 Issue](https://github.com/aliyun/ai-agent-handbook/issues/new)。写清楚当时想完成什么、实际发生了什么、如何复现，以及已经试过哪些办法。有可公开的日志、原始讨论或验证结果，也欢迎一并附上。
 
-欢迎开发者、架构师、研究者、企业技术团队和产品实践者参与共建。你可以：
+我们也欢迎通过 [Pull Request](https://github.com/aliyun/ai-agent-handbook/pulls) 补充企业实践、修订章节、改进图表、贡献测试或参与翻译。可以先阅读[阅读站的本地构建与检查说明](https://github.com/aliyun/ai-agent-handbook/blob/main/WEBSITE.md)。
 
-- 提交 Issue，指出事实错误、概念歧义、链接失效或需要补充的主题；
-- 提交 Pull Request，完善章节、修正内容、优化图表或补充参考资料；
-- 分享经过脱敏的企业实践、故障复盘、评估方法与架构取舍；
-- 提供可复现的代码、云资源体验流程、数据集或实验方案；
-- 参与术语统一、技术审校、案例评审和内容翻译。
-
-贡献内容应尊重原创与授权边界；涉及企业数据、客户信息、内部系统和安全细节时，请先完成必要的脱敏与许可确认。
+贡献内容应尊重原创与授权边界。涉及企业数据、客户信息、内部系统和安全细节时，请先完成必要的脱敏与许可确认。
 
 欢迎高校等教育机构共建企业级 Agent 课程。有意合作可通过微信（max_0928）联系，备注「共建」。
 
-## 5. 贡献者
+## 贡献者
 
 感谢所有参与架构设计、章节写作、案例整理与内容审校的贡献者。
 

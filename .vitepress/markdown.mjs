@@ -4,6 +4,14 @@ import { getPage, readSource, resolveBookLink, resolveEnglishProblemLink, root }
 // Keep previously published section links valid when editorial wording or numbering changes.
 // Keys are stable public page URLs and the current generated heading IDs.
 export const legacyHeadingIds = {
+  "/about.html": {
+    "项目背景": "_1-项目背景",
+    "从哪里开始": "_2-推荐使用姿势",
+    "章节目录": "_3-章节目录",
+    "接下来做什么": "_4-下一步规划",
+    "欢迎一起共建": "欢迎贡献",
+    "贡献者": "_5-贡献者",
+  },
   "/architecture/chapter-01.html": {
     "第-01-章-ai-原生应用的新阶段": "第-1-章-ai-原生应用的新阶段",
     "_1-1-从生成内容到完成任务": "_1-1-从生成内容到完成任务-ai-原生应用的生产拐点",
