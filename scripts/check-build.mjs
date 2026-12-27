@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
-import { load } from "cheerio";
+import { DomUtils } from "htmlparser2";
 import { englishProblemReadingOrder, englishReadingOrder, pages, root } from "../.vitepress/book.mjs";
+import { attr, parseHtml, parseXml, select, text } from "../.vitepress/html.mjs";
 import { legacyHeadingIds } from "../.vitepress/markdown.mjs";
 import { levels } from "../challenges/levels.mjs";
 import { answers } from "../problems/answers.mjs";
@@ -22,6 +23,8 @@ if (assembled) {
 }
 const errors = [];
 const cache = new Map();
+const headingSelector = ":is(h1, h2, h3, h4, h5, h6)";
+const selectedText = (doc, selector) => select(doc, selector).map(el => text(el)).join("");
 function fileFor(pathname) {
   if (!pathname.startsWith(base)) return null;
   const relative = decodeURIComponent(pathname.slice(base.length));
@@ -32,32 +35,29 @@ function fileFor(pathname) {
   return file;
 }
 function document(file) {
-  if (!cache.has(file)) cache.set(file, load(readFileSync(file, "utf8")));
+  if (!cache.has(file)) cache.set(file, parseHtml(readFileSync(file, "utf8")));
   return cache.get(file);
 }
 for (const page of checkedPages) {
   const url = new URL(base + page.href.slice(1), origin);
   const file = fileFor(url.pathname);
   assert.ok(file && existsSync(file), `Missing built page: ${page.href}`);
-  const $ = document(file);
+  const doc = document(file);
   if (page.href === "/games/audit-sea.html") {
-    assert.ok($("title").text().includes("边界海关"), "导航宿主必须有页面标题");
-    assert.equal($("#firstLayer, #seaLayer, #thirdLayer, #mapLayer").length, 4, "导航宿主必须包含地图和三关独立图层");
-  } else assert.ok($("h1").length, `Missing page title: ${page.href}`);
+    assert.ok(selectedText(doc, "title").includes("边界海关"), "导航宿主必须有页面标题");
+    assert.equal(select(doc, "#firstLayer, #seaLayer, #thirdLayer, #mapLayer").length, 4, "导航宿主必须包含地图和三关独立图层");
+  } else assert.ok(select(doc, "h1").length, `Missing page title: ${page.href}`);
   if (pages.includes(page))
-    assert.equal($("h1").length, 1, `Every book page must have one H1: ${page.href}`);
+    assert.equal(select(doc, "h1").length, 1, `Every book page must have one H1: ${page.href}`);
   for (const [currentId, oldId] of Object.entries(legacyHeadingIds[page.href] || {})) {
-    const current = $("h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]")
-      .toArray().filter(e => $(e).attr("id") === currentId);
-    const legacy = $("[id]").toArray().filter(e => $(e).attr("id") === oldId);
+    const current = select(doc, `${headingSelector}[id]`).filter(el => attr(el, "id") === currentId);
+    const legacy = select(doc, "[id]").filter(el => attr(el, "id") === oldId);
     assert.equal(current.length, 1, `Missing current heading: ${page.href}#${currentId}`);
     assert.equal(legacy.length, 1, `Missing or duplicated legacy anchor: ${page.href}#${oldId}`);
     assert.equal(legacy[0].parent, current[0], `Legacy anchor must target its heading: ${page.href}#${oldId}`);
   }
-  for (const element of $(
-    "a[href], img[src], script[src], link[href]",
-  ).toArray()) {
-    const raw = $(element).attr("href") || $(element).attr("src");
+  for (const element of select(doc, "a[href], img[src], script[src], link[href]")) {
+    const raw = attr(element, "href") || attr(element, "src");
     if (!raw || /^(mailto:|tel:|data:|javascript:)/.test(raw)) continue;
     let target = new URL(raw, url);
     if (assembled && target.href.startsWith("https://aliyun.github.io/ai-agent-handbook/"))
@@ -73,23 +73,22 @@ for (const page of checkedPages) {
       // VitePress adds this accessible anchor in the browser layout.
       if (
         id !== "VPContent" &&
-        !document(linkedFile)("[id]")
-          .toArray()
-          .some((e) => document(linkedFile)(e).attr("id") === id)
+        !select(document(linkedFile), "[id]").some(el => attr(el, "id") === id)
       )
         errors.push(`${page.href}: missing anchor ${raw}`);
     }
   }
 }
-const sitemap = load(readFileSync(path.join(output, "sitemap.xml"), "utf8"), { xmlMode: true });
-const indexedPaths = new Set(sitemap("loc").toArray().map(el => new URL(sitemap(el).text()).pathname));
-const alternatePaths = new Set(sitemap('[rel="alternate"][href]').toArray()
-  .map(el => new URL(sitemap(el).attr("href")).pathname));
+const sitemap = parseXml(readFileSync(path.join(output, "sitemap.xml"), "utf8"));
+// Match unprefixed sitemap loc elements, not extension entries such as image:loc.
+const indexedPaths = new Set(select(sitemap, "loc").map(el => new URL(text(el)).pathname));
+const alternatePaths = new Set(select(sitemap, '[rel="alternate"][href]')
+  .map(el => new URL(attr(el, "href")).pathname));
 const withBase = href => base + href.slice(1);
 const pageDocument = href => document(fileFor(withBase(href)));
-const hasNoindex = $ => $("head meta[name]").toArray().some(el =>
-  /^(?:robots|googlebot|bingbot)$/i.test($(el).attr("name")) &&
-  /(?:^|[\s,])(?:noindex|none)(?:$|[\s,])/i.test($(el).attr("content") ?? ""),
+const hasNoindex = doc => select(doc, "head meta[name]").some(el =>
+  /^(?:robots|googlebot|bingbot)$/i.test(attr(el, "name")) &&
+  /(?:^|[\s,])(?:noindex|none)(?:$|[\s,])/i.test(attr(el, "content") ?? ""),
 );
 const englishProblems = new Map(englishProblemReadingOrder.map(page => [page.problemId, page]));
 const problemRoutes = new Set(["/problems/", ...Object.values(answers).map(({ slug }) => `/problems/${slug}.html`)]);
@@ -97,12 +96,12 @@ const translatedChapters = new Map(englishReadingOrder.filter(page =>
   page.chapter != null && !page.translationPending && page.href === "/en" + page.originalHref,
 ).map(page => [page.href, page]));
 const han = /\p{Script=Han}/u;
-const cleanText = text => text.replace(/\u200b/g, "").replace(/\s+/g, " ").trim();
-function checkIndexedPair(original, translated, $en) {
+const cleanText = value => value.replace(/\u200b/g, "").replace(/\s+/g, " ").trim();
+function checkIndexedPair(original, translated, englishDoc) {
   assert.ok(indexedPaths.has(withBase(original)), `Sitemap omits ${original}`);
   assert.ok(indexedPaths.has(withBase(translated)), `Sitemap omits ${translated}`);
-  assert.ok(!hasNoindex($en), `${translated}: published translation must not be noindex`);
-  assert.match($en("html").attr("lang") ?? "", /^en(?:-|$)/i, `${translated}: wrong rendered language`);
+  assert.ok(!hasNoindex(englishDoc), `${translated}: published translation must not be noindex`);
+  assert.match(attr(select(englishDoc, "html")[0], "lang") ?? "", /^en(?:-|$)/i, `${translated}: wrong rendered language`);
 }
 for (const page of pages.filter(page => page.translationPending && !page.href.startsWith("/en/problems/"))) {
   const pathname = withBase(page.href);
@@ -110,10 +109,10 @@ for (const page of pages.filter(page => page.translationPending && !page.href.st
   assert.ok(!indexedPaths.has(pathname) && !alternatePaths.has(pathname), `${page.href}: pending translation must be absent from sitemap entries and alternates`);
 }
 
-function articleDestinations($, href, english = false) {
+function articleDestinations(doc, href, english = false) {
   const urls = new Set();
-  for (const el of $(".vp-doc a[href]:not(.header-anchor), .vp-doc img[src]").toArray()) {
-    const raw = $(el).attr("href") ?? $(el).attr("src");
+  for (const el of select(doc, ".vp-doc a[href]:not(.header-anchor), .vp-doc img[src]")) {
+    const raw = attr(el, "href") ?? attr(el, "src");
     const url = new URL(raw, new URL(withBase(href), origin));
     if (english && url.origin === origin && url.pathname.startsWith(base)) {
       const pathname = "/" + url.pathname.slice(base.length);
@@ -129,99 +128,121 @@ function articleDestinations($, href, english = false) {
   }
   return [...urls].sort();
 }
-function headingIds($, heading) {
-  return [$(heading).attr("id"), ...$(heading).children("span[id]").toArray().map(el => $(el).attr("id"))].filter(Boolean).sort();
+function headingIds(heading) {
+  return [attr(heading, "id"), ...select(heading, ":scope > span[id]").map(el => attr(el, "id"))].filter(Boolean).sort();
 }
-function codeBlocks($, language) {
-  return $(`.vp-doc div.language-${language} pre`).toArray().map(el => $(el).text().trim());
+function codeBlocks(doc, language) {
+  return select(doc, `.vp-doc div.language-${language} pre`).map(el => text(el).trim());
 }
-function checklistSize($, headings, anchor) {
-  const section = headings.filter(`[id="${anchor}"]`).nextUntil(":header");
-  return section.find("li, input[type=checkbox]").filter((_, el) =>
-    el.tagName === "li" || !$(el).closest("li").length,
-  ).length + section.find("pre").toArray()
-    .flatMap(el => $(el).text().match(/^\s*[-*+] \[[ xX]\] \S/gm) ?? []).length;
+function sectionSiblings(headings, anchor) {
+  const section = [];
+  const heading = headings.find(el => attr(el, "id") === anchor);
+  if (!heading) return section;
+  for (let sibling = DomUtils.nextElementSibling(heading); sibling; sibling = DomUtils.nextElementSibling(sibling)) {
+    if (/^h[1-6]$/.test(sibling.name)) break;
+    section.push(sibling);
+  }
+  return section;
+}
+function sectionDescendants(section, selector) {
+  // Search inside each sibling, not the sibling itself.
+  return section.flatMap(el => select(el, selector));
+}
+function hasListItemAncestor(element) {
+  for (let parent = element.parent; parent; parent = parent.parent) {
+    if (parent.name === "li") return true;
+  }
+  return false;
+}
+function checklistSize(headings, anchor) {
+  const section = sectionSiblings(headings, anchor);
+  return sectionDescendants(section, "li, input[type=checkbox]").filter(el =>
+    el.name === "li" || !hasListItemAncestor(el),
+  ).length + sectionDescendants(section, "pre")
+    .flatMap(el => text(el).match(/^\s*[-*+] \[[ xX]\] \S/gm) ?? []).length;
 }
 for (const [id, { slug, test, checklist, challenge, labAnchor }] of Object.entries(answers)) {
   const route = `/problems/${slug}.html`;
   const translated = `/en${route}`;
-  const $ = pageDocument(route);
-  const $en = pageDocument(translated);
-  checkIndexedPair(route, translated, $en);
-  const headings = $(".vp-doc :header");
-  const englishHeadings = $en(".vp-doc :header");
-  assert.ok(headings.toArray().some(el => $(el).text().includes("验证方法")), `${id}: missing rendered verification method`);
-  assert.deepEqual(englishHeadings.toArray().map(el => el.tagName), headings.toArray().map(el => el.tagName), `${id}: rendered heading structure differs`);
-  for (const [i, heading] of headings.toArray().entries()) {
-    const englishHeading = englishHeadings.get(i);
-    const label = cleanText($en(englishHeading).text());
+  const doc = pageDocument(route);
+  const englishDoc = pageDocument(translated);
+  checkIndexedPair(route, translated, englishDoc);
+  const headings = select(doc, `.vp-doc ${headingSelector}`);
+  const englishHeadings = select(englishDoc, `.vp-doc ${headingSelector}`);
+  assert.ok(headings.some(el => text(el).includes("验证方法")), `${id}: missing rendered verification method`);
+  assert.deepEqual(englishHeadings.map(el => el.name), headings.map(el => el.name), `${id}: rendered heading structure differs`);
+  for (const [i, heading] of headings.entries()) {
+    const englishHeading = englishHeadings[i];
+    const label = cleanText(text(englishHeading));
     assert.ok(label && !han.test(label), `${id}: missing or untranslated English heading at position ${i + 1}`);
-    assert.deepEqual(headingIds($en, englishHeading), headingIds($, heading), `${id}: missing rendered heading ID or language-switch alias at position ${i + 1}`);
+    assert.deepEqual(headingIds(englishHeading), headingIds(heading), `${id}: missing rendered heading ID or language-switch alias at position ${i + 1}`);
   }
   const title = englishProblems.get(id)?.title;
-  assert.ok(title && $en("title").text().includes(title), `${id}: rendered title does not match the English page registry`);
-  assert.deepEqual(articleDestinations($en, translated, true), articleDestinations($, route), `${id}: rendered link or image destinations differ`);
+  assert.ok(title && selectedText(englishDoc, "title").includes(title), `${id}: rendered title does not match the English page registry`);
+  assert.deepEqual(articleDestinations(englishDoc, translated, true), articleDestinations(doc, route), `${id}: rendered link or image destinations differ`);
   for (const anchor of [test, checklist, labAnchor].filter(Boolean)) {
     for (const [language, collection] of [["Chinese", headings], ["English", englishHeadings]])
-      assert.equal(collection.filter(`[id="${anchor}"]`).length, 1, `${id}: missing or duplicate ${language} rendered resource #${anchor}`);
+      assert.equal(collection.filter(el => attr(el, "id") === anchor).length, 1, `${id}: missing or duplicate ${language} rendered resource #${anchor}`);
   }
   if (test) {
     const command = `node --test problems/examples/${id.toLowerCase()}-${test}.test.mjs`;
-    assert.ok($en(".vp-doc pre").toArray().some(el => $en(el).text().trim() === command), `${id}: missing rendered English regression command`);
-    const snippets = codeBlocks($, "js");
+    assert.ok(select(englishDoc, ".vp-doc pre").some(el => text(el).trim() === command), `${id}: missing rendered English regression command`);
+    const snippets = codeBlocks(doc, "js");
     assert.ok(snippets.length, `${id}: missing Chinese rendered code include`);
-    assert.deepEqual(codeBlocks($en, "js"), snippets, `${id}: rendered English code include differs`);
+    assert.deepEqual(codeBlocks(englishDoc, "js"), snippets, `${id}: rendered English code include differs`);
   }
   if (checklist) {
-    const size = checklistSize($, headings, checklist);
+    const size = checklistSize(headings, checklist);
     assert.ok(size > 0, `${id}: missing Chinese rendered checklist contents`);
-    assert.equal(checklistSize($en, englishHeadings, checklist), size, `${id}: missing or incomplete English rendered checklist`);
+    assert.equal(checklistSize(englishHeadings, checklist), size, `${id}: missing or incomplete English rendered checklist`);
   }
   if (labAnchor) {
-    const lab = englishHeadings.filter(`[id="${labAnchor}"]`).nextUntil(":header");
-    assert.ok(lab.find("button, input, select").length, `${id}: missing embedded English lab controls`);
+    const lab = sectionSiblings(englishHeadings, labAnchor);
+    assert.ok(sectionDescendants(lab, "button, input, select").length, `${id}: missing embedded English lab controls`);
   }
   if (challenge) {
     assert.ok(existsSync(path.join(output, "challenges", challenge, "index.html")), `${id}: missing standalone lab`);
-    assert.ok($en(`.vp-doc a[href="${withBase(`/challenges/${challenge}/`)}"]`).length, `${id}: missing English link to the standalone lab`);
+    assert.ok(select(englishDoc, `.vp-doc a[href="${withBase(`/challenges/${challenge}/`)}"]`).length, `${id}: missing English link to the standalone lab`);
   }
 }
 
-const $index = pageDocument("/problems/");
-const $englishIndex = pageDocument("/en/problems/");
-checkIndexedPair("/problems/", "/en/problems/", $englishIndex);
-const indexTitle = cleanText($englishIndex(".problem-catalog h1").text());
+const indexDoc = pageDocument("/problems/");
+const englishIndexDoc = pageDocument("/en/problems/");
+checkIndexedPair("/problems/", "/en/problems/", englishIndexDoc);
+const indexTitle = cleanText(selectedText(englishIndexDoc, ".problem-catalog h1"));
 assert.ok(indexTitle && !han.test(indexTitle), "Problems index: missing rendered English catalog title");
-const indexIds = $ => $(".problem-catalog [id]").toArray().map(el => $(el).attr("id"));
+const indexIds = doc => select(doc, ".problem-catalog [id]").map(el => attr(el, "id"));
 // The heading has a locale-specific legacy slug; the catalog controls,
 // category links and visible question IDs are shared deep-link targets.
 const titleAliases = new Set(["agent-工程问题库", "agent-engineering-problems"]);
-const rowIds = $ => $(".problem-catalog .catalog-entry[id]").toArray().map(el => $(el).attr("id"));
-const ids = rowIds($englishIndex);
+const rowIds = doc => select(doc, ".problem-catalog .catalog-entry[id]").map(el => attr(el, "id"));
+const ids = rowIds(englishIndexDoc);
 assert.ok(ids.length, "Problems index: missing rendered English catalog entries");
 if (assembled) {
-  const $home = pageDocument("/");
-  for (const [$page, section] of [[$home, "#home"], [$index, "#library"]]) {
-    assert.equal($page(section).length, 1, `Missing standalone section ${section}`);
-    assert.equal($page('script[src$="handbook-ui/shared.js"]').length, 1, `Missing standalone script for ${section}`);
-    assert.equal($page("a[data-go]:not([href]), a[data-issue]:not([href])").length, 0, `Missing fallback link for ${section}`);
+  const homeDoc = pageDocument("/");
+  for (const [doc, section] of [[homeDoc, "#home"], [indexDoc, "#library"]]) {
+    assert.equal(select(doc, section).length, 1, `Missing standalone section ${section}`);
+    assert.equal(select(doc, 'script[src$="handbook-ui/shared.js"]').length, 1, `Missing standalone script for ${section}`);
+    assert.equal(select(doc, "a[data-go]:not([href]), a[data-issue]:not([href])").length, 0, `Missing fallback link for ${section}`);
   }
-  const zhLinks = $index("#records a.fallback-answer").toArray();
+  const zhLinks = select(indexDoc, "#records a.fallback-answer");
   assert.equal(zhLinks.length, Object.keys(answers).length, "Problems index: missing static answer links");
   for (const [id, { slug }] of Object.entries(answers)) {
-    assert.equal($index(`#records li[id="${id}"] a.fallback-answer`).attr("href"), `${slug}.html`, `Missing static answer link for ${id}`);
+    const [link] = select(indexDoc, `#records li[id="${id}"] a.fallback-answer`);
+    assert.equal(attr(link, "href"), `${slug}.html`, `Missing static answer link for ${id}`);
   }
 } else {
-  assert.deepEqual(indexIds($englishIndex).filter(id => !titleAliases.has(id)).sort(),
-    indexIds($index).filter(id => !titleAliases.has(id)).sort(), "Problems index: shared rendered anchors differ");
-  assert.deepEqual(rowIds($index), ids, "Problems index: initial rendered question IDs differ");
+  assert.deepEqual(indexIds(englishIndexDoc).filter(id => !titleAliases.has(id)).sort(),
+    indexIds(indexDoc).filter(id => !titleAliases.has(id)).sort(), "Problems index: shared rendered anchors differ");
+  assert.deepEqual(rowIds(indexDoc), ids, "Problems index: initial rendered question IDs differ");
 }
 for (const id of ids) {
   const entry = englishProblems.get(id);
-  const link = $englishIndex(`.catalog-entry[id="${id}"] a.catalog-question`);
-  assert.ok(entry && link.length === 1, `Problems index: missing English answer link for ${id}`);
-  assert.equal(link.attr("href"), withBase(entry.href), `Problems index: wrong English answer route for ${id}`);
-  const title = cleanText(link.text());
+  const links = select(englishIndexDoc, `.catalog-entry[id="${id}"] a.catalog-question`);
+  assert.ok(entry && links.length === 1, `Problems index: missing English answer link for ${id}`);
+  const [link] = links;
+  assert.equal(attr(link, "href"), withBase(entry.href), `Problems index: wrong English answer route for ${id}`);
+  const title = cleanText(text(link));
   const expectedTitle = cleanText(entry.title.replace(new RegExp(`^${id}\\s*[:·–—-]\\s*`), ""));
   assert.equal(title, expectedTitle, `Problems index: English question title differs from the registered answer for ${id}`);
 }
@@ -231,9 +252,9 @@ for (const level of levels) {
   if (level.status === "planned") {
     assert.ok(!existsSync(dir), `筹备中的关卡不应生成可访问页面：${level.id}`);
   } else {
-    const $ = document(path.join(dir, "index.html"));
-    assert.equal($("body").attr("data-level"), level.id);
-    assert.equal($("body").attr("data-version"), level.version);
+    const [body] = select(document(path.join(dir, "index.html")), "body");
+    assert.equal(attr(body, "data-level"), level.id);
+    assert.equal(attr(body, "data-version"), level.version);
     for (const file of ["app.js", "worker.js", "sim.js", "sval.min.js", "sval.LICENSE.txt"]) {
       assert.ok(existsSync(path.join(dir, file)), `缺少关卡运行资源：${level.id}/${file}`);
     }

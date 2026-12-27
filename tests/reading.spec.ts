@@ -69,7 +69,7 @@ test("November survey preserves source prose, static charts and the archived edi
     "README_EN.md": [...openingRoutes, "/architecture/"].map(route => `](https://aliyun.github.io/ai-agent-handbook/en${route})`),
   };
   for (const [name, markers] of Object.entries(readmeLinks)) {
-    const heading = name === "README.md" ? /^## 章节目录$/m : /^## 3\. /m;
+    const heading = name === "README.md" ? /^## 章节目录$/m : /^## Table of Contents$/m;
     const contents = readSource(name).split(heading)[1]?.split(/^## /m)[0] || "";
     const offsets = markers.map(marker => {
       expect(contents, `${name} contents includes ${marker}`).toContain(marker);
@@ -1259,7 +1259,11 @@ for (const width of [1440, 390]) {
       }
       await expect(page.locator(".vp-doc h2").last()).toHaveText(/04 写在最后/);
       await expect(page.locator(".vp-doc mjx-container")).toHaveCount(278);
-      await expect(page.locator(".vp-doc mjx-container[display='true']")).toHaveCount(18);
+      const blockFormulas = page.locator(".vp-doc mjx-container[display='true']");
+      await expect(blockFormulas).toHaveCount(18);
+      await expect(blockFormulas.first()).toHaveAttribute("tabindex", "0");
+      await expect(blockFormulas.first()).toHaveCSS("display", "block");
+      await expect(blockFormulas.first().locator("mjx-assistive-mml math")).toHaveCount(1);
       await expect(page.locator(".vp-doc [data-mml-node='merror']")).toHaveCount(0);
       await expect(page.locator(".vp-doc img")).toHaveCount(6);
       for (const image of await page.locator(".vp-doc img").all()) {

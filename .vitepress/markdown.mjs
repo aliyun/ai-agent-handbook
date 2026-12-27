@@ -8,9 +8,14 @@ export const legacyHeadingIds = {
     "项目背景": "_1-项目背景",
     "从哪里开始": "_2-推荐使用姿势",
     "章节目录": "_3-章节目录",
-    "接下来做什么": "_4-下一步规划",
     "欢迎一起共建": "欢迎贡献",
     "贡献者": "_5-贡献者",
+  },
+  "/en/about.html": {
+    "where-to-start": "_2-how-to-use-the-handbook",
+    "project-background": "_1-project-background",
+    "table-of-contents": "_3-table-of-contents",
+    "contributors": "_5-contributors",
   },
   "/architecture/chapter-01.html": {
     "第-01-章-ai-原生应用的新阶段": "第-1-章-ai-原生应用的新阶段",

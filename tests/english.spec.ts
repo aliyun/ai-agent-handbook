@@ -4,7 +4,7 @@ import { pathToFileURL } from "node:url";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { load } from "cheerio";
+import { attr, parseHtml, parseXml, select, text } from "../.vitepress/html.mjs";
 import { pages, readingOrder, englishReadingOrder, problemReadingOrder, englishProblemReadingOrder, englishSnapshot, englishSidebar, root } from "../.vitepress/book.mjs";
 
 const sha = (value: string | Buffer) => createHash("sha256").update(value).digest("hex");
@@ -69,58 +69,61 @@ for (const width of [1440, 390]) {
 test("English visible content, heading metadata and image labels contain no untranslated Chinese or leaked markup", () => {
   let intentionalFilenameExamples = 0;
   for (const article of englishReadingOrder) {
-    const $ = load(readFileSync(path.join(root, article.source), "utf8"));
-    const content = $(".translated-article");
-    const actualHeadings = content.find("h2,h3,h4,h5,h6").map((_, element) => {
-      const clone = $(element).clone();
-      clone.find(".header-anchor").remove();
-      return { level: Number(element.name.slice(1)), title: clone.text().replace(/\u200b/g, "").trim(), slug: $(element).attr("id") };
-    }).get();
+    const content = select(parseHtml(readFileSync(path.join(root, article.source), "utf8")), ".translated-article");
+    const actualHeadings = content.flatMap(section => select(section, "h2,h3,h4,h5,h6")).map(element => ({
+      level: Number(element.name.slice(1)),
+      title: text(element, ["header-anchor"]).replace(/\u200b/g, "").trim(),
+      slug: attr(element, "id"),
+    }));
     expect(actualHeadings, article.source).toEqual(article.headers);
-    function visit(node: any) {
+    const hasClass = (node: any, name: string) => attr(node, "class")?.split(/\s+/).includes(name);
+    function visit(node: any, insidePre = false) {
+      if (["style", "script"].includes(node.name) || hasClass(node, "header-anchor")) return;
       if (node.type === "text") {
-        const parent = $(node.parent);
-        if (parent.closest("style,script,.header-anchor").length) return;
-        const text: string = node.data;
-        if (/\p{Script=Han}/u.test(text)) {
+        const value: string = node.data;
+        if (/\p{Script=Han}/u.test(value)) {
+          const parent = node.parent;
+          let next = parent?.next;
+          while (next && !next.name) next = next.next;
           const intentional = article.source === "en/cases/chapter-25/agent-memory.md"
-            && parent.is("code") && text === "按量退订流失口径.md"
-            && parent.next(".translation-gloss").text().includes("a Chinese filename meaning");
-          expect(intentional, `${article.source}: ${text.slice(0, 160)}`).toBe(true);
+            && parent?.name === "code" && value === "按量退订流失口径.md"
+            && hasClass(next, "translation-gloss") && text(next).includes("a Chinese filename meaning");
+          expect(intentional, `${article.source}: ${value.slice(0, 160)}`).toBe(true);
           intentionalFilenameExamples++;
         }
-        if (!parent.closest("pre").length) expect(text, article.source).not.toContain("**");
-        expect(text, article.source).not.toMatch(/\[.*(?:Unclear|incomplete|truncated|possible(?: name)?) OCR|🔥/u);
-      } else for (const child of node.children || []) visit(child);
+        if (!insidePre) expect(value, article.source).not.toContain("**");
+        expect(value, article.source).not.toMatch(/\[.*(?:Unclear|incomplete|truncated|possible(?: name)?) OCR|🔥/u);
+      } else for (const child of node.children || []) visit(child, insidePre || node.name === "pre");
     }
-    for (const element of content.toArray()) visit(element);
-    content.find("[alt],[title],[aria-label]").each((_, element) => {
-      for (const attribute of ["alt", "title", "aria-label"])
-        expect($(element).attr(attribute) || "", article.source).not.toMatch(/\p{Script=Han}/u);
-    });
+    for (const section of content) {
+      visit(section);
+      for (const element of select(section, "[alt],[title],[aria-label]"))
+        for (const attribute of ["alt", "title", "aria-label"])
+          expect(attr(element, attribute) || "", article.source).not.toMatch(/\p{Script=Han}/u);
+    }
   }
   expect(intentionalFilenameExamples).toBe(1);
   for (const asset of englishSnapshot.assets.filter(asset => asset.name.endsWith(".svg"))) {
-    const $ = load(readFileSync(path.join(root, "public/en-assets", asset.name), "utf8"), { xmlMode: true });
-    $("style,script").remove();
-    expect($.root().text(), asset.name).not.toMatch(/\p{Script=Han}|🔥|\[.*(?:Unclear|incomplete|truncated|possible(?: name)?) OCR/u);
+    const svg = parseXml(readFileSync(path.join(root, "public/en-assets", asset.name), "utf8"));
+    function visibleText(node: any): string {
+      if (["style", "script"].includes(node.name)) return "";
+      if (node.type === "text") return node.data;
+      return (node.children || []).map(visibleText).join("");
+    }
+    expect(visibleText(svg), asset.name).not.toMatch(/\p{Script=Han}|🔥|\[.*(?:Unclear|incomplete|truncated|possible(?: name)?) OCR/u);
   }
 });
 
 test("English code examples preserve numeric values and line boundaries from the published translation baseline", () => {
   test.setTimeout(60000);
   for (const article of englishReadingOrder) {
-    const previous = load(execFileSync("git", ["show", `8739093412b78259dca131e05796db374f4ed1b2:${article.source}`], { cwd: root, maxBuffer: 16 * 1024 * 1024 }).toString());
-    const current = load(readFileSync(path.join(root, article.source), "utf8"));
-    const before = previous(".translated-article pre").map((_, element) => ({
-      numbers: previous(element).text().match(/\d+(?:\.\d+)?/g) || [],
-      lines: previous(element).text().split("\n").length
-    })).get();
-    const after = current(".translated-article pre").map((_, element) => ({
-      numbers: current(element).text().match(/\d+(?:\.\d+)?/g) || [],
-      lines: current(element).text().split("\n").length
-    })).get();
-    expect(after, article.source).toEqual(before);
+    const previous = execFileSync("git", ["show", `8739093412b78259dca131e05796db374f4ed1b2:${article.source}`], { cwd: root, maxBuffer: 16 * 1024 * 1024 }).toString();
+    const current = readFileSync(path.join(root, article.source), "utf8");
+    const codeShape = (html: string) => select(parseHtml(html), ".translated-article pre").map(element => {
+      const value = text(element);
+      return { numbers: value.match(/\d+(?:\.\d+)?/g) || [], lines: value.split("\n").length };
+    });
+    expect(codeShape(current), article.source).toEqual(codeShape(previous));
   }
 });
 
@@ -298,23 +301,24 @@ test("localized About pages retain their project illustrations", async ({ page }
     await expect.poll(() => figure.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
   }
   await expect(chinese).not.toContainText("失败案例库");
-  const asset = `${process.env.SITE_BASE || "/ai-agent-handbook/"}handbook-project-map.webp`;
-  for (const [route, alt, areas, removed] of [
-    ["en/about.html", /project map/, ["Handbook", "Engineering Problem Library", "Online Engineering Labs", "Toolkit & Skills"], "Failure Case Library"],
+  await page.goto("en/about.html");
+  const english = page.locator(".vp-doc");
+  for (const [name, alt, route] of [
+    ["handbook-guide-2026.png", /project map/, "en/"],
+    ["handbook-atlas-2026.webp", /engineering problem map/, "en/problems/"],
   ] as const) {
-    await page.goto(route);
-    const article = page.locator(".vp-doc");
-    const figure = article.locator(`img[src="${asset}"]`);
+    const figure = english.locator(`img[src="${base}${name}"]`);
     await expect(figure).toHaveAttribute("alt", alt);
+    await expect(figure.locator("..")).toHaveAttribute("href", `https://aliyun.github.io/ai-agent-handbook/${route}`);
     await figure.scrollIntoViewIfNeeded();
     await expect.poll(() => figure.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
-    const areaCells = article.locator("table").first().locator("tbody td:first-child");
-    // The Chinese README adds decorative icons before the unchanged area names.
-    await expect.poll(async () => (await areaCells.allTextContents()).map(text =>
-      text.trim().replace(/^\p{Extended_Pictographic}\uFE0F?\s+/u, ""),
-    )).toEqual([...areas]);
-    await expect(article).not.toContainText(removed);
   }
+  await expect(english.locator("table").first().locator("tbody td:first-child")).toHaveText([
+    "Work through the tutorials", "See what teams do in production", "Look up an engineering problem",
+    "Try an online lab", "Follow how developers put agents to work",
+  ]);
+  await expect(english.locator('[id="_3-table-of-contents"]')).toHaveCount(1);
+  await expect(english.getByRole("heading", { name: /Roadmap|Failure Case Library/ })).toHaveCount(0);
 });
 
 test("English contents, corresponding chapter anchors and local search", async ({ page }) => {

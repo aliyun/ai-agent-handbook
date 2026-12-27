@@ -1,4 +1,6 @@
 import { defineConfig } from "vitepress";
+import mathjax from "handbook-mathjax";
+import MarkdownIt from "markdown-it";
 import {
   readingOrder,
   problemReadingOrder,
@@ -19,6 +21,17 @@ import { splitEnglishArticle } from "./search.mjs";
 const base = process.env.SITE_BASE || "/ai-agent-handbook/";
 if (!base.startsWith("/") || !base.endsWith("/"))
   throw new Error("SITE_BASE must start and end with /");
+
+// The v5 Markdown plugin emits identical CSS per formula under a generated wrapper ID.
+// Keep the stylesheet once per page (including on client-side navigation) and
+// render the formula itself as static markup rather than as Vue components.
+const mathOutput = /^\s*<span id="(mjx-[\da-f]+)">\s*<style>([\s\S]*?)<\/style>\s*([\s\S]*?)\s*<\/span>\s*$/;
+function unpackMath(html: string) {
+  const match = mathOutput.exec(html);
+  if (!match) throw new Error("Unexpected MathJax renderer output");
+  return { css: match[2].replaceAll(`#${match[1]}`, ".book-math"), formula: match[3] };
+}
+const { css: mathStyles } = unpackMath(new MarkdownIt().use(mathjax).renderInline("$x$"));
 
 // Keep language-switch landings available without advertising them as translations.
 const pendingUrls = new Set(pages.filter(page => page.translationPending).map(page => page.href.slice(1)));
@@ -93,6 +106,7 @@ export default defineConfig({
     ["meta", { name: "theme-color", content: "#f8f7f3" }],
     ["meta", { property: "og:type", content: "book" }],
     ["meta", { property: "og:site_name", content: "AI Agent Handbook" }],
+    ["style", { id: "book-math-styles" }, mathStyles],
   ],
   sitemap: {
     hostname:
@@ -110,11 +124,24 @@ export default defineConfig({
       return [["meta", { name: "robots", content: "noindex" }]];
   },
   markdown: {
-    math: true,
     lineNumbers: false,
     languageAlias: { mysql: "sql" },
     image: { lazyLoading: true },
-    config: bookMarkdown,
+    config(md) {
+      // VitePress 1.6's built-in integration requires the v4 peer and its old parser tree.
+      md.use(mathjax);
+      for (const rule of ["math_inline", "math_block"]) {
+        const render = md.renderer.rules[rule]!;
+        md.renderer.rules[rule] = (...args) => {
+          const { formula } = unpackMath(render(...args));
+          const html = rule === "math_block"
+            ? formula.replace(/^<mjx-container /, '<mjx-container tabindex="0" ')
+            : formula;
+          return `<span class="book-math" v-pre>${html}</span>`;
+        };
+      }
+      bookMarkdown(md);
+    },
   },
   transformPageData(pageData) {
     const page = getPage(pageData.relativePath);

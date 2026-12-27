@@ -1,4 +1,4 @@
-import { load } from "cheerio";
+import { parseHtml, select, text } from "./html.mjs";
 
 // The verified English articles retain HTML and stable heading IDs. VitePress's
 // default search splitter only recognizes headings with a hash-only anchor.
@@ -11,8 +11,7 @@ export function splitEnglishArticle(file, html) {
     text: "Browse agent engineering problems by symptom, question ID, project, or source. Find full answers, regression tests, and ways to verify a fix.",
   }];
   if (!route.includes("/en/") || !html.includes("translated-article")) return;
-  const $ = load(html);
-  const article = $(".translated-article");
+  const article = select(parseHtml(html), ".translated-article");
   const sections = [];
   let current;
   let parents = [];
@@ -29,9 +28,7 @@ export function splitEnglishArticle(file, html) {
         (node.attribs?.class || "").split(/\s+/).includes("header-anchor")) return;
     if (/^h[1-6]$/.test(node.name || "") && node.attribs?.id) {
       flush();
-      const clone = $(node).clone();
-      clone.find(".header-anchor").remove();
-      const title = clone.text().replace(/\u200b/g, "").trim();
+      const title = text(node, ["header-anchor"]).replace(/\u200b/g, "").trim();
       const level = Number(node.name.slice(1));
       parents = parents.slice(0, level - 1);
       parents[level - 1] = title;
@@ -40,7 +37,7 @@ export function splitEnglishArticle(file, html) {
     }
     for (const child of node.children || []) visit(child);
   }
-  for (const node of article.toArray()) visit(node);
+  for (const node of article) visit(node);
   flush();
   return sections;
 }
