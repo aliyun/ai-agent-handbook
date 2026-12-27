@@ -8,7 +8,7 @@
 
 [在线阅读](https://aliyun.github.io/ai-agent-handbook/) · [下载中英文 PDF](https://github.com/aliyun/ai-agent-handbook/releases/tag/V1.0.0)
 
-[![AI Agent Handbook 项目架构。以工程手册为中心，连接系统学习、工程难题库、在线实验和筹备中的工具与技能。](./public/handbook-guide-2026.png)](https://aliyun.github.io/ai-agent-handbook/)
+[![AI Agent Handbook 项目架构。以工程手册为中心，连接系统学习、工程难题库、在线实验和筹备中的工具与技能。](https://aliyun.github.io/ai-agent-handbook/handbook-guide-2026.png)](https://aliyun.github.io/ai-agent-handbook/)
 
 ## 从哪里开始
 

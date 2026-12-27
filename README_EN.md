@@ -8,7 +8,7 @@ An open-source engineering handbook maintained by Alibaba Cloud and the communit
 
 [Read online in English](https://aliyun.github.io/ai-agent-handbook/en/) · [Download the English and Chinese PDFs](https://github.com/aliyun/ai-agent-handbook/releases/tag/V1.0.0)
 
-[![AI Agent Handbook project map (Chinese labels): the handbook connects structured learning, the Engineering Problem Library, online labs, and the planned Toolkit & Skills.](./public/handbook-guide-2026.png)](https://aliyun.github.io/ai-agent-handbook/en/)
+[![AI Agent Handbook project map (Chinese labels): the handbook connects structured learning, the Engineering Problem Library, online labs, and the planned Toolkit & Skills.](https://aliyun.github.io/ai-agent-handbook/handbook-guide-2026.png)](https://aliyun.github.io/ai-agent-handbook/en/)
 
 ## Where to Start
 
