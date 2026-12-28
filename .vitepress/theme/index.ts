@@ -11,11 +11,11 @@ export default {
   extends: DefaultTheme,
   Layout,
   enhanceApp({ app, router }) {
-    // Chinese home and catalog are standalone documents in the Pages artifact.
-    // Force a document navigation from a reader page instead of loading the old Vue route.
+    // Both homepages and the Chinese catalog are standalone in the Pages artifact.
+    // Use the assembled document rather than the fallback Vue route from reader pages.
     if (import.meta.env.PROD && typeof window !== "undefined") {
       const previous = router.onBeforeRouteChange;
-      const entries = new Set([withBase("/"), withBase("/problems/")]);
+      const entries = new Set([withBase("/"), withBase("/en/"), withBase("/problems/")]);
       const canonical = (path: string) => path.replace(/\/index\.html$/, "/").replace(/\.html$/, "").replace(/\/?$/, "/");
       router.onBeforeRouteChange = async (to: string) => {
         if (previous && (await previous(to)) === false) return false;

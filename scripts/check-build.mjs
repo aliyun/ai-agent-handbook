@@ -220,7 +220,13 @@ const ids = rowIds(englishIndexDoc);
 assert.ok(ids.length, "Problems index: missing rendered English catalog entries");
 if (assembled) {
   const homeDoc = pageDocument("/");
-  for (const [doc, section] of [[homeDoc, "#home"], [indexDoc, "#library"]]) {
+  const englishHome = pageDocument("/en/");
+  const sections = doc => select(doc, "main section[id]").map(el => attr(el, "id"));
+  assert.deepEqual(sections(englishHome), sections(homeDoc), "The assembled homepages must share the same sections and order");
+  assert.equal(attr(select(homeDoc, ".language")[0], "href"), "en/");
+  assert.equal(attr(select(englishHome, ".language")[0], "href"), "../");
+  assert.ok(!han.test(selectedText(englishHome, "main")), "Untranslated text on the English homepage");
+  for (const [doc, section] of [[homeDoc, "#home"], [englishHome, "#home"], [indexDoc, "#library"]]) {
     assert.equal(select(doc, section).length, 1, `Missing standalone section ${section}`);
     assert.equal(select(doc, 'script[src$="handbook-ui/shared.js"]').length, 1, `Missing standalone script for ${section}`);
     assert.equal(select(doc, "a[data-go]:not([href]), a[data-issue]:not([href])").length, 0, `Missing fallback link for ${section}`);

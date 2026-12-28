@@ -1,10 +1,12 @@
 <script setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { withBase } from 'vitepress'
 import catalog from '../../../problems/catalog.json'
 import englishCatalog from '../../../problems/catalog-en.json'
 import { answers } from '../../../problems/answers.mjs'
 import { data as englishTitles } from './problemTitles.data.mjs'
+import checks from '../atlas/checks.json'
+import { buildAtlas, resolveChecks } from '../atlas/model.mjs'
 
 // Each entry page supplies its own locale and static Markdown heading.
 const props = defineProps({ locale: { type: String, default: 'zh-CN' }, variant: { type: String, default: 'guide' } })
@@ -198,9 +200,7 @@ function sourceName(source, display) {
 
 const aliasTerms = aliases => aliases.flatMap(alias => [alias.id, alias.title, alias.test])
 const evidenceTerms = source => [source.label, source.channel, source.project, source.note, source.kind, source.rel]
-const atlasData = shallowRef(null)
 const atlasStatus = ref('loading')
-const checksById = computed(() => new Map(atlasData.value?.qs.map(q => [q.i, q.keys])))
 const atlasHost = ref(null)
 const selectedCheck = ref(-1)
 let atlas
@@ -224,6 +224,7 @@ const entries = questions.map(question => {
   })
   return {
     ...question, title, evidence, answer,
+    checkKeys: resolveChecks(question, englishCatalog.questions[question.id], englishTitles[article?.slug]).keys,
     searchable: normalize([
       question.id, question.title, question.topic, question.terms, question.first, question.test,
       article?.checklist, article?.test,
@@ -267,12 +268,12 @@ const queryTerms = computed(() => normalize(query.value).split(/\s+/).filter(Boo
 const anyEvidenceFilter = computed(() => Boolean(project.value || channel.value))
 const sameEvidence = source => matchesEvidence(source, project.value, channel.value)
 const filtered = computed(() => entries.filter(item =>
-  (selectedCheck.value < 0 || checksById.value.get(item.id)?.includes(selectedCheck.value))
+  (selectedCheck.value < 0 || item.checkKeys.includes(selectedCheck.value))
   && (!anyEvidenceFilter.value || item.evidence.some(sameEvidence))
   && queryTerms.value.every(term => /^q\d{2}$/.test(term)
     ? byLookupId.get(term.toUpperCase()) === item
-    : item.searchable.includes(term) || checksById.value.get(item.id)?.some(key =>
-      atlasData.value.mechanisms[key].n.some(name => normalize(name).includes(term)))),
+    : item.searchable.includes(term) || (useAtlas && item.checkKeys.some(key =>
+      checks[key].n.some(name => normalize(name).includes(term))))),
 ))
 const topicCounts = computed(() => {
   const counts = new Map([['', filtered.value.length]])
@@ -295,7 +296,7 @@ const visibleRows = computed(() => matched.value.slice((currentPage.value - 1) *
   return { item, sources: eligible.slice(0, 2) }
 }))
 const activeFilters = computed(() => [
-  atlasData.value?.mechanisms[selectedCheck.value]?.n[Number(isEnglish)],
+  checks[selectedCheck.value]?.n[Number(isEnglish)],
   topicName(topic.value), projectName(project.value), channelName(channel.value),
   query.value.trim() && `“${query.value.trim()}”`,
 ].filter(Boolean))
@@ -341,9 +342,10 @@ function changePage(page) {
   focusResults()
 }
 
-function updateQuery(value) {
+function updateQuery(value, clearSeededFilters = false) {
   query.value = value
   const url = new URL(window.location.href)
+  if (clearSeededFilters) for (const key of ['domain', 'check', 'product']) url.searchParams.delete(key)
   if (value.trim()) url.searchParams.set('q', value.trim())
   else url.searchParams.delete('q')
   if (questionFromHash(readHash(url)) || (useAtlas && Object.hasOwn(topicAnchors, readHash(url)))) url.hash = ''
@@ -365,7 +367,7 @@ function resetFilters(focusSearch = true) {
   selectedCheck.value = -1
   project.value = ''
   channel.value = ''
-  updateQuery('')
+  updateQuery('', true)
   if (focusSearch) searchInput.value?.focus()
 }
 
@@ -398,12 +400,16 @@ function applyLocation() {
   lastLocation = locationKey
   const hash = readHash(url)
   const hashId = questionFromHash(hash)
-  topic.value = !url.searchParams.has('q') && Object.hasOwn(topicAnchors, hash) ? topicAnchors[hash] : ''
-  selectedCheck.value = -1
-  project.value = ''
+  const domain = url.searchParams.get('domain')
+  const check = url.searchParams.get('check')
+  const product = url.searchParams.get('product')
+  topic.value = topics.find(t => t.name === domain)?.name ??
+    (!url.searchParams.has('q') && Object.hasOwn(topicAnchors, hash) ? topicAnchors[hash] : '')
+  selectedCheck.value = /^\d+$/.test(check ?? '') && checks[Number(check)] ? Number(check) : -1
+  project.value = projects.includes(product) ? product : ''
   channel.value = ''
   query.value = url.searchParams.get('q') ?? hashId
-  if (hashId || topic.value) nextTick(focusResults)
+  if (hashId || topic.value || selectedCheck.value >= 0 || project.value) nextTick(focusResults)
 }
 
 const drawer = ref(null)
@@ -488,10 +494,10 @@ onMounted(async () => {
   if (!useAtlas) return
   const host = atlasHost.value
   try {
-    const [{ buildAtlas }, { mountAtlas }] = await Promise.all([import('../atlas/model.mjs'), import('../atlas/mount.mjs')])
+    const { mountAtlas } = await import('../atlas/mount.mjs')
     if (!host.isConnected) return
-    atlasData.value = buildAtlas(catalog, englishCatalog, answers, englishTitles)
-    atlas = mountAtlas(host, atlasData.value, isEnglish, withBase('/'), mapFilter)
+    const atlasData = buildAtlas(catalog, englishCatalog, answers, englishTitles)
+    atlas = mountAtlas(host, atlasData, isEnglish, withBase('/'), mapFilter)
     syncMap()
     atlasStatus.value = 'ready'
   } catch (error) {
@@ -499,7 +505,6 @@ onMounted(async () => {
     atlas?.destroy()
     atlas = undefined
     host.shadowRoot?.replaceChildren()
-    atlasData.value = null
     atlasStatus.value = 'unavailable'
     console.warn('Could not load the problem atlas', error)
   }

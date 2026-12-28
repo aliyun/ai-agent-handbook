@@ -171,7 +171,7 @@ export function mountAtlas(host, DATA, isEnglish, root, onFilter, onView = () =>
   dom.innerHTML = `<style>${css}
   #expandedMap .middle, #expandedMap .wide #stage { min-height: 0; }
   </style><div id="mapHome"><section id="atlas" aria-label="Agent 工程难题分布图">
-<div class="atlasNav"><div class="atlasName"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5 9 2l6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></svg>Agent 工程难题分布图</div><div id="modes"></div><div id="navTools"></div></div>
+<div class="atlasNav"><div class="atlasName"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5 9 2l6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></svg><span id="atlas-name">Agent 工程难题分布图</span></div><div id="modes"></div><div id="navTools"></div></div>
 <div class="middle">
 <div class="viewport" id="stage" role="group" tabindex="0" aria-label="难题图谱；放大后可用方向键平移">
 <svg aria-hidden="true" id="field" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="mesh" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M18 20h4M20 18v4" stroke="#9bbfff" stroke-opacity=".14" stroke-width=".9"/></pattern></defs><rect width="100%" height="100%" fill="url(#mesh)"/><g id="art"></g></svg>
@@ -302,6 +302,10 @@ export function mountAtlas(host, DATA, isEnglish, root, onFilter, onView = () =>
   }
   function controls() {
     const focused = focusKey(dom.activeElement)
+    const mapLabel=t('工程难题分布图','Engineering Problem Map')
+    $('#expandedMap').setAttribute('aria-label',mapLabel)
+    $('#atlas').setAttribute('aria-label','Agent '+mapLabel)
+    $('#atlas-name').textContent='Agent '+mapLabel
     $('#stage').setAttribute('aria-label',t('难题图谱；放大后可用方向键平移','Problem map; zoom in and use arrow keys to pan'))
     let modes = [
       ['all', 'layers', t('全景', 'Overview')],

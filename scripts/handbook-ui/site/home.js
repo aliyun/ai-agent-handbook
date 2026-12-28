@@ -1,7 +1,10 @@
 'use strict';
-// Translate old homepage map bookmarks and state sent by the English landing page.
-const legacyURL=new URL(location.href);
-if(legacyURL.searchParams.get('page')==='map'){
+// Keep older map bookmarks working in both languages.
+const legacyURL=new URL(location.href),legacy=legacyURL.searchParams;
+const legacyMap=legacy.get('page')==='map';
+const assetsURL=new URL('assets/',location.href);
+const catalogPath='problems/';
+if(legacyMap&&!english){
  const src=legacyURL.searchParams,dest=new URL('problems/',base),p=dest.searchParams;
  const id=src.get('id'),term=src.get('q'),choice=src.get('v');
  const group=src.get('f')==='g'&&/^\d+$/.test(choice)?topics[Number(choice)]:'';
@@ -29,7 +32,7 @@ async function showGithubStars(){
   const {stargazers_count:count}=await (await get('https://api.github.com/repos/'+repo)).json();
   if(!Number.isSafeInteger(count)||count<0)throw new Error('Invalid star count');
   compact=new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(count);
-  spoken=count.toLocaleString('zh-CN');
+  spoken=count.toLocaleString(tr('zh-CN','en-US'));
  }catch{
   // Shields shares a cache across visitors, so GitHub's anonymous API limit
   // does not hide the counter for everyone on a shared network.
@@ -41,21 +44,26 @@ async function showGithubStars(){
     .map(node=>node.textContent.trim()).find(text=>/^(?:\d+|\d+(?:\.\d+)?[kmbt])$/i.test(text));
    if(!number)return;
    compact=number.toUpperCase();
-   spoken=/[A-Z]$/.test(compact)?'约 '+compact:Number(compact).toLocaleString('zh-CN');
+   spoken=/[A-Z]$/.test(compact)?tr('约 ','about ')+compact:Number(compact).toLocaleString(tr('zh-CN','en-US'));
   }catch{return;}
  }
  counter.textContent=compact;
  counter.hidden=false;
- const label=`GitHub 项目仓库，${spoken} 个 Star`;
+ const label=tr(`GitHub 项目仓库，${spoken} 个 Star`,`GitHub repository, ${spoken} ${spoken==='1'?'star':'stars'}`);
  link.setAttribute('aria-label',label);
  link.title=label;
 }
 showGithubStars();
-const stats=[[chapters.length,'白皮书章节','BookOpenText','learn'],[21,'实践案例','BriefcaseBusiness','cases'],[questions.length,'工程难题','CircleHelp','problems'],[labs.length,'在线实验','FlaskConical','labs'],[all('#community [data-go^=survey]').length,'调研报告','ChartColumn','community']];
+const stats=[[chapters.length,tr('白皮书章节','Chapters'),'BookOpenText','learn'],[21,tr('实践案例','Case studies'),'BriefcaseBusiness','cases'],[questions.length,tr('工程难题','Problems'),'CircleHelp','problems'],[labs.length,tr('在线实验','Labs'),'FlaskConical','labs'],[all('#community [data-go]').length,tr('调研报告','Surveys'),'ChartColumn','community']];
 $('#coverage').textContent=topics.length;
-$('.stats').innerHTML=stats.map(([count,txt,key,go],idx)=>'<a class="stat" href="'+(go==='problems'?'problems/':'#'+go)+'">'+metric(key,idx)+'<div><strong>'+count+'</strong><span>'+txt+'</span></div></a>').join('');
-const mods=[['系统学习','learn','按七个篇章阅读白皮书，先了解架构，再学习实现。'],['工程难题库','problems','从具体问题出发，了解成因，查看来源和解决方法。'],['在线实验','labs','选择一个真实场景，亲手改逻辑、跑测试。'],['工具与技能','tools','可在项目中复用的工具和技能，正在筹备中。']];
-$('#guide-items').innerHTML=mods.map(([name,id,desc],i)=>'<a href="'+(id==='problems'?'problems/':'#'+id)+'" class="guide-item"><img src="assets/icon'+i+'.webp" alt=""><div><b>'+name+'</b><span>'+desc+'</span></div></a>').join('');
+$('.stats').innerHTML=stats.map(([count,txt,key,go],idx)=>'<a class="stat" href="'+(go==='problems'?catalogPath:'#'+go)+'">'+metric(key,idx)+'<div><strong>'+count+'</strong><span>'+txt+'</span></div></a>').join('');
+const mods=[
+ [tr('系统学习','Learn'),'learn',tr('按七个篇章阅读白皮书，先了解架构，再学习实现。','Read the handbook in seven parts, from architecture to implementation.')],
+ [tr('工程难题库','Problem Library'),'problems',tr('从具体问题出发，了解成因，查看来源和解决方法。','Start from a symptom, then investigate causes, sources, and fixes.')],
+ [tr('在线实验','Online Labs'),'labs',tr('选择一个真实场景，亲手改逻辑、跑测试。','Choose a real scenario, edit the logic, and run the tests.')],
+ [tr('工具与技能','Tools & Skills'),'tools',tr('可在项目中复用的工具和技能，正在筹备中。','Reusable tools and skills for your own projects are in the works.')],
+];
+$('#guide-items').innerHTML=mods.map(([name,id,desc],i)=>'<a href="'+(id==='problems'?catalogPath:'#'+id)+'" class="guide-item"><img src="'+new URL('icon'+i+'.webp',assetsURL).href+'" alt=""><div><b>'+name+'</b><span>'+desc+'</span></div></a>').join('');
 const portData=[[160,97],[462,94],[153,338],[467,336]];
 $('#ports').innerHTML=portData.map(([x,y],i)=>'<circle id="pt'+i+'" cx="'+x+'" cy="'+y+'" r="5"/>').join('');
 const showPath=(n,b)=>{['#wire','#pt'].forEach(k=>$(k+n).classList.toggle('active',b))};
@@ -77,12 +85,14 @@ function setPart(i){
  all('#tabs button').forEach((b,j)=>{b.tabIndex=i===j?0:-1;b.setAttribute('aria-selected',i===j)});
  const b=$('#tabs').children[i];$('#chapters').setAttribute('aria-labelledby',b.id);
  if($('#tabs').scrollWidth>$('#tabs').clientWidth)$('#tabs').scrollLeft=b.offsetLeft-$('#tabs').offsetLeft-20;
- const partName='第 '+num(start)+(start===end?'':'–'+num(end))+' 章';
- $('#chapters').innerHTML='<div class="part-intro"><b>'+partName+'　'+part+'</b><p>'+desc+'</p>'+ext(key+'/','阅读本篇导读')+'</div><div class="reading">'+chapters.slice(start-1,end).map((title,t)=>ext(chapterUrl(start+t,key),'<small>第 '+num(start+t)+' 章</small>'+escapeHtml(title))).join('')+'</div>';
+ const range=num(start)+(start===end?'':'–'+num(end));
+ const partName=tr('第 '+range+' 章',(start===end?'Chapter ':'Chapters ')+range);
+ const links=Array.from({length:end-start+1},(_,j)=>start+j).map(n=>ext(chapterUrl(n,key),'<small>'+chapterLabel(n)+'</small>'+escapeHtml(chapterTitle(n))));
+ $('#chapters').innerHTML='<div class="part-intro"><b>'+partName+'　'+part+'</b><p>'+desc+'</p>'+ext(localePath(key+'/'),tr('阅读本篇导读','Read the part overview'))+'</div><div class="reading">'+links.join('')+'</div>';
 }
 setPart(0);
 $('#case-list').innerHTML=cases.map(([name,area,desc,url],i)=>{
- return ext(url,'<div><img loading="lazy" src="assets/case'+i+'.webp" alt=""></div><h3>'+name+' · '+area+'</h3><p>'+desc+'</p>','story');
+ return ext(localePath(url),'<div><img loading="lazy" src="'+new URL('case'+i+'.webp',assetsURL).href+'" alt=""></div><h3>'+name+' · '+area+'</h3><p>'+desc+'</p>','story');
 }).join('');
 // Both pages use the same atlas. Featured rows are only a starting point,
  // leaving all domains and all check points active before selection.
@@ -90,25 +100,32 @@ let homeMap, page=0, selection='featured', homeRows=[]
 const featured=['Q01','Q55','Q61'].map(id=>questions.find(q=>q.id===id)).filter(Boolean)
 const allIDs=questions.map(q=>q.id)
 const checksByID=new Map(problemData.questions.map(q=>[q.id,q.checks]))
+const checkLabels=english?library.checks:problemData.checks
 const browseLink=$('#problems .heading a')
+const problemCount=n=>tr(n+' 题',n+' problem'+(n===1?'':'s'))
 function setCatalogLink(query){
  const params=new URLSearchParams(query).toString()
- browseLink.href='problems/'+(params?'?'+params:'')
- browseLink.textContent=params?'查看所选 '+homeRows.length+' 题 →':'浏览全部难题 →'
+ browseLink.href=catalogPath+(params?'?'+params:'')
+ browseLink.textContent=params?tr('查看所选 '+problemCount(homeRows.length)+' →','Browse '+problemCount(homeRows.length)+' →'):tr('浏览全部难题 →','Browse all problems →')
 }
 function showRows(which=0){
  page=which
  const pages=Math.ceil(homeRows.length/3)
- $('#q-title').textContent=selection==='featured'?'精选难题':(selection==='all'?'全部难题':selection)+' · '+homeRows.length+' 题'
- $('#all-q').textContent=selection==='featured'?'全部 '+questions.length+' 题':'返回精选'
- $('#q-list').innerHTML=homeRows.slice(which*3,which*3+3).map(q=>'<div class="q-row">'+ext(qUrl(q),'<b>'+q.id+'</b><span>'+escapeHtml(q.title)+'</span>')+'<div><span>'+escapeHtml(topics[q.t])+'</span>'+(q.chapter?ext(q.chapter,'相关章节'):'')+(q.lab?ext(labUrl(q),'动手实验'):'')+'</div></div>').join('')
- $('#q-pages').innerHTML=pages<=1?'':'<button data-step="-1" '+(!which?'disabled':'')+'>上一页</button><span>'+(which+1)+' / '+pages+'</span><button data-step="1" '+(which+1===pages?'disabled':'')+'>下一页</button>'
+ $('#q-title').textContent=selection==='featured'?tr('精选难题','Featured problems'):(selection==='all'?tr('全部难题','All problems'):selection)+' · '+problemCount(homeRows.length)
+ $('#all-q').textContent=selection==='featured'?tr('全部 ','All ')+problemCount(questions.length):tr('返回精选','Featured')
+ $('#q-list').innerHTML=homeRows.slice(which*3,which*3+3).map(q=>'<div class="q-row">'+ext(qUrl(q),'<b>'+q.id+'</b><span>'+escapeHtml(q.title)+'</span>')+'<div><span>'+escapeHtml(topics[q.t])+'</span>'+(q.chapter?ext(q.chapter,english&&!q.chapter.startsWith('en/')?'Related chapter (Chinese)':tr('相关章节','Related chapter')):'')+(q.lab?ext(labUrl(q),tr('动手实验','Try the lab')):'')+'</div></div>').join('')
+ if(!homeRows.length)$('#q-list').textContent=tr('没有找到匹配的难题。','No matching problems.')
+ $('#q-pages').innerHTML=pages<=1?'':'<button data-step="-1" '+(!which?'disabled':'')+'>'+tr('上一页','Previous')+'</button><span>'+(which+1)+' / '+pages+'</span><button data-step="1" '+(which+1===pages?'disabled':'')+'>'+tr('下一页','Next')+'</button>'
 }
-function onMapSelect(group,key,project,wide,reset){
- selection=topics[group]||problemData.checks[key]||project||'featured'
+function onMapSelect(group,key,project,wide,reset,query=''){
+ selection=topics[group]||checkLabels[key]||library.projects?.[project]||project||(query?tr('搜索结果','Search results'):'featured')
+ const terms=query.toLowerCase().split(/\s+/).filter(Boolean)
  homeRows=selection==='featured'?featured:questions.filter(q=>
-    (group<0||q.t===group)&&(key<0||checksByID.get(q.id)?.includes(key))&&(!project||q.p.includes(project)))
- setCatalogLink(group>=0?{domain:selection}:key>=0?{check:selection}:project?{product:project}:{})
+    (group<0||q.t===group)&&(key<0||checksByID.get(q.id)?.includes(key))&&(!project||q.p.includes(project))&&
+    terms.every(term=>[q.id,q.title,q.terms,topics[q.t],...q.p].join(' ').toLowerCase().includes(term)))
+ const params=group>=0?{domain:problemData.topics[group].name}:key>=0?{check:english?key:selection}:project?{product:project}:{};
+ if(query)params.q=query;
+ setCatalogLink(params)
  showRows()
  if(!wide&&!reset&&innerWidth<=1090) $('.results-panel').scrollIntoView({block:'start'})
  return selection==='featured'?allIDs:homeRows.map(q=>q.id)
@@ -125,21 +142,34 @@ $('#q-pages').onclick=e=>{if(e.target.dataset.step){
  showRows(page+Number(step));
  if(e.detail===0)($('#q-pages [data-step="'+step+'"]:not(:disabled)')||$('#q-pages button:not(:disabled)'))?.focus({preventScroll:true});
 }}
-onMapSelect(-1,-1,'',false,true)
+const legacyValue=legacy.get('v')||'';
+const oldIndex=(mode,values)=>legacyMap&&english&&legacy.get('f')===mode&&/^\d+$/.test(legacyValue)&&values[Number(legacyValue)]?Number(legacyValue):-1;
+const group=oldIndex('g',topics),key=oldIndex('m',checkLabels);
+const project=legacyMap&&english&&legacy.get('f')==='p'&&questions.some(q=>q.p.includes(legacyValue))?legacyValue:'';
+const search=legacyMap&&english?(legacy.get('q')||'').slice(0,150):'';
+const initialIDs=onMapSelect(group,key,project,false,true,search);
+const languageLink=$('.language');
+if(legacyMap&&english)languageLink.search=legacyURL.search;
+else if(['#home','#learn','#cases','#problems','#labs','#tools','#community'].includes(legacyURL.hash))languageLink.hash=legacyURL.hash;
 import('./problems/atlas.js').then(module=>{
- const host=$('#atlas-host')
- homeMap=module.openAtlas(host,onMapSelect,base)
- homeMap.sync({ids:allIDs,group:-1,key:-1,project:'',channel:'',query:''})
- host.setAttribute('data-loaded','')
+ const host=$('#atlas-host');
+ homeMap=module.openAtlas(host,(g,k,p,wide,reset)=>onMapSelect(g,k,p,wide,reset),base,undefined,english);
+ homeMap.sync({ids:initialIDs,group,key,project,channel:'',query:search});
+ host.setAttribute('data-loaded','');
+ if(legacyMap&&english){
+   homeMap.expand(legacy.get('id'));
+   const sheet=['criteria','sources','sample'].indexOf(legacy.get('sheet'));
+   if(sheet>=0)homeMap.openMethod(sheet);
+ }
 }).catch(err=>{
- console.error(err)
- $('#atlas-host').setAttribute('data-loaded','')
- $('#atlas-host').innerHTML='<a href="problems/">按工程领域查看全部难题</a>'
+ console.error(err);
+ $('#atlas-host').setAttribute('data-loaded','');
+ $('#atlas-host').innerHTML='<a href="'+catalogPath+'">'+tr('按工程领域查看全部难题','Browse all problems by domain')+'</a>';
 })
 
 $('.experiments').innerHTML=labs.map(([id,title,desc,key],i)=>{
  const q=questions.find(q=>q.id===id);
- return '<article class="exp">'+metric(key,[0,4,2,1][i])+'<div><h3>'+title+'</h3><p>'+desc+'</p>'+ext(labUrl(q),'进入实验')+ext(qUrl(q),'查看相关难题')+'</div></article>'
+ return '<article class="exp">'+metric(key,[0,4,2,1][i])+'<div><h3>'+title+'</h3><p>'+desc+'</p>'+ext(labUrl(q),tr('进入实验','Open lab'))+ext(qUrl(q),tr('查看相关难题','Read related problem'))+'</div></article>'
 }).join('');
 function track(){
  let id='home';

@@ -229,6 +229,28 @@ input{flex:1;min-width:0;outline:none;border:0;background:none}
 @media(max-width:386px){.actions .github{display:none}.btn{font-size:.84rem;padding-inline:10px}.heading .links{gap:9px}.heading .links a{font-size:.8rem}.topic{font-size:.78rem}.stat span:last-child{font-size:.7rem}.map{width:100%;margin:0}.intro h1{font-size:10vw}.node small{font-size:.58rem;right:-3px}.n3 strong{letter-spacing:-.03em}.cta{gap:8px}.q-row>div{gap:9px}}
 @media(hover:none),(max-width:760px){.hint{display:none}}
 @media(max-width:760px){.node:after{inset:0}.intro p{text-wrap:balance}.node strong{font-size:clamp(.875rem,3.4vw,.97rem)}.intro h1{letter-spacing:-.06em}}
+/* Keep the same grid with both locales; allow longer English labels to wrap. */
+:lang(en) .stat span:last-child{white-space:normal}
+:lang(en) .node strong{text-align:center;white-space:normal;line-height:1.16}
+:lang(en) .n3 small{top:-10px;right:-10px}
+:lang(en) .cta{flex-wrap:wrap}
+:lang(en) .heading a{text-wrap:balance;text-align:right}
+@media(min-width:981px) and (max-width:1380px){
+ :lang(en) .top{gap:22px}
+ :lang(en) .top nav{gap:17px}
+ :lang(en) .search-trigger{min-width:0;padding:0 9px}
+ :lang(en) .search-trigger kbd{display:none}
+}
+@media(min-width:981px) and (max-width:1090px){
+ :lang(en) .top{gap:16px}
+ :lang(en) .top nav{gap:15px}
+ :lang(en) .search-trigger span{display:none}
+}
+@media(max-width:760px){
+ :lang(en) .node strong{font-size:clamp(.72rem,2.95vw,.94rem)}
+ :lang(en) .n3 small{right:3px}
+ :lang(en) .stat span:last-child{font-size:clamp(.66rem,2.5vw,.85rem)}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 /* Map and its dependent list form one section. */
