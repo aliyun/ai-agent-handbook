@@ -24,6 +24,7 @@ nav>a[aria-current]:after,.more.on:after{content:"";background:var(--accent);pos
 .actions{margin-left:auto;gap:12px}.search-trigger{border:1px solid var(--line);background:var(--tint);gap:9px;color:var(--muted);height:38px;padding:0 8px 0 11px;border-radius:9px;min-width:175px;font-size:.9rem}
 kbd{margin-left:auto;color:var(--muted);background:var(--bg);padding:1px 6px;border:1px solid var(--line);border-radius:5px;font:500 12px/1.55 Inter,sans-serif}
 .circle{width:35px;height:35px;justify-content:center;border-radius:8px}
+.language{font-size:.78rem;font-weight:700}
 .github.github-with-stars{width:auto;min-width:35px;padding-inline:6px;gap:6px;white-space:nowrap}
 .github svg{width:23px;height:23px}.github-stars{font-size:.82rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--sub)}
 .circle .ico{width:21px;height:21px}.menu{display:none}
@@ -145,8 +146,11 @@ input{flex:1;min-width:0;outline:none;border:0;background:none}
  .wrap:not(.top){width:90%}.map{width:102%;margin-left:-1%}.bank{grid-template-columns:43% auto;gap:4%}
  #tabs{gap:4px}#tabs button{padding-inline:8px}
 }
+@media(max-width:1140px){
+ .search-trigger{min-width:0;padding:0 9px}.search-trigger kbd{display:none}
+}
 @media(max-width:1100px){
- .top{gap:22px}.search-trigger{min-width:0;padding:0 9px}.search-trigger kbd{display:none}.brand{gap:7px}nav{gap:16px}nav>a,.more>button{font-size:.915rem}
+ .top{gap:22px}.brand{gap:7px}nav{gap:16px}nav>a,.more>button{font-size:.915rem}
  .hero{min-height:474px;grid-template-columns:45% 55%}.intro h2{font-size:1.27rem;margin-top:19px}.intro p{font-size:1rem;width:94%}
  .btn{padding-inline:16px;gap:8px;font-size:.95rem}.cta{gap:10px;margin-top:24px}
  .stat{gap:11px}.stat strong{font-size:1.77rem}.metric{width:44px;height:44px}.metric .ico{width:24px;height:24px}
@@ -217,6 +221,10 @@ input{flex:1;min-width:0;outline:none;border:0;background:none}
  .exp{padding:16px}.exp .metric{width:36px;height:36px;border-radius:10px}.exp .ico{width:21px;height:21px}
  .community-box .links{gap:11px}.heading h2{font-size:1.43rem}.icon{flex-shrink:0}
  .findbar{gap:8px;padding:12px}.match{font-size:.96rem;gap:11px;padding:12px 8px}
+}
+@media(max-width:430px){
+ .top .brand{font-size:.94rem;gap:5px}.top .brand img{width:27px;height:27px}
+ .actions{gap:2px}.actions .language{width:27px}.search-trigger{padding-inline:4px}
 }
 @media(max-width:386px){.actions .github{display:none}.btn{font-size:.84rem;padding-inline:10px}.heading .links{gap:9px}.heading .links a{font-size:.8rem}.topic{font-size:.78rem}.stat span:last-child{font-size:.7rem}.map{width:100%;margin:0}.intro h1{font-size:10vw}.node small{font-size:.58rem;right:-3px}.n3 strong{letter-spacing:-.03em}.cta{gap:8px}.q-row>div{gap:9px}}
 @media(hover:none),(max-width:760px){.hint{display:none}}

@@ -52,7 +52,7 @@ async function showGithubStars(){
 }
 showGithubStars();
 const stats=[[chapters.length,'白皮书章节','BookOpenText','learn'],[21,'实践案例','BriefcaseBusiness','cases'],[questions.length,'工程难题','CircleHelp','problems'],[labs.length,'在线实验','FlaskConical','labs'],[all('#community [data-go^=survey]').length,'调研报告','ChartColumn','community']];
-$('#coverage').textContent='题库收录了 '+sources+' 条来源记录，覆盖 '+topics.length+' 个工程领域。';
+$('#coverage').textContent=topics.length;
 $('.stats').innerHTML=stats.map(([count,txt,key,go],idx)=>'<a class="stat" href="'+(go==='problems'?'problems/':'#'+go)+'">'+metric(key,idx)+'<div><strong>'+count+'</strong><span>'+txt+'</span></div></a>').join('');
 const mods=[['系统学习','learn','按七个篇章阅读白皮书，先了解架构，再学习实现。'],['工程难题库','problems','从具体问题出发，了解成因，查看来源和解决方法。'],['在线实验','labs','选择一个真实场景，亲手改逻辑、跑测试。'],['工具与技能','tools','可在项目中复用的工具和技能，正在筹备中。']];
 $('#guide-items').innerHTML=mods.map(([name,id,desc],i)=>'<a href="'+(id==='problems'?'problems/':'#'+id)+'" class="guide-item"><img src="assets/icon'+i+'.webp" alt=""><div><b>'+name+'</b><span>'+desc+'</span></div></a>').join('');
