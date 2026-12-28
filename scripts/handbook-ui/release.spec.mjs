@@ -140,6 +140,54 @@ test('图谱缩放键盘操作、筛选组合及移动横屏',async({page})=>{
   await expect(evidence).toBeFocused()
 })
 
+const githubRepo='https://github.com/aliyun/ai-agent-handbook'
+const githubApi='https://api.github.com/repos/aliyun/ai-agent-handbook'
+const starsBadge='https://img.shields.io/github/stars/aliyun/ai-agent-handbook?label='
+
+test.beforeEach(async({page})=>{
+  // Release checks must not depend on GitHub's anonymous quota or external uptime.
+  await page.route(githubApi,route=>route.abort())
+  await page.route(starsBadge,route=>route.abort())
+})
+
+test('首页 GitHub Star 数随接口更新，深色与窄屏下仍在导航内',async({page},info)=>{
+  let count=4584
+  await page.route(githubApi,route=>route.fulfill({json:{stargazers_count:count}}))
+  await page.setViewportSize({width:1440,height:960})
+  await page.goto('./#home')
+  const counter=page.locator('#github-stars')
+  const link=page.getByRole('link',{name:'GitHub 项目仓库，4,584 个 Star'})
+  await expect(counter).toHaveText('4.6K')
+  await expect(link).toHaveAttribute('href',githubRepo)
+  await page.locator('#theme').click()
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark')
+  await page.screenshot({animations:'disabled',clip:{x:0,y:0,width:1440,height:75},path:info.outputPath('github-stars-dark.png')})
+  for(const width of [1231,1101,981,390]){
+    await page.setViewportSize({width,height:820})
+    await expect(link).toBeInViewport({ratio:1})
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true)
+  }
+  await page.screenshot({clip:{x:0,y:0,width:390,height:66},path:info.outputPath('github-stars-mobile.png')})
+  count=730
+  await page.reload()
+  await expect(counter).toHaveText('730')
+  await expect(page.getByRole('link',{name:'GitHub 项目仓库，730 个 Star'})).toBeVisible()
+})
+
+test('GitHub 限流时显示备用计数，备用也不可用时保留链接',async({page})=>{
+  await page.route(githubApi,route=>route.fulfill({status:403,json:{message:'API rate limit exceeded'}}))
+  let body='<svg xmlns="http://www.w3.org/2000/svg"><text>4.6k</text></svg>'
+  await page.route(starsBadge,route=>route.fulfill({contentType:'image/svg+xml',body}))
+  await page.goto('./')
+  const counter=page.locator('#github-stars')
+  await expect(counter).toHaveText('4.6K')
+  await expect(page.getByRole('link',{name:'GitHub 项目仓库，约 4.6K 个 Star'})).toHaveAttribute('href',githubRepo)
+  body='<svg xmlns="http://www.w3.org/2000/svg"><text>unavailable</text></svg>'
+  await Promise.all([page.waitForResponse(starsBadge),page.reload()])
+  await expect(counter).toBeHidden()
+  await expect(page.getByRole('link',{name:'GitHub 项目仓库',exact:true})).toHaveAttribute('href',githubRepo)
+})
+
 test('首页导航、深色模式和窄屏视觉检查',async({page},info)=>{
   await page.setViewportSize({width:1440,height:960})
   await page.goto('./')

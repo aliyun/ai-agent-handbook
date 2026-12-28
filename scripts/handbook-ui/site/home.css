@@ -24,7 +24,9 @@ nav>a[aria-current]:after,.more.on:after{content:"";background:var(--accent);pos
 .actions{margin-left:auto;gap:12px}.search-trigger{border:1px solid var(--line);background:var(--tint);gap:9px;color:var(--muted);height:38px;padding:0 8px 0 11px;border-radius:9px;min-width:175px;font-size:.9rem}
 kbd{margin-left:auto;color:var(--muted);background:var(--bg);padding:1px 6px;border:1px solid var(--line);border-radius:5px;font:500 12px/1.55 Inter,sans-serif}
 .circle{width:35px;height:35px;justify-content:center;border-radius:8px}
-.github svg{width:23px;height:23px}.circle .ico{width:21px;height:21px}.menu{display:none}
+.github.github-with-stars{width:auto;min-width:35px;padding-inline:6px;gap:6px;white-space:nowrap}
+.github svg{width:23px;height:23px}.github-stars{font-size:.82rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--sub)}
+.circle .ico{width:21px;height:21px}.menu{display:none}
 .sky{position:relative;isolation:isolate;background:radial-gradient(ellipse 46% 73% at 71% 54%,var(--mist),transparent),radial-gradient(ellipse 38% 60% at 98% 82%,var(--violet),transparent),linear-gradient(104deg,var(--bg) -15%,var(--sky) 34%,var(--hilite));border-bottom:1px solid var(--line)}
 .sky:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#6794e94a .83px,transparent 1.15px);background-size:19px 19px;mask-image:linear-gradient(90deg,transparent 29%,black 75%,#0007)}
 .hero{display:grid;grid-template-columns:46% 54%;align-items:center;min-height:clamp(518px,40vw,613px);padding-block:46px 48px}

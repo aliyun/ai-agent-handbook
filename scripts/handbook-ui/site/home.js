@@ -15,6 +15,42 @@ if(legacyURL.searchParams.get('page')==='map'){
  if(['criteria','sources','sample'].includes(sheet))p.set('sheet',sheet);
  location.replace(dest.href);
 }
+async function showGithubStars(){
+ const counter=document.querySelector('#github-stars');
+ const link=counter.closest('a');
+ const repo='aliyun/ai-agent-handbook';
+ const get=async url=>{
+  const response=await fetch(url,{credentials:'omit',signal:AbortSignal.timeout(3000)});
+  if(!response.ok)throw new Error('Star count unavailable');
+  return response;
+ };
+ let compact, spoken;
+ try{
+  const {stargazers_count:count}=await (await get('https://api.github.com/repos/'+repo)).json();
+  if(!Number.isSafeInteger(count)||count<0)throw new Error('Invalid star count');
+  compact=new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(count);
+  spoken=count.toLocaleString('zh-CN');
+ }catch{
+  // Shields shares a cache across visitors, so GitHub's anonymous API limit
+  // does not hide the counter for everyone on a shared network.
+  try{
+   const svg=await (await get('https://img.shields.io/github/stars/'+repo+'?label=')).text();
+   const doc=new DOMParser().parseFromString(svg,'image/svg+xml');
+   if(doc.documentElement.localName!=='svg')return;
+   const number=[...doc.getElementsByTagNameNS('http://www.w3.org/2000/svg','text')]
+    .map(node=>node.textContent.trim()).find(text=>/^(?:\d+|\d+(?:\.\d+)?[kmbt])$/i.test(text));
+   if(!number)return;
+   compact=number.toUpperCase();
+   spoken=/[A-Z]$/.test(compact)?'约 '+compact:Number(compact).toLocaleString('zh-CN');
+  }catch{return;}
+ }
+ counter.textContent=compact;
+ counter.hidden=false;
+ const label=`GitHub 项目仓库，${spoken} 个 Star`;
+ link.setAttribute('aria-label',label);
+ link.title=label;
+}
+showGithubStars();
 const stats=[[chapters.length,'白皮书章节','BookOpenText','learn'],[21,'实践案例','BriefcaseBusiness','cases'],[questions.length,'工程难题','CircleHelp','problems'],[labs.length,'在线实验','FlaskConical','labs'],[all('#community [data-go^=survey]').length,'调研报告','ChartColumn','community']];
 $('#coverage').textContent='题库收录了 '+sources+' 条来源记录，覆盖 '+topics.length+' 个工程领域。';
 $('.stats').innerHTML=stats.map(([count,txt,key,go],idx)=>'<a class="stat" href="'+(go==='problems'?'problems/':'#'+go)+'">'+metric(key,idx)+'<div><strong>'+count+'</strong><span>'+txt+'</span></div></a>').join('');
