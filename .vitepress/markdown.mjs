@@ -179,11 +179,14 @@ export function bookMarkdown(md) {
               ? resolveEnglishProblemLink(token.attrGet("href"), page.source)
               : resolveBookLink(token.attrGet("href"), page.originalSource || page.source),
           );
-        if (token.type === "image")
-          token.attrSet(
-            "src",
-            resolveBookLink(token.attrGet("src"), page.originalSource === "README_EN.md" ? page.originalSource : page.source),
-          );
+        if (token.type === "image") {
+          const src = token.attrGet("src");
+          const isAbout = page.source === "README.md" || page.originalSource === "README_EN.md";
+          // GitHub README uses the published URL; About serves the same image from this build.
+          token.attrSet("src", isAbout && src === "https://aliyun.github.io/ai-agent-handbook/handbook-guide-2026.png"
+            ? "/handbook-guide-2026.png"
+            : resolveBookLink(src, page.originalSource === "README_EN.md" ? page.originalSource : page.source));
+        }
         if (token.children) walk(token.children);
       }
     }
