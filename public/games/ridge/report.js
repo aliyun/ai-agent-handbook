@@ -102,7 +102,7 @@ export function showReport(log,en,opts={}){
   <div class="privacy">${L('时间按关卡时钟计算，暂停不计时。转向时长按控制来源统计。剧情与授权属于关卡设定。','Times use the game clock, excluding pauses. Steering time is grouped by source. Story and permits are fictional.')}<br>${opts.example?L('数据来自测试滑行。样例不会覆盖你的记录。','From a playtest. This example will not replace your run.'):opts.saved?L('仅在此浏览器保留最近一局，下一次抵达终点会覆盖。','Only the latest finish is kept in this browser.'):L('本局未写入浏览器存储，请在离开前下载记录。','Storage unavailable. Save your data before leaving.')}${opts.saved?' <button id="del">'+L('清除记录','Clear record')+'</button>':''}</div>
  </div>
  </div>
- <footer>${opts.example?'<button id="compare">'+(full?L('对比分段记录','Compare chapter'):L('对比全程记录','Compare full run'))+'</button>':''}<span>${L('失落文明　 /　 02　 昆仑雪脊','LOST CIVILIZATIONS　 /　 02　 KUNLUN')}</span><div><button id="home">${opts.exit?L('返回五境','Worlds'):L('收起报告','Close')}</button><button id="replay">${opts.example?L('开始速降','Start descent'):L('再滑一次','Ski again')}</button></div></footer>
+ <footer>${opts.example?'<button id="compare">'+(full?L('对比分段记录','Compare chapter'):L('对比全程记录','Compare full run'))+'</button>':''}<span>${L('智能体进化探险游戏　 /　 02　 昆仑雪脊','AGENT EVOLUTION ADVENTURE　 /　 02　 KUNLUN')}</span><div><button id="home">${opts.exit?L('返回五境','Worlds'):L('收起报告','Close')}</button><button id="replay">${opts.example?L('开始速降','Start descent'):L('再滑一次','Ski again')}</button></div></footer>
  <div class="portrait" hidden>
   <button id="unzoom" aria-label="${L('关闭金印特写','Close seal detail')}">×</button>
   <div class="mint">

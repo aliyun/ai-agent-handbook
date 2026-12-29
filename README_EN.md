@@ -20,7 +20,7 @@ An open-source engineering handbook maintained by Alibaba Cloud and the communit
 | Try an online lab | Work through [refund timeouts](https://aliyun.github.io/ai-agent-handbook/challenges/01-refund-timeout/), [checkpoint recovery](https://aliyun.github.io/ai-agent-handbook/challenges/02-resume/), [memory scope](https://aliyun.github.io/ai-agent-handbook/challenges/03-memory/), or [call costs](https://aliyun.github.io/ai-agent-handbook/challenges/04-efficiency/) (labs in Chinese). Edit the agent logic, run the tests, and see what changes. |
 | Follow how developers put agents to work | We track adoption through ongoing in-person developer meetups. Read the [January–July 2026 developer survey](https://aliyun.github.io/ai-agent-handbook/en/survey/archive/2026-original.html) and the [November 2026 developer survey](https://aliyun.github.io/ai-agent-handbook/en/survey.html). |
 
-[Toolkit & Skills](https://aliyun.github.io/ai-agent-handbook/#tools) is still in development. You can also try [Lost Civilizations: Five Worlds](https://aliyun.github.io/ai-agent-handbook/games/?lang=en) to see how agents improve through repeated attempts.
+[Toolkit & Skills](https://aliyun.github.io/ai-agent-handbook/#tools) is still in development. You can also try [Agent Evolution Adventure](https://aliyun.github.io/ai-agent-handbook/games/?lang=en) to see how agents improve through repeated attempts.
 
 ## Agent Engineering Problem Map
 

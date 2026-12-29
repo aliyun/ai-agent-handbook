@@ -80,6 +80,42 @@ for (const width of [1440, 390]) {
   });
 }
 
+for (const width of [320, 375, 390, 1440]) {
+  test(`Five Worlds: bilingual game branding and GitHub fit at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('games/');
+    const github = page.getByRole('link', { name: 'GitHub', exact: true });
+    await expect(github).toHaveAttribute('href', 'https://github.com/aliyun/ai-agent-handbook');
+    await expect(github).toHaveAttribute('target', '_blank');
+    await expect(github).toHaveAttribute('rel', 'noopener');
+    const languages = [
+      ['智能体进化探险游戏', '阿里云 AgentLoop 出品', ['深海疾潜', '双板速降', '悬轨矿车', '雨林漂流', '山地骑行']],
+      ['Agent Evolution Adventure', 'By Alibaba Cloud AgentLoop', ['Subsea sprint', 'Alpine skiing', 'Rail cart', 'Whitewater kayak', 'Mountain biking']],
+    ] as const;
+    for (const [brand, credit, kinds] of languages) {
+      await expect(page.locator('#brandtitle')).toHaveText(brand);
+      await expect(page.locator('#brandcredit')).toHaveText(credit);
+      await expect(page.locator('#brandcredit')).toBeInViewport({ ratio: 1 });
+      await expect(page).toHaveTitle(new RegExp(` · ${brand}$`));
+      await expect(github).toBeInViewport({ ratio: 1 });
+      expect(await page.locator('header').evaluate(header => {
+        const brand = header.querySelector('#brand')!.getBoundingClientRect();
+        const nav = header.querySelector('nav')!.getBoundingClientRect();
+        const title = header.querySelector('#brandtitle')!;
+        const credit = header.querySelector('#brandcredit')!;
+        const creditLineHeight = parseFloat(getComputedStyle(credit).lineHeight);
+        return nav.right <= innerWidth && (brand.right <= nav.left || brand.bottom <= nav.top)
+          && title.getClientRects().length === 1 && credit.getBoundingClientRect().height <= creditLineHeight + 1;
+      })).toBe(true);
+      for (const [index, kind] of kinds.entries()) {
+        await page.locator('#deck button').nth(index).click();
+        await expect(page.locator('#type')).toHaveText(kind);
+      }
+      await page.locator('#language').click();
+    }
+  });
+}
+
 test('Five Worlds: Kunlun saves the descent and reopens it in both languages', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -126,6 +162,7 @@ test('Five Worlds: the other four routes play and keep the last trace', async ({
   });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('games/?world=harbour&chapter=3&tour=1&lang=en&lite=1');
+  await expect(page.locator('#type')).toHaveText('Subsea sprint / Chapter start · 01:30 → 03:00');
   for (const [world, scene] of [['Alexandria', 1], ['The Sun Engine', 3], ['The Rising River', 4], ['City of the Sky Whale', 5]] as const) {
     if (scene !== 1) await page.locator('#deck button').nth(scene - 1).click();
     await expect(page.locator('#title')).toHaveText(world);

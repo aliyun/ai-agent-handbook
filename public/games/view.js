@@ -22,8 +22,10 @@ function button(k,icon,desc,bare=true){
 function msg(line,time=2.2){clearTimeout(timer);hide('alert',!line);put('alert',line);if(line)timer=setTimeout(()=>hide('alert'),time*1000)}
 function legend(){
  document.documentElement.lang=english?'en':'zh-Hans'
- document.title=loc(worlds[id].name)+' · '+t('失落文明','Lost Civilizations')
- put('brandtitle',t('失落文明','Lost Civilizations'))
+ const brand=t('智能体进化探险游戏','Agent Evolution Adventure')
+ document.title=loc(worlds[id].name)+' · '+brand
+ put('brandtitle',brand)
+ put('brandcredit',t('阿里云 AgentLoop 出品','By Alibaba Cloud AgentLoop'))
  button('language','globe',t('EN','中'),false);$('language').setAttribute('aria-label',t('English','中文'))
  button('audio',enabled?'sound':'muted',enabled?t('静音','Mute'):t('开启声音','Unmute'))
  $('audio').setAttribute('aria-pressed',String(enabled))
@@ -79,8 +81,8 @@ function drawArt(f){
 function renderHub(){
  const w=worlds[id];
  legend()
- put('type',loc(w.kind)+'   /   '+t('第一人称　·　03:00','First person　·　03:00'))
- if(id===jumpWorld&&chapterStart)put('type',loc(w.kind)+'   /   '+t('分段试玩','Chapter start')+'　·　'+sceneTimes[chapterStart]+' → 03:00')
+ const chapterNote=id===jumpWorld&&chapterStart?'   /   '+t('分段试玩','Chapter start')+'　·　'+sceneTimes[chapterStart]+' → 03:00':''
+ put('type',loc(w.kind)+chapterNote)
  const owned=ids.filter(earned)
  $('collection').querySelector('img').src=crestSrc(id)
  $('collection').querySelector('span').textContent=t('藏印册','Seals')

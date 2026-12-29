@@ -56,7 +56,7 @@ questions.forEach(q=>register(q.title,q.id,qUrl(q),q.terms+' '+topics[q.t]+' '+q
 labs.forEach(([id,title,desc])=>{ const q=questions.find(q=>q.id===id);register(title,labTag,labUrl(q),id+' '+desc);});
 register(tr('2026 年 11 月 Agent 开发者调研报告','November 2026 Agent Developer Survey'),surveyTag,localePath('survey.html'));
 register(tr('2026 年 1–7 月 Agent 开发者调研报告','January–July 2026 Agent Developer Survey'),surveyTag,localePath('survey/archive/2026-original.html'));
-register(tr('失落文明 · AgentLoop 五境','Lost Civilizations · AgentLoop Five Worlds'),tr('游戏闯关','Game'),tr('games/','games/?lang=en'));
+register(tr('智能体进化探险游戏','Agent Evolution Adventure'),tr('游戏闯关','Game'),tr('games/','games/?lang=en'));
 register(tr('自进化小岛：海底探险（旧版）','Undersea Adventure (Legacy, Chinese)'),tr('游戏闯关','Game'),'games/legacy-map.html');
 register(tr('运维领域的智能体评测和调优实践','Agent Evaluation and Tuning for IT Operations'),caseTag,localePath('cases/chapter-25/aiops-agent-evaluation.html'),'STAROps 标准答案 评测集');
 register(tr('增强 Code Review 的智能体实践','An Agent for Better Code Review'),caseTag,localePath('cases/chapter-25/kitta.html'),'代码评审');

@@ -1,6 +1,6 @@
 # AgentLoop Self-Evolving Islands Game
 
-[中文](./README.md) | [Play Lost Civilizations: Five Worlds](https://aliyun.github.io/ai-agent-handbook/games/?lang=en) | [Play the legacy game (Chinese)](https://aliyun.github.io/ai-agent-handbook/games/legacy-map.html)
+[中文](./README.md) | [Play Agent Evolution Adventure](https://aliyun.github.io/ai-agent-handbook/games/?lang=en) | [Play the legacy game (Chinese)](https://aliyun.github.io/ai-agent-handbook/games/legacy-map.html)
 
 This guide covers the legacy v24 game and its source code. Five Worlds is a standalone static game served from the same `public/games/` directory.
 

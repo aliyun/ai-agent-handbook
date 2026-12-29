@@ -79,7 +79,7 @@ function menu(){
  $('mode').textContent=simple?L('切换 3D','Try 3D'):L('切换轻量画面','Lightweight');
  const end=state==='over'
  $('ui').hidden=true;$('panel').hidden=false
- $('cap').textContent=end?L('02　/　昆仑雪脊　·　审计','02　/　KUNLUN RIDGE · AUDIT'):L('失落文明　/　昆仑雪脊','LOST CIVILIZATIONS　/　KUNLUN')
+ $('cap').textContent=end?L('02　/　昆仑雪脊　·　审计','02　/　KUNLUN RIDGE · AUDIT'):L('智能体进化探险游戏　/　昆仑雪脊','AGENT EVOLUTION ADVENTURE　/　KUNLUN')
  $('heading').textContent=end?(skip?L('抵达金殿','At the palace'):L('越过昆仑','Beyond Kunlun')):L('稍作停留','Take a breath')
  $('report').hidden=false;$('report').textContent=end?L('查看审计报告','Audit report'):L('轨迹与事件','Trace & events')
  $('detail').textContent=end?L((skip?'分段体验':'全程 03:00')+'　·　拾得 '+hits+' 枚金印，找到了 '+audit.found.size+' 组线索。审计报告已生成。',(skip?'Chapter run':'Full descent · 03:00')+' · '+hits+' seals · '+audit.found.size+' clues. Your audit report is ready.'):L('穿过红旗收集金印，查清谁改了路线。通关后可查看本局的操作记录与审计报告。'+(mobile?'点两侧按钮转向，↑ 腾跃，⇈ 俯冲。':'左右键转向，空格腾跃，按住 ↑ 俯冲，H 隐藏界面。')+'下方可从任一段开始。','Collect seals to investigate the reroute. Finish to review the audit. Steer with arrows, jump with Space, tuck with ↑. Press H to hide controls. Choose a chapter below.')

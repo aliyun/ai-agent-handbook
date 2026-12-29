@@ -1,6 +1,6 @@
 # AgentLoop 自进化群岛游戏
 
-[English](./README_EN.md) | [新版《失落文明》五境](https://aliyun.github.io/ai-agent-handbook/games/) | [旧版在线试玩](https://aliyun.github.io/ai-agent-handbook/games/legacy-map.html)
+[English](./README_EN.md) | [新版《智能体进化探险游戏》](https://aliyun.github.io/ai-agent-handbook/games/) | [旧版在线试玩](https://aliyun.github.io/ai-agent-handbook/games/legacy-map.html)
 
 以下是旧版 v24 的玩法与源码说明。新版五境是独立的静态游戏，位于同一个 `public/games/` 目录。
 
