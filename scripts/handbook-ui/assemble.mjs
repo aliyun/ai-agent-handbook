@@ -83,7 +83,7 @@ const englishCopy={
  '浏览全部难题':'Browse all problems','每周收录最新的实践难题，覆盖':'New problems from practice every week, covering','个工程领域。':'engineering domains.',
  '精选难题':'Featured problems','全部 51 题':'All 51 problems','在线工程实验':'Online Engineering Labs','实验目录':'All labs',
  '遇到这些真实的问题，该如何解决？':'How would you solve these real-world problems?',
- '想换个方式体验 Agent 自进化？':'Want to explore how agents improve through experience?','进入海底探险游戏':'Play the Undersea Adventure',
+ '想换个方式体验 Agent 自进化？':'Want to explore how agents improve through experience?','进入《失落文明》五境':'Play Lost Civilizations',
  '工程工具与技能':'Engineering Tools & Skills','我们正在整理可复用的工具、模板和 Agent 技能。欢迎告诉我们，你最想把哪项工程实践用到自己的项目里。':'We are gathering reusable tools, templates, and agent skills. Tell us which engineering practice you would most like to apply in your own project.',
  '提交建议':'Suggest a tool','开发者调研与社区共建':'Developer Research & Community','Agent 开发者调研':'Agent Developer Survey',
  '了解开发者在技术选型、系统上线和调优中遇到的挑战。':'Learn where developers run into challenges choosing tools, shipping agents, and improving them in production.',

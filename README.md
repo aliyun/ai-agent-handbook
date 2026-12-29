@@ -20,7 +20,7 @@
 | 在线实验 | [退款超时](https://aliyun.github.io/ai-agent-handbook/challenges/01-refund-timeout/)、[断点恢复](https://aliyun.github.io/ai-agent-handbook/challenges/02-resume/)、[记忆边界](https://aliyun.github.io/ai-agent-handbook/challenges/03-memory/)和[调用成本](https://aliyun.github.io/ai-agent-handbook/challenges/04-efficiency/)四个实验。修改处理逻辑，运行测试，观察结果有什么不同。 |
 | 开发者调研 |长期从线下开发者沙龙汇总当下的Agent落地进程。 [2026 年 1—7 月开发者调研](https://aliyun.github.io/ai-agent-handbook/survey/archive/2026-original.html)和 [11 月开发者调研](https://aliyun.github.io/ai-agent-handbook/survey.html)。 |
 
-[工程工具与技能](https://aliyun.github.io/ai-agent-handbook/#tools)正在筹备。也欢迎来玩一局[海底探险](https://aliyun.github.io/ai-agent-handbook/games/)，体验 Agent 如何从一次次尝试中改进。
+[工程工具与技能](https://aliyun.github.io/ai-agent-handbook/#tools)正在筹备。也欢迎来玩一局[《失落文明》五境](https://aliyun.github.io/ai-agent-handbook/games/)，体验 Agent 如何从一次次尝试中改进。
 
 
 ## Agent 工程难题分布图

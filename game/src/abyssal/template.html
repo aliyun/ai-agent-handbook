@@ -18,7 +18,7 @@
 <div id="complete" hidden><section class="menu-card"><h2>闯关成功</h2><p>已集齐珍珠和贝壳，潜水艇已完整穿过海门。</p><button id="finish-map" class="primary">结束游戏，返回地图</button><button id="continue">还没玩够，继续探索</button><button id="restart">重新探索</button></section></div>
 <script>/*ASSETS*/
 // Navigation is available even before the GPU/runtime can initialize.
-function earlyMapReturn(){if(window.parent!==window&&new URLSearchParams(location.search).has('host'))window.parent.postMessage({source:'loopie-sea',type:'back',started:false},location.origin);else location.href='index.html';}
+function earlyMapReturn(){if(window.parent!==window&&new URLSearchParams(location.search).has('host'))window.parent.postMessage({source:'loopie-sea',type:'back',started:false},location.origin);else location.href='legacy-map.html';}
 document.getElementById('menu-map').onclick=earlyMapReturn;
 addEventListener('keydown',e=>{if(e.code==='Escape'&&!window.__abyssalV3){e.preventDefault();earlyMapReturn();}});
 </script><script defer src="/*RUNTIME*/"></script></body></html>

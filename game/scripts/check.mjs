@@ -18,14 +18,14 @@ const runtimeRef = html => {
 };
 
 const publishedPages = Object.fromEntries(
-  ["index.html", "lighthouse.html", "audit-sea.html", "echo-theater.html", "abyssal-sea.html"].map(name => [name, readFileSync(path.join(publicDir, name), "utf8")]),
+  ["legacy-map.html", "lighthouse.html", "audit-sea.html", "echo-theater.html", "abyssal-sea.html"].map(name => [name, readFileSync(path.join(publicDir, name), "utf8")]),
 );
 const publishedRuntimes = Object.fromEntries(
   Object.entries(publishedPages).map(([name, html]) => [name, runtimeRef(html)]),
 );
 assert.deepEqual(
   readFileSync(path.join(sourceDir, "map.js")),
-  readFileSync(path.join(publicDir, publishedRuntimes["index.html"])),
+  readFileSync(path.join(publicDir, publishedRuntimes["legacy-map.html"])),
   "地图源码应与当前线上 v24 运行时一致",
 );
 assert.deepEqual(
@@ -56,7 +56,7 @@ for (const [name, metadata] of Object.entries({ ...manifest.files, ...manifest.a
   const data = readFileSync(file);
   assert.equal(sha256(data), metadata.publishedSHA256, `${name} 哈希不一致`);
 }
-for (const name of ["index.html", "lighthouse.html", "audit-sea.html", "echo-theater.html", "abyssal-sea.html"]) {
+for (const name of ["legacy-map.html", "lighthouse.html", "audit-sea.html", "echo-theater.html", "abyssal-sea.html"]) {
   const html = readFileSync(path.join(distDir, name), "utf8");
   const runtime = runtimeRef(html);
   assert.ok(existsSync(path.join(distDir, runtime)), `${name} 引用的运行时不存在`);

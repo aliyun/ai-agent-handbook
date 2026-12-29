@@ -121,7 +121,7 @@ const v3Hosted=window.parent!==window&&new URLSearchParams(location.search).has(
 const v3Music=new Audio(window.V3_ASSETS.music);v3Music.loop=true;v3Music.volume=.28;
 function v3PauseAudio(){v3Music.pause();if(AC)AC.suspend().catch(()=>{});}
 function v3Post(type){if(v3Hosted)window.parent.postMessage({source:'loopie-sea',type,started:V3_STATE.started},location.origin);}
-function v3Exit(){v3Stop();V3_PLAYER.vx=V3_PLAYER.vy=V3_PLAYER.vz=0;ui(true);v3ReleaseMouse();v3PauseAudio();if(document.fullscreenElement)document.exitFullscreen?.()?.catch(()=>{});if(v3Hosted)v3Post('back');else location.href='index.html';}
+function v3Exit(){v3Stop();V3_PLAYER.vx=V3_PLAYER.vy=V3_PLAYER.vz=0;ui(true);v3ReleaseMouse();v3PauseAudio();if(document.fullscreenElement)document.exitFullscreen?.()?.catch(()=>{});if(v3Hosted)v3Post('back');else location.href='legacy-map.html';}
 function v3Fullscreen(){
  const request=document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();
  request?.catch(()=>{$('fullscreen').title='浏览器未允许全屏，可使用浏览器自带的全屏功能';});

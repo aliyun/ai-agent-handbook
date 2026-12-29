@@ -1,6 +1,8 @@
 # AgentLoop Self-Evolving Islands Game
 
-[中文](./README.md) | [Play online](https://aliyun.github.io/ai-agent-handbook/games/)
+[中文](./README.md) | [Play Lost Civilizations: Five Worlds](https://aliyun.github.io/ai-agent-handbook/games/?lang=en) | [Play the legacy game (Chinese)](https://aliyun.github.io/ai-agent-handbook/games/legacy-map.html)
+
+This guide covers the legacy v24 game and its source code. Five Worlds is a standalone static game served from the same `public/games/` directory.
 
 This is the open-source web game included in the AI Agent Handbook. It turns agent observability, auditing, evaluation, experimentation, and optimization into five underwater islands. The first three chapters, Misty Lighthouse, Boundary Customs, and Echo Theater, are playable today; the other two are open for community contributions.
 
@@ -11,7 +13,7 @@ npm ci
 npm run game:dev
 ```
 
-The command builds a local preview from readable sources and starts a development server. Open `/index.html` at the URL printed in the terminal.
+The command builds a local preview from readable sources and starts a development server. Open `/legacy-map.html` at the URL printed in the terminal for the legacy map, or `/index.html?lang=en` for Five Worlds.
 
 Before submitting a change, run:
 

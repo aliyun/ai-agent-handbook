@@ -3,7 +3,7 @@ import { createOceanMusic } from './music.mjs';
 // Third chapter of /games/. Inside audit-sea.html (?host=1) the host keeps this round alive while the map is open;
 // a direct, non-test visit is redirected to that host by the page itself.
 const HOSTED = parent !== window && new URLSearchParams(location.search).get('host') === '1';
-const MAP_URL = 'index.html';
+const MAP_URL = 'legacy-map.html';
 const ASSET_URLS = window.__OCEAN_ASSETS;
 let hostSuspended = HOSTED;
 const $ = id => document.getElementById(id), canvas = $('sea'), ctx = canvas.getContext('2d', { alpha: false });

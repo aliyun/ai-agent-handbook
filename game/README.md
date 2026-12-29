@@ -1,6 +1,8 @@
 # AgentLoop 自进化群岛游戏
 
-[English](./README_EN.md) | [在线试玩](https://aliyun.github.io/ai-agent-handbook/games/)
+[English](./README_EN.md) | [新版《失落文明》五境](https://aliyun.github.io/ai-agent-handbook/games/) | [旧版在线试玩](https://aliyun.github.io/ai-agent-handbook/games/legacy-map.html)
+
+以下是旧版 v24 的玩法与源码说明。新版五境是独立的静态游戏，位于同一个 `public/games/` 目录。
 
 这是《AI Agent Handbook》里的开源网页游戏。游戏把 Agent 的观测、审计、评估、实验和优化做成五座海底岛屿，目前开放“迷雾灯塔”“边界海关”和“回声剧场”三关，其余两关欢迎社区一起共建。
 
@@ -11,7 +13,7 @@ npm ci
 npm run game:dev
 ```
 
-命令会先用可读源码生成本地预览，再启动开发服务器。终端会显示访问地址；游戏入口是 `/index.html`。
+命令会先用可读源码生成本地预览，再启动开发服务器。终端会显示访问地址；旧版地图入口是 `/legacy-map.html`，新版五境入口是 `/index.html`。
 
 提交前运行：
 

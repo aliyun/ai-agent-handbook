@@ -38,6 +38,8 @@ for (const width of [1440, 390]) {
     await expect(games).toHaveAttribute("href", /\/games\/$/);
     await games.click();
     await expect(page).toHaveURL(/\/games\/$/);
+    await expect(page.locator('#deck button')).toHaveCount(5);
+    await page.goto('games/legacy-map.html');
     await expect(page).toHaveTitle("自进化小岛：AgentLoop 海底探险游戏");
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "自进化小岛：AgentLoop 海底探险游戏");
     await expect(page.locator("html")).not.toHaveClass(/map-loading/, { timeout: 30_000 });
@@ -78,6 +80,91 @@ for (const width of [1440, 390]) {
   });
 }
 
+test('Five Worlds: Kunlun saves the descent and reopens it in both languages', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.clock.install();
+  await page.goto('games/?world=kunlun&lite=1');
+  await expect(page.locator('#title')).toHaveText('昆仑雪脊');
+  await expect(page.locator('#history')).toHaveText('报告样例');
+  await page.locator('#history').click();
+  await expect(page.getByRole('button', { name: '关闭报告' })).toBeVisible();
+  await page.getByRole('button', { name: '关闭报告' }).click();
+  await page.locator('#start').click();
+  const ridge = page.frameLocator('#dive iframe');
+  await expect(ridge.locator('#ui')).toBeVisible();
+  await ridge.locator('#pause').click();
+  await expect(ridge.locator('#panel')).toBeVisible();
+  await ridge.locator('#change').click();
+  await ridge.locator('#resume').click();
+  // Advance the real game's clock without spending three minutes in CI.
+  await page.clock.fastForward(181_000);
+  await expect(ridge.getByRole('button', { name: '关闭报告' })).toBeVisible();
+  const save = await page.evaluate(() => JSON.parse(localStorage.getItem('kunlun.descent.v1') || 'null'));
+  expect(save.end).toBe(180);
+  expect(save.samples.length).toBeGreaterThan(100);
+  expect(save.events.some((event: { kind: string }) => event.kind === 'gate')).toBe(true);
+  await ridge.getByRole('button', { name: '关闭报告' }).click();
+  await ridge.locator('#home').filter({ visible: true }).click();
+  await expect(page.locator('#history')).toHaveText('上次轨迹');
+  await page.goto('games/?lang=en&world=kunlun');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('#title')).toHaveText('Kunlun Ridge');
+  await expect(page.locator('#history')).toHaveText('Last trace');
+  await page.screenshot({ path: 'test-results/five-worlds-desktop.png' });
+  await page.locator('#history').click();
+  await expect(page.getByRole('button', { name: 'Close report' })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('Five Worlds: the other four routes play and keep the last trace', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('response', response => {
+    if (response.url().includes('/games/') && response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
+  });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('games/?world=harbour&chapter=3&tour=1&lang=en&lite=1');
+  for (const [world, scene] of [['Alexandria', 1], ['The Sun Engine', 3], ['The Rising River', 4], ['City of the Sky Whale', 5]] as const) {
+    if (scene !== 1) await page.locator('#deck button').nth(scene - 1).click();
+    await expect(page.locator('#title')).toHaveText(world);
+    await page.locator('#start').click();
+    const frame = page.locator('#dive iframe');
+    await expect(frame).toHaveAttribute('src', new RegExp(`expedition/index.html\\?scene=${scene}&lang=en`));
+    const level = frame.contentFrame();
+    await expect(level.locator('#ui')).toBeVisible();
+    if (scene === 1) await expect(level.locator('#section')).toHaveText(/^03/);
+    await level.locator('#scene').click();
+    await page.keyboard.press('j');
+    await expect(level.getByRole('button', { name: 'Export JSON' })).toBeVisible();
+    await level.getByRole('button', { name: 'Close', exact: true }).click();
+    await level.locator('#home').filter({ visible: true }).click();
+    await expect(page.locator('#history')).toHaveText('Last trace');
+  }
+  expect(errors).toEqual([]);
+});
+
+test('Five Worlds: classic harbour loads a published landmark on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('games/?world=harbour&stills=1');
+  await expect(page.locator('#start')).toBeInViewport();
+  await page.screenshot({ path: 'test-results/five-worlds-mobile.png' });
+  await page.locator('#journal').click();
+  const poster = page.waitForResponse(response => /\/harbour\/media\/(?:vertical|views-\d+)\.webp$/.test(response.url()) && response.ok());
+  await page.locator('#freeDive').click();
+  const harbour = page.frameLocator('#dive iframe');
+  await expect(harbour.locator('#wait')).toBeHidden();
+  await expect(harbour.frameLocator('#dock iframe').locator('#poster')).toBeVisible();
+  expect((await poster).headers()['content-type']).toContain('image/webp');
+});
+
+test('bookmarked embed still opens the legacy map', async ({ page }) => {
+  await page.goto('games/index.html?embed=1');
+  await expect(page).toHaveURL(/\/games\/legacy-map\.html\?embed=1$/);
+  await expect(page.locator('#levelMarkers button')).toHaveCount(5);
+});
+
 test("map controls do not wait for decorative images", async ({ page }) => {
   let releaseImages!: () => void;
   const imageGate = new Promise<void>(resolve => { releaseImages = resolve; });
@@ -86,7 +173,7 @@ test("map controls do not wait for decorative images", async ({ page }) => {
     await route.continue();
   });
   try {
-    await page.goto("games/", { waitUntil: "domcontentloaded" });
+    await page.goto("games/legacy-map.html", { waitUntil: "domcontentloaded" });
     await expect(page.locator("html")).not.toHaveClass(/map-loading/);
     await expect(page.locator("#mapLoadStatus")).toBeHidden();
     await expect(page.locator("#playLink")).toHaveCSS("pointer-events", "auto");

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>昆仑雪脊 · 失落文明</title>
+<link rel="icon" href="../media/seal.svg"><link rel="stylesheet" href="ridge.css"></head>
+<body>
+<main>
+<canvas id="scene"></canvas><div id="haze"></div>
+<div id="arms" aria-hidden="true"><img src="glove.webp" alt=""><img src="glove.webp" alt=""></div>
+<div id="lens"></div>
+<div id="ui" hidden>
+<div id="hud">
+ <header>
+ <div class="name"><svg viewBox="0 0 48 40" width="44" height="42"><path d="M1 36 20 4 31 22 36 15 47 36zM13 16l5 3 4-4 6 3M24 33 31 22"/><circle cx="32" cy="7" r="4"/></svg><div><b id="location"></b><small id="section"></small></div></div>
+ <nav>
+ <button id="sound"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path id="bar" d="M15 8Q19 12 15 16M18 5Q25 12 18 19"/></svg></button>
+ <button id="frame"><svg viewBox="0 0 24 24"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg></button>
+ <button id="pause"><svg viewBox="0 0 24 24"><path stroke-width="3.8" d="M8 5V19M16 5V19"/></svg></button>
+ <button id="exit"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></svg></button>
+ </nav>
+ </header>
+ <div id="score"><img id="insignia" alt=""><b id="count">0</b><span id="max">/ 34</span></div>
+ <div id="proof" hidden><b></b><i></i><i></i><i></i></div>
+ <div id="readout"><b id="speed">0</b><span>km/h</span></div>
+ <div id="line"><time id="clock">00:00</time><div id="course"><i id="complete"></i></div><time>03:00</time></div>
+ <div id="msg" role="status"></div><div id="hit"></div>
+</div>
+<div id="touch"><button id="left">‹</button><button id="right">›</button><button id="jump">↑</button><button id="fast">⇈</button></div>
+</div>
+<div id="panel" hidden>
+ <section>
+  <div id="cap"></div><h1 id="heading"></h1><p id="detail"></p>
+  <div id="opts"><button id="resume"></button><button id="report" hidden></button><button id="again"></button><button id="home"></button></div>
+  <div id="cuts"></div>
+  <footer><span id="format"></span><button id="mode"></button><button id="change"></button></footer>
+ </section>
+</div>
+<div id="wait"><div><span id="waitText">昆 仑 雪 脊</span><div id="boot"><i></i></div><button id="recover" hidden>返回 / Back</button></div></div>
+</main>
+<script src="ski-sound.js"></script><script type="module" src="run.js"></script></body></html>

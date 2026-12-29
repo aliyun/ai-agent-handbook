@@ -1,0 +1,57 @@
+亚历山大沉港 · 失落文明
+这段虚构的航行使用模拟数据。水下环境声沿用《沉城遗迹》。海岸岩层与珊瑚使用经简化和重新着色的三维扫描数据。
+
+Alexandria · Lost Civilizations
+This fictional voyage uses simulated data. Underwater ambience from Sunken City. Coastal and coral scans have been simplified and recolored.
+
+CORAL SKELETONS
+
+Smithsonian Open Access, National Museum of Natural History, Department of
+Invertebrate Zoology and the Digitization Program Office, in collaboration
+with The Hydrous. CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+https://3d.si.edu/corals
+https://registry.opendata.aws/smithsonian-open-access/
+USNM 268   https://3d.si.edu/object/3d/cb2e1f4d-8eaa-454b-b61d-cc78b6b64b7b
+USNM 282   https://3d.si.edu/object/3d/48ab7d3b-c724-4f89-904b-b5b71f57157f
+USNM 292   https://3d.si.edu/object/3d/03d6b38a-bf7d-4334-90c9-1f7b4c3041a9
+USNM 74947 https://3d.si.edu/object/3d/87738412-3acd-45d1-bff4-3ab67093470e
+The models were digitized from dry collection specimens. Pedestals were
+trimmed, vertices simplified and original occlusion sampled. Placement,
+colours and scales are artistic adaptations. Included in shoal.bin.
+
+ COASTAL GEOLOGY
+
+Rob Tuytel, Poly Haven. CC0 1.0
+https://polyhaven.com/a/coastal_cliff_02
+https://polyhaven.com/a/coast_rocks_05
+https://polyhaven.com/a/coral_ground_02
+https://polyhaven.com/license
+
+Cliff and outcrop meshes were simplified and reshaped around the channel.
+The limestone surface, colour textures were adapted to WebP.
+Applies to the rock geometry in shoal.bin, outcrop-*.webp
+and limestone-*.webp. These are coastal materials used to depict a reef.
+
+
+THREE.JS
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

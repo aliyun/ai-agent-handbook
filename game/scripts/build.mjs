@@ -33,7 +33,7 @@ cpSync(publicDir, distDir, { recursive: true });
 mkdirSync(distAssets, { recursive: true });
 
 const pages = {
-  "index.html": readFileSync(path.join(distDir, "index.html"), "utf8"),
+  "legacy-map.html": readFileSync(path.join(distDir, "legacy-map.html"), "utf8"),
   "lighthouse.html": readFileSync(path.join(distDir, "lighthouse.html"), "utf8"),
   "audit-sea.html": readFileSync(path.join(distDir, "audit-sea.html"), "utf8"),
   "echo-theater.html": readFileSync(path.join(distDir, "echo-theater.html"), "utf8"),
@@ -54,7 +54,7 @@ await build({
   logLevel: "silent",
 });
 const seaRuntime = readFileSync(seaRuntimePath, "utf8")
-  .replaceAll("loopie-world-map-audit-v16-preview.html", "index.html")
+  .replaceAll("loopie-world-map-audit-v16-preview.html", "legacy-map.html")
   .replaceAll("lighthouse-platformer-audit-v16-preview.html", "lighthouse.html");
 writeFileSync(seaRuntimePath, seaRuntime);
 await build({
@@ -70,7 +70,7 @@ await build({
 const native=await compileNative();
 writeFileSync(path.join(distAssets,'native.js'),native.code);
 const nextRuntimes = {
-  "index.html": "assets/map.js",
+  "legacy-map.html": "assets/map.js",
   "lighthouse.html": "assets/lighthouse.js",
   "audit-sea.html": "assets/sea.js",
   "echo-theater.html": "assets/ocean.js",

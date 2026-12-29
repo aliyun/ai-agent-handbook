@@ -18,7 +18,7 @@
 <div id="complete" hidden><section class="menu-card"><h2>闯关成功</h2><p>已集齐珍珠和贝壳，潜水艇已完整穿过海门。</p><button id="finish-map" class="primary">结束游戏，返回地图</button><button id="continue">还没玩够，继续探索</button><button id="restart">重新探索</button></section></div>
 <script>window.V3_ASSETS={"hull":"assets/e538b877c67776fea9ef9bca.webp","music":"assets/28a23f92cfc50736772fa276.mp3"};
 // Navigation is available even before the GPU/runtime can initialize.
-function earlyMapReturn(){if(window.parent!==window&&new URLSearchParams(location.search).has('host'))window.parent.postMessage({source:'loopie-sea',type:'back',started:false},location.origin);else location.href='index.html';}
+function earlyMapReturn(){if(window.parent!==window&&new URLSearchParams(location.search).has('host'))window.parent.postMessage({source:'loopie-sea',type:'back',started:false},location.origin);else location.href='legacy-map.html';}
 document.getElementById('menu-map').onclick=earlyMapReturn;
 addEventListener('keydown',e=>{if(e.code==='Escape'&&!window.__abyssalV3){e.preventDefault();earlyMapReturn();}});
-</script><script defer src="assets/542079654c03e67c9cc68598.js"></script></body></html>
+</script><script defer src="assets/2cd593a53c12b58c199ac0c4.js"></script></body></html>

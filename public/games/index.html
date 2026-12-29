@@ -1,151 +1,56 @@
 <!doctype html>
-<html lang="zh-CN" class="map-loading">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b2236">
-<title>自进化小岛：AgentLoop 海底探险游戏</title>
-<meta property="og:title" content="自进化小岛：AgentLoop 海底探险游戏">
-<meta name="twitter:title" content="自进化小岛：AgentLoop 海底探险游戏">
-<style>
-:root{--ink:#092c55;--sea:#073366;--mist:#eaf6ff;--blue:#acd8ff;--muted:#52738e;--mint:#c8e9de;--cream:#fff6d6;--line:rgba(214,237,255,.28);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--sea);font-synthesis:none}
-*{box-sizing:border-box}body{margin:0}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #e6b756;outline-offset:5px}button:disabled{cursor:default}button svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}button{touch-action:manipulation}a{color:inherit}button::-moz-focus-inner{border:0}
-.experience{min-height:100svh;background:linear-gradient(#e0eff7 0%,#b9dbf4 31%,#2866a7 66%,var(--sea) 100%);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.map-shell{width:min(100%,calc((100svh - 44px)*1.75));margin:0 auto;position:relative}.map-viewport{position:relative}.atlas{position:relative;isolation:isolate;width:100%;aspect-ratio:7/4;overflow:hidden}.world-art{position:absolute;inset:0;width:100%;height:100%;z-index:-3;user-select:none;pointer-events:none}.sea-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(0deg,rgba(3,33,72,.9),rgba(3,33,72,0) 27%);pointer-events:none}
-.masthead{position:absolute;left:5%;top:4.8%;right:4.3%;display:flex;align-items:center;justify-content:space-between;gap:18px;z-index:5}.wordmark{font-size:clamp(13px,1.15vw,19px);font-weight:700;letter-spacing:1px;display:flex;align-items:center;gap:11px}.loop-mark{display:inline-block;width:30px;height:22px}.divider{height:14px;width:1px;background:#8faec2;margin:0 3px}.edition{font-size:11px;font-weight:500;letter-spacing:2px;color:#4d6e88}.top-actions{display:flex;gap:8px}.quiet-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 15px;border-radius:30px;border:1px solid rgba(9,44,85,.2);background:rgba(248,253,255,.4);color:var(--ink);font-size:13px;backdrop-filter:blur(8px)}.quiet-btn:hover{background:#f4faff;border-color:#8aadc9}
-.map-title{position:absolute;left:5%;top:11%;pointer-events:none}.overline{font-size:11px;letter-spacing:4px;font-weight:600;color:#587b96;margin:0 0 9px}.map-title h1{font-size:clamp(34px,4.1vw,66px);line-height:1.15;letter-spacing:3px;margin:0;font-weight:650}.map-title p{position:absolute;left:calc(100% + 28px);top:36px;width:225px;font-size:clamp(12px,1.05vw,17px);line-height:1.8;margin:0;color:#456b89;letter-spacing:1px}.chart-note{position:absolute;right:5%;top:14.3%;text-align:right;color:#557994;font-size:12px;letter-spacing:1px;line-height:1.9}.chart-note b{font-weight:500;display:block;color:#183f62;font-size:14px}.compass{display:inline-block;vertical-align:middle;width:33px;height:33px;margin-right:8px;opacity:.65}
-.island-glow{position:absolute;width:20%;height:19%;left:var(--gx);top:var(--gy);transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(234,250,255,.18),transparent 68%);border-radius:50%;pointer-events:none;transition:left .6s,top .6s}
-.level{--accent:var(--mist);position:absolute;left:var(--x);top:var(--y);transform:translateX(-50%);border:1px solid rgba(210,235,255,.55);border-radius:16px;padding:12px 18px 11px;background:rgba(6,39,79,.86);color:#f1f8ff;box-shadow:0 7px 19px rgba(0,26,61,.16);backdrop-filter:blur(9px);min-width:145px;text-align:left;transition:box-shadow .2s,border-color .2s;z-index:3}.level::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:var(--hit,135px);border-radius:60% 60% 0 0}.level:hover{background:#124d80;border-color:#f8fcff;box-shadow:0 7px 22px #06396655}.level[aria-pressed="true"]{background:#edf8ff;color:var(--ink);border-color:#fff;box-shadow:0 0 0 4px #d4edff35,0 8px 28px #03265344}.level-top{display:flex;gap:9px;align-items:center}.number{font-variant-numeric:tabular-nums;font-size:12px;border:1px solid currentColor;border-radius:50%;width:24px;height:24px;display:inline-grid;place-items:center;opacity:.85;flex:none}.level strong{font-size:clamp(14px,1.12vw,19px);font-weight:650;white-space:nowrap}.place-name{display:block;padding-left:33px;margin-top:4px;font-size:clamp(11px,.85vw,14px);letter-spacing:1px;opacity:.8}.level[aria-pressed="true"]::after{content:"";position:absolute;top:-9px;left:calc(50% - 7px);width:14px;height:14px;background:#edf8ff;transform:rotate(45deg);border-radius:3px}.first-tag{position:absolute;left:10%;top:60%;color:#edf8ff;font-size:11px;letter-spacing:2px;text-shadow:0 1px 8px #003c77;pointer-events:none}
-.companion{position:absolute;width:18%;left:4.2%;bottom:4%;z-index:2;text-align:center}.companion img{display:block;width:100%;max-height:190px;object-fit:contain;filter:drop-shadow(0 12px 20px #04234955);user-select:none}.companion p{margin:6px 0 0;color:#d0e9fb;font-size:12px;letter-spacing:2px}.sparkles{position:absolute;inset:0;pointer-events:none;z-index:0}.spark{position:absolute;background:#f6fcff;border-radius:50%;box-shadow:0 0 8px 3px #d9f3ff66;animation:glimmer 5s ease-in-out infinite;animation-delay:var(--delay);width:3px;height:3px;opacity:.25}.spark:nth-child(2n){width:2px;height:2px}.no-motion .spark{animation:none;opacity:.5}@keyframes glimmer{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:.8;transform:scale(1.3)}}
-.preview-dock{position:absolute;left:26%;right:4.3%;bottom:3%;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;border-top:0;padding-top:10px;color:#eaf6ff;z-index:4}.selected-meta{display:flex;gap:12px;align-items:center;font-size:10px;letter-spacing:1.5px;color:#bad8f0;margin-bottom:7px}.stage-pill{border:1px solid #7c9eba88;border-radius:20px;padding:3px 8px;font-size:10px;letter-spacing:1px}.selected-title{font-size:clamp(19px,1.6vw,26px);font-weight:600;letter-spacing:1px;margin:0 0 8px;line-height:1.3}.selected-title span{font-size:.58em;font-weight:400;opacity:.75;margin-left:12px;letter-spacing:2px}.selected-desc{font-size:clamp(12px,.98vw,16px);line-height:1.65;color:#cee5f7;margin:0;max-width:650px}.dock-actions{text-align:center}.primary-btn{border:1px solid #eaf6ff;background:#e7f5ff;border-radius:40px;color:var(--ink);display:inline-flex;gap:16px;align-items:center;justify-content:center;padding:13px 22px;font-size:14px;font-weight:600;white-space:nowrap}.primary-btn:hover{background:#fff;box-shadow:0 0 22px #c4e7ff33}.dock-actions small{display:block;color:#b1cee5;font-size:10px;letter-spacing:.5px;margin-top:10px}
-.footer{min-height:44px;max-width:1680px;width:100%;align-self:center;display:flex;gap:20px;align-items:center;justify-content:space-between;padding:9px 4%;color:#c6ddf0;font-size:11px;letter-spacing:.7px}.footer p{margin:0}.journey-mini{display:flex;align-items:center;gap:8px}.journey-mini button{border:0;background:none;color:#b8d5ee;font-size:11px;padding:5px 1px}.journey-mini button[aria-pressed="true"]{color:white;text-decoration:underline;text-underline-offset:5px}.journey-mini span{opacity:.4}.footer-note{color:#a9c5dc;font-size:10px}.mobile-hint{display:none}.return-current{display:inline-flex;align-items:center;gap:7px;color:#aecbe2}.return-current svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.2}
-.clean .map-title,.clean .chart-note,.clean .wordmark,.clean .level,.clean .first-tag,.clean .preview-dock,.clean .companion p,.clean .world-info{opacity:0;visibility:hidden;pointer-events:none}.clean .sea-shade{opacity:.4}.clean .companion{bottom:6%}.clean-toggle[aria-pressed="true"]{background:#e9f6ff}.view-controls{transition:opacity .25s}
-.modal{border:1px solid #fff9;border-radius:24px;padding:0;width:min(870px,calc(100vw - 40px));max-height:calc(100svh - 48px);background:#edf6fd;color:var(--ink);box-shadow:0 30px 100px #00172e66;overflow:auto}.modal::backdrop{background:#02234499;backdrop-filter:blur(8px)}.modal-head{display:flex;justify-content:space-between;align-items:center;padding:24px 28px 16px;gap:16px}.modal-head p{margin:0;font-size:11px;letter-spacing:2px;color:#56758e}.close-btn{border:1px solid #a8c3d8;border-radius:50%;width:34px;height:34px;background:transparent;color:#234a69;display:grid;place-items:center;flex:none}.close-btn:hover{background:white}.region-body{display:grid;grid-template-columns:42% 1fr;gap:30px;padding:4px 28px 28px}.region-art{min-height:310px;position:relative;overflow:hidden;border-radius:130px 130px 20px 20px;background:#c6e0f5}.region-art svg{width:100%;height:100%;position:absolute;inset:0}.region-caption{position:absolute;bottom:18px;left:16px;right:16px;text-align:center;background:#edf7ffed;border-radius:20px;padding:9px;color:#325574;font-size:11px;letter-spacing:1px}.region-copy .overline{margin:8px 0;color:#5f7f95;letter-spacing:2px}.region-copy h2{font-size:30px;margin:0 0 6px;letter-spacing:2px;font-weight:600}.region-copy .region-agent{font-size:15px;margin:0 0 18px;color:#5b7e99}.region-copy .lead{font-size:15px;line-height:1.8;color:#284e70;margin:0 0 20px}.region-copy dl{margin:0}.region-copy dt{font-size:11px;color:#5c7e96;letter-spacing:2px;margin-top:15px}.region-copy dd{margin:5px 0 0;font-size:13px;line-height:1.75;color:#234c6c}.region-status{margin:21px 0 0;padding-top:16px;border-top:1px solid #c7ddeb;font-size:11px;color:#53738c;line-height:1.8}.region-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;background:#dcecf7;gap:12px}.region-nav button{border:1px solid #96b7d0;background:transparent;color:#234c6c;padding:9px 15px;border-radius:22px;font-size:12px;display:flex;align-items:center;gap:7px}.region-nav button:disabled{opacity:.35}.region-nav span{font-size:12px;letter-spacing:3px}.setting-body{padding:0 30px 30px}.setting-body h2{font-size:30px;letter-spacing:1px;margin:0 0 10px;font-weight:600}.setting-intro{font-size:14px;line-height:1.85;max-width:660px;color:#496d89}.style-overview{display:grid;grid-template-columns:170px 1fr;gap:28px;margin:26px 0}.official-sprite{background:#123d68;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 12px}.official-sprite img{width:100%;max-width:150px}.official-sprite p{font-size:10px;letter-spacing:1px;color:#d2eafd;margin:8px 0 0}.visual-rules{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}.visual-rules h3{font-size:13px;margin:0 0 5px}.visual-rules p{font-size:12px;line-height:1.8;color:#496c87;margin:0}.palette{display:flex;flex-wrap:wrap;gap:20px;border-top:1px solid #c7dceb;border-bottom:1px solid #c7dceb;padding:16px 0}.swatch{display:flex;gap:8px;align-items:center;font-size:11px;color:#3e6481}.swatch i{width:22px;height:22px;border-radius:50%;display:block;background:var(--c);border:1px solid #779db544}.scope-note{padding:17px 20px;margin:23px 0 18px;background:#e0edf7;border-radius:13px;font-size:12px;line-height:1.9;color:#325675}.sources{font-size:11px;color:#5b7b94;line-height:1.9}.sources p{margin:6px 0}.setting-tools{display:flex;justify-content:flex-end;margin-top:16px}.motion-btn{font-size:12px}
-@media(min-width:1800px){.level{padding:16px 23px;min-width:170px}.level strong{font-size:21px}.place-name{font-size:15px}.map-title h1{font-size:72px}.preview-dock{bottom:5.4%;padding-top:24px}.selected-desc{font-size:17px}}
-@media(max-width:1100px) and (min-width:761px){.edition{display:none}.map-title p{margin-top:8px}.level{padding:9px 12px;min-width:132px;border-radius:12px}.number{width:21px;height:21px;font-size:10px}.level-top{gap:7px}.place-name{padding-left:28px}.preview-dock{left:25%;gap:12px;bottom:3.8%;padding-top:13px}.selected-meta{margin-bottom:5px}.selected-title{margin-bottom:6px}.primary-btn{padding:11px 16px;font-size:12px}.companion img{max-height:145px}.footer-note{display:none}}
-@media(max-width:760px){.experience{display:block;min-height:100svh;background:#09386b}.map-shell{width:100%;max-width:none}.map-viewport{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#77aada #164977}.atlas{width:1040px;max-width:none}.masthead{left:28px;right:auto;top:23px;width:calc(100vw - 56px);min-width:280px}.wordmark{font-size:14px;gap:8px}.edition,.divider{display:none}.top-actions{gap:5px}.quiet-btn{font-size:11px;padding:8px 10px;gap:5px}.quiet-btn svg{width:14px;height:14px}.world-info{display:none}.map-title{left:28px;top:12%}.map-title h1{font-size:38px;letter-spacing:2px}.map-title p{display:none}.clean-toggle{position:fixed;top:23px;right:22px;z-index:20}.overline{font-size:10px}.chart-note{display:none}.level{min-width:132px;padding:9px 12px;border-radius:12px}.level strong{font-size:15px}.place-name{font-size:11px;padding-left:30px}.number{width:22px;height:22px;font-size:11px}.level-top{gap:8px}.level::before{height:110px}.companion{width:150px;left:50px;bottom:1.5%}.companion img{max-height:130px}.companion p{font-size:10px}.first-tag{top:59.7%;font-size:10px}.preview-dock{position:static;display:grid;grid-template-columns:1fr auto;margin:0 22px;padding:22px 0 20px;border-top:0;gap:10px}.selected-meta{font-size:10px;gap:9px}.selected-title{font-size:22px}.selected-title span{display:block;font-size:12px;margin:5px 0 0;letter-spacing:2px}.selected-desc{font-size:13px;line-height:1.8}.primary-btn{font-size:12px;padding:12px 13px;gap:8px}.primary-btn svg{width:15px}.dock-actions small{max-width:95px;line-height:1.6}.mobile-hint{display:flex;align-items:center;justify-content:space-between;margin:0;padding:14px 22px 0;color:#d2e7f6;font-size:11px}.mobile-hint button{color:#cce2f2;background:none;border:0;border-bottom:1px solid #8fb4d0;padding:3px 0;font-size:11px}.footer{padding:18px 22px;border-top:1px solid #3d638833;display:block;background:#072e59}.journey-mini{justify-content:space-between;gap:4px;margin-bottom:14px}.journey-mini button{font-size:12px;padding:7px 2px}.footer-note{display:none}.return-current{font-size:10px}.clean .preview-dock{display:none}.modal{width:calc(100vw - 24px);max-height:calc(100svh - 28px);border-radius:19px}.modal-head{padding:18px 20px 12px}.region-body{display:block;padding:0 20px 22px}.region-art{height:180px;min-height:0;border-radius:16px;margin-bottom:22px}.region-copy h2{font-size:27px}.region-copy .lead{font-size:14px}.region-nav{padding:14px 20px}.setting-body{padding:0 22px 25px}.setting-body h2{font-size:25px}.style-overview{grid-template-columns:110px 1fr;gap:15px}.visual-rules{grid-template-columns:1fr;gap:14px}.official-sprite{height:135px;padding:10px}.official-sprite p{font-size:9px;letter-spacing:0}.palette{gap:12px}.swatch{font-size:10px}}
-/* ===== Deep-sea v2: matches 迷雾灯塔 level UI ===== */
-:root{--ink:#e2f3f6;--sea:#0b2236;--muted:#93b7c4;--line:#2f5d75;--gold:#e7c47a;--teal:#7fd6e0;color:var(--ink);background:var(--sea)}
-.experience{background:radial-gradient(ellipse at 50% 0,#1d5a7366,transparent 60%),linear-gradient(#0b2236,#0d2a40 60%,#081b2b)}
-.sea-shade{background:linear-gradient(0deg,rgba(6,20,34,.92),rgba(6,20,34,.55) 14%,rgba(6,20,34,0) 34%),linear-gradient(180deg,rgba(6,24,40,.35),rgba(6,24,40,0) 22%)}
-.wordmark{color:#e9f7f8;text-shadow:0 1px 10px #04182a99}.divider{background:#5a8ea3}.edition{color:#a9cfd8}
-.quiet-btn{border-color:#4f8aa3;background:rgba(13,42,64,.62);color:#e6f6f8}.quiet-btn:hover{background:#164a66;border-color:#9be3ea}
-.clean-toggle[aria-pressed="true"]{background:#164a66;border-color:#e7c47a}
-.map-title{left:50%;top:10.5%;transform:translateX(-50%);text-align:center}.overline{color:#9fd3dc}
-.map-title h1{color:#f3fbf9;font-size:clamp(30px,3.5vw,58px);text-shadow:0 2px 18px #04213a,0 0 40px #0b3a5599}
-.map-title p{position:static;width:auto;margin-top:8px;color:#cfeaee;text-shadow:0 1px 10px #04213a}.map-title p br{display:none}
-.chart-note{color:#a9cfd8;top:13%;text-shadow:0 1px 8px #04213a}.chart-note b{color:#f0e2bd}.compass{opacity:.8;color:#e7c47a}
-.island-glow{background:radial-gradient(ellipse,rgba(231,196,122,.22),rgba(127,214,224,.1) 45%,transparent 70%)}
-.level{border-color:rgba(127,214,224,.55);background:rgba(10,36,56,.84);color:#e6f6f8;box-shadow:0 8px 22px rgba(2,14,26,.45)}
-.level:hover{background:#15465f;border-color:#9be3ea;box-shadow:0 8px 24px #02101d88,0 0 0 3px #7fd6e022}
-.level[aria-pressed="true"]{background:linear-gradient(#f3d690,#cf9a4c);color:#1d2a33;border-color:#ffe7b0;box-shadow:0 0 0 4px #e7c47a33,0 10px 30px #02101d99}
-.level[aria-pressed="true"]::after{background:#f3d690}.first-tag{color:#f0d898;left:7%;top:61%;text-shadow:0 1px 8px #04182a}
-.companion img{filter:drop-shadow(0 14px 22px #020c18aa)}.companion p{color:#bfe0e6}
-.spark{background:radial-gradient(circle at 35% 30%,#ffffffcc,#bff2f733 55%,transparent 70%);border:1px solid #d9fbff99;box-shadow:0 0 6px 1px #9be3ea44;width:7px;height:7px;opacity:.5;animation:bubble 7s ease-in infinite;animation-delay:var(--delay)}
-.spark:nth-child(2n){width:4px;height:4px}.spark:nth-child(3n){width:10px;height:10px}
-@keyframes bubble{0%{opacity:0;transform:translate(0,0) scale(.7)}15%{opacity:.7}70%{opacity:.55}100%{opacity:0;transform:translate(6px,-70px) scale(1.05)}}
-.no-motion .spark{animation:none;opacity:.45}
-.preview-dock{color:#e2f3f6}.selected-meta{color:#a9cfd8}.stage-pill{border-color:#5fb3c4aa;color:#bfe7ec}.selected-desc{color:#cfe6ec}
-.dock-actions{display:flex;flex-direction:column;align-items:center;gap:8px}.dock-actions small{margin-top:2px;color:#a9cfd8}
-.primary-btn{background:rgba(13,42,64,.7);border-color:#5fb3c4;color:#e6f6f8}.primary-btn:hover{background:#15465f;box-shadow:0 0 22px #7fd6e033}
-.play-btn{text-decoration:none;background:linear-gradient(#ecc982,#c08a3e);border-color:#f5dca0;color:#1d2a33;box-shadow:0 6px 18px #02101d88}.play-btn:hover{background:linear-gradient(#f5d892,#cc9547);box-shadow:0 0 24px #e7c47a55}
-.play-btn svg{fill:currentColor;stroke:none;width:16px;height:16px}.play-btn[hidden]{display:none}
-.footer{color:#93b7c4}.journey-mini button{color:#a9cfd8}.journey-mini button[aria-pressed="true"]{color:#f0d898}.footer-note{color:#7fa3b2}.return-current{color:#a9cfd8}
-.modal{background:#0f2f47;color:#e6f6f8;border-color:#5fb3c4aa;box-shadow:0 30px 100px #000c18aa}.modal::backdrop{background:#03101cb3}
-.modal-head p{color:#93b7c4}.close-btn{border-color:#4f8aa3;color:#e2f3f6}.close-btn:hover{background:#164a66}
-.region-art{background:#123a52;border:1px solid #2f5d75}.region-caption{background:#0b2236e6;color:#cfe9ee}
-.region-copy .overline{color:#93b7c4}.region-copy .region-agent{color:#e7c47a}.region-copy .lead{color:#e2f3f6}.region-copy dt{color:#93b7c4}.region-copy dd{color:#cfe6ec}
-.region-status{border-top-color:#2f5d75;color:#a9cfd8}.region-nav{background:#0b2436}.region-nav button{border-color:#4f8aa3;color:#e2f3f6}.region-nav button:not(:disabled):hover{background:#164a66}
-.setting-intro{color:#b7d6de}.official-sprite{background:#0b2236;border:1px solid #2f5d75}.official-sprite p{color:#a9cfd8}
-.visual-rules h3{color:#f0e2bd}.visual-rules p{color:#b7d6de}.palette{border-color:#2f5d75}.swatch{color:#bcdbe2}.swatch i{border-color:#7fd6e055}
-.scope-note{background:#0b2436;color:#cfe9ee;border:1px solid #2f5d75}.sources{color:#93b7c4}.sources a{color:#9be3ea}
-button:focus-visible,a:focus-visible{outline-color:#e7c47a}
-@media(max-width:1100px) and (min-width:761px){.dock-actions{gap:6px}}
-@media(max-width:760px){.experience{background:#0b2236}.map-viewport{scrollbar-color:#4f8aa3 #0d2a40}.map-title{left:170px;top:11%;transform:none;text-align:left}.map-title h1{font-size:34px}.map-title .overline{display:none}.first-tag{left:4%;top:61%}.mobile-hint{color:#bfe0e6}.mobile-hint button{color:#cfe9ee;border-bottom-color:#4f8aa3}.mobile-hint .hint-actions{display:flex;gap:16px;flex:none}.mobile-hint a{color:#cfe9ee;text-decoration:none;border-bottom:1px solid #4f8aa3;padding:3px 0;font-size:11px}.mobile-hint{gap:10px}.mobile-hint>span:first-child{text-wrap:balance;word-break:keep-all}@media(max-width:359px){.mobile-hint{padding-left:16px;padding-right:16px}.mobile-hint .hint-actions{gap:10px}}.footer{background:#081c2c;border-top-color:#2f5d7566}.dock-actions small{max-width:none}}
-.top-actions a.quiet-btn{text-decoration:none;white-space:nowrap;flex:none}.top-actions a.quiet-btn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-
-/* v4：出品署名与游戏说明 */
-.producer{font-size:clamp(14px,1.2vw,19px);letter-spacing:.8px;font-weight:650;white-space:nowrap}
-.game-help{width:min(860px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;overflow:auto}
-.game-help .modal-head{padding:18px 28px 0}.game-help .modal-head p{font-size:13px;color:#9dcbd5}
-.help-body{padding:12px 28px 26px}.help-body h2{margin:0 0 12px;font-size:27px;line-height:1.3;color:#edf9fb}
-.help-lead{margin:0 0 20px;color:#a8d1db;line-height:1.8;font-size:14px}
-.help-columns{display:grid;grid-template-columns:1.05fr 1fr;gap:28px}.help-columns h3{font-size:16px;color:#f0d28b;margin:0 0 14px}
-.help-columns p{font-size:13px;line-height:1.9;margin:0 0 14px;color:#c7e2e9}.help-columns b{color:#eff8fa}
-.help-keys{margin:0;display:grid;grid-template-columns:64px 1fr;gap:12px 12px;font-size:13px;line-height:1.7}
-.help-keys dt{color:#edfafb}.help-keys dd{margin:0;color:#badde7}.help-keys kbd{display:inline-block;min-width:23px;text-align:center;padding:0 5px;border:1px solid #5b8ba0;border-bottom-width:2px;border-radius:5px;background:#14364e;font:inherit}
-.help-status{font-size:12px;color:#a2cbd7;border-top:1px solid #366078;margin:16px 0 0;padding-top:14px;line-height:1.8}
-@media(max-width:760px){.producer{font-size:13px}.game-help .modal-head{padding:12px 18px 0}.help-body{padding:12px 18px 22px}.help-body h2{font-size:22px}.help-columns{grid-template-columns:1fr;gap:24px}.help-keys{grid-template-columns:62px 1fr;gap:10px}.help-lead{font-size:13px}}
-
-/* Restored chapter help: retain the map's existing colours and modal surface. */
-.help-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 22px}
-.help-tabs button{border:1px solid #477d93;border-radius:10px;background:#12364b;color:#cbe5ed;padding:10px 7px;font:inherit;font-size:12px;line-height:1.6;cursor:pointer}
-.help-tabs button span{display:block;color:#9fc9d2;font-size:10px}
-.help-tabs button[aria-pressed="true"]{background:#e7c47a;border-color:#e7c47a;color:#142f3d}
-.help-tabs button[aria-pressed="true"] span{color:#315160}
-.help-tabs button:focus-visible{outline:2px solid #a0e4ed;outline-offset:3px}
-.help-chapter-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
-.help-chapter-head h3{font-size:21px;color:#edf9fb;margin:0}
-.help-chapter-head span{font-size:11px;border:1px solid #477d93;border-radius:20px;padding:4px 10px;white-space:nowrap;color:#b5d5df}
-.help-context{border-top:1px solid #366078;padding-top:18px;margin-top:20px}
-.help-context h3{font-size:14px;color:#f0d28b;margin:0 0 8px}
-.help-context p{font-size:13px;line-height:1.9;color:#c7e2e9;margin:0 0 16px}
-.help-body .help-status{margin-top:18px}
-@media(max-width:760px){.help-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.help-tabs button:last-child{grid-column:1/-1}.help-chapter-head h3{font-size:18px}.help-chapter-head span{font-size:10px}.help-body .help-columns{gap:14px}}
-</style>
-<style>
-/* Do not expose empty image elements or a premature play button during loading. */
-.map-loading #worldArt,.map-loading #companionImg{visibility:hidden}
-.map-loading #playLink{pointer-events:none;opacity:.55}
-.map-load-status{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);z-index:12;padding:16px 22px;border:1px solid #4f8aa3;border-radius:16px;background:#0b2236e8;color:#e6f6f8;text-align:center;max-width:calc(100% - 32px);font-size:14px}
-.map-load-status[hidden]{display:none}
-.map-load-status button{display:block;margin:12px auto 0;padding:8px 15px;border:1px solid #8bc5cf;border-radius:18px;background:#143d54;color:#e6f6f8}
-.map-load-status button[hidden]{display:none}
-</style>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c151b">
+<script>
+// Preserve bookmarked embeds of the original map.
+if(new URLSearchParams(location.search).has('embed'))location.replace('legacy-map.html'+location.search+location.hash)
+</script>
+<title>失落文明 · 追逐移动之城</title>
+<link rel="icon" href="media/seal.svg"><link rel="preload" as="image" href="media/20.webp">
+<link rel="stylesheet" href="view.css">
 </head>
 <body>
-<main class="experience" id="experience">
- <section class="map-shell" aria-label="Loopie 五关游戏地图">
-  <div class="map-viewport" id="mapViewport" tabindex="0" aria-label="群岛地图，小屏可左右滑动">
-   <div class="atlas" id="atlas">
-    <img class="world-art" id="worldArt" alt="深海谷底的五座礁石地标，从左到右依次是灯塔与沉船、气泡帘海关、贝壳剧场、双生玻璃穹顶和发光的生长花园，由一串金色珍珠光点连起。" draggable="false">
-    <div class="sea-shade"></div><div id="mapLoadStatus" class="map-load-status" role="status"><span id="mapLoadMessage">正在载入海底地图…</span><button id="mapLoadRetry" type="button" hidden>重新载入</button></div>
-    <header class="masthead">
-     <div class="wordmark producer">阿里云 AgentLoop 出品</div>
-     <div class="top-actions"><button class="quiet-btn world-info" id="worldInfo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Z M9 3v16 M15 5v16"/></svg>游戏说明</button><a class="quiet-btn world-info" id="githubRepo" href="https://github.com/aliyun/ai-agent-handbook" target="_blank" rel="noopener" title="在 GitHub 查看 ai-agent-handbook 仓库"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>GitHub</a></div>
-    </header>
-    <div class="map-title"><h1>自进化群岛</h1><p>和 Loopie 一起，<br>让每次探索，都有新的生长。</p></div>
-        <div class="sparkles" id="sparkles" aria-hidden="true"></div>
-    <div class="island-glow" id="islandGlow" style="--gx:13%;--gy:53%"></div>
-    <span class="first-tag">旅程从这里开始</span>
-    <nav id="levelMarkers" aria-label="五个关卡区域"></nav>
-    <div class="companion"><img id="companionImg" alt="潜水舱里的官方 Loopie，与关卡中的样子一致" draggable="false"></div>
-   </div>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="s-play" viewBox="0 0 24 24"><path d="M6 4L20 12 6 20Z" fill="currentColor"/></symbol>
+<symbol id="s-close" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></symbol>
+<symbol id="s-sound" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3ZM15 8Q19 12 15 16M18 5Q25 12 18 19"/></symbol>
+<symbol id="s-muted" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3ZM16 9L22 15M16 15L22 9"/></symbol>
+<symbol id="s-full" viewBox="0 0 24 24"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></symbol>
+<symbol id="s-exit" viewBox="0 0 24 24"><path d="M4 10H10V4M14 4V10H20M20 14H14V20M10 20V14H4"/></symbol>
+<symbol id="s-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20M5 9Q7 8 9 9M5 12Q7 11 9 12M15 9Q17 8 19 9"/></symbol>
+<symbol id="s-replay" viewBox="0 0 24 24"><path d="M3 4V10H9M4 9a8.3 8.3 0 1 1 .6 8"/></symbol>
+<symbol id="s-eye" viewBox="0 0 24 24"><path d="M1 12Q11-3 23 12Q12 27 1 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="s-mountains" viewBox="0 0 32 32"><path d="M1 26L11 7L22 26ZM16 15L21 6L31 26H22M7 15L11 17L14 13M21 23L25 18"/></symbol>
+<symbol id="s-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><ellipse cx="12" cy="12" rx="4.5" ry="9.3"/><path d="M3 12H21"/></symbol>
+</defs></svg>
+<main id="stage" data-view="home">
+ <div id="sky"><img id="back" alt=""><img id="art" alt="" src="media/20.webp" fetchpriority="high"><canvas id="weather"></canvas><div id="blink"></div></div>
+ <div id="shade"></div>
+ <header>
+  <div id="brand"><svg class="seal" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M26 5A27.6 27.6 0 1 0 38 5M4 31h6m44 0h6M32 57v5M14 13l3 3m33-3-3 3M9 38q5 4 11 0t12 0 12 0 11 0M13 45q4 2 9-1t10 0 10 0 9 1M22 51q5-3 10 0t10 0M15 32l7-9 4 4m12 0 4-4 7 9M23 32l9-17 9 17"/><path d="M32 0l1.8 6 5.2 2-5.2 1.5L32 15l-1.7-5.5L25 8l5.3-2zm0 23 2 7-2 3.5-2-3.5z" fill="currentColor" stroke="none"/></svg><div><b id="brandtitle">失落文明</b><span>AgentLoop</span></div></div>
+  <div id="where" hidden></div>
+  <nav><button id="collection"><img alt=""><span></span><b></b></button><button id="language"></button><button id="audio"></button><button id="full"></button><button id="unhud" hidden></button><button id="leave" hidden></button></nav>
+ </header>
+ <section id="hub">
+  <div id="copy" aria-live="polite">
+   <p class="eyebrow" id="type"></p>
+   <h1 id="title"></h1>
+   <p id="hook"></p>
+   <div class="actions"><button id="start" class="primary"></button><button id="journal" class="quiet"></button><button class="quiet" id="history" hidden></button></div>
   </div>
-  <p class="mobile-hint"><span>左右滑动看全图 · 点击岛屿查看区域</span><span class="hint-actions"><button id="mobileWorldInfo">游戏说明</button><a id="mobileGithubRepo" href="https://github.com/aliyun/ai-agent-handbook" target="_blank" rel="noopener">GitHub</a></span></p>
-  <section class="preview-dock" id="previewDock" aria-label="当前区域预览" aria-live="polite">
-   <div><div class="selected-meta"><span class="stage-pill" id="stagePill" hidden>开发中</span></div><h2 class="selected-title" id="selectedTitle">Agent 观测<span>迷雾灯塔</span></h2><p class="selected-desc" id="selectedDesc">灯光穿过海雾，原本藏起来的请求路径逐渐显现。</p></div>
-   <div class="dock-actions"><a class="primary-btn play-btn" id="playLink" href="audit-sea.html?level=1">开始探索<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg></a></div>
-  </section>
+  <div id="shelf"><div id="deck"></div></div>
  </section>
- <footer class="footer"><nav class="journey-mini" id="journeyMini" aria-label="按顺序浏览五关"></nav><p class="footer-note">地图 v0.2 · 深海版</p></footer>
+ <section id="act" hidden>
+  <div id="meters" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div id="status"><p id="voice" aria-live="polite"></p><div id="plays">
+   <div id="measure"><i></i><b></b></div>
+   <div id="keys"><button id="port" class="command"></button><button id="tap" class="command"></button><button id="starboard" class="command"></button></div>
+  </div></div>
+  <div id="outro" hidden><div class="actions"><button class="quiet" id="again"></button><button class="primary" id="forward"></button><button class="quiet" id="read"></button></div></div>
+ </section>
+ <div id="dive" hidden></div>
+ <dialog id="log"><div class="binding"><p id="logtop"></p><button id="dismiss"></button></div><h2 id="logtitle"></h2><p id="logcopy"></p><div id="contact"></div><h3 id="loglabel"></h3><p id="logDetail"></p><p id="notes"></p><button id="freeDive" class="quiet" hidden></button></dialog>
+ <div id="alert" role="status" hidden></div>
 </main>
-
-<dialog class="modal" id="worldDialog" aria-labelledby="worldTitle">
- <div class="modal-head"><p></p><button class="close-btn" data-close="worldDialog" aria-label="关闭游戏说明"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12 M18 6 6 18"/></svg></button></div>
- <article class="help-body">
-  <h2 id="worldTitle">游戏说明</h2>
-  <p class="help-lead">前三关已开放，后两关开发中。选择关卡，查看操作、探索目标与关卡介绍。</p>
-  <nav id="helpTabs" class="help-tabs" aria-label="选择关卡说明"></nav>
-  <section class="help-chapter" aria-labelledby="helpChapterTitle"><div class="help-chapter-head"><h3 id="helpChapterTitle"></h3><span id="helpChapterStatus"></span></div><p id="helpChapterScene" class="help-lead"></p>
-   <div id="helpGameplay"></div>
-   <div class="help-context"><h3>这一关对应的 Agent 能力</h3><p id="helpChapterMeaning"></p><h3>场景里的视觉线索</h3><p id="helpChapterVisual"></p></div>
-  </section>
-  <p class="help-status">第一关与第二关在同页导航切换时，各自保留本次进度；刷新页面会重新开始。后三关目前仅开放地图预览，不提供游玩入口。</p>
-  <div class="setting-tools"><button class="quiet-btn motion-btn" id="motionToggle" aria-pressed="false">关闭海底气泡</button></div>
- </article>
-</dialog>
-<script defer src="assets/e16b99cf9574e95415200b59.js"></script>
-</body>
-</html>
+<script src="field-audio.js"></script><script src="worlds.js"></script><script type="module" src="view.js"></script></body></html>

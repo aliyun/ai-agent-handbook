@@ -10,7 +10,8 @@ import { levels } from "../challenges/levels.mjs";
 import { answers } from "../problems/answers.mjs";
 
 const checkedPages = [...pages, { href: "/challenges/" },
-  ...["/games/", "/games/lighthouse.html", "/games/audit-sea.html", "/games/abyssal-sea.html", "/games/echo-theater.html"].map(href => ({ href })), ...levels
+  ...["/games/", "/games/harbour/", "/games/ridge/", "/games/expedition/", "/games/legacy-map.html",
+    "/games/lighthouse.html", "/games/audit-sea.html", "/games/abyssal-sea.html", "/games/echo-theater.html"].map(href => ({ href })), ...levels
   .filter(level => level.status === "available")
   .map(level => ({ href: `/challenges/${level.id}/` }))];
 const base = process.env.SITE_BASE || "/ai-agent-handbook/";
@@ -46,6 +47,8 @@ for (const page of checkedPages) {
   if (page.href === "/games/audit-sea.html") {
     assert.ok(selectedText(doc, "title").includes("边界海关"), "导航宿主必须有页面标题");
     assert.equal(select(doc, "#firstLayer, #seaLayer, #thirdLayer, #mapLayer").length, 4, "导航宿主必须包含地图和三关独立图层");
+  } else if (page.href === "/games/harbour/") {
+    assert.ok(selectedText(doc, "title") && select(doc, "#dock").length, "沉港自由潜游必须包含标题和渲染容器");
   } else assert.ok(select(doc, "h1").length, `Missing page title: ${page.href}`);
   if (pages.includes(page))
     assert.equal(select(doc, "h1").length, 1, `Every book page must have one H1: ${page.href}`);
@@ -270,9 +273,23 @@ for (const level of levels) {
   }
 }
 const gameDir = path.join(output, "games");
-assert.deepEqual(readdirSync(gameDir).sort(),
-  ["assets", "abyssal-sea.html", "audit-sea.html", "echo-theater.html", "index.html", "lighthouse.html", "release.json", "three.LICENSE.txt"].sort(),
-  "游戏发布四份轻量入口、静态素材目录、发布清单和第三方许可证");
+const gameSource = path.join(root, "public", "games");
+const gameFiles = dir => readdirSync(dir, { recursive: true, withFileTypes: true })
+  .filter(entry => entry.isFile()).map(entry => path.relative(dir, path.join(entry.parentPath, entry.name))).sort();
+const publishedGameFiles = gameFiles(gameDir);
+assert.deepEqual(publishedGameFiles, gameFiles(gameSource), "静态游戏目录必须完整发布，不得混入额外文件");
+for (const name of publishedGameFiles) {
+  const bytes = readFileSync(path.join(gameDir, name));
+  assert.ok(bytes.equals(readFileSync(path.join(gameSource, name))), `静态游戏文件未原样复制：${name}`);
+  if (/\.(?:html|js|css|json|txt|svg)$/.test(name)) {
+    assert.ok(bytes.toString().split(/\r?\n/).every(line => Buffer.byteLength(line) < 2097152),
+      `静态游戏文本行必须能被强制安全扫描器完整读取：${name}`);
+  }
+}
+for (const name of ["view.js", "traces.js", "ridge/descent.json", "ridge/whiteout.json", "ridge/three-LICENSE.txt",
+  "harbour/credits.txt", "harbour/media/light.png", "harbour/media/ambience.mp3"]) {
+  assert.ok(publishedGameFiles.includes(name), `五境缺少必要文件：${name}`);
+}
 const gameRelease = JSON.parse(readFileSync(path.join(gameDir, "release.json"), "utf8"));
 assert.equal(gameRelease.version, "v24");
 assert.deepEqual(gameRelease.playableChapters, [1, 2, 3], "前三关开放");
@@ -298,7 +315,7 @@ for (const [name, metadata] of Object.entries(gameRelease.assets)) {
 }
 assert.equal(gameRelease.assets[gameRelease.music.staticAsset].publishedSHA256, gameRelease.music.sha256,
   "两关必须继续使用原版原创音乐字节");
-for (const page of ["index.html", "audit-sea.html", "abyssal-sea.html", "lighthouse.html", "echo-theater.html"]) {
+for (const page of ["index.html", "legacy-map.html", "audit-sea.html", "abyssal-sea.html", "lighthouse.html", "echo-theater.html"]) {
   const html = readFileSync(path.join(gameDir, page), "utf8");
   assert.ok(Buffer.byteLength(html) < 65000, `游戏入口 HTML 必须保持轻量：${page}`);
   assert.ok(!/data:(image|audio)\//.test(html), `游戏图片和音频必须独立加载：${page}`);
@@ -333,7 +350,8 @@ assert.deepEqual(gameRelease.secondChapter.targets,{pearl:20,shell:12});
 assert.deepEqual(gameRelease.secondChapter.landmarks,['castle','lighthouse','wreck']);
 assert.ok(gameRuntime.includes('hostSuspended') && gameRuntime.includes('loopie-sea'),
   '离开第二关应暂停其更新和绘制，保留独立子层状态');
-const mapPage = readFileSync(path.join(gameDir, "index.html"), "utf8");
+const mapPage = readFileSync(path.join(gameDir, "legacy-map.html"), "utf8");
+assert.ok(gameRuntime.includes("legacy-map.html?embed=1"), "旧版游戏宿主必须继续加载旧版地图，而不是新版选关页");
 assert.ok(mapPage.includes('id="githubRepo" href="https://github.com/aliyun/ai-agent-handbook" target="_blank" rel="noopener"') &&
   mapPage.includes('id="mobileGithubRepo" href="https://github.com/aliyun/ai-agent-handbook" target="_blank" rel="noopener"') &&
   !mapPage.includes("返回手册"),

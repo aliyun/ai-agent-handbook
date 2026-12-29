@@ -39,7 +39,7 @@ function openMap() {
   activate(); $('mapLayer').hidden = false; $('mapLayer').inert = false;
   $('mapLayer').tabIndex = 0; $('mapLayer').setAttribute('aria-hidden', 'false');
   $('shell').classList.add('map-open');
-  if (!$('mapLayer').getAttribute('src')) $('mapLayer').src = 'index.html?embed=1';
+  if (!$('mapLayer').getAttribute('src')) $('mapLayer').src = 'legacy-map.html?embed=1';
   mapPost(mapState());
   clearTimeout(timer); timer = setTimeout(() => { mapBusy = false; $('shell').classList.add('map-settled'); mapPost({ type: 'focus' }); $('mapLayer').focus(); }, 180);
 }

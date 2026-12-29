@@ -393,7 +393,7 @@ document.addEventListener('fullscreenchange',()=>{const on=!!document.fullscreen
 window.addEventListener('blur',()=>{clearInput();pause();});document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInput();pause();}});
 window.addEventListener('keydown',e=>{if(hostSuspended||e.key!=='Tab'||mapOpen)return;if(!$('overlay').hidden){e.preventDefault();$('start').focus();}});
 // v6 满窗布局：16:9 逻辑画面按窗口等比放大；比例差 ≤12% 时铺满（裁少量边缘），否则留边
-const shell=$('shell'),worldEl=$('world'),stage=$('stage'),mapLayer=$('mapLayer'),MAP_URL='index.html';
+const shell=$('shell'),worldEl=$('world'),stage=$('stage'),mapLayer=$('mapLayer'),MAP_URL='legacy-map.html';
 shell.tabIndex=-1;mapLayer.inert=true;
 const TOUCH=matchMedia('(pointer: coarse)'),ACTIVE=['playing','dying','finishing','piping'];
 let view={s:1,l:0,t:0,w:W,h:H,vw:W,vh:H,vis:[0,0,0,0],portrait:false},islandPos=null;
