@@ -20,12 +20,48 @@ function button(k,icon,desc,bare=true){
  let el=$(k);el.innerHTML=(icon?svg(icon):'')+(bare?'':desc);el.setAttribute('aria-label',desc);if(bare)el.title=desc
 }
 function msg(line,time=2.2){clearTimeout(timer);hide('alert',!line);put('alert',line);if(line)timer=setTimeout(()=>hide('alert'),time*1000)}
+let stars;
+function renderGithubStars(){
+ if(!stars)return;
+ const language=t('zh-CN','en-US');
+ const spoken=stars.count!==undefined?stars.count.toLocaleString(language):t('约 ','about ')+stars.display;
+ const label=t(`GitHub 项目仓库，${spoken} 个 Star`,`GitHub repository, ${spoken} ${stars.count===1?'star':'stars'}`);
+ put('github-stars',stars.display);hide('github-stars',false);
+ $('github').setAttribute('aria-label',label);$('github').title=label;
+}
+async function loadGithubStars(){
+ const repo='aliyun/ai-agent-handbook';
+ const get=async url=>{
+  const response=await fetch(url,{credentials:'omit',signal:AbortSignal.timeout(3000)});
+  if(!response.ok)throw Error('Star count unavailable');
+  return response;
+ };
+ try{
+  const {stargazers_count:count}=await (await get('https://api.github.com/repos/'+repo)).json();
+  if(!Number.isSafeInteger(count)||count<0)throw Error('Invalid Star count');
+  const display=new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(count);
+  stars={display,count};
+ }catch{
+  // The shared Shields cache can still supply a count when GitHub rate-limits the browser.
+  try{
+   const svg=await (await get('https://img.shields.io/github/stars/'+repo+'?label=')).text();
+   const doc=new DOMParser().parseFromString(svg,'image/svg+xml');
+   if(doc.documentElement.localName!=='svg')return;
+   const figure=[...doc.getElementsByTagNameNS('http://www.w3.org/2000/svg','text')]
+    .map(node=>node.textContent.trim()).find(text=>/^(?:\d+|\d+(?:\.\d+)?[kmbt])$/i.test(text));
+   if(!figure)return;
+   stars={display:figure.toUpperCase(),count:/^\d+$/.test(figure)?Number(figure):undefined};
+  }catch{return;}
+ }
+ renderGithubStars();
+}
 function legend(){
  document.documentElement.lang=english?'en':'zh-Hans'
  const brand=t('智能体进化探险游戏','Agent Evolution Adventure')
  document.title=loc(worlds[id].name)+' · '+brand
  put('brandtitle',brand)
  put('brandcredit',t('阿里云 AgentLoop 出品','By Alibaba Cloud AgentLoop'))
+ renderGithubStars()
  button('language','globe',t('EN','中'),false);$('language').setAttribute('aria-label',t('English','中文'))
  button('audio',enabled?'sound':'muted',enabled?t('静音','Mute'):t('开启声音','Unmute'))
  $('audio').setAttribute('aria-pressed',String(enabled))
@@ -231,6 +267,7 @@ function tick(now){
  if(now-lastPaint>(mode==='play'?16:33)){elements(acc);lastPaint=now;acc=0}
 }
 folder(id);requestAnimationFrame(tick)
+loadGithubStars()
 if(q.has('collection'))$('collection').click()
 else if(q.has('trace')&&(id===2||getRun(id)))showLast()
 else if(id===2&&['sample','chapter'].includes(q.get('audit')))openAudit(true,q.get('audit')==='chapter',q.get('seal')==='loopie')

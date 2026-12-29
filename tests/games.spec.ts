@@ -4,6 +4,13 @@ import { test, expect, type Page } from "@playwright/test";
 // CI without WebGPU still exercises failure recovery and the other chapters.
 test.describe.configure({ timeout: 180_000 });
 
+const githubApi = 'https://api.github.com/repos/aliyun/ai-agent-handbook';
+const starsBadge = 'https://img.shields.io/github/stars/aliyun/ai-agent-handbook?label=';
+test.beforeEach(async ({ page }) => {
+  await page.route(githubApi, route => route.abort());
+  await page.route(starsBadge, route => route.abort());
+});
+
 const snapshot = (page: Page) => page.evaluate(() => (window as any).__auditSea.snapshot());
 async function ready(page: Page) {
   await page.waitForFunction(() => (window as any).__auditSea?.snapshot().ready);
@@ -83,8 +90,13 @@ for (const width of [1440, 390]) {
 for (const width of [320, 375, 390, 1440]) {
   test(`Five Worlds: bilingual game branding and GitHub fit at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
+    await page.route(githubApi, route => route.fulfill({ json: { stargazers_count: 4621 } }));
     await page.goto('games/');
-    const github = page.getByRole('link', { name: 'GitHub', exact: true });
+    const github = page.locator('#github');
+    const counter = page.locator('#github-stars');
+    await expect(counter).toHaveText('4.6K');
+    await expect(counter).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole('link', { name: 'GitHub 项目仓库，4,621 个 Star' })).toBeVisible();
     await expect(github).toHaveAttribute('href', 'https://github.com/aliyun/ai-agent-handbook');
     await expect(github).toHaveAttribute('target', '_blank');
     await expect(github).toHaveAttribute('rel', 'noopener');
@@ -110,6 +122,8 @@ for (const width of [320, 375, 390, 1440]) {
       await expect(page.locator('#brandcredit')).toBeInViewport({ ratio: 1 });
       await expect(page).toHaveTitle(new RegExp(` · ${brand}$`));
       await expect(github).toBeInViewport({ ratio: 1 });
+      await expect(counter).toHaveText('4.6K');
+      await expect(github).toHaveAccessibleName(brand.startsWith('Agent') ? 'GitHub repository, 4,621 stars' : 'GitHub 项目仓库，4,621 个 Star');
       expect(await page.locator('header').evaluate(header => {
         const brand = header.querySelector('#brand')!.getBoundingClientRect();
         const nav = header.querySelector('nav')!.getBoundingClientRect();
@@ -127,6 +141,33 @@ for (const width of [320, 375, 390, 1440]) {
     }
   });
 }
+
+test('Five Worlds: GitHub stars refresh and fall back without breaking the link', async ({ page }) => {
+  let count: number | null = 4621;
+  let badge = '4.7k';
+  await page.route(githubApi, route => count === null
+    ? route.fulfill({ status: 403, json: { message: 'API rate limit exceeded' } })
+    : route.fulfill({ json: { stargazers_count: count } }));
+  await page.route(starsBadge, route => route.fulfill({
+    contentType: 'image/svg+xml', body: `<svg xmlns="http://www.w3.org/2000/svg"><text>${badge}</text></svg>`,
+  }));
+  await page.goto('games/?lang=en');
+  const counter = page.locator('#github-stars');
+  const repo = page.locator('#github');
+  await expect(counter).toHaveText('4.6K');
+  count = 710;
+  await page.reload();
+  await expect(counter).toHaveText('710');
+  count = null;
+  await page.reload();
+  await expect(counter).toHaveText('4.7K');
+  await expect(repo).toHaveAccessibleName('GitHub repository, about 4.7K stars');
+  badge = 'unavailable';
+  await Promise.all([page.waitForResponse(starsBadge), page.reload()]);
+  await expect(counter).toBeHidden();
+  await expect(repo).toHaveAccessibleName('GitHub');
+  await expect(repo).toHaveAttribute('href', 'https://github.com/aliyun/ai-agent-handbook');
+});
 
 test('Five Worlds: Kunlun saves the descent and reopens it in both languages', async ({ page }) => {
   const errors: string[] = [];

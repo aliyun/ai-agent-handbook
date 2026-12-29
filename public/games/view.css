@@ -136,7 +136,8 @@ iframe{width:100%;height:100%;border:0;display:block}
 @media(max-aspect-ratio:6/5){#copy{max-width:94%}#copy .actions{gap:7px}#copy .actions button{font-size:14px;padding:0 14px;min-width:0}}
 @media(max-width:600px){#collection img{width:28px;height:28px}#collection{gap:4px}#collection b{font-size:12px}#brand .seal{display:none}#brand b{font-size:.94rem}:lang(en) #brand b{font-size:.75rem}#copy .actions button{font-size:13px;padding-inline:12px}}
 @media(max-width:415px){#full{display:none}#brand b{letter-spacing:.06em}#copy .actions button{padding-inline:10px}}
-@media(max-width:840px){#github{padding-inline:0}#github span{display:none}}
+#github-stars{color:var(--sun);font-size:.81rem;font-variant-numeric:tabular-nums}
+@media(max-width:840px){#github{padding-inline:0}#github .github-name{display:none}#github:has(#github-stars:not([hidden])){padding-inline:9px}}
 @media(max-width:630px){#github{height:40px;min-width:40px}}
 #stage[data-view=home] header{flex-wrap:wrap;gap:8px}
 #stage[data-view=home] header nav{margin-left:auto}
