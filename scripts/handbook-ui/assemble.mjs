@@ -52,7 +52,7 @@ for (const id of ['Q01','Q06','Q11','Q31']) assert(answers[id]?.challenge && byI
 assert(!library.questions.some(q=>/[<>]/.test(q.title+topics[q.t])),'Review markup in catalog titles.')
 assert(!checks.some(s=>/[<>]/.test(s)),'Review markup in check labels.')
 const allFiles=['index.html','problems/index.html','about.html','contents.html','en/index.html',
- 'en/problems/index.html','challenges/index.html','games/index.html','handbook-guide-2026.png','handbook-atlas-2026.webp']
+ 'en/problems/index.html','challenges/index.html','games/index.html','handbook-guide-tutorials-2026.png','handbook-atlas-2026.webp']
 allFiles.forEach(ensure)
 for(const rel of ['index.html','problems/index.html']){
   for(const [,dest] of template(rel).matchAll(/data-go="([^"]+)"/g))

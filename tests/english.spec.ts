@@ -294,7 +294,7 @@ test("localized About pages retain their project illustrations", async ({ page }
   const base = process.env.SITE_BASE || "/ai-agent-handbook/";
   await page.goto("about.html");
   const chinese = page.locator(".vp-doc");
-  for (const [name, alt] of [["handbook-guide-2026.png", /项目架构/], ["handbook-atlas-2026.webp", /难题分布图/] ] as const) {
+  for (const [name, alt] of [["handbook-guide-tutorials-2026.png", /项目架构.*教程/], ["handbook-atlas-2026.webp", /难题分布图/]] as const) {
     const figure = chinese.locator(`img[src="${base}${name}"]`);
     await expect(figure).toHaveAttribute("alt", alt);
     await figure.scrollIntoViewIfNeeded();
@@ -304,7 +304,7 @@ test("localized About pages retain their project illustrations", async ({ page }
   await page.goto("en/about.html");
   const english = page.locator(".vp-doc");
   for (const [name, alt, route] of [
-    ["handbook-guide-2026.png", /project map/, "en/"],
+    ["handbook-guide-tutorials-2026.png", /project map.*tutorials/, "en/"],
     ["handbook-atlas-2026.webp", /engineering problem map/, "en/problems/"],
   ] as const) {
     const figure = english.locator(`img[src="${base}${name}"]`);
@@ -313,11 +313,24 @@ test("localized About pages retain their project illustrations", async ({ page }
     await figure.scrollIntoViewIfNeeded();
     await expect.poll(() => figure.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
   }
-  await expect(english.locator("table").first().locator("tbody td:first-child")).toHaveText([
-    "Work through the tutorials", "See what teams do in production", "Look up an engineering problem",
-    "Try an online lab", "Follow how developers put agents to work",
+  const modules = english.locator("table").first().locator("tbody td:first-child a");
+  const expectedModules = [
+    ["Tutorials", "en/reading-guide.html"],
+    ["Engineering Problem Library", "en/problems/"],
+    ["Engineering Labs (in Chinese)", "challenges/"],
+    ["Agent Evolution Adventure", "games/?lang=en"],
+    ["Case Studies", "en/cases/"],
+    ["Toolkit & Skills", "en/#tools"],
+  ];
+  await expect(modules).toHaveText(expectedModules.map(([name]) => name));
+  for (const [index, [, route]] of expectedModules.entries()) {
+    await expect(modules.nth(index)).toHaveAttribute("href", `https://aliyun.github.io/ai-agent-handbook/${route}`);
+  }
+  await expect(english.locator("h2")).toHaveText([
+    /Project Overview/, /Tutorial Contents/, /Engineering Problem Library/, /Contributing/, /Contributors/,
   ]);
-  await expect(english.locator('[id="_3-table-of-contents"]')).toHaveCount(1);
+  await expect(english.locator('#tutorial-contents > [id="_3-table-of-contents"]')).toHaveCount(1);
+  await expect(english.locator('#tutorial-contents > [id="table-of-contents"]')).toHaveCount(1);
   await expect(english.getByRole("heading", { name: /Roadmap|Failure Case Library/ })).toHaveCount(0);
 });
 

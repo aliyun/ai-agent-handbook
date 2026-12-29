@@ -61,7 +61,7 @@ test('移动图谱与图文资源',async({page,request})=>{
   await expect(page.locator('#sum')).toHaveText(String(num))
   await page.getByRole('button',{name:'清除筛选',exact:true}).click()
   await expect(page.locator('#sum')).toHaveText(String(db.qs.length))
-  for(const url of ['handbook-guide-2026.png','handbook-atlas-2026.webp','handbook-ui/assets/problem-atlas.webp']){
+  for(const url of ['handbook-guide-tutorials-2026.png','handbook-atlas-2026.webp','handbook-ui/assets/problem-atlas.webp']){
     const response=await request.get(url)
     expect(response.ok()).toBeTruthy()
     expect(response.headers()['content-type']).toMatch(/^image\//)

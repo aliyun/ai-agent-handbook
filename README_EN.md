@@ -4,39 +4,24 @@
 
 **From models to reliable agent systems**
 
-An open-source engineering handbook maintained by Alibaba Cloud and the community. It combines a structured learning path with practical lessons from running agents in production. We publish updates every week.
+An agent engineering handbook maintained by Alibaba Cloud and the community. Follow structured tutorials and learn from problems teams face when running agents in production. We publish updates every week.
 
 [Read online in English](https://aliyun.github.io/ai-agent-handbook/en/) · [Download the English and Chinese PDFs](https://github.com/aliyun/ai-agent-handbook/releases/tag/V1.0.0)
 
-[![AI Agent Handbook project map (Chinese labels): the handbook connects structured learning, the Engineering Problem Library, online labs, and the planned Toolkit & Skills.](https://aliyun.github.io/ai-agent-handbook/handbook-guide-2026.png)](https://aliyun.github.io/ai-agent-handbook/en/)
+[![AI Agent Handbook project map (Chinese labels): the handbook connects tutorials, the Engineering Problem Library, online labs, and the planned Toolkit & Skills.](https://aliyun.github.io/ai-agent-handbook/handbook-guide-tutorials-2026.png)](https://aliyun.github.io/ai-agent-handbook/en/)
 
-## Where to Start
+## Project Overview
 
-| What you want to do | Where to start |
+| Module | Description |
 | --- | --- |
-| Work through the tutorials | Start with [Architecture](https://aliyun.github.io/ai-agent-handbook/en/architecture/) and [Building](https://aliyun.github.io/ai-agent-handbook/en/build/). The handbook spans seven parts and 30 chapters for self-study, teaching, or reading groups. |
-| See what teams do in production | The [case studies](https://aliyun.github.io/ai-agent-handbook/en/cases/) bring together lessons from Alibaba Cloud's own teams and its customers. |
-| Look up an engineering problem | The [Engineering Problem Library](https://aliyun.github.io/ai-agent-handbook/en/problems/) collects recurring, verifiable problems reported by widely used open-source projects and developer communities around the world. |
-| Try an online lab | Work through [refund timeouts](https://aliyun.github.io/ai-agent-handbook/challenges/01-refund-timeout/), [checkpoint recovery](https://aliyun.github.io/ai-agent-handbook/challenges/02-resume/), [memory scope](https://aliyun.github.io/ai-agent-handbook/challenges/03-memory/), or [call costs](https://aliyun.github.io/ai-agent-handbook/challenges/04-efficiency/) (labs in Chinese). Edit the agent logic, run the tests, and see what changes. |
-| Follow how developers put agents to work | We track adoption through ongoing in-person developer meetups. Read the [January–July 2026 developer survey](https://aliyun.github.io/ai-agent-handbook/en/survey/archive/2026-original.html) and the [November 2026 developer survey](https://aliyun.github.io/ai-agent-handbook/en/survey.html). |
+| [Tutorials](https://aliyun.github.io/ai-agent-handbook/en/reading-guide.html) | Covers the full agent lifecycle: architecture, building, runtime, governance, and optimization. |
+| [Engineering Problem Library](https://aliyun.github.io/ai-agent-handbook/en/problems/) | Recurring, verifiable engineering problems from widely used open-source projects and developer communities around the world. |
+| [Engineering Labs (in Chinese)](https://aliyun.github.io/ai-agent-handbook/challenges/) | Edit the agent logic, run tests, and see whether your changes work across different scenarios. |
+| [Agent Evolution Adventure](https://aliyun.github.io/ai-agent-handbook/games/?lang=en) | Unwind with a three-minute round. |
+| [Case Studies](https://aliyun.github.io/ai-agent-handbook/en/cases/) | Lessons from Alibaba Cloud's own teams and customers. |
+| [Toolkit & Skills](https://aliyun.github.io/ai-agent-handbook/en/#tools) | In development. |
 
-[Toolkit & Skills](https://aliyun.github.io/ai-agent-handbook/#tools) is still in development. You can also try [Agent Evolution Adventure](https://aliyun.github.io/ai-agent-handbook/games/?lang=en) to see how agents improve through repeated attempts.
-
-## Agent Engineering Problem Map
-
-This map brings together engineering problems reported by developers working with widely used open-source projects around the world. The image has Chinese labels; select it to open the English Engineering Problem Library.
-
-[![Agent engineering problem map: colored contours mark engineering domains, dots represent individual problems, and gold diamonds represent checks that apply across domains.](./public/handbook-atlas-2026.webp)](https://aliyun.github.io/ai-agent-handbook/en/problems/)
-
-## Project Background
-
-In September 2025, we published the [AI-Native Application Architecture White Paper](https://developer.aliyun.com/ebook/8479). It broke down key concepts and engineering challenges across the full DevOps lifecycle, from architecture and technology choices to engineering practice, operations, and optimization.
-
-As models and agent technologies have advanced, more teams are asking: Can agents take on critical tasks? How do we keep systems stable, secure, and performant while controlling costs as we move beyond a pilot? When multiple agents are part of core business workflows, how should they work with people?
-
-We restructured the white paper and began maintaining it as an open-source project. Questions raised by real-world case studies can become entries in the Problem Library. Reproducible scenarios can become labs. The problems readers discover in those labs or in their own projects inform the next update.
-
-## Table of Contents
+## Tutorial Contents
 
 The titles link to the English reading site. The source directories contain the Chinese Markdown files. Some newer material is available only in Chinese.
 
@@ -53,6 +38,12 @@ The titles link to the English reading site. The source directories contain the 
 | [Optimization](https://aliyun.github.io/ai-agent-handbook/en/optimization/) | [`05-optimization/`](./05-optimization/) | 17–24 | Build continuous improvement loops for both models and agents. |
 | [Practice](https://aliyun.github.io/ai-agent-handbook/en/cases/) | [`06-case-study/`](./06-case-study/) | 25–29, plus special topics on Decision Models, Personal Agents, FDE, Agent Usage Experience, and [RSI (Chinese only)](https://aliyun.github.io/ai-agent-handbook/cases/rsi/) | Enterprise cases, domain applications, emerging agent infrastructure, structured decision-making, Personal Agent observations, FDE engineering practices, agent usage experience, and RSI architecture selection and tuning. |
 | [Conclusion and Outlook](https://aliyun.github.io/ai-agent-handbook/en/outlook/) | [`07-conclusion/`](./07-conclusion/) | 30 | From agentic applications to an Agentic OS. |
+
+## Engineering Problem Library
+
+Explore agent engineering problems reported by developers working with widely used open-source projects around the world. Select the map to open the English library.
+
+[![Agent engineering problem map: colored contours mark engineering domains, dots represent individual problems, and gold diamonds represent checks that apply across domains.](./public/handbook-atlas-2026.webp)](https://aliyun.github.io/ai-agent-handbook/en/problems/)
 
 ## Contributing
 

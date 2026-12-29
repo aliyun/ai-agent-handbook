@@ -52,12 +52,14 @@ for (const page of checkedPages) {
   } else assert.ok(select(doc, "h1").length, `Missing page title: ${page.href}`);
   if (pages.includes(page))
     assert.equal(select(doc, "h1").length, 1, `Every book page must have one H1: ${page.href}`);
-  for (const [currentId, oldId] of Object.entries(legacyHeadingIds[page.href] || {})) {
+  for (const [currentId, oldIds] of Object.entries(legacyHeadingIds[page.href] || {})) {
     const current = select(doc, `${headingSelector}[id]`).filter(el => attr(el, "id") === currentId);
-    const legacy = select(doc, "[id]").filter(el => attr(el, "id") === oldId);
     assert.equal(current.length, 1, `Missing current heading: ${page.href}#${currentId}`);
-    assert.equal(legacy.length, 1, `Missing or duplicated legacy anchor: ${page.href}#${oldId}`);
-    assert.equal(legacy[0].parent, current[0], `Legacy anchor must target its heading: ${page.href}#${oldId}`);
+    for (const oldId of [oldIds].flat()) {
+      const legacy = select(doc, "[id]").filter(el => attr(el, "id") === oldId);
+      assert.equal(legacy.length, 1, `Missing or duplicated legacy anchor: ${page.href}#${oldId}`);
+      assert.equal(legacy[0].parent, current[0], `Legacy anchor must target its heading: ${page.href}#${oldId}`);
+    }
   }
   for (const element of select(doc, "a[href], img[src], script[src], link[href]")) {
     const raw = attr(element, "href") || attr(element, "src");

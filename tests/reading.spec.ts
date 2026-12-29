@@ -69,7 +69,7 @@ test("November survey preserves source prose, static charts and the archived edi
     "README_EN.md": [...openingRoutes, "/architecture/"].map(route => `](https://aliyun.github.io/ai-agent-handbook/en${route})`),
   };
   for (const [name, markers] of Object.entries(readmeLinks)) {
-    const heading = name === "README.md" ? /^## 章节目录$/m : /^## Table of Contents$/m;
+    const heading = name === "README.md" ? /^## 教程目录$/m : /^## Tutorial Contents$/m;
     const contents = readSource(name).split(heading)[1]?.split(/^## /m)[0] || "";
     const offsets = markers.map(marker => {
       expect(contents, `${name} contents includes ${marker}`).toContain(marker);

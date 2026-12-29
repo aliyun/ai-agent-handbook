@@ -5,16 +5,16 @@ import { getPage, readSource, resolveBookLink, resolveEnglishProblemLink, root }
 // Keys are stable public page URLs and the current generated heading IDs.
 export const legacyHeadingIds = {
   "/about.html": {
-    "项目背景": "_1-项目背景",
-    "从哪里开始": "_2-推荐使用姿势",
-    "章节目录": "_3-章节目录",
+    "项目简介": ["从哪里开始", "_2-推荐使用姿势", "项目背景", "_1-项目背景"],
+    "教程目录": ["章节目录", "_3-章节目录"],
+    "工程难题库": "agent-工程难题分布图",
     "欢迎一起共建": "欢迎贡献",
     "贡献者": "_5-贡献者",
   },
   "/en/about.html": {
-    "where-to-start": "_2-how-to-use-the-handbook",
-    "project-background": "_1-project-background",
-    "table-of-contents": "_3-table-of-contents",
+    "project-overview": ["where-to-start", "_2-how-to-use-the-handbook", "project-background", "_1-project-background"],
+    "tutorial-contents": ["table-of-contents", "_3-table-of-contents"],
+    "engineering-problem-library": "agent-engineering-problem-map",
     "contributors": "_5-contributors",
   },
   "/architecture/chapter-01.html": {
@@ -161,9 +161,9 @@ export function bookMarkdown(md) {
       ? headingOpen(tokens, index, options, env, self)
       : self.renderToken(tokens, index, options);
     const page = getPage(env.relativePath || "");
-    const oldId = legacyHeadingIds[page?.href]?.[tokens[index].attrGet("id")];
+    const oldIds = legacyHeadingIds[page?.href]?.[tokens[index].attrGet("id")];
     const alternateId = alternateHeadingId(page, tokens, index, env);
-    return html + [oldId, alternateId].filter(Boolean)
+    return html + [oldIds, alternateId].flat().filter(Boolean)
       .map(id => `<span id="${md.utils.escapeHtml(id)}"></span>`).join("");
   };
 
@@ -183,8 +183,8 @@ export function bookMarkdown(md) {
           const src = token.attrGet("src");
           const isAbout = page.source === "README.md" || page.originalSource === "README_EN.md";
           // GitHub README uses the published URL; About serves the same image from this build.
-          token.attrSet("src", isAbout && src === "https://aliyun.github.io/ai-agent-handbook/handbook-guide-2026.png"
-            ? "/handbook-guide-2026.png"
+          token.attrSet("src", isAbout && src === "https://aliyun.github.io/ai-agent-handbook/handbook-guide-tutorials-2026.png"
+            ? "/handbook-guide-tutorials-2026.png"
             : resolveBookLink(src, page.originalSource === "README_EN.md" ? page.originalSource : page.source));
         }
         if (token.children) walk(token.children);
