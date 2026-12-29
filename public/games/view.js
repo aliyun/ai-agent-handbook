@@ -163,7 +163,7 @@ window.addEventListener('keydown',e=>{
  if(readingLog||e.ctrlKey||e.altKey||e.metaKey||$('log').open||mode==='dive')return
  if(k==='escape')return
  if(e.repeat){if(accel(k))e.preventDefault();return}
- if(e.target.tagName==='BUTTON'&&accel(k))return
+ if(accel(k)&&e.target.closest?.('button,a[href]'))return
  if(k==='m')return $('audio').click()
  if(mode==='home'){
   if(accel(k)){e.preventDefault();start()}

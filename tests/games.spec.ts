@@ -88,6 +88,18 @@ for (const width of [320, 375, 390, 1440]) {
     await expect(github).toHaveAttribute('href', 'https://github.com/aliyun/ai-agent-handbook');
     await expect(github).toHaveAttribute('target', '_blank');
     await expect(github).toHaveAttribute('rel', 'noopener');
+    if (width === 1440) {
+      const repo = 'https://github.com/aliyun/ai-agent-handbook';
+      await page.context().route(repo, route => route.fulfill({ body: 'GitHub' }));
+      await github.focus();
+      const [popup] = await Promise.all([
+        page.waitForEvent('popup', { timeout: 10_000 }),
+        page.keyboard.press('Enter'),
+      ]);
+      await expect(popup).toHaveURL(repo);
+      await popup.close();
+      await expect(page.locator('#stage')).toHaveAttribute('data-view', 'home');
+    }
     const languages = [
       ['智能体进化探险游戏', '阿里云 AgentLoop 出品', ['深海疾潜', '双板速降', '悬轨矿车', '雨林漂流', '山地骑行']],
       ['Agent Evolution Adventure', 'By Alibaba Cloud AgentLoop', ['Subsea sprint', 'Alpine skiing', 'Rail cart', 'Whitewater kayak', 'Mountain biking']],
