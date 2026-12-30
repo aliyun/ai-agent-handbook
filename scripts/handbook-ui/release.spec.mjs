@@ -196,7 +196,10 @@ test('英文题库搜索框在明暗模式下保持边界对比度与焦点提�
       const [low,high]=[luminance(border),luminance(adjacent)].sort((a,b)=>a-b)
       expect((high+.05)/(low+.05),colorScheme).toBeGreaterThanOrEqual(3)
     }
-    await field.locator('input').focus()
+    const search=field.getByRole('searchbox')
+    await expect(search).toBeEnabled()
+    await search.focus()
+    await expect(search).toBeFocused()
     const accent=await field.locator('svg').evaluate(element=>getComputedStyle(element).color)
     expect(accent).not.toBe(border)
     await expect(field).toHaveCSS('border-top-color',accent)
