@@ -61,12 +61,11 @@ const { frontmatter, page } = useData();
 @media(max-width:355px){.hb-brand{font-size:14px}}
 
 .problem-field-guide {
-  --field-guide-line: #dedfda;
+  --field-guide-line: var(--hb-line);
   --vp-c-divider: var(--field-guide-line);
   --vp-c-gutter: var(--field-guide-line);
   --vp-nav-height: 68px;
 }
-.dark .problem-field-guide { --field-guide-line: #39443e; }
 .problem-field-guide .VPNavBarSearch { display: none; }
 .problem-field-guide .VPNavBar .container { max-width: 1460px; }
 .problem-field-guide .VPNavBarTitle .title { font: 23px Georgia, 'Times New Roman', serif; letter-spacing: -.55px; }

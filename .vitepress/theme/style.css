@@ -1,14 +1,24 @@
+@import "../../scripts/handbook-ui/site/assets/handbook-colors.css";
+
 :root {
-  --vp-c-brand-1: #26705a;
-  --vp-c-brand-2: #338269;
-  --vp-c-brand-3: #276b57;
-  --vp-c-brand-soft: rgba(38, 112, 90, 0.1);
-  --vp-c-bg: #faf9f6;
-  --vp-c-bg-alt: #f2f1ed;
-  --vp-c-bg-soft: #f2f1ed;
-  --vp-c-bg-elv: #fff;
-  --vp-c-text-1: #252f2c;
-  --vp-c-text-2: #606b65;
+  --vp-c-brand-1: var(--hb-accent);
+  --vp-c-brand-2: var(--hb-accent-hover);
+  --vp-c-brand-3: var(--hb-button);
+  --vp-c-brand-soft: var(--hb-soft);
+  --vp-c-bg: var(--hb-canvas);
+  --vp-c-bg-alt: var(--hb-tint);
+  --vp-c-bg-soft: var(--hb-tint);
+  --vp-c-bg-elv: var(--hb-surface);
+  --vp-c-text-1: var(--hb-ink);
+  --vp-c-text-2: var(--hb-secondary);
+  --vp-c-text-3: var(--hb-muted);
+  --vp-c-divider: var(--hb-line);
+  --vp-c-gutter: var(--hb-line);
+  --vp-c-border: var(--hb-border);
+  --vp-c-default-soft: var(--hb-soft);
+  --vp-button-brand-hover-bg: var(--hb-button-hover);
+  --vp-button-brand-active-bg: var(--hb-button);
+  --vp-code-color: var(--hb-accent);
   --vp-font-family-base:
     Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -25,18 +35,6 @@
 }
 .book-home .part-card {
   color: var(--vp-c-text-1);
-}
-.dark {
-  --vp-c-brand-1: #8ec9ad;
-  --vp-c-brand-2: #a0d6bc;
-  --vp-c-brand-3: #367c63;
-  --vp-c-brand-soft: rgba(142, 201, 173, 0.12);
-  --vp-c-bg: #191e1c;
-  --vp-c-bg-alt: #141916;
-  --vp-c-bg-soft: #222925;
-  --vp-c-bg-elv: #242d27;
-  --vp-c-text-1: #e1e6e0;
-  --vp-c-text-2: #a9b6ac;
 }
 html[data-reading-size="small"] {
   --reading-font-size: 15px;
@@ -82,8 +80,17 @@ html[data-reading-size="large"] {
   letter-spacing: -0.5px;
 }
 .VPNavBarTitle .logo {
-  height: 26px;
+  height: 32px;
   margin-right: 10px;
+}
+/* Keep chapter selection readable without changing line breaks or column width. */
+.VPSidebarItem.is-active > .item > .link {
+  background: var(--hb-soft);
+  box-shadow: 0 0 0 3px var(--hb-soft);
+  border-radius: 4px;
+}
+.VPSidebarItem.is-active > .item > .link .text {
+  color: var(--hb-accent);
 }
 .VPSidebarItem .text {
   line-height: 1.7 !important;
@@ -237,7 +244,7 @@ html[data-reading-size="large"] {
   color: #fff;
 }
 .book-button.primary:hover {
-  background: var(--vp-c-brand-2);
+  background: var(--hb-button-hover);
   color: #fff;
 }
 .book-button.secondary {

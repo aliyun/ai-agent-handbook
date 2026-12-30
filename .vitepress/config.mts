@@ -104,7 +104,6 @@ export default defineConfig({
       "link",
       { rel: "icon", type: "image/svg+xml", href: `${base}favicon.svg` },
     ],
-    ["meta", { name: "theme-color", content: "#f8f7f3" }],
     ["meta", { property: "og:type", content: "book" }],
     ["meta", { property: "og:site_name", content: "AI Agent Handbook" }],
     ["style", { id: "book-math-styles" }, mathStyles],

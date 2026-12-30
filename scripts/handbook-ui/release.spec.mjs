@@ -152,6 +152,57 @@ test.beforeEach(async({page})=>{
   await page.route(starsBadge,route=>route.abort())
 })
 
+for(const locale of ['', 'en/']){
+  test(`${locale || 'zh/'} 首页与章节共用书标和明暗配色`,async({page,request,baseURL})=>{
+    const assets=await Promise.all(['favicon.svg','handbook-ui/assets/mark.svg'].map(async path=>{
+      const response=await request.get(new URL(path,baseURL).href)
+      expect(response.ok()).toBe(true)
+      return (await response.text()).trim()
+    }))
+    expect(assets[0]).toBe(assets[1])
+    for(const colorScheme of ['light','dark']){
+      await page.emulateMedia({colorScheme})
+      await page.goto('./'+locale)
+      const colors=await page.evaluate(()=>({
+        ink:getComputedStyle(document.querySelector('#home h1')).color,
+        bg:getComputedStyle(document.body).backgroundColor,
+        accent:getComputedStyle(document.querySelector('#nav a[aria-current]')).color,
+      }))
+      expect(colors.ink).not.toBe(colors.accent)
+      await page.goto(locale+'architecture/chapter-01.html')
+      await expect(page.locator('.vp-doc h1').first()).toHaveCSS('color',colors.ink)
+      await expect(page.locator('body')).toHaveCSS('background-color',colors.bg)
+      await expect(page.locator('.font-controls [aria-pressed="true"]')).toHaveCSS('color',colors.accent)
+      await expect(page.locator('.VPSidebarItem.is-active > .item > .link .text').first()).toHaveCSS('color',colors.accent)
+    }
+  })
+}
+
+test('英文题库搜索框在明暗模式下保持边界对比度与焦点提示',async({page})=>{
+  const luminance=color=>color.match(/\d+/g).slice(0,3).map(Number).reduce((sum,channel,i)=>{
+    const c=channel/255
+    return sum+[.2126,.7152,.0722][i]*(c<=.04045?c/12.92:((c+.055)/1.055)**2.4)
+  },0)
+  for(const colorScheme of ['light','dark']){
+    await page.emulateMedia({colorScheme})
+    await page.goto('en/problems/')
+    const field=page.locator('.catalog-search')
+    const {border,fill,canvas}=await field.evaluate(element=>({
+      border:getComputedStyle(element).borderTopColor,
+      fill:getComputedStyle(element).backgroundColor,
+      canvas:getComputedStyle(document.body).backgroundColor,
+    }))
+    for(const adjacent of [fill,canvas]){
+      const [low,high]=[luminance(border),luminance(adjacent)].sort((a,b)=>a-b)
+      expect((high+.05)/(low+.05),colorScheme).toBeGreaterThanOrEqual(3)
+    }
+    await field.locator('input').focus()
+    const accent=await field.locator('svg').evaluate(element=>getComputedStyle(element).color)
+    expect(accent).not.toBe(border)
+    await expect(field).toHaveCSS('border-top-color',accent)
+  }
+})
+
 test('首页 GitHub Star 数随接口更新，深色与窄屏下仍在导航内',async({page},info)=>{
   let count=4584
   await page.route(githubApi,route=>route.fulfill({json:{stargazers_count:count}}))

@@ -1,0 +1,31 @@
+/* One palette for the standalone home/catalog and the VitePress reader. */
+:root {
+  --hb-canvas: #fff;
+  --hb-surface: #fff;
+  --hb-ink: #101e37;
+  --hb-secondary: #54647d;
+  --hb-muted: #677892;
+  --hb-line: #e4ebf5;
+  --hb-border: #c8d5eb;
+  --hb-tint: #f6f9fe;
+  --hb-soft: #edf3ff;
+  --hb-accent: #245ef5;
+  --hb-accent-hover: #1845d7;
+  --hb-button: #245ef5;
+  --hb-button-hover: #1845d7;
+  --hb-scrim: #101e3780;
+}
+:root.dark, :root[data-theme="dark"] {
+  --hb-canvas: #101727;
+  --hb-surface: #152239;
+  --hb-ink: #f2f6ff;
+  --hb-secondary: #c4cee0;
+  --hb-muted: #a1b2ca;
+  --hb-line: #2b3b56;
+  --hb-border: #425779;
+  --hb-tint: #141f33;
+  --hb-soft: #1e3358;
+  --hb-accent: #8daeff;
+  --hb-accent-hover: #b5caff;
+  --hb-scrim: #050a16aa;
+}

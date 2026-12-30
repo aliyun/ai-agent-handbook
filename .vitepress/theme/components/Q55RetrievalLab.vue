@@ -257,9 +257,9 @@ const checked = ref([])
 
 <style scoped>
 .lab, .review {
-  --q55-border: #828984;
-  --q55-accent: #185740;
-  --q55-accent-bg: #e8f5ec;
+  --q55-border: var(--hb-muted);
+  --q55-accent: var(--hb-accent);
+  --q55-accent-bg: var(--hb-soft);
   --q55-action-text: #fff;
   --q55-danger: #9c2828;
   --q55-danger-bg: #fff1ed;
@@ -269,10 +269,7 @@ const checked = ref([])
   overflow-wrap: anywhere;
 }
 .dark .lab, .dark .review {
-  --q55-border: #888e89;
-  --q55-accent: #9dedbc;
-  --q55-accent-bg: #1e392d;
-  --q55-action-text: #152920;
+  --q55-action-text: var(--hb-canvas);
   --q55-danger: #ffc0b6;
   --q55-danger-bg: #412a29;
   --q55-badge: #ffe0a0;
