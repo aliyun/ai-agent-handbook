@@ -62,6 +62,14 @@ for (const name of ["legacy-map.html", "lighthouse.html", "audit-sea.html", "ech
   assert.ok(existsSync(path.join(distDir, runtime)), `${name} 引用的运行时不存在`);
   assert.doesNotMatch(html, /file:\/\/|\/Users\//, `${name} 不得包含本机路径`);
 }
+for (const page of ["index.html", "legacy-map.html"]) {
+  const html = readFileSync(path.join(distDir, page), "utf8");
+  assert.ok(html.includes('href="./handbook-stars.css"'), `${page} 缺少本地 Star 样式引用`);
+  assert.ok(html.includes('src="./handbook-stars.js"'), `${page} 缺少本地 Star 模块引用`);
+}
+for (const name of ["handbook-stars.css", "handbook-stars.js", "handbook-github.svg"]) {
+  assert.deepEqual(readFileSync(path.join(distDir, name)), readFileSync(path.join(root, "public", name)), `${name} 未同步到独立游戏预览`);
+}
 for (const name of readdirSync(sourceDir, { recursive: true }).filter(file => /\.m?js$/.test(file))) {
   const text = readFileSync(path.join(sourceDir, name), "utf8");
   assert.doesNotMatch(text, /file:\/\/|\/Users\//, `${name} 不得包含本机路径`);

@@ -226,7 +226,7 @@ input{flex:1;min-width:0;outline:none;border:0;background:none}
  .top .brand{font-size:.94rem;gap:5px}.top .brand img{width:27px;height:27px}
  .actions{gap:2px}.actions .language{width:27px}.search-trigger{padding-inline:4px}
 }
-@media(max-width:386px){.actions .github{display:none}.btn{font-size:.84rem;padding-inline:10px}.heading .links{gap:9px}.heading .links a{font-size:.8rem}.topic{font-size:.78rem}.stat span:last-child{font-size:.7rem}.map{width:100%;margin:0}.intro h1{font-size:10vw}.node small{font-size:.58rem;right:-3px}.n3 strong{letter-spacing:-.03em}.cta{gap:8px}.q-row>div{gap:9px}}
+@media(max-width:386px){.btn{font-size:.84rem;padding-inline:10px}.heading .links{gap:9px}.heading .links a{font-size:.8rem}.topic{font-size:.78rem}.stat span:last-child{font-size:.7rem}.map{width:100%;margin:0}.intro h1{font-size:10vw}.node small{font-size:.58rem;right:-3px}.n3 strong{letter-spacing:-.03em}.cta{gap:8px}.q-row>div{gap:9px}}
 @media(hover:none),(max-width:760px){.hint{display:none}}
 @media(max-width:760px){.node:after{inset:0}.intro p{text-wrap:balance}.node strong{font-size:clamp(.875rem,3.4vw,.97rem)}.intro h1{letter-spacing:-.06em}}
 /* Keep the same grid with both locales; allow longer English labels to wrap. */
@@ -277,4 +277,23 @@ input{flex:1;min-width:0;outline:none;border:0;background:none}
  #problems .q-row>div{margin-left:41px;gap:5px 12px;font-size:.81rem}
  #problems .q-row>div span:not(:last-child):after{margin-left:12px}
  #problems .q-row>a:first-child{gap:7px}
+}
+
+/* Keep the repository link and the language switch visible on small screens. */
+@media(max-width:430px){
+ .top .github-with-stars{gap:4px;padding-inline:2px}
+ .top .github-stars{font-size:.75rem}
+ .top .brand{font-size:.86rem;gap:4px}
+ .top .brand img{width:23px;height:23px}
+}
+@media(max-width:386px){
+ .top .brand{font-size:.81rem}
+ .top:has(.language) .brand img{display:none}
+}
+@media(max-width:354px){
+ .top .brand img{display:none}
+ .top:has(.language) .brand{font-size:.75rem}
+ .top .actions{gap:0}
+ .top .circle:not(.github){width:26px}
+ .top .github svg{width:17px;height:17px}
 }

@@ -32,6 +32,15 @@ mkdirSync(gameDir, { recursive: true });
 cpSync(publicDir, distDir, { recursive: true });
 mkdirSync(distAssets, { recursive: true });
 
+// Pages serves these beside /games/; the standalone preview serves games at its root.
+for (const name of ["handbook-stars.css", "handbook-stars.js", "handbook-github.svg"]) {
+  cpSync(path.join(root, "public", name), path.join(distDir, name));
+}
+for (const name of ["index.html", "legacy-map.html"]) {
+  const file = path.join(distDir, name);
+  writeFileSync(file, readFileSync(file, "utf8").replaceAll('"../handbook-stars.', '"./handbook-stars.'));
+}
+
 const pages = {
   "legacy-map.html": readFileSync(path.join(distDir, "legacy-map.html"), "utf8"),
   "lighthouse.html": readFileSync(path.join(distDir, "lighthouse.html"), "utf8"),

@@ -123,6 +123,9 @@ const rewriteHtml=(rel,inner,english=false)=>{
    return `data-go="${route}" href="${root+route}"`
  }).replaceAll('data-issue>', 'data-issue href="https://github.com/aliyun/ai-agent-handbook/issues">')
    .replace(/try\{document\.documentElement\.dataset\.theme=.*?\}catch\(e\)\{\}/,`try{${appearance}}catch(e){}`)
+ page=page.replace('</head>',`<link rel="stylesheet" href="${root}handbook-stars.css">
+<script type="module" src="${root}handbook-stars.js"></script>
+</head>`)
  const lang=inner?'../en/problems/':english?'../':'en/'
  const link='<link rel="alternate" hreflang="'+(english?'zh-CN':'en')+'" href="'+lang+'">'
  page=page.replace('</head>',link+'\n</head>')

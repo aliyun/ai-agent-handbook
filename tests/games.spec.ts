@@ -37,6 +37,7 @@ for (const width of [1440, 390]) {
     const errors: string[] = [];
     page.on("pageerror", e => errors.push(e.message));
     await page.setViewportSize({ width, height: 900 });
+    await page.route(githubApi, route => route.fulfill({ json: { stargazers_count: 4621 } }));
     await page.goto("./");
     const links = page.locator(width === 1440 ? ".hb-nav" : ".hb-end");
     const labs = links.getByRole("link", { name: width === 1440 ? "在线工程实验" : "在线实验", exact: true });
@@ -78,7 +79,8 @@ for (const width of [1440, 390]) {
     await page.screenshot({ path: `test-results/game-map-${width}.png` });
     const repo = page.locator(width === 390 ? "#mobileGithubRepo" : "#githubRepo");
     await expect(repo).toBeVisible();
-    await expect(repo).toHaveText("GitHub");
+    await expect(repo).toHaveAccessibleName("GitHub 项目仓库，4,621 个 Star");
+    await expect(repo.locator(".hb-count")).toHaveText("4.6K");
     await expect(repo).toHaveAttribute("href", "https://github.com/aliyun/ai-agent-handbook");
     await expect(repo).toHaveAttribute("target", "_blank");
     await expect(repo).toHaveAttribute("rel", "noopener");

@@ -2,9 +2,9 @@
   "version": "v24",
   "files": {
     "legacy-map.html": {
-      "sourceSHA256": "4016138f8967e8e1a0586c7dd21ac418c2905c1d55f95d454f9ead030cffbb7e",
-      "publishedSHA256": "4016138f8967e8e1a0586c7dd21ac418c2905c1d55f95d454f9ead030cffbb7e",
-      "bytes": 29358
+      "sourceSHA256": "c44f18b0ac867fb735dae6608e62a70f406d81b3ca609f8de6cfd0094522cf55",
+      "publishedSHA256": "c44f18b0ac867fb735dae6608e62a70f406d81b3ca609f8de6cfd0094522cf55",
+      "bytes": 29341
     },
     "lighthouse.html": {
       "sourceSHA256": "eeff9e8dc335e1cebebe7b01cdeeb5850e56cf49445146670df8b374be17278c",

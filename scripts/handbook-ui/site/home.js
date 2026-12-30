@@ -18,42 +18,6 @@ if(legacyMap&&!english){
  if(['criteria','sources','sample'].includes(sheet))p.set('sheet',sheet);
  location.replace(dest.href);
 }
-async function showGithubStars(){
- const counter=document.querySelector('#github-stars');
- const link=counter.closest('a');
- const repo='aliyun/ai-agent-handbook';
- const get=async url=>{
-  const response=await fetch(url,{credentials:'omit',signal:AbortSignal.timeout(3000)});
-  if(!response.ok)throw new Error('Star count unavailable');
-  return response;
- };
- let compact, spoken;
- try{
-  const {stargazers_count:count}=await (await get('https://api.github.com/repos/'+repo)).json();
-  if(!Number.isSafeInteger(count)||count<0)throw new Error('Invalid star count');
-  compact=new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(count);
-  spoken=count.toLocaleString(tr('zh-CN','en-US'));
- }catch{
-  // Shields shares a cache across visitors, so GitHub's anonymous API limit
-  // does not hide the counter for everyone on a shared network.
-  try{
-   const svg=await (await get('https://img.shields.io/github/stars/'+repo+'?label=')).text();
-   const doc=new DOMParser().parseFromString(svg,'image/svg+xml');
-   if(doc.documentElement.localName!=='svg')return;
-   const number=[...doc.getElementsByTagNameNS('http://www.w3.org/2000/svg','text')]
-    .map(node=>node.textContent.trim()).find(text=>/^(?:\d+|\d+(?:\.\d+)?[kmbt])$/i.test(text));
-   if(!number)return;
-   compact=number.toUpperCase();
-   spoken=/[A-Z]$/.test(compact)?tr('约 ','about ')+compact:Number(compact).toLocaleString(tr('zh-CN','en-US'));
-  }catch{return;}
- }
- counter.textContent=compact;
- counter.hidden=false;
- const label=tr(`GitHub 项目仓库，${spoken} 个 Star`,`GitHub repository, ${spoken} ${spoken==='1'?'star':'stars'}`);
- link.setAttribute('aria-label',label);
- link.title=label;
-}
-showGithubStars();
 const stats=[[chapters.length,tr('白皮书章节','Chapters'),'BookOpenText','learn'],[21,tr('实践案例','Case studies'),'BriefcaseBusiness','cases'],[questions.length,tr('工程难题','Problems'),'CircleHelp','problems'],[labs.length,tr('在线实验','Labs'),'FlaskConical','labs'],[all('#community [data-go]').length,tr('调研报告','Surveys'),'ChartColumn','community']];
 $('#coverage').textContent=topics.length;
 $('.stats').innerHTML=stats.map(([count,txt,key,go],idx)=>'<a class="stat" href="'+(go==='problems'?catalogPath:'#'+go)+'">'+metric(key,idx)+'<div><strong>'+count+'</strong><span>'+txt+'</span></div></a>').join('');

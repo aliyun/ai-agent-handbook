@@ -1,10 +1,11 @@
 <script setup>
 import DefaultTheme from "vitepress/theme";
 import { useData } from "vitepress";
+import RepositoryStars from "./components/RepositoryStars.vue";
 import ReaderTools from "./components/ReaderTools.vue";
 import { useBookLocale } from "./locale";
 const { isEnglish, localLink } = useBookLocale();
-const { frontmatter } = useData();
+const { frontmatter, page } = useData();
 </script>
 
 <template>
@@ -24,6 +25,7 @@ const { frontmatter } = useData();
       </nav>
       <a v-if="frontmatter.pageClass === 'problem-field-guide'" class="field-guide-handbook-link" :href="localLink('/contents.html')">{{ isEnglish ? 'Handbook' : '工程手册' }}</a>
     </template>
+    <template #nav-bar-content-after><RepositoryStars v-if="!page.isNotFound" /></template>
     <template #nav-screen-content-before>
       <a v-if="frontmatter.pageClass === 'handbook-landing'" class="field-guide-handbook-link-mobile" :href="isEnglish ? 'https://github.com/aliyun/ai-agent-handbook/blob/main/README_EN.md' : 'https://github.com/aliyun/ai-agent-handbook#readme'" target="_blank" rel="noopener noreferrer">GitHub README</a>
       <a v-if="frontmatter.pageClass === 'problem-field-guide'" class="field-guide-handbook-link-mobile" :href="localLink('/contents.html')">{{ isEnglish ? 'Handbook' : '工程手册' }}</a>
@@ -44,6 +46,8 @@ const { frontmatter } = useData();
 </template>
 
 <style>
+/* Keep VitePress's original navigation on the not-found page. */
+.Layout:has(.VPNavBar .hb-stars) :is(.VPNavBarSocialLinks, .VPNavScreenSocialLinks) { display: none; }
 .hb-brand{font:bold 20px Georgia,'Times New Roman',serif;letter-spacing:-.65px;white-space:nowrap;margin-left:6px}
 .hb-nav{display:none}
 @media(min-width:1100px){
@@ -88,10 +92,5 @@ const { frontmatter } = useData();
   .problem-field-guide .VPNavBarAppearance { display: flex; align-items: center; }
   .problem-field-guide .VPNavBar .VPNavBarAppearance::before { display: none; }
   .problem-field-guide .VPNavScreenAppearance { display: none; }
-}
-@media (min-width: 371px) and (max-width: 767px) {
-  .problem-field-guide .VPNavBarSocialLinks { display: flex; align-items: center; margin-right: 0; }
-  .problem-field-guide .VPNavBarAppearance + .VPNavBarSocialLinks::before { display: none; }
-  .problem-field-guide .VPNavScreenSocialLinks { display: none; }
 }
 </style>

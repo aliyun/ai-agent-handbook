@@ -5,6 +5,11 @@ import { createHash } from "node:crypto";
 import { pages, parts, readingOrder, sidebar, root, readSource, resolveBookLink, normalizeTitle } from "../.vitepress/book.mjs";
 import { legacyHeadingIds } from "../.vitepress/markdown.mjs";
 
+test.beforeEach(async ({ page }) => {
+  await page.route('https://api.github.com/repos/aliyun/ai-agent-handbook', route => route.abort());
+  await page.route('https://img.shields.io/github/stars/aliyun/ai-agent-handbook?label=', route => route.abort());
+});
+
 const usageTopic = () => parts.find(part => part.id === "cases")!.pages.find(page => page.chapter === "agent-usage-experience")!;
 const sha256 = (value: string | Buffer) => createHash("sha256").update(value).digest("hex");
 const novemberSurveyTitle = "AI Agent 开发者调研报告（2026年11月）";
@@ -1118,7 +1123,7 @@ for (const width of [1440, 390]) {
       const nav = page.locator(width < 700 ? ".VPNavScreen" : ".VPNavBar");
       await expect(nav.getByRole("link", { name: "在线工程实验" })).toBeVisible();
       await expect(nav.getByRole("link", { name: "游戏闯关", exact: true })).toBeVisible();
-      await expect(nav.getByRole("link", { name: "GitHub 仓库" })).toBeVisible();
+      await expect(page.locator(".VPNavBar").getByRole("link", { name: "GitHub 项目仓库" })).toBeVisible();
       await expect(nav.getByRole("switch")).toBeVisible();
       if (width < 700) {
         await page.locator(".VPNavBarHamburger").click();

@@ -99,6 +99,7 @@ export default defineConfig({
     return page ? page.route + ".md" : source;
   },
   head: [
+    ["link", { rel: "stylesheet", href: `${base}handbook-stars.css` }],
     [
       "link",
       { rel: "icon", type: "image/svg+xml", href: `${base}favicon.svg` },

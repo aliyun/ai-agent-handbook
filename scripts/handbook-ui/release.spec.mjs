@@ -165,21 +165,96 @@ test('首页 GitHub Star 数随接口更新，深色与窄屏下仍在导航内'
   await expect(page.locator('html')).toHaveAttribute('data-theme','dark')
   await page.screenshot({animations:'disabled',clip:{x:0,y:0,width:1440,height:75},path:info.outputPath('github-stars-dark.png')})
   const language=page.getByRole('link',{name:'English',exact:true})
-  for(const width of [1231,1141,1101,981,431,387,390]){
+  for(const width of [1231,1141,1101,981,431,387,390,375,360,320]){
     await page.setViewportSize({width,height:820})
     await expect(link).toBeInViewport({ratio:1})
     await expect(language).toBeInViewport({ratio:1})
     expect((await language.boundingBox()).x).toBeLessThan((await page.locator('#theme').boundingBox()).x)
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true)
   }
-  await page.screenshot({clip:{x:0,y:0,width:390,height:66},path:info.outputPath('github-stars-mobile.png')})
+  await page.screenshot({clip:{x:0,y:0,width:320,height:66},path:info.outputPath('github-stars-mobile.png')})
   count=730
   await page.reload()
   await expect(counter).toHaveText('730')
   await expect(page.getByRole('link',{name:'GitHub 项目仓库，730 个 Star'})).toBeVisible()
 })
 
-test('GitHub 限流时显示备用计数，备用也不可用时保留链接',async({page})=>{
+const sampleSlug=db.qs.find(q=>q.i==='Q01').slug
+const starRoutes={
+  '中英文首页和难题库':['./','en/','problems/','en/problems/'],
+  '中英文阅读页及企业实践':['contents.html','en/contents.html','problems/'+sampleSlug+'.html','en/problems/'+sampleSlug+'.html','architecture/chapter-01.html','cases/chapter-25/agentmate-managed.html'],
+  '实验和游戏':['challenges/','challenges/01-refund-timeout/','games/','games/?lang=en','games/legacy-map.html'],
+}
+for(const [group,routes] of Object.entries(starRoutes)){
+  test(group+'统一显示 GitHub Star 数',async({page})=>{
+    let hits=0
+    await page.route(githubApi,route=>{
+      hits++
+      return route.fulfill({json:{stargazers_count:4646}})
+    })
+    await page.setViewportSize({width:390,height:844})
+    for(const path of routes){
+      const before=hits
+      await page.goto(path,{waitUntil:'domcontentloaded'})
+      const name=path.startsWith('en/')||path.endsWith('?lang=en')?'GitHub repository, 4,646 stars':'GitHub 项目仓库，4,646 个 Star'
+      const link=page.getByRole('link',{name,exact:true})
+      await expect(link,path).toHaveAttribute('href',githubRepo)
+      await expect(link,path).toHaveAttribute('target','_blank')
+      await expect(link,path).toBeInViewport({ratio:1})
+      await expect(link.locator('.hb-count'),path).toHaveText('4.6K')
+      expect(hits-before,path).toBe(1)
+      if(path==='en/problems/'){
+        await page.setViewportSize({width:320,height:740})
+        await expect(page.locator('.VPNavBarHamburger')).toBeInViewport({ratio:1})
+        await expect(link).toBeInViewport({ratio:1})
+      }
+    }
+  })
+}
+
+test('数量在前台刷新，后台暂停，回到过期的页面立即刷新',async({page})=>{
+  await page.clock.install()
+  let hits=0
+  await page.route(githubApi,route=>route.fulfill({json:{stargazers_count:[4599,4651,4999][hits++]}}))
+  await page.goto('problems/')
+  const counter=page.locator('#github-stars')
+  await expect(counter).toHaveText('4.6K')
+  await page.clock.fastForward(120000)
+  await expect(counter).toHaveText('4.7K')
+  const hide=value=>page.evaluate(hidden=>{
+    Object.defineProperty(document,'hidden',{value:hidden,configurable:true})
+    document.dispatchEvent(new Event('visibilitychange'))
+  },value)
+  await hide(true)
+  await page.clock.fastForward(240000)
+  expect(hits).toBe(2)
+  await hide(false)
+  await expect(counter).toHaveText('5.0K')
+  expect(hits).toBe(3)
+})
+
+test('阅读页切章不重复请求，404 保留原入口且不请求计数',async({page})=>{
+  let hits=0
+  await page.route(githubApi,route=>{
+    hits++
+    return route.fulfill({json:{stargazers_count:4646}})
+  })
+  await page.setViewportSize({width:1440,height:900})
+  await page.goto('404.html')
+  await expect(page.getByRole('link',{name:'GitHub 仓库',exact:true})).toHaveAttribute('href',githubRepo)
+  await expect(page.locator('#github-stars')).toHaveCount(0)
+  expect(hits).toBe(0)
+  await page.goto('architecture/chapter-01.html')
+  const count=page.locator('#github-stars')
+  await expect(count).toHaveText('4.6K')
+  await page.locator('.VPDocFooter a.next').click()
+  await expect(page).toHaveURL(/architecture\/chapter-02\.html$/)
+  await expect(count).toHaveText('4.6K')
+  expect(hits).toBe(1)
+})
+
+test('GitHub 限流时显示备用计数，刷新失败保留读数，首次失败保留链接',async({page})=>{
+  await page.clock.install()
   await page.route(githubApi,route=>route.fulfill({status:403,json:{message:'API rate limit exceeded'}}))
   let body='<svg xmlns="http://www.w3.org/2000/svg"><text>4.6k</text></svg>'
   await page.route(starsBadge,route=>route.fulfill({contentType:'image/svg+xml',body}))
@@ -188,6 +263,8 @@ test('GitHub 限流时显示备用计数，备用也不可用时保留链接',as
   await expect(counter).toHaveText('4.6K')
   await expect(page.getByRole('link',{name:'GitHub 项目仓库，约 4.6K 个 Star'})).toHaveAttribute('href',githubRepo)
   body='<svg xmlns="http://www.w3.org/2000/svg"><text>unavailable</text></svg>'
+  await Promise.all([page.waitForResponse(starsBadge),page.clock.fastForward(120000)])
+  await expect(counter).toHaveText('4.6K')
   await Promise.all([page.waitForResponse(starsBadge),page.reload()])
   await expect(counter).toBeHidden()
   await expect(page.getByRole('link',{name:'GitHub 项目仓库',exact:true})).toHaveAttribute('href',githubRepo)
@@ -270,7 +347,7 @@ test('双语首页共用结构，英文入口与题库筛选保持本地化',asy
     await page.setViewportSize({width,height:900})
     await expect(lang,`Language switch at ${width}px`).toBeInViewport({ratio:1})
     expect((await lang.boundingBox()).x).toBeLessThan((await page.locator('#theme').boundingBox()).x)
-    if(width>386)await expect(github,`GitHub stars at ${width}px`).toBeInViewport({ratio:1})
+    await expect(github,`GitHub stars at ${width}px`).toBeInViewport({ratio:1})
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`No overflow at ${width}px`).toBe(true)
   }
   await page.setViewportSize({width:390,height:844})

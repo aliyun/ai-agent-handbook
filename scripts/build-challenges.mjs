@@ -24,7 +24,16 @@ const cards = levels.map(level => `<article class="level ${level.status}" data-l
 <p>${escape(level.description)}</p>
 <div class="level-action">${level.status === "available" ? `<a class="enter" href="${level.id}/" aria-label="进入第 ${level.number} 关：${escape(level.title)}">进入第 ${escape(level.number)} 关 <span aria-hidden="true">→</span></a>` : '<span class="planned-note">敬请期待</span>'}</div>
 </article>`).join("\n");
-writeFileSync(new URL("index.html", output), readFileSync(new URL("index.html", source), "utf8").replace("__LEVEL_CARDS__", cards));
+function addRepositoryStars(html, root) {
+  const link = '<a class="hb-stars" href="https://github.com/aliyun/ai-agent-handbook" target="_blank" rel="noopener noreferrer" aria-label="GitHub 项目仓库" title="GitHub"><span class="hb-count" id="github-stars" data-star-count hidden aria-hidden="true"></span></a>';
+  const result = html.replace(/<a href="https:\/\/github\.com\/aliyun\/ai-agent-handbook"[^>]*>GitHub ↗<\/a>/, link);
+  assert.notEqual(result, html, "未找到实验导航的 GitHub 链接");
+  return result.replace("</head>", `<link rel="stylesheet" href="${root}handbook-stars.css">
+<script type="module" src="${root}handbook-stars.js"></script>
+</head>`);
+}
+const hub = readFileSync(new URL("index.html", source), "utf8").replace("__LEVEL_CARDS__", cards);
+writeFileSync(new URL("index.html", output), addRepositoryStars(hub, "../"));
 
 function unexport(file) {
   const names = [];
@@ -59,7 +68,7 @@ root.RefundSim = root.ChallengeSim; // 保留第一关的既有脚本接口。
     .replaceAll("__LEVEL_ID__", level.id)
     .replaceAll("__LEVEL_VERSION__", level.version);
   assert.ok(!/__LEVEL_[A-Z_]+__/.test(html), `未替换的关卡占位符：${level.id}`);
-  writeFileSync(new URL("index.html", dest), html);
+  writeFileSync(new URL("index.html", dest), addRepositoryStars(html, "../../"));
   for (const file of ["app.js", "worker.js", "logo.svg"]) copyFileSync(new URL(file, folder), new URL(file, dest));
   // 共用同一份已固定版本的解释器与许可证，避免各关卡重复维护第三方源码。
   const vendor = new URL("01-refund-timeout/vendor/", source);
