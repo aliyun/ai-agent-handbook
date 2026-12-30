@@ -1578,9 +1578,39 @@
       "terms": "错标 真值 标注错误 评测集里的标准答案出错了，如何发现？ 参考答案 ground truth ground_truth 错误率 25% 重算 时间窗口 零错误 评测数据质量",
       "advanced": false,
       "chapterHref": "/cases/chapter-25/aiops-agent-evaluation.html"
+    },
+    {
+      "id": "Q63",
+      "title": "两个 Agent 都提交成功了，为什么改动还是被覆盖了？",
+      "topic": "多 Agent 协作",
+      "first": "先分诊两个窗口是否共用工作目录：共享目录用独立 worktree 或原子锁加基线复核；独立分支无冲突合并不等于语义一致，在合并结果上校验版本依赖。",
+      "test": "第二个窗口拿不到锁有明确提示；绕过锁的旧基线回写被拦；异常退出后锁可恢复且重读基线；A 的修改保留、B 的修改生效、无关改动正常并行；v2 应用配 v1 清单判不一致并重新生成。",
+      "refs": [
+        {
+          "key": "gh46",
+          "rel": "生产复盘"
+        }
+      ],
+      "alias": [],
+      "terms": "多窗口 并行改仓库 覆盖 worktree 防撞车锁 基线复核 语义合并 版本清单不一致 concurrent overwrite repo lock baseline",
+      "advanced": false,
+      "atlasChecks": ["comparison", "version"],
+      "chapterHref": "/run/chapter-08.html"
     }
   ],
   "sources": {
+    "gh46": {
+      "channel": "GitHub Issues",
+      "kind": "生产复盘",
+      "label": "ai-agent-handbook #46",
+      "origin": "社区贡献",
+      "project": "社区生产环境",
+      "note": "多个人机协作窗口共用工作目录改同一仓库，后写入的旧快照把先提交的版本号改动回退，双方均提交成功。事后固化为仓库级防撞车锁加基线复核，未再复发。",
+      "url": "https://github.com/aliyun/ai-agent-handbook/issues/46",
+      "checked": "2026-12-30",
+      "verification": "已核对原 Issue 与提交者复盘",
+      "scope": "真实案例按维护者要求脱敏到字段级（A、B 各自读到的版本、写入顺序、最后的字段值）；独立分支一节为模拟对照。"
+    },
     "F28": {
       "channel": "GitHub Issues",
       "kind": "Issue 报告",

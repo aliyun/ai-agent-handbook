@@ -393,9 +393,20 @@
       "test": "Use simulated data. With 200 requests, zero errors, and complete data across five time windows, reject the 25% annotation. If there are no requests or the data is incomplete, leave the item unscored.",
       "terms": "incorrect label, annotation error, incorrect ground truth, reference answer, ground truth, ground_truth, error rate, 25%, recomputation, time window, zero errors, evaluation data quality",
       "alias": []
+    },
+    "Q63": {
+      "first": "First determine whether the two windows share one working directory: use per-task worktrees, or an atomic repo lock with a baseline recheck, for a shared directory; for independent branches, a conflict-free merge is not semantic consistency, so validate version dependencies on the merged result.",
+      "test": "The second window is denied the lock with a clear message; a stale-baseline write-back that bypasses the lock is blocked; the lock is recoverable after abnormal exit with a baseline re-read; A's edits survive, B's edits take effect, and unrelated changes proceed in parallel; a v2 application with a v1 manifest is judged inconsistent and regenerated.",
+      "terms": "multiple windows, concurrent repository edits, overwrite, worktree, anti-collision lock, baseline recheck, semantic merge, inconsistent release manifest, concurrent overwrite, repo lock, baseline",
+      "alias": []
     }
   },
   "sources": {
+    "gh46": {
+      "note": "Multiple human-and-agent windows shared a working directory on one repository, and a later stale-snapshot write reverted an earlier version bump while both sides reported successful commits. A repo-scoped anti-collision lock plus baseline recheck was installed afterward, with no recurrence.",
+      "project": "Community production environment",
+      "scope": "The real incident is sanitized down to field values as requested in review: the versions A and B each read, the write order, and the final field values. The independent-branch section is a simulated contrast."
+    },
     "F28": {
       "note": "An outer retry after a tool timeout caused duplicate writes. The report did not involve refunds.",
       "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
@@ -1078,6 +1089,9 @@
   },
   "labels": {
     "Issue 报告": "Issue Report",
+    "生产复盘": "Production Retrospective",
+    "社区贡献": "Community Contribution",
+    "已核对原 Issue 与提交者复盘": "Checked Against the Original Issue and the Contributor's Retrospective",
     "规范与指南": "Specifications and Guides",
     "开发实录": "Engineering Write-up",
     "社区问答": "Community Q&A",
