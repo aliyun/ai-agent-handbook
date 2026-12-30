@@ -302,6 +302,7 @@ test('ticket evidence keeps keyboard focus and expanded state while actual repla
 });
 
 test('fourth level opens with six tickets and a complete copyable public contract', async ({ page }) => {
+  await page.route('https://api.github.com/repos/aliyun/ai-agent-handbook', route => route.fulfill({ json: { stargazers_count: 4646 } }));
   const errors: string[] = [], missing: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('response', response => { if (response.status() >= 400) missing.push(response.url()); });

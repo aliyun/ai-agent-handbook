@@ -167,7 +167,7 @@ test('Five Worlds: GitHub stars refresh and fall back without breaking the link'
   badge = 'unavailable';
   await Promise.all([page.waitForResponse(starsBadge), page.reload()]);
   await expect(counter).toBeHidden();
-  await expect(repo).toHaveAccessibleName('GitHub');
+  await expect(repo).toHaveAccessibleName('GitHub repository');
   await expect(repo).toHaveAttribute('href', 'https://github.com/aliyun/ai-agent-handbook');
 });
 

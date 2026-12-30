@@ -45,7 +45,7 @@
 
 /* VitePress preview navigation, before the standalone homepages are assembled. */
 @media (min-width: 1100px) and (max-width: 1250px) {
-  .handbook-landing .VPNavBar .hb-nav { gap: 13px; margin-inline: 10px; font-size: 13px; }
+  .handbook-landing .VPNavBar .hb-nav { gap: 12px; margin-inline: 12px; font-size: 13px; }
 }
 @media (max-width: 380px) {
   .handbook-landing .VPNavBar .hb-brand { display: none; }

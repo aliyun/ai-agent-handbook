@@ -70,6 +70,7 @@ async function share(page, verdict: string, count: number) {
 }
 
 test('level 03 opens from hub and exports full failed diagnostics without old level content', async ({ page }) => {
+  await page.route('https://api.github.com/repos/aliyun/ai-agent-handbook', route => route.fulfill({ json: { stargazers_count: 4646 } }));
   const errors: string[] = [], missing: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('response', response => { if (response.status() >= 400) missing.push(response.url()); });

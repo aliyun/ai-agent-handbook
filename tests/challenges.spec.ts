@@ -132,6 +132,7 @@ test("mobile home: lab entry and navigation show no Beta badge in light and dark
 });
 
 test("deep path: Worker scores, code persistence, copy package and share URL", async ({ page }) => {
+  await page.route('https://api.github.com/repos/aliyun/ai-agent-handbook', route => route.fulfill({ json: { stargazers_count: 4646 } }));
   const errors: string[] = [];
   const missing: string[] = [];
   const leaderboardRequests: string[] = [];
