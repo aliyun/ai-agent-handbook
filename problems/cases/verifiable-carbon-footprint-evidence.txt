@@ -1,0 +1,66 @@
+=== ENGINEERING CASE PACK EVIDENCE (untruncated) ===
+Collected: 2026-12-30, Windows 11 Home China, Python 3.14.2, network only for public URLs
+
+=== 1. LOCAL OFFLINE VERIFIER: DEMO (v:1/v:2 legacy path) ===
+Verifying bundled real example receipt:
+
+PASS  IQA Organ Stamp (delegated): root key signature on Organ Authorization credential
+PASS  credential root_fp matches root public key
+PASS  legacy receipt accepted without seal_seq
+PASS  credential binds the scoped key used here
+PASS  scoped key signature on sealed record
+PASS  scoped_fp in record matches credential
+PASS  credential serial bound in record
+PASS  root epoch bound in record
+PASS  subject within declared scope meter/*
+PASS  iqa address re-derived from sealed bytes
+
+RESULT: VERIFIED
+EXIT=0
+
+=== 2. LOCAL OFFLINE VERIFIER: V3 SAMPLE RECEIPT ===
+PASS  IQA Organ Stamp (delegated): root key signature on v:3 credential
+PASS  intent_uri matches root-signed intent_template
+PASS  client_tier bound in intent_uri
+PASS  route_shard re-derived from intent authority (§4.4)
+PASS  §7 pairing: iqa subject is the same 16-octet ROUTE_SHARD
+PASS  canonical_digest (64 hex) matches signed bytes
+PASS  scoped key signature on sealed record
+PASS  seal_seq within root-signed seq_alloc [1, 10000]
+PASS  scoped_fp in record matches credential
+PASS  credential serial and root epoch bound in record
+PASS  subject within declared scope tanzuji/*
+
+RESULT: VERIFIED
+EXIT=0
+
+=== 3. CANONICAL ATTESTATIONS: PUBLIC CASE TARBALLS ===
+canonical_count=418 organ_aid=ba92fadd46a51caf25633e0f315c4ad10103b879d7397397362f89dc33817153
+record[309] {"artifact_kind": "scenario-credential-release", "filename": "scenario-tanzuji-credential-v1-v2-20261224.tar.gz", "package": "scenario/tanzuji", "registry": "iqa.org", "reseal_reason": "Published public-side release artifact preserving the verbatim v:1 credential (no seq_alloc) and v:2 credential (seq_alloc [1,10000] + seal_seq) of this scenario, with public root key, public-side verifier programs and sample receipt. No private key, no signing-host code, no claim of standardization, adoption, certification or joint ownership.", "scenario": "tanzuji", "sha256": "6867bb2139f4fa1a333b76d8f55d64d5573f9421fcc8958a3c2637f646f1698d", "size": 9891, "url": "https://iqa.org/downloads/files/scenario-tanzuji-credential-v1-v2-20261224.tar.gz", "v1_serial": "meter-2026-12-21-01", "v1_sha256": "2b3ba8efd6417860db89ed11393845e327c25069ec7f108eeb43460fab8d0fa5", "v2_serial": "tanzuji-2026-12-23-01", "v2_sha256": "797762372a99d4fdcb32eef8ea080a98822d48ba7f933900619a2bb55346ad0d", "version": "credential-structure-v1-v2-20261224"}
+record[310] {"artifact_kind": "scenario-credential-release", "filename": "scenario-tanzuji-org-credential-v1-v2-20261224.tar.gz", "package": "scenario/tanzuji-org", "registry": "iqa.org", "reseal_reason": "Published public-side release artifact preserving the verbatim v:1 credential (no seq_alloc) and v:2 credential (seq_alloc [1,10000] + seal_seq) of this scenario, with public root key, public-side verifier programs and sample receipt. No private key, no signing-host code, no claim of standardization, adoption, certification or joint ownership.", "scenario": "tanzuji-org", "sha256": "749dad5fcdef191d952c90324bbd4aa8c0466afe822a359c8d6fca4a977f08d0", "size": 5281, "url": "https://iqa.org/downloads/files/scenario-tanzuji-org-credential-v1-v2-20261224.tar.gz", "v1_serial": "tanzuji-org-2026-12-22-01", "v1_sha256": "00c0776e886875bde72134cf76525325fe85276a2a14afd6937796f4bda35ab6", "v2_serial": "tanzuji-org-2026-12-22-01", "v2_sha256": "ed02a248fbe3ef68dd1f89309e3cd09d7422b7dac43b4ee07a27c6b12cb1b27f", "version": "credential-structure-v1-v2-20261224"}
+record[313] {"artifact_kind": "scenario-credential-v3-release", "filename": "scenario-gtiot-credential-v3-20261224.tar.gz", "intent_summary": "rttp://<identity_code>.gtiot.iqa (plaintext name-intent, no fixed length)", "intent_template": "rttp://*.gtiot.iqa", "package": "scenario/gtiot", "registry": "iqa.org", "reseal_reason": "Published credential structure v:3 public-side release artifact: root-signed intent_template paired with §4.4 ROUTE_SHARD as the §7 iqa:// subject, full 64-hex canonical_digest, five-step offline verification; legacy v:1/v:2 artifacts unchanged. No private key, no signing-host code, no standardization/adoption/certification/joint-ownership claim.", "scenario": "gtiot", "sha256": "17ddd4809999a94249bcf6a66e2b8cda7f9730050832f245cb865383946961d3", "size": 10059, "structure": "v:3 paired", "url": "https://iqa.org/downloads/files/scenario-gtiot-credential-v3-20261224.tar.gz", "v1_serial": "gtiot-2026-12-23-01", "v2_serial": "gtiot-2026-12-24-v3-01", "v3_serial": "gtiot-2026-12-24-v3-01", "version": "credential-structure-v3-20261224"}
+record[314] {"artifact_kind": "scenario-credential-v3-release", "filename": "scenario-rpki-credential-v3-20261224.tar.gz", "intent_summary": "rttp://<sha256(prefix|asn)[:8]>.rpki.iqa", "intent_template": "rttp://*.rpki.iqa", "package": "scenario/rpki", "registry": "iqa.org", "reseal_reason": "Published credential structure v:3 public-side release artifact: root-signed intent_template paired with §4.4 ROUTE_SHARD as the §7 iqa:// subject, full 64-hex canonical_digest, five-step offline verification; legacy v:1/v:2 artifacts unchanged. No private key, no signing-host code, no standardization/adoption/certification/joint-ownership claim.", "scenario": "rpki", "sha256": "93172748fd8d9f1223b615a6010f66b6322e31669015a7b64c013f28979ee5d9", "size": 10171, "structure": "v:3 paired", "url": "https://iqa.org/downloads/files/scenario-rpki-credential-v3-20261224.tar.gz", "v1_serial": "rpki-2026-12-22-01", "v2_serial": "rpki-2026-12-24-v3-01", "v3_serial": "rpki-2026-12-24-v3-01", "version": "credential-structure-v3-20261224"}
+record[316] {"artifact_kind": "scenario-credential-v3-release", "filename": "scenario-tanzuji-credential-v3-20261224.tar.gz", "intent_summary": "rttp://guest.tanzuji.iqa and rttp://registered.tanzuji.iqa", "intent_template": "rttp://*.tanzuji.iqa", "package": "scenario/tanzuji", "registry": "iqa.org", "reseal_reason": "Published credential structure v:3 public-side release artifact: root-signed intent_template paired with §4.4 ROUTE_SHARD as the §7 iqa:// subject, full 64-hex canonical_digest, five-step offline verification; legacy v:1/v:2 artifacts unchanged. No private key, no signing-host code, no standardization/adoption/certification/joint-ownership claim.", "scenario": "tanzuji", "sha256": "a5628753783e6e3ae28dcf4d57ddc80be636b57adbac5caf53170c424129694c", "size": 10415, "structure": "v:3 paired", "url": "https://iqa.org/downloads/files/scenario-tanzuji-credential-v3-20261224.tar.gz", "v1_serial": "tanzuji-2026-12-23-01", "v2_serial": "tanzuji-2026-12-24-v3-01", "v3_serial": "tanzuji-2026-12-24-v3-01", "version": "credential-structure-v3-20261224"}
+record[317] {"artifact_kind": "scenario-credential-v3-release", "filename": "scenario-tanzuji-org-credential-v3-20261224.tar.gz", "intent_summary": "rttp://<sha256(standard_ref|method_version)[:8]>.tanzuji-org.iqa", "intent_template": "rttp://*.tanzuji-org.iqa", "package": "scenario/tanzuji-org", "registry": "iqa.org", "reseal_reason": "Published credential structure v:3 public-side release artifact: root-signed intent_template paired with §4.4 ROUTE_SHARD as the §7 iqa:// subject, full 64-hex canonical_digest, five-step offline verification; legacy v:1/v:2 artifacts unchanged. No private key, no signing-host code, no standardization/adoption/certification/joint-ownership claim.", "scenario": "tanzuji-org", "sha256": "1c9734afb6000df5ef7b666a358ebd6dc2af1ce0d28b0f1bd5793e5684561328", "size": 5259, "structure": "v:3 paired", "url": "https://iqa.org/downloads/files/scenario-tanzuji-org-credential-v3-20261224.tar.gz", "v1_serial": "tanzuji-org-2026-12-22-01", "v2_serial": "tanzuji-org-2026-12-24-v3-01", "v3_serial": "tanzuji-org-2026-12-24-v3-01", "version": "credential-structure-v3-20261224"}
+record[330] {"artifact_kind": "scenario-credential-v3-release", "filename": "scenario-zcmk-credential-v3-20261226b.tar.gz", "intent_summary": "rttp://<sha256(h_a|h_b)>.buyer.zcmk.iqa / .supplier.zcmk.iqa / .zcmk.iqa", "intent_template": "rttp://*.zcmk.iqa", "organ_label": "scenario:zcmk@credential-structure-v3-20261226b", "package": "scenario/zcmk", "registry": "iqa.org", "reseal_reason": "Sanitized repack of the ZCMK public-side scenario credential release: replaced a private-path string in the public offline verifier docstring with a public rules reference, normalized packaged files to LF, and retired the prior tarball. No credential, key, signature or semantic change; no private key, signing-host code, standardization/adoption/certification/joint-ownership claim.", "scenario": "zcmk", "sha256": "517a144794e9064177c934551449472e62d36c4a38f77139b06f21310180bf44", "size": 10188, "structure": "v:3 paired + dual-anchor", "supersedes": "credential-structure-v3-20261226", "url": "https://iqa.org/downloads/files/scenario-zcmk-credential-v3-20261226b.tar.gz", "v1_serial": "", "v1_sha256": "", "v2_serial": "", "v2_sha256": "", "v3_serial": "zcmk-2026-12-26-01", "version": "credential-structure-v3-20261226b"}
+
+=== 4. PUBLIC URL STATUS AND SHA256 RECHECK ===
+HTTP 200 len=18826 https://tanzuji.com/Demo/
+HTTP 200 len=43619 https://demo.tanzuji.com/
+HTTP 200 len=4970 https://demo.tanzuji.com/meter/verify.php
+HTTP 200 len=8669 https://tanzuji.org/seal/verify
+HTTP 200 len=39822 https://iqa.org/carbon-trust/
+HTTP 200 len=31061 https://iqa.org/landings/
+HTTP 200 len=29551 https://iqa.org/downloads/
+HTTP 200 len=595674 https://iqa.org/attestations/release-attestations.json
+HTTP 200 len=12238 https://roa.rpki.com/
+HTTP 200 len=10530 https://roa.rpki.com/verify
+HTTP 200 len=12267 https://robot.gtiot.com/
+HTTP 200 len=10121 https://robot.gtiot.com/verify
+HTTP 200 len=8354 https://zcmk.com/seal/
+HTTP 200 len=9478 https://zcmk.com/seal/verify
+HTTP 200 len=10415 https://iqa.org/downloads/files/scenario-tanzuji-credential-v3-20261224.tar.gz sha256=a5628753783e6e3ae28dcf4d57ddc80be636b57adbac5caf53170c424129694c sha_ok=True
+HTTP 200 len=5259 https://iqa.org/downloads/files/scenario-tanzuji-org-credential-v3-20261224.tar.gz sha256=1c9734afb6000df5ef7b666a358ebd6dc2af1ce0d28b0f1bd5793e5684561328 sha_ok=True
+HTTP 200 len=9891 https://iqa.org/downloads/files/scenario-tanzuji-credential-v1-v2-20261224.tar.gz sha256=6867bb2139f4fa1a333b76d8f55d64d5573f9421fcc8958a3c2637f646f1698d sha_ok=True
+HTTP 200 len=10059 https://iqa.org/downloads/files/scenario-gtiot-credential-v3-20261224.tar.gz sha256=17ddd4809999a94249bcf6a66e2b8cda7f9730050832f245cb865383946961d3 sha_ok=True
+HTTP 200 len=10188 https://iqa.org/downloads/files/scenario-zcmk-credential-v3-20261226b.tar.gz sha256=517a144794e9064177c934551449472e62d36c4a38f77139b06f21310180bf44 sha_ok=True
