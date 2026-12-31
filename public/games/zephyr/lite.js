@@ -8,26 +8,37 @@ function mip(img){
  while(img.width>70){img=sheet(img.width>>1,img.height>>1,(c,w,h)=>c.drawImage(img,0,0,w,h));levels.push(img)}
  return w=>levels[clamp(floor(Math.log2(levels[0].width/max(w,1))),0,levels.length-1)]
 }
-import {view,road,gap,effect} from './course.js'
+import {windLite,shoulders} from './thermal.js'
+import {view,road,flightPoint,effect} from './course.js'
 import {works} from './works.js'
 import {calflite} from './calflite.js'
 export function lightweight(canvas,assets,medal){
  const g=canvas.getContext('2d',{alpha:false,willReadFrequently:true})
+ const glow=mip(sheet(256,116,(c,w,h)=>{
+  c.drawImage(assets.wisp,0,0,w,h)
+  c.globalCompositeOperation='source-atop';c.fillStyle='rgba(244,166,88,.45)';c.fillRect(0,0,w,h)
+ }))
+ const ceiling=sheet(900,900,(c,w,h)=>{
+  const g=c.createRadialGradient(.42*w,.38*h,0,.42*w,.38*h,.62*w)
+  g.addColorStop(0,'#fffde2');g.addColorStop(.034,'#fff4cc')
+  g.addColorStop(.14,'#a7dcee');g.addColorStop(.52,'#316795');g.addColorStop(1,'#163456')
+  c.fillStyle=g;c.fillRect(0,0,w,h)
+ })
+ const basin=sheet(1040,760,(c,w,h)=>{
+  const g=c.createRadialGradient(w*.54,h*.54,0,w*.54,h*.54,w*.59)
+  g.addColorStop(0,'#243f5b');g.addColorStop(.32,'#60677d');g.addColorStop(.64,'#cd9779');g.addColorStop(1,'#fff3c6')
+  c.fillStyle=g;c.fillRect(0,0,w,h)
+  for(let i=0;i<152;i++){
+   const a=2.4*i,r=(.11+.38*(1+sin(6.73*i)))*w
+   c.save();c.translate(w*.5+r*cos(a),h*.5+r*sin(a))
+   c.rotate(a+1.91+.44*sin(i));c.globalAlpha=.35+.15*sin(13*i)
+   c.drawImage(i%2?assets.wisp:glow(470),-220,-78,440,156);c.restore()
+  }
+ })
  const whale=calflite(g,assets,road),machinery=works(g,assets,road)
- const small={seal:mip(medal)}
+ const small={seal:mip(medal),glow}
  const vistas=['sky','dusk'].map(k=>sheet(1320,644,(c,w,h)=>c.drawImage(assets[k],0,0,w,h))),places=[]
  for(const k of ['pine','island','wisp','tower'])small[k]=mip(assets[k])
- const tile=k=>{
-  const t=sheet(512,512,c=>{
-   for(let i=0;i<2;i++)for(let j=0;j<2;j++){
-    c.save();c.translate(i*512,j*512);c.scale(1-i*2,1-j*2)
-    c.drawImage(assets[k],0,0,256,256);c.restore()
-   }
-   if(k==='wood'){c.fillStyle='#13092724';c.fillRect(0,0,512,512)}
-  })
-  return new Uint32Array(t.getContext('2d').getImageData(0,0,512,512).data.buffer)
- }
- const planks=tile('wood'),dirt=tile('gravel'),grass=tile('grass'),city=tile('paving')
  for(let i=0;i<7;i++)small['r'+i]=mip(sheet(340,264,c=>{
   c.beginPath()
   for(let n=0;n<23;n++){
@@ -38,32 +49,49 @@ export function lightweight(canvas,assets,medal){
   const v=c.createLinearGradient(0,0,150,260);v.addColorStop(0,'#ffc6647a');v.addColorStop(.51,'#29252746');v.addColorStop(.94,'#100c1ae8')
   c.fillStyle=v;c.fillRect(0,0,340,264)
  }))
- for(let i=0;i<1130;i++){
-  const s=i*5+cos(i*3)*2,j=i%2?1:-1,u=sin(i*45.1),v=cos(i*17),p=road(s)
+ // Everything is projected in the same world coordinate system as the
+ // camera. No road ribbon, vanishing point, or wind effect tied to the HUD.
+ for(let i=0;i<1150;i++){
+  const s=i*5+cos(i*3)*2,j=i%2?1:-1,u=sin(i*45.1),v=cos(i*17)
+  const opening=step(250,47,s)*124
   if(s<1115){
    const wall=s<175||s>440&&s<670||s>753&&s<840?-1:1
-   if(wall===j||s>295&&s<368)places.push([s,j*(13+2*u),-4,'r'+i%7,15+3*u,20+6*v])
-   if(i%3)places.push([s,j*(8+2*v),-1.06,'pine',7+u,9+3*u])
-   places.push([s,j*(p.width+.77),-.51,'r'+(i+4)%7,2.5+v,1.5+u])
+   const on=wall===j||s>295&&s<368
+   const h=(on?29:8)+u*6+8*cos(i*.63)
+   const ground=-7-opening+(on?3:0)
+   const x=j*((on?20:21)+3*u)
+   places.push([s,x,ground-8,'r'+i%7,21+5*v,max(7,h)])
+   places.push([s,x,ground-56,'r'+(i+3)%7,27+5*v,59])
+   if(i%3&&h>7)places.push([s,x,ground-8+h-2,'pine',11+u,13+3*u])
+   if(on){
+    const gap=2.6+1.7*v,foot=j*(8.9+2.15*u)
+    places.push([s,foot,ground-8,'r'+(i+4)%7,gap+3.1,14+3.1*u])
+    if(i%4===1)places.push([s,foot,ground+3+u*3.1,'pine',6,9+3*u])
+   }
   }
-  if(i%27===1&&s>810&&s<3700)places.push([s,j*(57+16*v),-39+u*22,'island',48+17*u,60+20*v])
-  if(i%8===1&&s>1010)places.push([s,j*(34+30*v),-53+6*v,'wisp',133,58])
-  if(s>4030&&i%3===1)places.push([s,j*(21+v*3),-9,'tower',29+u*9,44+v*12])
+  if(s>1060&&s<2600&&i%7===1){
+   const side=i%2?1:-1
+   places.push([s,side*(23+4*u),-44,'island',24+u*4,46+16*v])
+  }
+  if(i%21===1&&s<3820)places.push([s,j*(66+16*v),-39+u*22-opening,'island',48+17*u,60+20*v])
+  if(s<4070&&i%3===1)places.push([s,j*(28+21*v),-70+7*v-opening,'wisp',120+12*u,52])
+  if(i%6===2&&s>170&&s<3970){
+   const close=step(2600,2200,s)+step(3550,3820,s)
+   places.push([s,(i%4?1:-1)*(25+4*u),13*close-23+13*v,'wisp',35+7*u,16+4*u])
+  }
+  if(s>=4000&&i%2===1)places.push([s,(i%4===1?-1:1)*(25+v*3),-16,'tower',27+u*9,53+v*18])
+  if(s>3980&&i%4===0)places.push([s,(i%8===0?1:-1)*(49+16*u),-26,'tower',43+u*13,75+v*27])
  }
- for(let j=-2;j<=2;j++)places.push([3964+j*2,22*j,-48+abs(j)*2,'wisp',105,45])
- places.push([3971,0,-42,'r3',62,40])
- places.push([3974,0,-41,'r0',49,39])
- places.push([3968,0,-61,'wisp',148,45])
- places.push([350,0,9,'r4',31,15])
+ for(let j=-2;j<=2;j++)places.push([3974+j*2,21*j,-72+abs(j)*2,'wisp',105,45])
+ places.push([350,0,11,'r4',31,15])
+ for(let i=0;i<6;i++)places.push([348+i,(i-2.5)*4,21+cos(i*13)*1.5,'pine',7,10+sin(i)*4])
  places.sort((a,b)=>b[0]-a[0])
- const slab=document.createElement('canvas'),ctx=slab.getContext('2d',{willReadFrequently:true})
- let sw=0,sh=0,block,pixels
  function draw(f,fx=effect(f.s)){
   const W=canvas.width,H=canvas.height,cam=view(f,fx)
   const scale=H/(2*tan((cam.fov+clamp(1.15-W/H)*16)*PI/360)),half=W/2,mid=H/2
   const a=cos(cam.yaw),b=sin(cam.yaw),c=cos(cam.pitch),d=sin(cam.pitch),e=cos(cam.roll),h=sin(cam.roll)
   function point(x,y,s){
-   const dx=x-cam.x,dy=y-cam.y,dz=s-f.s
+   const dx=x-cam.x,dy=y-cam.y,dz=s+cam.z
    const X=a*dx+b*dz,Z=a*dz-b*dx,Y=c*dy-d*Z,D=d*dy+c*Z
    if(D<=.27)return null
    const r=scale/D
@@ -87,75 +115,66 @@ export function lightweight(canvas,assets,medal){
   if(fx.dusk<1)g.drawImage(vistas[0],dx-w/2,dy-height/2,w,height)
   if(fx.dusk){g.globalAlpha=fx.dusk;g.drawImage(vistas[1],dx-w/2,dy-height/2,w,height)}
   g.restore()
+  const peak=span(2260,2300,2598,2660,f.s),pole=peak*step(.49,1.19,abs(cam.pitch))
+  if(pole){
+   g.save();g.translate(half,mid);g.rotate(cam.roll)
+   const r=max(half,mid)*1.71
+   g.globalAlpha=pole
+   g.drawImage(cam.pitch>0?ceiling:basin,-r,-r+.31*r*cos(cam.pitch)*Math.sign(cam.pitch),r*2,r*2)
+   g.restore()
+   for(let i=0;i<34;i++){
+    const a=i*2.41+f.t*.042,r=38+44*(1+cos(i*9.7))
+    const x=r*cos(a),y=cam.pitch>0?68+15*cos(i):-212-22*sin(i*.38),z=(cam.pitch>0?2383:2483)+r*sin(a)
+    stamp(point(x,y,z),i%2?'wisp':'glow',74+31*sin(i),35,pole*(cam.pitch>0?.28:.82),cam.roll+1.92+a+.71*sin(i),.5)
+   }
+  }
   if(fx.storm){g.fillStyle='rgba(14,30,56,'+(.57*fx.storm)+')';g.fillRect(0,0,W,H)}
   for(const [s,x,y,k,w,h] of places){
-   const z=s-f.s
+   const z=s+cam.z
    if(z>325)continue
    if(z<1.35)break
-   stamp(project(s,x,y),k,w,h,step(k==='pine'||k[0]==='r'&&s<1130?148:325,66,z)*(k==='wisp'?.66:1))
+   stamp(project(s,x,y),k,w,h,step(k==='pine'||k[0]==='r'&&s<1130?148:325,66,z)*(k==='wisp'?.68:1)*step(1.35,4.65,z)*(1-pole*.94))
+  }
+  if(f.s>2090&&f.s<2670){
+   for(const [x,y,z,w,h] of shoulders){
+    const d=z+cam.z,k=step(318,140,d)*step(-21,15,d)
+    stamp(point(x,y-.47*h,z),'island',w,h,k*(1-.91*pole),cam.roll,.5)
+
+   }
+   windLite(g,f,point)
   }
   if(f.s>=2480&&f.s<=3780)whale(f,point)
-  // Rasterize short track spans in a reusable pixel slab with a mirrored
-  // texture cycle. Each row follows the current slope; sky jumps stay open.
-  const ratio=min(1,556/max(W,H)),rw=Math.ceil(W*1.32*ratio),rh=Math.ceil(H*1.48*ratio)
-  if(rw!==sw||rh!==sh){
-   sw=slab.width=rw;sh=slab.height=rh;block=ctx.createImageData(sw,sh)
-   pixels=new Uint32Array(block.data.buffer)
-  }
-  pixels.fill(0)
-  let prev=null
-  for(let z=290;z>.16;z-=z>68?4:z>30?2:z>12?.82:z>5?.38:.107){
-   const s=f.s+z
-   if(gap(s)){prev=null;continue}
-   const p=road(s),q=point(p.x,p.y,s)
-   if(!q){prev=null;continue}
-   const X=q.x-half,Y=q.y-mid,x=(X*e+Y*h)*ratio+.5*sw,y=(Y*e-X*h)*ratio+.5*sh,k=q.r*p.width*ratio
-   if(prev&&min(prev.y,y)<sh&&max(y,prev.y)>=0){
-    const lo=max(0,floor(min(y,prev.y))),hi=min(sh,1+floor(max(y,prev.y)))
-    for(let j=lo;j<hi;j++){
-     const r=clamp((j-prev.y)/(y-prev.y||.01))
-     const m=prev.s+(s-prev.s)*r,x0=prev.x+(x-prev.x)*r,w0=prev.k+(k-prev.k)*r
-     const alpine=m<1110,bridge=!alpine&&m<3970,u=alpine?dirt:bridge?planks:city
-     const width=w0*(alpine?1.57:1)
-     const l=max(0,floor(x0-width)),hiX=min(sw,1+floor(x0+width)),t=alpine?.94+.032*cos(m*.83):2
-     const row=((m*(alpine?52:bridge?51:43))&511)<<9
-     let iv=j*sw+l,sc=1/w0
-     const shadow=(.9+.065*cos(m*.128)+.055*sin(m*.27))*(1-.36*fx.storm)*(1-.19*fx.over)
-     for(let i=l;i<hiX;i++){
-      const v=(i-x0)*sc,vv=abs(v)
-      const tex=vv>t?grass:u
-      const col=tex[row+((v*(bridge?130:247)+256)&511)]
-      const v2=v*v,shade=min(.997,max(.36,shadow*(1-.32*v2*v2)))
-      pixels[iv++]=(col&255)*shade|(((col>>8)&255)*shade)<<8|(((col>>16)&255)*shade)<<16|0xff000000
-     }
-    }
-   }
-   prev={x,y,k,s}
-  }
-  ctx.putImageData(block,0,0);g.save();g.translate(half,mid);g.rotate(cam.roll);g.drawImage(slab,-sw*.5/ratio,-sh*.5/ratio,sw/ratio,sh/ratio);g.restore()
   function line(a,b,col,w){
    if(!a||!b)return
    g.lineWidth=max(.6,w);g.strokeStyle=col;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()
   }
-  for(const j of [-1,1]){
-   let last=null
-   for(let s=floor((f.s+182)/6)*6;s>f.s+.45;s-=6){
-    if(gap(s)){last=null;continue}
-    const p=road(s),x=p.width*j,bridge=s>=1110&&s<3970,flag=bridge?s%42===0:s<1110&&s%48===0&&j===-1
-    const base=point(p.x+x,p.y-.13,s),top=point(p.x+x,p.y+1.08,s)
-    if(!base||!top)continue
-    if(bridge||flag||s>=3970){
-     if(s>=3970&&s%12)continue
-     const pole=flag?point(p.x+x,p.y+3.22,s):top
-     line(base,pole,'#4a2719',base.r*.192)
-     line(top,{x:top.x,y:top.y+.155*base.r},'#ffda86',base.r*.21)
-     if(bridge&&last)line(top,last,'#58371f',base.r*.061)
-     if(flag&&pole){
-      const peak=pole.r*(.52+.24*sin(s+f.t*7))
-      g.fillStyle='#ffae2d';g.beginPath();g.moveTo(pole.x,pole.y);g.lineTo(pole.x+j*2*pole.r,pole.y+peak)
-      g.lineTo(pole.x,pole.y+.68*pole.r);g.fill()
-     }
-     last=top
+  if(f.s>3500){
+   g.save()
+   const p=project(3952,0,-37)
+   if(p&&f.s<3950){
+    g.translate(p.x,p.y);g.rotate(cam.roll);g.scale(p.r,p.r)
+    g.globalAlpha=step(3530,3760,f.s)
+    const blue=g.createLinearGradient(0,-13,0,14)
+    blue.addColorStop(0,'#64728a');blue.addColorStop(1,'#22283a')
+    g.fillStyle=blue
+    for(const j of [-1,1]){
+     g.save();g.scale(j,1);g.beginPath();g.moveTo(-.01,9)
+     g.quadraticCurveTo(7,-3,21,-6);g.quadraticCurveTo(44,-10,51,-15)
+     g.quadraticCurveTo(44,-2,24,5);g.quadraticCurveTo(7,8,0,14)
+     g.fill();g.restore()
+    }
+   }
+   g.restore()
+   // Low clouds fill the gaps between rooflines. The lower terraces
+   // move much faster than the far horizon during a dive.
+   for(let s=floor((f.s+266)/7)*7;s>max(3915,f.s+1);s-=7){
+    const v=sin(s*4.7),u=cos(s*.51),z=s-f.s,k=step(266,120,z)*step(2,8,z)
+    stamp(project(s,13*v,-53+6*u),'glow',87+19*u,49+6*v,k*.88)
+    const j=s%2?1:-1
+    if(s>3990){
+      stamp(project(s,j*(16+6*v),-25),'tower',14+3*u,20+u*4,k)
+      stamp(project(s,j*(5+3.2*v),-38),'tower',18+9*v,24-6*u,k*.85)
+      if(!(s%3))stamp(project(s,5*v,-26+3*u),'glow',32+3*v,14,k*.77)
     }
    }
   }
@@ -170,7 +189,8 @@ export function lightweight(canvas,assets,medal){
   if(fx.lightning>.01)for(let i=0;i<29;i++)line(project(2380,-92+sin(i*7)*3,i*3),project(2380,-92+sin((i+1)*7)*3,i*3+3),'rgba(243,252,255,'+fx.lightning*1.5+')',1.65)
   for(const m of f.targets){
    if(!m.open||m.s<f.s+1||m.s>f.s+139)continue
-   const p=project(m.s,m.x*2.62,1.48+.072*cos(3.2*f.t))
+   const q=flightPoint(m.s,m.x*2.62,-.13+.072*cos(3.2*f.t)+step(49,0,m.s-f.s)*(1.98*f.jump-.29*f.boost))
+   const p=point(q.x,q.y,-q.z)
    if(!p)continue
    const r=max(4.5,p.r*.56)*min(1,(m.s-f.s)*.3)
    g.beginPath();g.arc(p.x,p.y,r,0,2*PI);g.fillStyle=m.wide?'#52f9db':'#ffc83c';g.fill()

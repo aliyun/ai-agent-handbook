@@ -1,3 +1,5 @@
+import {coaster} from './hat.js'
+import {furnace} from './basalt.js'
 import {clamp,span,step} from '../ridge/route.js'
 import {response,beats} from './incidents.js'
 const {sin,cos,abs,PI,floor,max,min,hypot}=Math
@@ -5,7 +7,7 @@ const hash=n=>{const q=sin(97.231*n+.54)*46189.7;return q-floor(q)}
 let cache
 // Generate a ragged, rim-lit dust element. Different world layers drift toward
 // the valley at different velocities. The player can pass between the billows.
-function plume(){
+export function plume(){
  if(cache)return cache
  const side=160,c=document.createElement('canvas')
  c.width=c.height=side
@@ -95,17 +97,55 @@ export function impactOverlay(hands){
  overlay.hidden=true
  const g=overlay.getContext('2d')
  const debris=Array.from({length:144},(_,i)=>[hash(34*i+1),hash(i*17+2),hash(i*31+6),hash(i+3)])
- return (f,lite)=>{
+ const rim=g.createRadialGradient(0,0,0,0,0,1)
+ rim.addColorStop(0,'#ff7b1391');rim.addColorStop(.35,'#ff6d0f3a');rim.addColorStop(1,'#ff400000')
+ function paint(f,lite,scrape=0,bank=0,velocity=0){
   const s=f.s
   const e=beats.find(e=>s>=e.s-105&&s<=e.s+50&&e.type!=='sand')
   const {air,weather,flash}=response(s),gap=span(1502,1535,1638,1672,s)
-  if(!e&&weather<.001&&air<.01&&!gap){overlay.hidden=true;return}
+  const hat=coaster(s),hot=furnace(s)*(1-.88*step(15,78,hat.rise))
+  if(!e&&!hat.weight&&weather<.001&&air<.01&&!gap&&scrape<.21&&hot<.11){overlay.hidden=true;return}
   overlay.hidden=false
   const w=lite?555:884,h=Math.min(1480,Math.round(innerHeight*w/Math.max(1,innerWidth)))
   if(overlay.width!==w||overlay.height!==h){overlay.width=w;overlay.height=h}
   g.clearRect(0,0,w,h);g.save()
+  // A bright contact plume switches sides with the load on the outer
+  // wheel. Free flight kills contact, landing briefly lights both sides.
+  for(const side of [-1,1]){
+   const load=clamp(flash*.76+scrape*clamp(.55+side*(bank*2.1-f.steer*.39)))
+   const sx=w*(.5+side*.252-.047*f.x),sy=h*(.83+.24*bank*side)
+   if(hot>.08){
+    g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.44*hot
+    g.translate(sx,sy);g.scale(w*.41,h*.58);g.fillStyle=rim
+    g.fillRect(-1,-1,2,2);g.restore()
+   }
+   if(load<.16)continue
+   const count=floor((lite?26:45)*load)
+   for(let i=0;i<count;i++){
+    const [a,b,c,d]=debris[i+(side>0?45:0)]
+    const u=(s*(.111+.089*a)+b)%1
+    const drift=side*(.095+.22*d)*w,dy=(.11+.38*c)*load*h
+    const x=sx+drift*u,y=sy-dy*(2.8*u-2.2*u*u)
+    const streak=.035+.033*velocity
+    g.globalAlpha=step(1,.48,u)*clamp(load*1.6)
+    g.lineWidth=.45+1.55*a;g.strokeStyle=i%3?'#ff941d':'#fff4b6'
+    g.beginPath();g.moveTo(x,y);g.lineTo(x+drift*streak,y-dy*(2.8-4.4*u)*streak);g.stroke()
+   }
+  }
+  if(hot>.11){
+   for(let i=0;i<(lite?32:77);i++){
+    const [a,b,c,d]=debris[i]
+    const v=(s*(.026+.019*a)+b)%1
+    const x=w*(.5+(c-.5)*(v*1.53+.11)),y=h*(.42+(d-.49)*(v*1.86+.1)-v*.12)
+    const r=(.32+v*v*2.1)*min(h,w)/470
+    g.globalAlpha=hot*span(0,.24,.86,1,v)*.88
+    g.fillStyle=i%3===0?'#2f1a1c':i%2?'#ff8121':'#ffd87a'
+    g.fillRect(x,y,r,r*(1.08+.6*sin(i+s*.41)))
+   }
+  }
+  g.globalAlpha=1
   if(weather>.001){
-   g.fillStyle='rgba(175,83,25,'+weather*.39+')'
+   g.fillStyle='rgba(68,37,46,'+weather*.39+')'
    g.fillRect(0,0,w,h)
    for(let i=0;i<7;i++){
     const pos=(s*.0045+i*.312)%1
@@ -128,7 +168,7 @@ export function impactOverlay(hands){
   if(flash>0){
    g.globalAlpha=.19*flash;g.fillStyle='#fff1b0';g.fillRect(0,0,w,h)
   }
-  const rush=max(gap*.63,weather,air*.8,spark||stone?strength:0)
+  const rush=max(hat.weight*step(1.4,2.8,hat.speed)*.82,gap*.63,weather,air*.8,spark||stone?strength:0)
   if(rush>.01){
    const n=lite?69:144
    for(let i=0;i<n;i++){
@@ -145,11 +185,13 @@ export function impactOverlay(hands){
     }
     if(x<0||x>w||y<0||y>h||u<.31&&!weather)continue
     g.globalAlpha=rush*(.17+.54*a)*min(1,2*u)
-    g.strokeStyle=spark?'#ffcb64':weather&&i%3===0?'#521f0a':'#ffefc1'
+    g.strokeStyle=spark?'#ffcb64':weather&&i%3===0?'#261719':weather?'#ff984a':'#ffefc1'
     g.lineWidth=(spark?1.74:1)*(.44+u*r)
     g.beginPath();g.moveTo(x,y);g.lineTo(x+vx,y+vy);g.stroke()
    }
   }
   g.restore()
  }
+ paint.dispose=()=>overlay.remove()
+ return paint
 }

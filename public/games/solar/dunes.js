@@ -1,9 +1,10 @@
+import {foundryLite} from './eruption.js'
 // Canvas renderer for devices without a WebGL context. World coordinates,
 // lens, rail banking and collectables come from the full 3D ride.
 import {rushcanvas} from './rushcanvas.js'
 import {inGap,gaps,shaft,storm} from './incidents.js'
 import {weatherLite} from './weather.js'
-import {road, wheels, enclosure, view} from './course.js'
+import {coaster,rail,railPoint,road, wheels, enclosure, view} from './course.js'
 const {sin,cos,tan,abs,min,max,PI,floor,ceil}=Math, tau=2*PI
 const clamp=x=>min(1,max(0,x))
 function ease(a,b,x){let r=clamp((x-a)/(b-a));return r*r*(3-2*r)}
@@ -278,6 +279,7 @@ export function lightweight(canvas,assets,medal){
  let seed=10716
  const rng=()=>((seed=Math.imul(seed,16807)>>>0)/4294967296)
  const {sky,stone,rock,metal}=assets
+ const melt=foundryLite(rock)
  const threats=rushcanvas(assets,road),dustFront=weatherLite(road)
  const cliffs=Array.from({length:5},(_,i)=>cliff(rock,rng,i))
  const column=pillar(stone,false), needle=pillar(stone,true), beam=lintel(stone,metal),dome=city(stone,metal)
@@ -332,11 +334,23 @@ export function lightweight(canvas,assets,medal){
    } else if(i%4===1&&i!==1)put(u,j*8.4,18,needle,5.5,30)
   }
  }
+ // Two rows of basalt piers mark the lower shadow of the lifting towers.
+ for(const start of [2019,2228]){
+  for(let i=0;i<9;i++)for(const side of [-1,1]){
+   const u=start+i*12+side*2
+   put(u,side*31,14+8*sin(i+side),cliffs[(i+side+6)%5],46,84,side===1)
+   if(!(i%2))put(u-2,side*8.7,8.5+2*sin(i+side),column,4.1,43)
+  }
+ }
  for(let u=2690;u<=4040;u+=11)structures.push({u,tunnel:true})
  for(let u=1524;u<=1676;u+=9)structures.push({u,tunnel:true})
  for(let a of wheels)structures.push({u:a.s,wheel:a})
  structures.sort((a,b)=>a.u-b.u)
- for(const a of structures)a.anchor=road(a.u)
+ for(const a of structures)a.anchor=a.wheel?rail(a.u):road(a.u)
+ // The geometry of sleepers comes from a fixed track, even when the
+ // carriage slows almost to a stop at the lip.
+ const rungs=[]
+ for(let u=1890;u<2520;u+=1.2/coaster(u+.6/coaster(u).speed).speed)rungs.push(u)
  const heat=tile(320,320,(g,w,h)=>box(g,radial(g,160,160,160,['#fff0c8a1','#ffbc793b','#fc9c4900']),0,0,w,h))
  function draw(f){
   const w=canvas.width,h=canvas.height,half=w/2,mid=h/2
@@ -349,24 +363,48 @@ export function lightweight(canvas,assets,medal){
    let depth=z*pc+y*ps, k=F/max(.25,depth)
    return {x:(x*yc+d*ys)*k, y:(z*ps-y*pc)*k,depth,k}
   }
-  function P(p,l=0,dy=0){return project(p.x+l,p.y+dy,-p.z-s)}
+  function P(p,l=0,dy=0){
+   if(p.pitch){
+    const v=railPoint(p,l,dy)
+    return project(v.x,v.y,cam.z-v.z)
+   }
+   return project(p.x+l,p.y+dy,cam.z-p.z)
+  }
   c.setTransform(1,0,0,1,0,0)
   c.save();c.translate(half,mid);c.rotate(cam.roll)
   const W=w+abs(sin(cam.roll))*h,H=h+abs(sin(cam.roll))*w
-  const horizon=F*tan(cam.pitch)
+  const hat=coaster(s),vertical=hat.weight*ease(.21,.97,abs(ps))
+  const horizon=max(-h*1.75,min(h*1.75,F*ps/max(.01,pc)))
   box(c,'#6a392b',-W*.5,-H*.5,W,H)
   if(sky?.width&&dark<1){
    const sh=max(h*1.7,W/(sky.width/sky.height)*1.35),sw=sh*sky.width/sky.height
    const sx=cam.yaw*F*.9
    c.drawImage(sky,max(W/2-sw,min(-W/2,sx-sw/2)),max(H/2-sh,min(-H/2,horizon-sh*.5)),sw,sh)
   }
+  melt.mountain(c,f,cam,F,horizon,H,W)
   const floorGrad=ramp(c,0,horizon-.09*h,0,horizon+h*.65,['#faba7700','#fdc78998','#cd8765d1','#723d37','#3b2632'])
-  box(c,floorGrad,-W*.5,horizon-.09*h,W,H+h)
+  box(c,floorGrad,-W*.5,horizon-.09*h,W,H+h+abs(horizon))
   if(dark>0){
    c.globalAlpha=dark
    box(c,radial(c,0,0,.68*h,['#301716','#140f14','#140d0e']),-W*.5,-H*.5,W,H)
    c.globalAlpha=1
   }
+  if(hat.weight){
+   // Reveal open sky through the two vertical drums. On the diving side
+   // the molten floor grows towards the lens as real clearance runs out.
+   c.save()
+   if(ps>0){
+    c.globalAlpha=vertical
+    const y=F*(.124-pc)
+    box(c,ramp(c,0,-H*.6,0,H*.6,['#203440','#915544','#efa74c']),-W*.5,-H*.5,W,H)
+    c.globalAlpha=.37*vertical
+    c.drawImage(sky,0,0,sky.width,sky.height*.31,-W*.5,-H*.5,W,H)
+    c.globalAlpha=vertical
+    glint(c,-.05*F,y,h*.85)
+   }else if(ps<0)melt.basin(c,f,F,W,H,hat,cam)
+   c.restore()
+  }
+  if(hat.rise<9)melt.channel(c,hat.weight?{s:-cam.z,t}:f,P,W,H)
   function wheel(q,a){
    const k=q.k,z=q.depth
    if(z<.42||k*6>Math.hypot(w,h)*.63+Math.hypot(q.x,q.y))return
@@ -392,21 +430,25 @@ export function lightweight(canvas,assets,medal){
   while(lo<hi){let m=(lo+hi)>>1;if(structures[m].u<s+(quick?192:320))lo=m+1;else hi=m}
   for(let i=lo-1;i>=0;i--){
    let a=structures[i],d=a.u-s
-   if(d<.65)break
+   if(d<.65&&!hat.weight)break
+   if(hat.weight&&d< -87)break
    if(a.wheel||a.tunnel){
+    if(d<.65)continue
     if(a.tunnel&&d>(quick?84:110))continue
-    c.globalAlpha=1-ease(a.tunnel?64:126,a.tunnel?120:205,d)
+    c.globalAlpha=(1-ease(a.tunnel?64:126,a.tunnel?120:205,d))*(a.anchor.pitch?ease(.15,.58,cos(cam.pitch-a.anchor.pitch)):1)
     wheel(P(a.anchor,0,2.5),a)
     continue
    }
-   if(d>193||a.image===column&&d>143||a.image===needle&&d>143)continue
-   if(quick&&(d>132||a.image===dome&&d>90||a.image===column&&d>92||a.image===needle&&d>100))continue
+   if((d>193&&!hat.weight)||a.image===column&&d>143||a.image===needle&&d>143)continue
+   if(quick&&!hat.weight&&(d>132||a.image===dome&&d>90||a.image===column&&d>92||a.image===needle&&d>100))continue
+   if(vertical>.55||a.u>2020&&a.u<2310&&a.image!==column&&!cliffs.includes(a.image))continue
    const p=a.anchor,q=P(p,a.side)
+   if(hat.weight&&q.depth>217)continue
    if(q.depth<.72)continue
    const x=q.x-q.k*a.width*.5, y=q.y-q.k*a.up,sw=q.k*a.width,sh=q.k*a.height
    if(x>W*.5||x+sw<-W*.5||y>H*.5||y+sh<-H*.5)continue
    const farLimit=quick?(a.image===dome?90:a.image===column?92:a.image===needle?100:132):a.image===column||a.image===needle?143:193
-   c.globalAlpha=ease(.7,3,q.depth)*(1-ease(14,farLimit,d))
+   c.globalAlpha=ease(.7,3,q.depth)*(1-ease(14,farLimit,hat.weight?q.depth:d))*(1-ease(.04,.51,vertical))*(1-ease(14,98,hat.rise))
    if(a.image!==beam&&y+sh<H*.5&&sh>3){
     // A high climb exposes the bottom edge of a distant tower. Carry
     // the lower masonry down to the mist instead of leaving a cutout.
@@ -420,23 +462,60 @@ export function lightweight(canvas,assets,medal){
   c.globalAlpha=1
   const ambient=radial(c,0,-.1*h,h*.78,dark>.5?['#ff902009','#280d0600','#0d070972']:['#ffd9ad47','#ec9f4e09','#21121a62'])
   if(dark<1){
-   c.globalAlpha=(1-dark)*.93
+   c.globalAlpha=(1-dark)*.93*(1-vertical)
    c.drawImage(heat,cam.yaw*F*.9+.14*W-.52*h,horizon-.69*h,1.04*h,1.04*h)
    c.globalAlpha=1
   }
   if(!quick)box(c,ambient,-W*.5,-H*.5,W,H)
   dustFront(c,f,P,w,h)
+  melt.falls(c,f,P,w,h,quick)
   // Keep the near ties individually projected. Rails are continuous ribbons
   // connecting the same banked stations and never depend on frame count.
+  if(s>1920&&s<2310){
+   function beam3D(A,B,th,color){
+    const p=P(A),q=P(B)
+    if(p.depth<.48||q.depth<.48)return
+    const x=q.x-p.x,y=q.y-p.y,m=th/max(.04,Math.hypot(x,y))
+    poly(c,color,p.x-y*p.k*m,p.y+x*p.k*m,q.x-y*q.k*m,q.y+x*q.k*m,q.x+y*q.k*m,q.y-x*q.k*m,p.x+y*p.k*m,p.y-x*p.k*m)
+   }
+   for(const k of [2100,2268]){
+    if(abs(k-s)>135)continue
+    const {z,x}=rail(k)
+    c.save()
+    c.globalAlpha=ease(135,80,abs(k-s))*.92
+    for(const side of [-1,1]){
+     for(let ii=0;ii<14;ii++){
+      const i=k===2100?13-ii:ii
+      const R=(d,a)=>({x:x+side*6,y:-189+i*10+a,z:z+d})
+      for(const d of [4,-4]){
+       beam3D(R(d,0),R(d,10),.39,'#492421')
+       beam3D(R(d,0),R(d,10),.14,'#ffa448')
+      }
+      beam3D(R(-4,0),R(4,0),.24,'#3d2220')
+      beam3D(R(-4,10*(i%2)),R(4,10*(1-i%2)),.19,'#4a2421')
+      const q=P(R(-4,0))
+      if(q.depth>2)glint(c,q.x,q.y,q.k*.99)
+     }
+    }
+    c.restore()
+   }
+  }
   const panels=[]
   function row(u){
-   const p=road(u)
+   const p=rail(u)
    const q=P(p),taper=1-ease(70,168,u-s)*.984
-   return {p,u,q,point:(w,up)=>P(p,w*taper,(p.bank*w+up)*taper)}
+   return {p,u,q,point:(w,up)=>P(p,w*taper,p.pitch?up*taper:(p.bank*w+up)*taper)}
   }
   const space=1.20,nearest=ceil((s+1.04)/space),far=nearest+144
   panels.push(row(s+.42))
-  for(let i=nearest;i<far;i++){
+  if(hat.weight){
+   for(const a of rungs){
+    if(a<s+.72)continue
+    const segment=row(a)
+    if(a>s+135||segment.q.depth<.53||segment.q.depth<panels[panels.length-1].q.depth)break
+    panels.push(segment)
+   }
+  }else for(let i=nearest;i<far;i++){
    const n=i-nearest
    if(n<25||n<45&&i%2===0||i%4===0)panels.push(row(i*space))
   }
@@ -486,7 +565,7 @@ export function lightweight(canvas,assets,medal){
    const a=panels[i],d=a.u-s
    if(inGap(a.u)||d>115||a.q.y>H*.6||a.q.y<-H*.6)continue
    const l=a.point(-1.87,-.13),r=a.point(1.87,-.13)
-   const near=P(road(a.u-.53),0,-.13)
+   const near=P(rail(a.u-.53/coaster(a.u).speed),0,-.13)
    let um=near.x-(l.x+r.x)*.5,v=near.y-(l.y+r.y)*.5
    if(d>19||v<.9){
     c.lineWidth=max(.7,v);c.strokeStyle='#5e3a2c';c.beginPath();c.moveTo(l.x,l.y);c.lineTo(r.x,r.y);c.stroke()
@@ -520,7 +599,7 @@ export function lightweight(canvas,assets,medal){
   for(let i=targets.length-1;i>=0;i--){
    let a=targets[i],d=a.s-s
    if(a.hit||a.passed||d<.45||d>98)continue
-   const p=road(a.s),x=a.x*2.05,q=P(p,x,1.87+x*p.bank)
+   const p=rail(a.s),x=a.x*2.05,q=P(p,x,1.87+x*p.bank)
    if(q.depth<=.25)continue
    const r=min(h*.35,q.k*1.19)
    c.globalAlpha=ease(.46,1.72,d)*(1-ease(51,98,d));c.drawImage(level(coin,r*2),q.x-r,q.y-r,r*2,r*2)

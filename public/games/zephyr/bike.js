@@ -1,5 +1,7 @@
-import {step} from '../ridge/route.js'
-export function cockpit(canvas, images, medal, lite) {
+import {step,span} from '../ridge/route.js'
+import {road} from './course.js'
+// The name of this module is retained for existing preload links.
+export function cockpit(canvas, assets) {
   const c = canvas.getContext('2d');
   const TAU = Math.PI*2, sin=Math.sin, cos=Math.cos, clamp=x=>Math.min(1,Math.max(0,x));
   const mod=(x,n)=>x-Math.floor(x/n)*n;
@@ -9,23 +11,37 @@ export function cockpit(canvas, images, medal, lite) {
     const d=dst.getContext('2d',{willReadFrequently:true});
     paint(d,w,h);return dst.transferToImageBitmap?.()||dst
   }
-  function cut(n,x,y,w,h,path) {
-    return surface(w,h,g=>{
-      g.translate(-x,-y);g.clip(new Path2D(path));g.drawImage(images[n],0,0)
+  // Independent arms pivot just below the frame. Matching the wrist lift
+  // to the turn and the descent keeps the horizon and the cuffs distinct.
+  const wing=assets.wing||new Image()
+  if(!assets.wing)wing.src=new URL('./wing.webp',import.meta.url)
+  const cloud=assets.wisp||new Image()
+  if(!assets.wisp)cloud.src=new URL('./wisp.webp',import.meta.url)
+  let shadow
+  function sleeves(f,a,bank,v,wind,W,H){
+    if(!wing.width)return
+    if(!shadow)shadow=surface(792,446,(g,w,h)=>{
+      g.drawImage(wing,0,0,w,h);g.globalCompositeOperation='source-atop'
+      g.fillStyle='#142341ae';g.fillRect(0,0,w,h)
     })
+    const w=Math.min(H*.606,W*.435),h=w*.563,s=f.s,t=f.t
+    const lift=span(3730,3800,3890,3955,s)+span(2286,2340,2450,2492,s)
+    const shade=clamp(.11+.85*a.storm+.64*a.over+.21*a.look+.15*a.white+.26*span(132,245,354,452,s))
+    const tension=Math.min(1,.67*f.boost+.23*a.duck+.19*v+.44*span(2472,2516,2560,2606,s))
+    for (const side of [1,-1]){
+      const load=side*bank,u=sin(t*3.1+side*1.2),buffet=wind*(.009*cos(t*23+side*3)+.006*sin(t*35.7+side))
+      const offset=-.13-.19*tension+.031*f.jump-.033*load+.007*u
+      const bottom=.206+.041*load+.132*tension-.036*f.jump-.032*lift+.02*u+.027*a.shake
+      c.save()
+      c.translate(side>0?0:W,0);c.scale(side,1)
+      c.translate(w*offset,H+bottom*h)
+      c.rotate(-.116-.089*f.jump+.095*tension+.012*u+.103*load-.061*lift+buffet)
+      c.drawImage(wing,0,-h,w,h)
+      c.globalAlpha=clamp(shade+.07*side*(.5-a.dusk))
+      c.drawImage(shadow,0,-h,w,h)
+      c.restore()
+    }
   }
-  const bars=cut(2,0,458,1254,163,`M0 569 L37 542 Q71 457 160 463 Q203 465 219 489
-    L226 510 L240 516 L246 510 L299 513 L330 505 L338 508 L401 509 L415 518
-    L394 531 L345 520 L302 516 L286 524 L309 532 L411 537 L440 538 L463 536
-    L515 546 L581 553 L590 543 L611 544 L611 554 L641 554 L645 543 L663 543 L668 555
-    L799 539 L819 537 L870 535 L931 533 L965 526 L939 518 L910 517 L853 527 L841 529
-    L842 516 L885 505 L966 512 L1016 512 L1022 524 L1035 525 L1049 494
-    Q1083 480 1113 485 Q1181 487 1214 538 L1254 560 L1254 626 L1225 626
-    L1190 602 L1092 593 L1069 582 L1056 585 L1008 585 L989 585 L980 576
-    L886 578 L855 586 L822 585 L796 590 L690 605 L672 608 L663 634
-    L578 633 L570 605 L478 593 L381 581 L326 574 L290 575 L274 587
-    L250 579 L214 572 L190 579 L150 610 L125 625 L0 625 Z`);
-  const tire=cut(1,580,420,85,134,'M589 550 L590 469 Q596 429 621 428 Q649 424 654 467 L654 556 Z');
   const streak=surface(135,13,(g,w,h)=>{
     const v=g.createLinearGradient(0,0,w,0);v.addColorStop(0,'#fffde4');v.addColorStop(1,'#fff5c000')
     g.fillStyle=v;g.beginPath();g.moveTo(0,6);g.lineTo(w,1);g.lineTo(w,12);g.fill()
@@ -35,10 +51,10 @@ export function cockpit(canvas, images, medal, lite) {
     const W=canvas.width,H=canvas.height,s=f.s,t=f.t
     c.clearRect(0,0,W,H)
     const v=clamp(.38*f.boost+.47*a.air+.25*a.storm+(f.speed-24)/43)*(1-a.look*.8)
-    const bank=f.steer*.65+.24*sin(s*.03),wind=v+.34
+    const bank=f.steer*.57-2.66*road(s).bank+.094*sin(s*.03),wind=v+.34
     c.save();c.translate(.5*W,.445*H)
     for(let i=0;i<(lite?35:n);i++){
-      const [b,k,j]=seed[i],p=(.023*s+j)%1
+      const [b,k,j]=seed[i],p=(.0184*s+j)%1
       const ang=TAU*b,rx=cos(ang),ry=sin(ang)
       const dist=.055+(p*p)*.65,x=rx*W*dist,y=ry*H*dist
       c.save();c.translate(x,y);c.rotate(Math.atan2(y,x))
@@ -46,7 +62,7 @@ export function cockpit(canvas, images, medal, lite) {
         c.globalAlpha=.84*p;c.fillStyle=i%2?'#f9b54f':'#ede297';c.rotate(s*.07+i);c.scale(1,sin(i+s*.22))
         c.beginPath();c.ellipse(0,0,H*.012*p,H*.004*p,0,0,TAU);c.fill()
       }else{
-        c.globalAlpha=(.175+.47*k)*p*wind
+        c.globalAlpha=(.125+.36*k)*p*wind
         c.drawImage(streak,0,0,H*(.004+.094*v)*p,H*(.001+k*.0018)*p)
       }
       c.restore()
@@ -59,20 +75,17 @@ export function cockpit(canvas, images, medal, lite) {
       c.globalAlpha=crown;c.fillStyle=gold;c.fillRect(0,0,W,H);c.globalAlpha=1
     }
     if(a.white+a.lightning>0){c.fillStyle='rgba(255,248,234,'+(.61*a.white+.45*a.lightning)+')';c.fillRect(0,0,W,H)}
-    const launch=.57*f.jump*(1-a.air)+a.air
-    const h=Math.min(H*.219,W*.218),w=h*7.693
-    const r=1-launch*.76,shock=H*(.024*a.impact+.008*a.shake)
-    const x=.5*W-.027*W*bank+.002*W*sin(t*7.7)*r
-    const y=H+h*(.185-.27*launch+.135*a.duck+.13*a.over)+shock+H*.006*(sin(s*.64)+.65*cos(s*.92))*r
-    c.save();c.translate(x,y)
-    c.rotate(-.056*bank+.009*sin(t*10)*r+.019*a.shake-.05*a.air*cos(.054*s))
-    const b=Math.min(h*.59,W*.102),j=.005*cos(t*15)
-    c.save();c.translate(bank*.025*W,-1.07*h);c.rotate(-.12*bank)
-    c.fillStyle='#191218';c.fillRect(-b*.43,b*.61,b*.86,b*1.27)
-    c.drawImage(tire,-b*.5,-b*(.44+.26*launch+j),b,1.57*b);c.restore()
-    // Grip and brake assembly, aligned to the steering axis.
-    c.drawImage(bars,-w/2,-h,w,h)
-    c.restore()
+    sleeves(f,a,bank,v,wind,W,H)
+    // Faint condensation brushes across the sleeves and out of frame.
+    const humidity=.046+.61*a.white+.11*a.air+.125*a.storm+.084*f.boost
+    if(cloud.width)for(let i=0;i<(lite?4:8);i++){
+      const [b,k,j]=seed[i+9],side=(i&1)?1:-1,p=(.021*s+j+i*.13)%1
+      const r=H*(.24+.31*k+.48*p),y=H*(.65+.21*b+.22*p)
+      c.save();c.translate(W*(.5+side*(.15+.43*p)),y)
+      c.rotate(side*(.37+.21*b-.13*f.jump)+.053*bank)
+      c.globalAlpha=humidity*sin(p*Math.PI)*(.52+.41*b)
+      c.drawImage(cloud,-r*.77,-.14*r,r*1.54,r*(.127+.057*k+.13*a.white));c.restore()
+    }
     if(a.storm>.01){c.fillStyle='rgba(14,27,45,'+a.storm*.145+')';c.fillRect(0,0,W,H)}
   }
 }

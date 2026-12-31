@@ -1,5 +1,6 @@
-// Mountain run. The same distance field feeds the crags, earth shoulders and
-// their vegetation so a switchback never swings through the rider's path.
+import {shoulders} from './thermal.js'
+// Mountain run. The same distance field feeds the crags, cliff shelves and
+// their vegetation so a switchback never swings through the pilot's path.
 export function aerie(T,scene,maps,road){
  const {PI,sin,cos,abs,floor,max,min,hypot,sqrt}=Math,tau=2*PI
  const sat=x=>max(0,min(1,x)),step=(a,b,x)=>(x=sat((x-a)/(b-a)),x*x*(3-2*x))
@@ -73,8 +74,8 @@ export function aerie(T,scene,maps,road){
   const breadth=1.33+.52*sin(.063*k)+.27*sin(.18*k)+.17*sin(.31*k)+a*(1.91+.64*cos(k*.081))
   const lip=1.08*a-.47+.22*cos(.196*k)+.17*cos(.081*k)
   const apex=a*(31+12*sin(.047*k)+6*cos(.135*k)+3*sin(.51*k)+1.49*cos(1.12*k)+6*a)
-  const y=h.y+j*h.width*h.bank-73*step(1121,1162,s)**2
-  return {x:h.x+j*h.width,y,w:h.width,a,lip,breadth,apex,k,slope:j*h.bank}
+  const y=h.y+j*h.width*h.bank-97*step(1121,1162,s)**2-155*step(240,64,s)-4.4*(1-a)-1.2
+  return {x:h.x+j*(h.width+1.66+4*step(244,96,s)+2.8*(1-a)+.28*cos(k*.14)),y,w:h.width,a,lip,breadth,apex,k,slope:j*h.bank}
  }
  function sweep(soil){
   const p=[],c=[],uv=[],ix=[]
@@ -278,7 +279,7 @@ export function aerie(T,scene,maps,road){
   const gap=w*1.41+28+random()*45+(fly?33:0)
   const x=p.x+j*gap
   const h=(pass?5.8:2.28)*w
-  const top=p.y+(pass?random()*57-29:random()*47-8)-(fly?39:0)
+  const top=p.y-134*step(245,33,s)+(pass?random()*57-29:random()*47-8)-(fly?39:0)
   peak(x,top-h*.5,s,w,h,w*(.8+.46*random()),0xeae6d8,tau*random(),.049,-.062*j)
   copse(x,top-.088*h,s,j,w*1.49,w*.91)
   for(let k=0;k<5;k++){
@@ -289,6 +290,29 @@ export function aerie(T,scene,maps,road){
   if(s>1010){
    const d=34+random()*48
    isle(p.x-j*(99+d*.74),p.y+random()*71-33-(fly?61:0),s+38,d,d*(.76+.51*random()),1,0xfcf9f7,j*.45)
+  }
+ }
+ // Floating cliff spurs frame the entrance and the turbine field.
+ for(const [a,b] of [[40,126],[1160,1540],[1740,2060],[2180,2590],[3580,3840]]){
+  for(let s=a;s<b;s+=23+random()*24){
+   const p=road(s),j=random()<.5?-1:1,r=4.7+random()*5.3
+   const x=p.x+j*(12+r*1.86+10*random()),height=34+random()*47
+   const y=p.y+23*random()-12
+   peak(x,y-height*.49,s,r,height,r*.88,0xd5d5c0,random()*1.8)
+   copse(x,y-r*.41,s,j,r*1.47,r*1.3)
+   for(let m=0;m<8;m++){
+    const u=PI*.25*m,o=(.24+random()*.32)*r
+    block(x+r*.83*cos(u),y-r*(.82+random()*1.8),s+.71*r*sin(u),o,o*2.87,o,0xcdd2c3,m*.34)
+   }
+  }
+ }
+ // Elevated islands flank the two vertical wind chimneys.
+ for (const [x,y,z,w,h] of shoulders){
+  peak(x,y-h*.5,z,w*.48,h,w*.46,0xeae0c5,.32,-.017,.032)
+  copse(x,y-.13*h,z,1,w,.46*w)
+  for(let n=0;n<6;n++){
+   const a=n*2.4
+   block(x+w*.39*cos(a),y-h*(.29+.029*n),z+w*.38*sin(a),w*.14,w*.45,w*.16,0xcecbc1,a,.32,.12)
   }
  }
  stores.forEach(build=>build())
@@ -317,9 +341,8 @@ export function aerie(T,scene,maps,road){
  const mask=new T.DataTexture(rgba,n,n)
  mask.magFilter=mask.minFilter=T.LinearFilter;mask.colorSpace=T.SRGBColorSpace;mask.needsUpdate=true
  const mist=pool(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:mask,transparent:true,opacity:.59,depthWrite:false}),52)
- const shadow=pool(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:mask,color:0x152223,transparent:true,opacity:.52,depthWrite:false,side:T.DoubleSide}),1)
  const seeds=Array.from({length:96},()=>Array.from({length:8},random))
- const effects=[slide,chips,mist,shadow]
+ const effects=[slide,chips,mist]
  let previous=-Infinity
  return f=>{
   const s=f.s,key=floor(s/6)*6
@@ -339,10 +362,6 @@ export function aerie(T,scene,maps,road){
   const x=j*(12.5-10.36*u-15.64*r),z=at+3.7*sin(PI*u)-3.2*r
   const y=4.6+(j>0?21:27)*(1-u*u)+r*(7.7-8.3*r)
   put(slide,p.x+x,p.y+y,z,4.83,9.66,4.56,u*2.1+r*3,u*.91+r*.7,j*(u*1.74+r*2.49))
-  if(abs(x)<5.3){
-   const X=x*.44
-   put(shadow,p.x+X,p.y+X*p.bank+.067,at,8.64-abs(X)*1.29,8,1,0,-PI*.5+(q.y-p.y)*.2,p.bank)
-  }
   for(let i=0;i<96;i++){
    const [a,b,c,g,h,k,l,m]=seeds[i]
    const impact=i<54?(25+a*49):(18+a*7)

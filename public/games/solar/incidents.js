@@ -12,20 +12,24 @@ export const shaft=s=>span(1480,1545,1675,1732,s)
 export const beats=[
  [345,'rock','西崖崩塌','West wall rockfall',-1],
  [745,'pillar','石柱横倒','Falling colossus',1],
- [990,'break','悬桥断裂','Suspension bridge snaps'],
+ [990,'break','熔河断桥','Lava bridge snaps'],
  [1050,'land','落回悬轨','Back on the rails'],
- [1515,'dive','冲出断崖','Off the precipice'],
+ [1515,'dive','坠入熔岩竖井','Into the volcanic shaft'],
  [1627.5,'land','竖井接轨','Shaft landing'],
  [1865,'rock','巨石越轨','Boulder crossing',1],
+ [2049,'lift','垂直升轨','Vertical lift'],
+ [2190,'crest','日轮之巅','Above the sun wheel'],
+ [2250,'plunge','垂直俯冲','Vertical plunge'],
+ [2303,'recover','谷底拉起','Pullout'],
  [2480,'pillar','石柱坠落','Pillar collapse',-1],
- [2840,'jaw','铜锁合拢','Bronze locks'],
+ [2840,'jaw','铸炉铜锁合拢','Foundry locks'],
  [3050,'blade','日晷摆过','Swinging sundial',1],
  [3550,'jaw','铜锁交错','Interlocking locks'],
  [3790,'blade','反向日晷','Reverse sundial',-1],
  [3990,'gate','日轮闸降落','Lowering sun gate'],
  [4430,'rock','石雨穿城','Falling masonry',-1],
- [4650,'sand','沙暴过境','The sand front'],
- [4965,'break','长桥坍塌','Viaduct collapse'],
+ [4650,'sand','火山灰浪','Volcanic ash front'],
+ [4965,'break','喷发断桥','Eruption breaks the viaduct'],
  [5025,'land','重回高架','Viaduct landing'],
  [5330,'gate','越过最后一道闸','Through the last gate']
 ].map(([s,type,zh,en,side=0])=>({s,type,title:[zh,en],side}))
@@ -45,9 +49,9 @@ export function response(s){
   const k=e.type
   const hard=k==='rock'||k==='pillar'
   const w=k==='gate'?d+7:k==='land'?d:d-3
-  if(w<=0){
-   const intensity=k==='land'?1.15:hard?.92:k==='blade'?.31:.63
-   const shape=exp(w*.093)*intensity
+  if(w<=0&&!['lift','crest','plunge'].includes(k)){
+   const intensity=k==='recover'?.42:k==='land'?1.15:hard?.92:k==='blade'?.31:.63
+   const shape=exp(w*.093)*intensity*(k==='recover'?step(0,-4,w):1)
    thump+=shape*sin(-w*.51)
    shiver+=shape
    if(k==='land')flash=shape

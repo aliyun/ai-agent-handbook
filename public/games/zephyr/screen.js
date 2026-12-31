@@ -6,7 +6,7 @@ const {min,max}=Math
 const handheld=matchMedia('(pointer:coarse)').matches
 export async function textures(){
  const assets={}
- await Promise.all(['sky','dusk','grass','gravel','skin','paving','pine','island','tower','whale','wisp','wood','metal','stone','rock'].map(async key=>{
+ await Promise.all(['sky','dusk','wing','grass','gravel','skin','paving','pine','island','tower','whale','wisp','wood','metal','stone','rock'].map(async key=>{
   const im=new Image();im.src=new URL((['wood','metal','stone'].includes(key)?'../solar/':key==='rock'?'../tide/':'')+key+'.webp',import.meta.url)
   await im.decode();assets[key]=im
  }))
@@ -16,10 +16,10 @@ export async function skyDisplay(images,medal,preferred){
  const assets=await textures()
  let scene=document.getElementById('scene'),engine,ready=true,lite=false,last=null,stats=null
  const hands=document.createElement('canvas')
- hands.className='handlebars'
+ hands.className='wingsuit'
  hands.style.cssText='position:absolute;inset:0;pointer-events:none;background:transparent'
  scene.after(hands)
- const paint=cockpit(hands,images)
+ const paint=cockpit(hands,assets)
  document.body.classList.add('in-whale')
 
  let start=0,count=0,quality=1,slow=0,fast=0,needsSize=false,adapt=true,poor=0

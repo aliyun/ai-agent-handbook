@@ -3,6 +3,13 @@ export const seals=[null,['潮汐灯印','Beacon'],['昆仑金印','Three Peaks'
 export const clock=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0')
 const fix=n=>+n.toFixed(3)
 const key=id=>'loopie.path.v2.'+id
+// An initial position lock can precede a loss; only a later lock restores it.
+export function signalOutage({events,begin,initialSignal}){
+ const loss=events.find(e=>e.kind==='signal'&&e.state==='lost')
+ const lostAt=loss?.t??(initialSignal==='lost'?begin:Infinity)
+ const recovery=events.find(e=>e.kind==='signal'&&e.state==='fixed'&&e.t>=lostAt)
+ return {loss,lostAt,recovery,restoredAt:recovery?.t??Infinity}
+}
 export function getRun(id){
  try{
   const r=JSON.parse(localStorage.getItem(key(id)))
@@ -55,8 +62,10 @@ const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'
 export function report(run,en,opts={}){
  const L=(a,b)=>en?b:a, text=p=>safe(p?.[+en]??'')
  const {id,samples:pts,events:ev,begin,end}=run
- const phase=[null,['潜游轨迹','Dive path'],['滑行轨迹','Ski path'],['滑行轨迹','Cart path'],['漂流轨迹','Kayak path'],['骑行轨迹','Bike path']]
- const title=[null,['沉港 · 观测记录','Harbour · Observation'],['雪脊 · 滑行记录','Ridge · Live trace'],['日轮 · 评估报告','Sun · Evaluation'],['天河 · 实验报告','River · Experiment'],['鲸城 · 优化报告','Sky · Optimization']]
+ const jet=id===1&&run.mode==='jet'
+ const flying=jet||id===5&&run.mode==='wingsuit'&&pts.some(p=>Number.isFinite(p.altitude))
+ const phase=[null,jet?['飞行轨迹','Flight path']:['潜游轨迹','Dive path'],['滑行轨迹','Ski path'],['滑行轨迹','Cart path'],['漂流轨迹','Kayak path'],flying?['飞行轨迹','Flight path']:['骑行轨迹','Bike path']]
+ const title=[null,jet?['霓湾 · 观测记录','Neon Bay · Observation']:['沉港 · 观测记录','Harbour · Observation'],['雪脊 · 滑行记录','Ridge · Live trace'],['日轮 · 评估报告','Sun · Evaluation'],['天河 · 实验报告','River · Experiment'],['鲸城 · 优化报告','Sky · Optimization']]
  const now=opts.live, manual=ev.filter(e=>e.src==='player'), picks=ev.filter(e=>e.kind==='target'&&e.hit)
  const shell=document.createElement('div'),sh=shell.attachShadow({mode:'open'})
  document.body.append(shell)
@@ -65,13 +74,11 @@ export function report(run,en,opts={}){
  const accent=['','#7be5e7','#bce0ff','#ffd28b','#88e7c0','#b1c9ff'][id]
  const metric=(label,value)=>`<span><b>${safe(value)}</b>${label}</span>`
  const inspect=run.insight||['','']
- const scooter=id===1&&run.mode==='scooter',dive=id===1&&!scooter
- const loss=scooter&&ev.find(e=>e.state==='lost'),fixSignal=scooter&&ev.find(e=>e.state==='fixed')
- const lostAt=loss?loss.t:run.initialSignal==='lost'?begin:Infinity
- const restoredAt=fixSignal?fixSignal.t:Infinity
- const lostSpan=scooter&&lostAt<end
+ const scooter=id===1&&run.mode==='scooter',dive=id===1&&!scooter&&!jet,tracked=scooter||jet
+ const {lostAt,restoredAt}=tracked?signalOutage(run):{}
+ const lostSpan=tracked&&lostAt<Math.min(restoredAt,end)
  const riverTrial=id===4&&pts.some(p=>Number.isFinite(p.variantX))
- const routeEvents=(scooter||id===3||id===4||id===5)&&ev.some(e=>e.kind==='incident')
+ const routeEvents=(tracked||id===3||id===4||id===5)&&ev.some(e=>e.kind==='incident')
  sh.innerHTML=`<style>
  :host{all:initial}*{box-sizing:border-box}dialog{--gold:#ffdb91;--tone:${accent};color-scheme:dark;padding:0;max-width:none;max-height:94dvh;width:min(970px,96vw);margin:auto;border:1px solid #95bed747;border-radius:22px;background:linear-gradient(140deg,#142d3d,#0b1826 47%,#081320);color:#edf7ff;box-shadow:0 24px 100px #0009;font:15px/1.55 system-ui,"PingFang SC",sans-serif;overscroll-behavior:contain}dialog::backdrop{background:#020b16bb;backdrop-filter:blur(8px)}
  h2,h3,p{margin:0}button,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
@@ -86,7 +93,7 @@ export function report(run,en,opts={}){
  </style><dialog aria-labelledby="heading"><header><div class="row"><img class="coin" alt="Loopie" src="${crestSrc(id)}"><div><small>AGENTLOOP　/　${safe(run.traceId)}</small><h2 id="heading">${text(title[id])}</h2></div></div><button class="cross" aria-label="${L('关闭','Close')}">×</button></header>
  <div class="area"><section class="hero"><p><strong>${run.won?L('已收藏 · ','Collected · ')+text(seals[id]):now?L('本局进行中','Run in progress'):run.complete?L('已完成','Finished'):L('分段记录','Partial run')}</strong>${text(inspect)}</p>
  <div class="metrics">${metric(L('有效时长','Active time'),clock(end-begin))}${metric(L('手动操作','Inputs'),manual.length)}${metric(dive?L('到达地标','Landmarks'):L('拾取印记','Seals'),dive?new Set(ev.filter(e=>e.kind==='site').map(e=>e.site)).size:picks.length)}</div></section>
- <section id="route"><div class="bar"><h3>${text(phase[id])}</h3><small>${dive?L('俯视图 · 虚线表示切换地标','Plan view · dashed lines are jumps'):scooter?L('实线为转向，虚线为深度，金色命中，橙色错过','Solid for steering, dashed for depth. Gold hits, orange misses.')+(lostSpan?L(' · 阴影为失联时段',' · Shaded while offline'):''):riverTrial?L('上方为右侧 · 实线为本次轨迹，白色虚线为转向加快 20% 的模拟','Right is up · solid for actual, white dashes for +20% steering'):L('上方为右侧 · 空圈为目标，金色命中，橙色错过','Right is up · rings are targets, gold hits, orange misses')}</small></div>
+ <section id="route"><div class="bar"><h3>${text(phase[id])}</h3><small>${dive?L('俯视图 · 虚线表示切换地标','Plan view · dashed lines are jumps'):jet?L('实线为转向，虚线为海拔，阴影为失联时段','Steering, dashed altitude and shaded signal loss'):flying?L('实线为转向，虚线为相对起点的高度','Solid for steering, dashed for height relative to takeoff'):scooter?L('实线为转向，虚线为深度，金色命中，橙色错过','Solid for steering, dashed for depth. Gold hits, orange misses.')+(lostSpan?L(' · 阴影为失联时段',' · Shaded while offline'):''):riverTrial?L('上方为右侧 · 实线为本次轨迹，白色虚线为转向加快 20% 的模拟','Right is up · solid for actual, white dashes for +20% steering'):L('上方为右侧 · 空圈为目标，金色命中，橙色错过','Right is up · rings are targets, gold hits, orange misses')}</small></div>
  <div class="trail"></div><div class="read"><span class="num" id="position"></span><span class="muted" id="status"></span></div>
  <div class="ctrl"><button id="play"></button><span class="elapsed">${clock(begin)}</span><input type="range" min="0" max="${Math.max(0,end-begin)}" step=".01" value="0" aria-label="${L('回看轨迹','Inspect trail')}"><span class="elapsed">${clock(end)}</span></div><p class="caption"></p></section>
  <div class="bar filters"><h3>${L('事件记录','Event log')} <small>${ev.length}</small></h3><div class="tabs"></div></div><div class="evs"></div></div>
@@ -113,7 +120,7 @@ export function report(run,en,opts={}){
  const nearest=(arr,t)=>{let a=0,b=arr.length-1;while(a<b){const mid=(a+b+1)>>1;if(arr[mid].t<=t)a=mid;else b=mid-1}return a}
  const at=t=>{const i=nearest(pts,t),a=pts[i],b=pts[i+1];if(!b||b.break||t<=a.t)return a
  const w=(t-a.t)/(b.t-a.t)
- return {...a,t,x:a.x+(b.x-a.x)*w,s:a.s+(b.s-a.s)*w,...scooter?{depth:a.depth+(b.depth-a.depth)*w,speed:a.speed+(b.speed-a.speed)*w}:{}}}
+ return {...a,t,x:a.x+(b.x-a.x)*w,s:a.s+(b.s-a.s)*w,...scooter?{depth:a.depth+(b.depth-a.depth)*w,speed:a.speed+(b.speed-a.speed)*w}:flying?{altitude:a.altitude+(b.altitude-a.altitude)*w}:{}}}
  function mark(p,cls){const dot=document.createElement('i');dot.className='point '+cls;dot.style.left=X(p)+'%';dot.style.top=Y(p)+'%';track.append(dot);return dot}
  if(pts.length){
   const items=[]
@@ -123,6 +130,11 @@ export function report(run,en,opts={}){
    const key=p=>({t:p.t,x:(.5-p.depth/210)*1.55})
    depthPath+=pts.map(p=>P(key(p))).join(' L')
    items.unshift('<path d="'+depthPath+'" stroke="#81b9d5" stroke-width="1.4" stroke-dasharray="4 5" vector-effect="non-scaling-stroke"/>')
+  }
+  if(flying&&pts.length>1){
+   const [minY,maxY]=bounds('altitude'),range=Math.max(1,maxY-minY)
+   const profile=pts.map(p=>P({t:p.t,x:1.9*((p.altitude-minY)/range-.5)})).join(' L')
+   items.unshift('<path d="M'+profile+'" stroke="#ffcf86" stroke-width="1.4" stroke-dasharray="5 4" opacity=".85" fill="none" vector-effect="non-scaling-stroke"/>')
   }
   if(lostSpan){
    const x=10*X({t:lostAt}),x2=10*X({t:Math.min(restoredAt,end)})
@@ -158,7 +170,9 @@ export function report(run,en,opts={}){
     $('#position').textContent=timeLabel(cur)+'　'+(dive?'X '+p.x.toFixed(1)+'　Z '+p.s.toFixed(1):Math.round(p.s)+' m　'+(id===2?p.x.toFixed(2)+' m':Math.abs(p.x)<.025?L('居中','Centre'):(p.x<0?L('左 ','L '):L('右 ','R '))+Math.round(Math.abs(p.x)*100)+'%'))
     $('#status').textContent=src(p.src)+'　'+(dive?(p.src==='view'?L('地标取景','Landmark'):L('深度 ','Depth ')+Number(p.depth).toFixed(1)+' m'):Number(p.speed*3.6).toFixed(1)+' km/h')+(scooter?'　'+L('深度 ','Depth ')+Number(p.depth).toFixed(1)+' m':'')
   }
-  if(scooter&&p){
+  if(jet&&p)$('#status').textContent+='　'+L('海拔 ','Altitude ')+p.altitude.toFixed(1)+' m'
+  if(!jet&&flying&&p)$('#status').textContent+='　'+L('相对高度 ','Rel. height ')+(p.altitude>0?'+':'')+p.altitude.toFixed(1)+' m'
+  if(tracked&&p){
     const outage=cur>=lostAt&&cur<restoredAt
     $('#status').style.color=outage?'#ffb385':''
     $('#status').textContent+='　WH-07 '+(outage?L('无信号','LOST'):p.s<335?L('搜索中','SCAN'):L('在线','LIVE'))
@@ -195,7 +209,7 @@ export function report(run,en,opts={}){
   handle=requestAnimationFrame(play)
  }
  const groups=[[L('全部','All'),e=>true],[L('我的操作','My inputs'),e=>e.src==='player'],[L('关键事件','Key events'),e=>e.src!=='player'&&e.src!=='system'],[L('系统','System'),e=>e.src==='system']]
- if(scooter)groups.splice(1,0,[L('信号 WH-07','WH-07'),e=>e.kind==='signal'])
+ if(tracked)groups.splice(1,0,[L('信号 WH-07','WH-07'),e=>e.kind==='signal'])
  if(id===5&&ev.some(e=>e.assisted===true))groups.splice(1,0,[L('额外拾取','Extra pickups'),e=>e.assisted===true])
  if(routeEvents)groups.splice(1,0,[L('沿途事件','Route events'),e=>e.kind==='incident'])
  function filter(k){

@@ -115,8 +115,8 @@ for (const width of [320, 375, 390, 1440]) {
       await expect(page.locator('#stage')).toHaveAttribute('data-view', 'home');
     }
     const languages = [
-      ['智能体进化探险游戏', '阿里云 AgentLoop 出品', ['深海疾潜', '双板速降', '悬轨矿车', '雨林漂流', '山地骑行']],
-      ['Agent Evolution Adventure', 'By Alibaba Cloud AgentLoop', ['Subsea sprint', 'Alpine skiing', 'Rail cart', 'Whitewater kayak', 'Mountain biking']],
+      ['智能体进化探险游戏', '阿里云 AgentLoop 出品', ['动力翼装', '双板速降', '火山矿车', '雨林漂流', '翼装飞行']],
+      ['Agent Evolution Adventure', 'By Alibaba Cloud AgentLoop', ['Jet wingsuit', 'Alpine skiing', 'Volcanic mine cart', 'Whitewater kayak', 'Wingsuit flight']],
     ] as const;
     for (const [brand, credit, kinds] of languages) {
       await expect(page.locator('#brandtitle')).toHaveText(brand);
@@ -171,6 +171,104 @@ test('Five Worlds: GitHub stars refresh and fall back without breaking the link'
   await expect(repo).toHaveAttribute('href', 'https://github.com/aliyun/ai-agent-handbook');
 });
 
+for (const [width, height, lang] of [[390, 844, 'en'], [667, 375, 'zh']] as const) {
+  test(`Five Worlds: trailer is opt-in and preserves the selection at ${width}×${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    const media: string[] = [];
+    page.on('request', request => {
+      if (/\/trailer\/(?:launch\.mp4|cover\.jpg)$/.test(request.url())) media.push(request.url());
+    });
+    await page.goto(`games/?world=whale&lang=${lang}`);
+    const open = page.getByRole('button', { name: lang === 'en' ? /Watch trailer/ : /观看预告/ });
+    const dialog = page.getByRole('dialog', { name: lang === 'en' ? /Launch trailer/ : /发布预告/ });
+    const video = dialog.locator('video');
+    await expect(open).toBeInViewport({ ratio: 1 });
+    await open.click({ trial: true });
+    expect(media).toEqual([]);
+    await page.locator('#audio').click();
+    await open.press('Enter');
+    await expect(dialog).toBeVisible();
+    await expect(video).toHaveJSProperty('muted', true);
+    await expect(video).toHaveAttribute('src', /\/trailer\/launch\.mp4$/);
+    await expect(video).toHaveAttribute('poster', /\/trailer\/cover\.jpg$/);
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('1');
+    await expect(page.locator('#deck button').nth(4)).toHaveAttribute('aria-pressed', 'true');
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('#trailer-dialog video')).not.toHaveAttribute('src');
+    await expect(open).toBeFocused();
+    await expect(page.locator('#stage')).toHaveAttribute('data-view', 'home');
+  });
+}
+
+test('Five Worlds: each route has its own opening and hands off to gameplay', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [slug, scene] of [['city', 1], ['kunlun', 2], ['sun', 3], ['river', 4], ['whale', 5]] as const) {
+    await page.goto(`games/?world=${slug}&lang=en&intro=1&lite=1`);
+    await page.locator('#audio').click();
+    await page.locator('#start').click();
+    const level = page.frameLocator('#dive iframe');
+    const skip = level.getByRole('button', { name: 'Skip opening' });
+    const landscape = level.locator('#prologue #land');
+    await expect(skip).toBeVisible();
+    await expect(landscape).toHaveAttribute('src', new RegExp(`/launch/${scene}\\.webp$`));
+    await expect.poll(() => landscape.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    if (scene !== 1) await skip.click();
+    await expect(level.locator('#prologue')).toHaveCount(0);
+    await expect(level.locator('#wait')).toBeHidden();
+    await expect(level.locator('#ui')).toBeVisible();
+  }
+});
+
+test('Five Worlds: the opening is keyboard-skippable while the route is still loading', async ({ page }) => {
+  let releaseRoute!: () => void;
+  const routeReady = new Promise<void>(resolve => { releaseRoute = resolve; });
+  await page.route('**/ridge/temple.webp', async route => {
+    await routeReady;
+    await route.continue();
+  });
+  const routeRequest = page.waitForRequest('**/ridge/temple.webp');
+  try {
+    await page.goto('games/?world=kunlun&lang=en&intro=1&lite=1');
+    await page.locator('#audio').click();
+    await page.locator('#start').press('Enter');
+    await routeRequest;
+    const level = page.frameLocator('#dive iframe');
+    const skip = level.getByRole('button', { name: 'Skip opening' });
+    await expect(skip).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(skip).toBeHidden();
+    releaseRoute();
+    await expect(level.locator('#prologue')).toHaveCount(0);
+    await expect(level.locator('#wait')).toBeHidden();
+    await expect(level.locator('#ui')).toBeVisible();
+  } finally {
+    releaseRoute();
+  }
+});
+
+test('Five Worlds: Neon Bay replays the actual WH-07 outage and recovery', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.clock.install();
+  await page.goto('games/?world=city&lang=en&lite=1');
+  await page.locator('#audio').click();
+  await page.locator('#start').click();
+  const level = page.frameLocator('#dive iframe');
+  await expect(level.locator('#wait')).toBeHidden();
+  await page.clock.fastForward(181_000);
+  const dialog = level.getByRole('dialog', { name: 'Neon Bay · Observation' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('.hero')).toContainText(/reconnected [1-9]\d*\.\d s later/);
+  expect(Number(await dialog.locator('.trail svg rect').getAttribute('width'))).toBeGreaterThan(0);
+  await dialog.getByRole('button', { name: /Position acquired/ }).click();
+  await expect(dialog.locator('#status')).toContainText('WH-07 LIVE');
+  await dialog.getByRole('button', { name: /Position signal lost/ }).click();
+  await expect(dialog.locator('#status')).toContainText('WH-07 LOST');
+  await dialog.getByRole('button', { name: /Signal restored/ }).click();
+  await expect(dialog.locator('#status')).toContainText('WH-07 LIVE');
+});
+
 test('Five Worlds: Kunlun saves the descent and reopens it in both languages', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -216,9 +314,9 @@ test('Five Worlds: the other four routes play and keep the last trace', async ({
     if (response.url().includes('/games/') && response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
   });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('games/?world=harbour&chapter=3&tour=1&lang=en&lite=1');
-  await expect(page.locator('#type')).toHaveText('Subsea sprint / Chapter start · 01:30 → 03:00');
-  for (const [world, scene] of [['Alexandria', 1], ['The Sun Engine', 3], ['The Rising River', 4], ['City of the Sky Whale', 5]] as const) {
+  await page.goto('games/?world=city&chapter=3&tour=1&lang=en&lite=1');
+  await expect(page.locator('#type')).toHaveText('Jet wingsuit / Chapter start · 01:30 → 03:00');
+  for (const [world, scene] of [['Neon Bay', 1], ['The Sun Engine', 3], ['The Rising River', 4], ['City of the Sky Whale', 5]] as const) {
     if (scene !== 1) await page.locator('#deck button').nth(scene - 1).click();
     await expect(page.locator('#title')).toHaveText(world);
     await page.locator('#start').click();

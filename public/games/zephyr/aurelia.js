@@ -1,5 +1,6 @@
+import {shoulders} from './thermal.js'
 // The windworks and the brass harbour. All moving parts are driven by chainage,
-// so the blades and doors clear the rider even on chapter jumps and replays.
+// so the blades and doors clear the flyer even on chapter jumps and replays.
 export function aurelia(T,scene,maps,road){
  const {PI,sin,cos,min,max,abs,sqrt,hypot,floor,atan}=Math, TAU=2*PI
  const both=[-1,1],rnd=k=>{let n=sin(k*176.23+65.17)*41265.49;return n-floor(n)}
@@ -132,12 +133,12 @@ export function aurelia(T,scene,maps,road){
  })
  // High skyline. Different silhouettes come from the two crown profiles.
  const needle=motif('spires',70,({revolve,box})=>{
-  revolve(0,0,0,[[-18,6.4],[14,4.2,ash,.51,.94],[15,4.85,ivory],[16,4.85,gilt],[22,3.91,ivory],[22.5,4.73,gilt],[23.8,3.55,patina],[29,1.8,turquoise],[39,.07,gold]],8)
+  revolve(0,0,0,[[-48,6.4],[14,4.2,ash,.51,.94],[15,4.85,ivory],[16,4.85,gilt],[22,3.91,ivory],[22.5,4.73,gilt],[23.8,3.55,patina],[29,1.8,turquoise],[39,.07,gold]],8)
   for(const x of [-2.8,0,2.8])box(ivory,x,-6,4.42,.62,21,.95,.73)
   for(const x of [-1.85,0,1.85])box(shadow,x,16.6,4.27,.9,5,.59,.85)
  },false)
  const dome=motif('observatory',24,({revolve,arc,box,girder})=>{
-  revolve(0,0,0,[[-12,7.1],[.15,6.9,ash,.5,.77],[.93,7.34,ivory],[1.23,7.44,gilt],[2.18,6.38,ivory],[9.8,6.14,ivory,.93,.62],[10.35,6.9,ash],[10.98,6.95,porcelain],[11.28,7,gilt],[12,5.41,ivory],[17.8,5.4,shadow],[18.1,6.24,porcelain],[18.56,6.5,gold],[20.2,6.28,patina],[22.55,5.4,turquoise],[24.35,3.13,turquoise],[25.15,1.06,gilt],[26.25,.65,gold],[30.2,.03,gilt]],14)
+  revolve(0,0,0,[[-35,7.1],[.15,6.9,ash,.5,.77],[.93,7.34,ivory],[1.23,7.44,gilt],[2.18,6.38,ivory],[9.8,6.14,ivory,.93,.62],[10.35,6.9,ash],[10.98,6.95,porcelain],[11.28,7,gilt],[12,5.41,ivory],[17.8,5.4,shadow],[18.1,6.24,porcelain],[18.56,6.5,gold],[20.2,6.28,patina],[22.55,5.4,turquoise],[24.35,3.13,turquoise],[25.15,1.06,gilt],[26.25,.65,gold],[30.2,.03,gilt]],14)
   for(let i=0;i<14;i++){
    const t=TAU*i/14,c=cos(t),s=sin(t)
    const a=(R,y)=>[R*c,y,R*s]
@@ -165,7 +166,7 @@ export function aurelia(T,scene,maps,road){
  const bridge=motif('sky arcade',10,({box,arc,girder,revolve})=>{
   for(const j of both){
    const x=j*10.5
-   box(ash,x,-9,0,6.67,14,5.8,.87)
+   box(ash,x,-31,0,6.67,36,5.8,.87)
    box(ivory,x,4.97,0,5.92,12.85,5.38,.88)
    for(const d of both){
     const u=x+d*2.28
@@ -222,7 +223,7 @@ export function aurelia(T,scene,maps,road){
   arc(hot,0,5.97,1.33,.001,.52,0,TAU,16)
  })
  const light=motif('harbour beacons',32,({revolve,arc,girder})=>{
-  revolve(0,0,0,[[-3,.63],[.17,.51,smoke],[.4,.62,ivory],[.61,.57,gilt],[.89,.38,ash],[1.54,.28,ivory],[1.64,.38,gilt],[2.53,.18,steel],[2.75,.39,gold],[3.37,.26,lit],[3.72,.055,gilt]],6)
+  revolve(0,0,0,[[-23,1.18],[.17,.51,smoke],[.4,.62,ivory],[.61,.57,gilt],[.89,.38,ash],[1.54,.28,ivory],[1.64,.38,gilt],[2.53,.18,steel],[2.75,.39,gold],[3.37,.26,lit],[3.72,.055,gilt]],6)
   arc(gold,0,3.08,0,.55,.07,0,TAU,12,.1)
   for(const j of both)girder(steel,[0,2.05,0],[.56*j,3.04,0],.084,.04)
  },false)
@@ -267,6 +268,12 @@ export function aurelia(T,scene,maps,road){
    place(banner,s-6,j*21.4,9)
   }
  }
+ // The observatory crowns the high islands, well above the storm layer.
+ for(const [x,y,z,w,h] of shoulders.slice(0,5)){
+  const k=.97*w/48
+  place(needle,z,x-road(z).x,y-road(z).y-14,k,.7,1.09,325,160)
+  place(dome,z+3,x-road(z+3).x+Math.sign(x)*8,y-road(z+3).y-12,.86*k,.28,.9,325,160)
+ }
  // Observatory district. Buildings step away from the track so their
  // silhouette is legible against the cloud deck on both sides of a curve.
  for(let i=0;i<50;i++){
@@ -285,9 +292,9 @@ export function aurelia(T,scene,maps,road){
   place(bridge,s,0,0,1,0,1,300,18)
   for(const j of both)place(banner,s-4,10.5*j,13.8,1,0,1,155,12)
  }
- for(let s=3980;s<5450;s+=17.7){
+ for(let s=3980;s<5450;s+=38.7){
   if([4330,4910,5370].some(x=>abs(s-x)<5.7))continue
-  for(const j of both)place(light,s,j*(road(s).width+.41),-.21,1,0,1,126,9)
+  for(const j of both)place(light,s,j*(road(s).width+1.7),-1.37,1,0,1,126,9)
  }
  for(const j of both){
   place(dome,5370,j*20,0,1.43,-j*.54,1.14,364)
@@ -296,7 +303,7 @@ export function aurelia(T,scene,maps,road){
  let last=-Infinity,near=[]
  return f=>{
   const s=f.s
-  if(s<1150||s>2380&&s<3580){
+  if(s<1150||s>2690&&s<3580){
    for(const o of meshes)o.visible=false
    return
   }

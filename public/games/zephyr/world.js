@@ -1,6 +1,7 @@
 import * as T from '../ridge/three.module.min.js'
 import {step,span,clamp} from '../ridge/route.js'
-import {effect,road,view} from './course.js'
+import {rotor} from './thermal.js'
+import {effect,road,view,flightPoint} from './course.js'
 import {way} from './way.js'
 import {aerie} from './aerie.js'
 import {aurelia} from './aurelia.js'
@@ -36,9 +37,9 @@ function seals(scene,medal,glow){
   for(const m of f.targets){
    const d=m.s-f.s
    if(!m.open||d<.45||d>158||i>=slots.length)continue
-   const {root,shine,disk}=slots[i++],p=road(m.s),x=m.x*2.62
+   const {root,shine,disk}=slots[i++],p=flightPoint(m.s,m.x*2.62,-.13+.085*sin(f.t*3.2)+step(49,0,d)*(1.98*f.jump-.29*f.boost))
    root.visible=true
-   root.position.set(p.x+x,p.y+1.43+x*p.bank+.085*sin(f.t*3.2),-m.s)
+   root.position.set(p.x,p.y,p.z)
    root.quaternion.copy(camera.quaternion)
    root.rotateY(.39*sin(f.t*3.7))
    root.scale.setScalar((1+.008*max(0,d-26))*min(1,.26*d))
@@ -51,14 +52,11 @@ function seals(scene,medal,glow){
   for(;i<slots.length;i++)slots[i].root.visible=false
  }
 }
-function dome(scene,maps){
+function dome(scene,maps,canvas){
  const u={blue:{value:maps.sky},gold:{value:maps.dusk},rot:{value:new T.Matrix3()},field:{value:new T.Vector2()},dusk:{value:0},gale:{value:0},mist:{value:0}}
- const sky=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
-  uniforms:u,depthTest:false,depthWrite:false,
-  vertexShader:`varying vec2 q; void main(){q=position.xy;gl_Position=vec4(q,1.,1.);}`,
-  fragmentShader:`varying vec2 q; uniform mat3 rot;uniform vec2 field;
+ const horizonColour=`uniform mat3 rot;uniform vec2 field;
   uniform sampler2D blue,gold;uniform float dusk,gale,mist;
-  void main(){
+  vec3 skyAt(vec2 q){
    vec3 d=normalize(rot*vec3(q*field,-1.));
    float a=asin(clamp(d.y,-1.,1.));
    vec2 v=vec2(.495+atan(d.x,-d.z)*.348,.51+atan(a*1.69)*.388);
@@ -70,25 +68,66 @@ function dome(scene,maps){
    // The nadir looks straight down onto cloud tops. Fade out radial stretching.
    vec3 lowDeck=texture2D(blue,vec2(.5,.19)+d.xz*vec2(.42,.16)).rgb;
    col=mix(col,lowDeck*mix(vec3(.99),vec3(1.32,.94,.61),dusk),smoothstep(.66,1.26,-a));
+   // Above the eye, the zenith has no azimuth. Keep the overhead sun
+   // continuous as the trajectory meets the pole.
+   vec3 zenith=mix(vec3(.013,.087,.21),vec3(.052,.17,.32),dusk);
+   float sunbeam=max(0.,dot(d,normalize(vec3(-.34,1.,-.12))));
+   zenith+=vec3(1.,.88,.56)*(.58*pow(sunbeam,35.)+1.7*pow(sunbeam,640.));
+   col=mix(col,zenith,smoothstep(.78,1.19,a));
    col=mix(col,vec3(.029,.068,.127)+.24*col,gale);
    col=mix(col,vec3(.78,.904,.989),mist*.89);
-   gl_FragColor=vec4(col,1.);
+   return col;
+  }`
+ const sky=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
+  uniforms:u,depthTest:false,depthWrite:false,
+  vertexShader:`varying vec2 q; void main(){q=position.xy;gl_Position=vec4(q,1.,1.);}`,
+  fragmentShader:`varying vec2 q;
+  ${horizonColour}
+  void main(){
+   gl_FragColor=vec4(skyAt(q),1.);
    #include <colorspace_fragment>
   }`
  }))
  sky.frustumCulled=false;sky.renderOrder=-100;scene.add(sky)
- return (camera,fx)=>{
+ // Blend distant surfaces back into the sky along the same view ray. A
+ // constant fog colour would outline the far islands against the cloud deck.
+ const pixel={value:new T.Vector2()},seen=new Set()
+ function veil(){
+  scene.traverse(obj=>{
+   const m=obj.material
+   if(!m||!m.fog||seen.has(m)||m.isShaderMaterial||m.isSpriteMaterial)return
+   seen.add(m)
+   const before=m.onBeforeCompile,key=m.customProgramCacheKey()
+   m.customProgramCacheKey=()=>key+'-aerial-'+m.transparent
+   m.onBeforeCompile=(shader,renderer)=>{
+    before.call(m,shader,renderer)
+    const fade=m.transparent?'gl_FragColor.a*=1.-smoothstep(.57,1.,fogFactor);':
+     `if(fogFactor>.18){
+       vec3 rayColour=skyAt(gl_FragCoord.xy*skyPixel-1.);
+       gl_FragColor.rgb=mix(gl_FragColor.rgb, linearToOutputTexel(vec4(rayColour,1.)).rgb, smoothstep(.18,.96,fogFactor));
+     }`
+    if(!m.transparent){
+     Object.assign(shader.uniforms,u,{skyPixel:pixel})
+     shader.fragmentShader='uniform vec2 skyPixel;\n'+horizonColour+'\n'+shader.fragmentShader
+    }
+    shader.fragmentShader=shader.fragmentShader.replace('#include <fog_fragment>',
+     '#include <fog_fragment>\n#ifdef USE_FOG\n'+fade+'\n#endif\n')
+   }
+  })
+ }
+ return {veil,draw(camera,fx){
+  pixel.value.set(2/canvas.width,2/canvas.height)
   const a=Math.tan(camera.fov*Math.PI/360)
   u.rot.value.setFromMatrix4(camera.matrixWorld);u.field.value.set(camera.aspect*a,a)
   u.gale.value=fx.storm;u.dusk.value=fx.dusk;u.mist.value=fx.white
- }
+ }}
 }
 function horizon(scene,maps){
  const p=new T.PlaneGeometry(1,1),pool=[],tmp=new T.Object3D()
  const shelf=new T.InstancedMesh(p,new T.MeshBasicMaterial({map:maps.wisp,depthWrite:false,transparent:true,opacity:.91,color:0xffcd97}),36)
  for(let i=0;i<36;i++){
-  const s=4130-i*4.7,a=road(3980)
-  tmp.position.set(a.x+(i%2?1:-1)*(18+31*cos(7*i)),a.y-34-11*sin(i),-s)
+  const s=4130-i*2.6,a=road(3980)
+  tmp.position.set(a.x+(i%2?1:-1)*(18+31*cos(7*i)),a.y-45-11*sin(i),-s)
   tmp.scale.set(119+37*cos(i),48+12*sin(i),1);tmp.updateMatrix();shelf.setMatrixAt(i,tmp.matrix)
  }
  shelf.frustumCulled=false;shelf.renderOrder=-8;scene.add(shelf)
@@ -99,10 +138,10 @@ function horizon(scene,maps){
  for(let i=0;i<680;i++){
   const s=i*9-80,z=road(s),d=i%2?1:-1,alpine=s<1130
   if((i%2===0||s>1100)&&(s<3830||s>4080)){
-   const w=94+39*sin(i*3.13)+22*cos(i*1.08)
+   const w=111+39*sin(i*3.13)+22*cos(i*1.08)
    let y=-32+17*cos(i*.44)
-   const offset=d*(i%4===0?23:73+31*sin(i*1.75))
-   if(i%4===3)y=alpine?-27:6*sin(i)
+   const offset=d*(i%4===0?28:71+25*sin(i*1.75))
+   if(i%4===3)y=alpine?-27:6*sin(i);y-=16+step(166,0,s)*69
    pool.push({s,x:z.x+offset,y:z.y+y,w,h:w*(.29+.18*cos(i*5)),angle:-.15*d,cloud:true})
   }
   if(s>4130){
@@ -144,7 +183,7 @@ function lightning(scene){
 export function realtime(canvas,assets,medal,context){
  const renderer=new T.WebGLRenderer({canvas,context,alpha:false,antialias:true,powerPreference:'high-performance'})
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(68,1,.07,570)
- const maps=Object.fromEntries(Object.entries(assets).filter(([k])=>!['hero'].includes(k)).map(([k,img])=>[k,tex(img,3)]))
+ const maps=Object.fromEntries(Object.entries(assets).filter(([k])=>!['hero','wing'].includes(k)).map(([k,img])=>[k,tex(img,3)]))
  for(const k of ['sky','dusk','pine','island','tower','whale','wisp']){
   maps[k].wrapS=maps[k].wrapT=T.ClampToEdgeWrapping
  }
@@ -154,9 +193,9 @@ export function realtime(canvas,assets,medal,context){
  const sun=new T.DirectionalLight(0xffeda2,2.02),rim=new T.DirectionalLight(0xfcede0,1.21)
  rim.position.set(-1,1.5,1)
  scene.add(hemi,sun,sun.target,rim)
- const sky=dome(scene,maps),isles=horizon(scene,maps),grove=aerie(T,scene,maps,road),bolt=lightning(scene)
+ const sky=dome(scene,maps,canvas),isles=horizon(scene,maps),grove=aerie(T,scene,maps,road),bolt=lightning(scene)
  const track=way(T,scene,maps),guardian=cetacean(T,scene,maps,road),harbour=aurelia(T,scene,maps,road)
- const glow=aura(),tokens=seals(scene,medal,glow)
+ const glow=aura(),tokens=seals(scene,medal,glow),thermal=rotor(T,scene,maps)
  const haze=color(0xf5d8b6),low=color(0x557282),white=color(0xeaf7ff),gold=color(0xf9af6e)
  const shadows=renderer.capabilities.getMaxAnisotropy()>=4&&navigator.hardwareConcurrency>=8&&!matchMedia('(pointer:coarse)').matches
  if(shadows){
@@ -165,6 +204,7 @@ export function realtime(canvas,assets,medal,context){
   Object.assign(sun.shadow.camera,{left:-48,right:48,top:47,bottom:-47,near:1,far:285})
   sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.00045;sun.shadow.normalBias=.048
  }
+ sky.veil()
  let last=-1000
  return {draw(f,fx=effect(f.s)){
   const s=f.s,c=view(f,fx)
@@ -172,7 +212,7 @@ export function realtime(canvas,assets,medal,context){
   camera.position.set(c.x,c.y,c.z);camera.rotation.set(c.pitch,c.yaw,c.roll,'YXZ')
   camera.updateProjectionMatrix();camera.updateMatrixWorld()
   const {storm,dusk,lightning,white:fog}=fx,ray=fx.over*.92+.32*fx.look
-  scene.fog.density=.0052+storm*.003+.022*fog-.001*fx.look
+  scene.fog.density=.0057+storm*.003+.022*fog-.001*fx.look
   scene.fog.color.copy(haze).lerp(gold,dusk).lerp(low,storm).lerp(white,max(fog,.72*lightning))
   hemi.intensity=1.52-.45*storm-.13*dusk-.32*ray+lightning*2.33
   sun.intensity=2.37-1.83*storm+.24*dusk-1.43*ray
@@ -180,12 +220,12 @@ export function realtime(canvas,assets,medal,context){
   rim.intensity=.77-.32*storm+.11*ray
   if(abs(s-last)>12){
    last=s
-   const p=road(s+20);sun.target.position.set(p.x,p.y,p.z)
+   const p=s>2216&&s<2688?flightPoint(s+18):road(s+20);sun.target.position.set(p.x,p.y,p.z)
    sun.position.set(p.x-72+135*dusk,p.y+69-30*dusk,p.z-50)
    if(shadows)renderer.shadowMap.needsUpdate=true
   }
-  sky(camera,fx);isles(s,fx);grove(f);harbour(f);bolt(s)
-  track(f);guardian(f);tokens(f,camera);renderer.render(scene,camera)
+  sky.draw(camera,fx);isles(-c.z,fx);grove(c.z===-s?f:{...f,s:-c.z});harbour(f);bolt(s);thermal(f)
+  track(f,fx);guardian(f);tokens(f,camera);renderer.render(scene,camera)
  },
  size(w,h){renderer.setSize(w,h,false)},
  dispose(){

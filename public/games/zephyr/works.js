@@ -84,7 +84,7 @@ export function works(g,assets,road){
   })
   stamp(assets.metal,.19);sunburst(0,0,2.56)
  })
- const wall=relief(-15,-5,30,36,24,({c,shape,tile,arc,ray,stamp,sunburst,gold,teal,ramp})=>{
+ const wall=relief(-15,-24,30,55,20,({c,shape,tile,arc,ray,stamp,sunburst,gold,teal,ramp})=>{
   const marble=ramp(0,3,0,16,['#614a44','#a68667','#ddc197','#ffedbd'])
   arc('#644937',0,5,8.29,2.51,0,PI)
   for(let i=0;i<17;i++)arc(marble,0,5,8.21,2.04,i*PI/17+.003,(i+1)*PI/17-.003)
@@ -94,10 +94,10 @@ export function works(g,assets,road){
   tile('#f1d9ae',-8,17.29,16,.37)
   for(const s of both){
    c.save();c.scale(s,1)
-   tile(ramp(7.34,0,13.64,0,['#735849','#e2c69f','#baa088','#fce7bb','#6e5748']),7.34,-5,6.26,23.89)
+   tile(ramp(7.34,0,13.64,0,['#735849','#e2c69f','#baa088','#fce7bb','#6e5748']),7.34,-24,6.26,42.89)
    tile('#263c43',9,5.52,3,8.91)
    for(const x of [8.31,12.71]){
-    tile(ramp(x-.39,0,x+.39,0,['#765447','#fff2cf','#b8a38f','#746054']),x-.39,-4.92,.78,19.7)
+    tile(ramp(x-.39,0,x+.39,0,['#765447','#fff2cf','#b8a38f','#746054']),x-.39,-23.92,.78,38.7)
     for(const y of [1.1,4.29,5.36,13.82])tile(gold(x-.56,1.12),x-.56,y,1.12,.42)
    }
    shape(teal(6.57,7.86),[[6.57,17.86],[9.81,25.57],[10.5,29.12],[11.19,25.57],[14.43,17.86]])
@@ -139,21 +139,11 @@ export function works(g,assets,road){
   })
   stamp(assets.metal,.17);arc(sun,0,0,8.49,.18)
  })
- const beacons=relief(-.72,-2,1.44,6,42,({tile,shape,arc,gold})=>{
-  tile(black,-.31,-.12,.62,2.73);tile(gold(-.5,1),-.5,-.12,1,.3)
-  for(const h of [.52,1.61,2.44])tile(gold(-.48,.96),-.48,h,.96,.26)
-  arc(cream,0,3.03,.55,.1)
-  shape(sun,[[-.37,2.7],[.37,2.7],[.14,3.49],[-.14,3.49]])
- })
  const items=[]
  for(const [s,x,y,k] of [[1510,-27,15,.72],[1590,32,13,.93],[1680,0,26.7,1],[1780,-32,18,1.18],[1880,36,9,1.24],[1970,-31,12,.95],[2120,0,26.7,1],[2250,36,13,1.1],[2340,-35,15,1]]){
   items.push([s,x,0,k,'fan',y])
  }
  for(const s of [4000,4182,4330,4480,4610,4760,4910,5020,5100,5180])items.push([s,0,0,1,'gate'])
- for(let s=3980;s<5450;s+=17.7)if(![4330,4910,5370].some(u=>abs(s-u)<5.7)){
-  const p=road(s)
-  for(const j of both)items.push([s,j*(p.width+.09),p.bank*j*p.width,1,'lamp'])
- }
  for(const [d,k] of [[0,1],[3.3,1.21],[7.8,1.52]])items.push([5370+d,0,5.74,k,'sun'])
  items.sort((a,b)=>b[0]-a[0])
  return (f,project)=>{
@@ -161,30 +151,23 @@ export function works(g,assets,road){
   if(s<1160||s>2340&&s<3700)return
   const W=g.canvas.width
   for(const [z,x,y,k,kind,rise] of items){
-   const d=z-s,far=kind==='lamp'?123:kind==='gate'?300:341
+   const d=z-s,far=kind==='gate'?300:341
    if(d<1.1||d>far)continue
    const a=project(z,x,y)
    if(!a||!(a.r>0))continue
-   const r=a.r*k,w=kind==='lamp'?.8:kind==='fan'?25:15
+   const r=a.r*k,w=kind==='fan'?25:15
    if(a.x+w*r<0||a.x-w*r>W)continue
    const b=project(z,x+.48,y)
    if(!b||b.r<=0)continue
    g.save();g.globalAlpha=(1-step(far*.62,far,d))*exp(-d*d*.000024)
-   g.translate(a.x,a.y);g.rotate(atan2(b.y-a.y,b.x-a.x));g.scale(r,-r)
-   if(z>4000&&d>12){
-    // Clip the bases of towers hidden behind the nearest crest.
-    const eye=road(s).y+1.64,base=road(z).y
-    let lip=0
-    for(const u of [.07,.14,.26,.42,.58,.77,.9])lip=max(lip,eye+(road(s+d*u).y-eye)/u-base)
-    if(lip>.42){g.beginPath();g.rect(-50,(lip-y)/k,100,70);g.clip()}
-   }
+   g.translate(a.x,a.y);g.rotate(max(-.51,min(.51,atan2(b.y-a.y,b.x-a.x))));g.scale(r,-r)
    if(kind==='fan'){
     g.translate(0,rise/k);motor(r)
     const sign=z===2120||x<0?-1:1
     g.rotate(-PI/2+.138-sign*d*.078/k)
     rotor(r)
    }else if(kind==='gate'){
-    g.beginPath();g.rect(-16,-.55,32,33);g.clip()
+    g.beginPath();g.rect(-16,-24,32,57);g.clip()
     if(z===4330||z===4910){
      const v=step(-112,-59,-d)*(1-step(-47,-13,-d))
      const half=6.78-6.68*v-.31*exp(-abs(13-d)*.23)*sin((13-d)*.91)
@@ -200,7 +183,7 @@ export function works(g,assets,road){
       g.beginPath();g.arc(0,0,(7.54+j*.57)*(1+.23*step(-69,-1,s-5370)),0,tau);g.stroke()
      }
     }
-   }else beacons(r)
+   }
    g.restore()
   }
  }

@@ -1,14 +1,14 @@
 import {getRun,earned,report,crestSrc} from './traces.js'
 import {collection} from './collection.js'
 const $=id=>document.getElementById(id), audio=window.fieldAudio;
-const ids=[1,2,3,4,5],paths=['','harbour','kunlun','sun','river','whale'];
+const ids=[1,2,3,4,5],paths=['','city','kunlun','sun','river','whale'];
 const q=new URLSearchParams(location.search);
-const jumpWorld=paths.indexOf(q.get('world')),chapterStart=[1,3,4,5].includes(jumpWorld)&&/^[234]$/.test(q.get('chapter'))?Number(q.get('chapter')):0;
+const jumpWorld=paths.indexOf(q.get('world')==='harbour'?'city':q.get('world')),chapterStart=[1,3,4,5].includes(jumpWorld)&&/^[234]$/.test(q.get('chapter'))?Number(q.get('chapter')):0;
 const sceneTimes=['','00:00','00:45','01:30','02:15'];
-let english=q.get('lang')==='en',id=paths.indexOf(q.get('world')),enabled=true;
+let english=q.get('lang')==='en',id=paths.indexOf(q.get('world')==='harbour'?'city':q.get('world')),enabled=true;
 if(id<1)id=2;
 const loc=pair=>pair[+english],t=(cn,en)=>english?en:cn;
-const pic=(n,f=0)=>'media/'+(n===1&&!f?'harbour':String(n)+f)+'.webp';
+const pic=(n,f=0)=>'media/'+(n===1?'city'+f:n===3&&!f?'volcano':String(n)+f)+'.webp';
 const svg=name=>'<svg aria-hidden="true"><use href="#s-'+name+'"></use></svg>';
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let mode='home',frame=0,value=0,loading=false,epoch=0,started=0,clock=0,heat=0,held=false,helping=false,points=0,lastSide=0,wrong=0,flash=0,turn=0,timer=0,tid=0,blank=false;
@@ -29,6 +29,7 @@ function legend(){
  button('language','globe',t('EN','中'),false);$('language').setAttribute('aria-label',t('English','中文'))
  button('audio',enabled?'sound':'muted',enabled?t('静音','Mute'):t('开启声音','Unmute'))
  $('audio').setAttribute('aria-pressed',String(enabled))
+ $('audio').title=enabled?t('静音 · 空间音效建议佩戴耳机','Mute · Headphones recommended for spatial audio'):t('开启空间音效','Enable spatial audio')
  hide('full',!document.fullscreenEnabled)
  button('full',document.fullscreenElement?'exit':'full',document.fullscreenElement?t('退出全屏','Exit fullscreen'):t('全屏','Fullscreen'))
  button('leave','close',t('返回选择','Worlds'))
@@ -78,7 +79,21 @@ function drawArt(f){
  $('art').alt=loc(worlds[id].name)+' · '+loc(worlds[id].kind)
  $('stage').style.setProperty('--wash',worlds[id].color)
 }
+// Warm only the selected landscape, after the player has stopped browsing.
+let preflight=0
+function prepareLandscape(){
+ clearTimeout(preflight)
+ const opt=q.get('intro')
+ if(navigator.connection?.saveData||opt==='0'||(reduced&&opt!=='1')||
+    (id===jumpWorld&&chapterStart))return
+ preflight=setTimeout(()=>{
+  if(mode!=='home')return
+  const img=new Image();img.fetchPriority='low'
+  img.src='launch/'+id+'.webp'
+ },360)
+}
 function renderHub(){
+ prepareLandscape()
  const w=worlds[id];
  legend()
  const chapterNote=id===jumpWorld&&chapterStart?'   /   '+t('分段试玩','Chapter start')+'　·　'+sceneTimes[chapterStart]+' → 03:00':''
@@ -90,7 +105,7 @@ function renderHub(){
  $('collection').setAttribute('aria-label',t('打开藏印册','Open seal collection')+' '+owned.length+'/5')
  done=new Set(owned)
  put('title',loc(w.name));put('hook',loc(w.intro))
- button('start','play',loading?t('准备中…','Loading…'):id===1?t('启动推进器','Start scooter'):id===2?t('开始速降','Start descent'):id===3?t('启动矿车','Ride cart'):id===4?t('开始漂流','Start paddling'):t('开始骑行','Start riding'),false)
+ button('start','play',loading?t('准备中…','Loading…'):id===1?t('跃出天台','Launch'):id===2?t('开始速降','Start descent'):id===3?t('启动矿车','Ride cart'):id===4?t('开始漂流','Start paddling'):t('展翼起飞','Take flight'),false)
  hide('history',id!==2&&!getRun(id));button('history','',id===2&&!stored()?t('报告样例','Sample report'):t('上次轨迹','Last trace'),false)
  button('journal','book',t('探险手记','Field notes'),false);
  Array.from($('deck').children).forEach((b,j)=>{
@@ -135,15 +150,15 @@ function logbook(){
  }
  put('loglabel','Agent '+loc(w.phase))
  put('logDetail',loc(w.lesson))
- put('notes',id===1?t('上图为概念分镜。A / D 转向，空格上浮，按住 ↑ 加速。P 暂停选段，J 查看航迹和 WH-07 信号。也可以进入原版自由潜游。','Concept frames above. Use A / D to steer, Space to rise, ↑ to boost. P opens chapters. J shows your route and WH-07. Or try the original free dive.'):id===2?t('图为概念分镜。实机为三分钟连续速降。A / D 转向，空格腾跃，按住 ↑ 俯冲。按 J 查看轨迹，按 P 暂停选段或开启自动巡游。','Concept frames above. Ski a three-minute descent. Steer with A / D, jump with Space, tuck with ↑. Press J for the trace or P for chapters and auto tour.'):id===3?t('图为概念分镜。三分钟悬轨穿行，左右转向收集 Loopie 印记。空格腾跃，按住 ↑ 加速。P 可选段或自动巡游，J 查看轨迹和评估。','Concept frames above. Ride the rails for three minutes. Steer to collect seals. Space jumps, ↑ boosts, P opens chapters and auto tour, J opens the trace.'):id===4?t('上图为概念分镜。A / D 转向，空格越浪，按住 ↑ 加速。按 P 暂停、选段或切换画质。按 J 查看险情和转向实验。','Concept art above. Steer with A / D, jump with Space and hold ↑ to boost. P opens chapters and graphics modes. J shows events and the steering experiment.'):t('上图为概念分镜。A / D 转向，空格腾跃，按住 ↑ 加速。P 选段、切换画质或自动巡游，J 查看轨迹和拾取优化。','Concept art above. Steer with A / D, jump with Space, hold ↑ to boost. P opens chapters, graphics and auto tour. J shows your trace and pickup optimization.'))
+ put('notes',id===1?t('上图为概念分镜。A / D 转向，按住空格或 S 拉升，W 或 ↑ 收翼俯冲。按 J 回看飞行记录。','Concept frames above. Bank with A / D, hold Space or S to flare, W or ↑ to dive. J opens your flight log.'):id===2?t('双板速降。空格腾跃，按住 ↑ 俯冲。P 暂停选段，J 打开轨迹。','Space jumps, ↑ tucks. P selects a chapter, J opens the trace.'):id===3?t('A / D 转向，空格腾跃，↑ 加速。第二段会经历垂直升降。按 J 回看拾取预测。','A / D steer, Space jumps and ↑ boosts. Chapter 2 includes a vertical drop. J opens the evaluation.'):id===4?t('A / D 转向，空格越浪，↑ 加速。按 J 看另一种转向速度的实验结果。','Steer with A / D, jump with Space and hold ↑ to boost. J opens the experiment.'):t('A / D 转向，按住空格拉升，↑ 收翼加速。第二段有垂直升降。按 J 查看飞行轨迹。','A / D to bank, hold Space to flare and ↑ to tuck. Chapter 2 has a vertical dive. J opens your flight trace.'))
  $('log').showModal()
 }
 on('freeDive',()=>{if(id===1){$('log').close();enterHarbour(true)}})
 function enterHarbour(classic=false){
  mode='dive';$('stage').dataset.view=mode;hide('hub');hide('dive',false)
  const fr=document.createElement('iframe');fr.allow='autoplay; fullscreen';fr.allowFullscreen=true;fr.title=loc(worlds[id].name)
- fr.src=(id===1&&classic?'harbour':id===2?'ridge':'expedition')+'/index.html?scene='+id+(english?'&lang=en':'')+(enabled?'':'&mute=1')+(q.has('lite')?'&lite=1':'')+(q.has('stills')?'&stills=1':'')+(q.has('tour')?'&tour=1':'')+(id===jumpWorld&&chapterStart?'&chapter='+chapterStart:'')
- fr.addEventListener('load',()=>fr.focus());$('dive').appendChild(fr)
+ fr.src=(id===1&&classic?'harbour':id===2?'ridge':'expedition')+'/index.html?scene='+id+(english?'&lang=en':'')+(enabled?'':'&mute=1')+(q.has('lite')?'&lite=1':'')+(q.has('stills')?'&stills=1':'')+(q.has('tour')?'&tour=1':'')+(/^[01]$/.test(q.get('intro'))?'&intro='+q.get('intro'):'')+(id===jumpWorld&&chapterStart?'&chapter='+chapterStart:'')
+ fr.addEventListener('load',()=>fr.focus());$('dive').appendChild(fr);fr.focus()
 }
 window.addEventListener('message',e=>{
  if(mode!=='dive'||e.source!==$('dive').firstElementChild?.contentWindow||e.origin!==location.origin)return
@@ -153,7 +168,7 @@ window.addEventListener('message',e=>{
 })
 function start(){if(mode==='home'&&!readingLog)enterHarbour()}
 on('language',()=>{english=!english;drawArt(frame);if(mode==='home')renderHub()})
-on('audio',()=>{enabled=!enabled;if(!enabled)audio.stop();else if(mode==='play')audio.start(id);legend();if(mode==='home')msg(enabled?t('出发后播放环境音','Sound on when you start'):t('已关闭环境音','Sound off'),1.3)})
+on('audio',()=>{enabled=!enabled;if(!enabled)audio.stop();else if(mode==='play')audio.start(id);legend();if(mode==='home')msg(enabled?t('空间声已开启 · 建议佩戴耳机','Spatial sound on · Headphones recommended'):t('已关闭环境音','Sound off'),1.3)})
 on('full',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('stage').requestFullscreen()}catch{msg(t('请使用浏览器的全屏模式。','Use browser fullscreen.'))}})
 document.addEventListener('fullscreenchange',legend)
 on('start',start);on('journal',logbook);on('dismiss',()=>$('log').close())
@@ -201,7 +216,7 @@ function elements(dt){
   const px=p.x/z*f+wh, py=p.y/z*f+hh
   p.z-=(base+pwr*.81)*(.65+p.b)*dt
   p.x+=((id===2?.32:id===5?.116:.025)+turn*.28+Math.sin(clock*2+p.b*50)*.03)*dt
-  p.y+=(id===4&&frame===2?-.66:id===4?.35:id===1?-.06:id===2?.087:id===3?-.14:.1)*dt*(p.a+.45)
+  p.y+=(id===4&&frame===2?-.66:id===4?.35:id===1?.92:id===2?.087:id===3?-.14:.1)*dt*(p.a+.45)
   if(p.z<.16){seed(p);continue}
   const x=p.x/p.z*f+wh,y=p.y/p.z*f+hh
   if(x<0||x>w||y<0||y>h)continue
@@ -211,7 +226,9 @@ function elements(dt){
   if(id===5){
    const a0=clock*3.4+p.a*140
    ctx.beginPath();ctx.ellipse(x,y,r*(.21+Math.abs(Math.sin(a0))),r*2.1,a0*.53,0,2*Math.PI);ctx.fill()
-  }else if(id===1||id===4&&frame!==1){
+  }else if(id===1){
+   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-2.8,y+6*r);ctx.lineWidth=.51;ctx.stroke()
+  }else if(id===4&&frame!==1){
    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.lineWidth=.72;ctx.stroke()
   }else{
    ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(x+.2,y+.2);ctx.lineWidth=r*1.05;ctx.lineCap='round';ctx.stroke()

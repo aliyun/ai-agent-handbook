@@ -1,14 +1,16 @@
-import {at as diveAt,road as diveRoad,beats as diveBeats,stations as diveSeals,depth} from '../pharos/course.js'
-import {at as skyAt,road as skyRoad,beats as skyBeats,stations as skySeals} from '../zephyr/course.js'
+import {at as cityAt,road as cityRoad,beats as cityBeats,stations as citySeals,altitude,crosswind} from '../city/course.js'
+import {coaster as solarProfile} from '../solar/course.js'
+import {coaster as skyProfile} from '../zephyr/course.js'
+import {at as skyAt,road as skyRoad,beats as skyBeats,stations as skySeals,view as flightView} from '../zephyr/course.js'
 import {at as waterAt,road as riverRoad,beats as riverBeats,stations} from '../tide/course.js'
 import {at,stageAt,wheels,road} from '../solar/course.js'
 import {beats} from '../solar/incidents.js'
-import {recorder} from '../traces.js'
+import {recorder,signalOutage} from '../traces.js'
 export const names=[null,
- [['沉没拱廊','Drowned arcade'],['沉船墓场','Galley graveyard'],['海龟领航','Turtle passage'],['灯塔回声','Echo of Pharos']],null,
- [['崩塌悬桥','The broken span'],['轮心坠落','Into the wheel'],['日晷迷阵','Sundial maze'],['沙暴围城','City in the storm']],
+ [['跃出天台','Rooftop leap'],['列车追逐','Maglev chase'],['风暴盲区','Radio shadow'],['跨海飞桥','Across the bay']],null,
+ [['火山峡谷','Volcanic canyon'],['熔岩竖井','Lava shaft'],['日轮铸炉','Sun forge'],['喷发逃生','Outrun the eruption']],
  [['崩桥峡谷','The falling bridge'],['逆流天瀑','Inverted falls'],['云上巨影','Shadow above the clouds'],['镜湖沉门','The sinking gate']],
- [['风起草脊','Windward ridge'],['风轮断桥','Broken skyway'],['巨鲸现身','Leviathan'],['鲸背之城','The city on its back']]]
+ [['云峡俯冲','Canyon dive'],['风轮天堑','Turbine pass'],['与鲸并翼','Alongside the whale'],['日冕之城','Crown of light']]]
 const clamp=(x,lo=-1,hi=1)=>Math.min(hi,Math.max(lo,x))
 const round=n=>+n.toFixed(3)
 const p=n=>Math.round(n*100)+'%'
@@ -26,16 +28,16 @@ const sq=x=>x*x
 export function makeRun(id,begin=0,auto=false){
  const rec=recorder(id,begin),{run}=rec
  run.autoStart=auto
- const sub=id===1,sun=id===3,river=id===4,bike=id===5
+ const city=id===1,sun=id===3,river=id===4,flight=id===5
  const targets=routes[id].flatMap((j,k)=>lanes[j].map((x,i)=>({i:10*k+i,t:45*k+gap[i],x,open:true}))).filter(m=>m.t>=begin)
  const f={t:begin,stage:begin/45,dt:0,x:0,steer:0,targets,next:targets[0],jump:0,pace:.6,action:0,s:0,speed:0,side:1,shake:0,hits:0,combo:0,auto,boost:0}
  // Seals have fixed world stations even when a burst brings the cart there early.
- if(sub){
-  run.mode='scooter'
-  run.units={t:'game seconds',s:'course metres',x:'lateral movement (-1 left to +1 right)',depth:'metres below surface',speed:'m/s'}
-  f.s=diveAt(begin)
+ if(city){
+  run.mode='jet'
+  run.units={t:'game seconds',s:'course metres',x:'lateral movement (-1 left to +1 right)',altitude:'metres above sea level',speed:'m/s'}
+  f.s=cityAt(begin)
   run.initialSignal=f.s>=3060&&f.s<4210?'lost':f.s<335?'search':'live'
-  for(const m of targets)m.s=diveSeals[m.i]
+  for(const m of targets)m.s=citySeals[m.i]
  }
  if(sun){
   f.s=at(begin); f.passed=0
@@ -50,26 +52,40 @@ export function makeRun(id,begin=0,auto=false){
   f.s=waterAt(begin)
   for(const m of targets)m.s=stations[m.i]
  }
- if(bike){
+ if(flight){
+  run.mode='wingsuit'
+  run.units.altitude='metres relative to flight start'
   f.s=skyAt(begin)
   for(const m of targets)m.s=skySeals[m.i]
  }
- const timeline=sub?diveBeats:bike?skyBeats:river?riverBeats:beats,route=sub?diveRoad:bike?skyRoad:river?riverRoad:road,station=sub?diveAt:bike?skyAt:river?waterAt:at
+ if(sun||flight)run.units.pitchDeg='degrees, positive up, during vertical manoeuvre'
+ const vertical=city||flight
+ let rising=null,holdUntil=-1
+ f.breath=(begin*.231)%1; f.current=city?crosswind(f.s,begin):0; f.vRise=0
+ const originY=flight?flightView(f).y:0
+ if(city)run.units.current='crosswind, positive right, normalized'
+ const timeline=city?cityBeats:flight?skyBeats:river?riverBeats:beats,route=city?cityRoad:flight?skyRoad:river?riverRoad:road,station=city?cityAt:flight?skyAt:river?waterAt:at
  const history=new Float64Array(170)
  let incident=timeline.findIndex(b=>b.s>=f.s)
  let offset=0,wheelIndex=sun?wheels.findIndex(w=>w.s>f.s):0
  const event=(src,kind,title,detail=['',''],meta={})=>rec.event(f.t,src,kind,title,detail,meta)
  let dir=0,input=null,boost=null,lastHop=-5,index=0,stepNo=0,requested=begin,tour=false,axis=0
  let resetVariant=false,velocity=0,shadowV=0,shadowX=0,lastTarget=null,paddle=0,finished=false
- const src=()=>tour?'auto':dir||boost||f.t-lastHop<.85?'player':'coast'
- const snap=force=>rec.sample(f.t,f.x,f.s,src(),{stage:f.stage,speed:round(f.speed),jump:round(f.jump),steer:round(f.steer),boost:round(f.boost),...sub?{depth:round(depth(f.s,f.jump))}:{},...river?{variantX:round(shadowX)}:{}},force)
+ const src=()=>tour?'auto':dir||boost||rising||f.t-lastHop<.85?'player':'coast'
+ const snap=force=>rec.sample(f.t,f.x,f.s,src(),{stage:f.stage,speed:round(f.speed),...f.profile?{pitchDeg:round(f.profile.pitch*180/Math.PI)}:{},jump:round(f.jump),steer:round(f.steer),boost:round(f.boost),...city?{altitude:round(altitude(f.s,f.jump,f.boost)),current:round(f.current)}:{},...flight?{altitude:round(flightView(f).y-originY)}:{},...river?{variantX:round(shadowX)}:{}},force)
  function action(action,device='keyboard'){
   if(finished)return
-  if(action==='jump'&&f.t-lastHop>.92){
+  if(vertical&&action==='jump'&&!rising){
+   // A quick tap gives a small impulse. Holding maintains lift. Release keeps vertical inertia.
+   rising=event('player',city?'rise':'flare',city?['展翼抬升','Flare']:['展翼拉升','Flare'],[],{device})
+   holdUntil=f.t+(city?.32:.23)
+  }else if(action==='release'&&rising){
+   rising.duration=round(f.t-rising.t);rising=null
+  }else if(action==='jump'&&!vertical&&f.t-lastHop>.92){
    lastHop=f.t
-   event('player','jump',sub?['上浮','Rise']:river?['越浪','Ride a wave']:['腾跃','Jump'],[],{device})
+   event('player','jump',river?['越浪','Ride a wave']:['腾跃','Jump'],[],{device})
   }else if(action==='boost'&&!boost){
-   boost=event('player','boost',['加速','Boost'],[],{device})
+   boost=event('player','boost',city?['收翼俯冲','Dive']:flight?['收翼加速','Tuck']:['加速','Boost'],[],{device})
   }else if(action==='coast'&&boost){
    boost.duration=round(f.t-boost.t);boost=null
   }else return
@@ -91,12 +107,12 @@ export function makeRun(id,begin=0,auto=false){
  function checkpoint(m){
   const off=f.x-m.x,error=Math.abs(off)
   // The optional magnetic catch expands towards the edge after a miss in the final world.
-  const extra=bike?(lastTarget&&lastTarget.hit===false?.14:0):0
+  const extra=flight?(lastTarget&&lastTarget.hit===false?.14:0):0
   const caught=error<=radius+extra
   const data={no:m.i+1,x:round(f.x),aim:m.x,offset:round(off),hit:caught,control:src(),radius:radius+extra}
-  if(sub){data.station=m.s;data.depth=round(depth(f.s,f.jump))}
+  if(city){data.station=m.s;data.altitude=round(altitude(f.s,f.jump,f.boost))}
   m.hit=caught;m.open=false
-  if(bike&&targets[index+1])targets[index+1].wide=!caught
+  if(flight&&targets[index+1])targets[index+1].wide=!caught
   if(caught){f.hits++;f.combo++}else f.combo=0
   let detail=caught?['连收 '+f.combo+' 枚','Streak '+f.combo]:['横向偏差 '+p(error),'Offset '+p(error)]
   if(sun){
@@ -110,7 +126,7 @@ export function makeRun(id,begin=0,auto=false){
    detail=['实划'+(caught?'命中':'错过')+' · 转向加快 20% 的模拟'+(variant?'命中':'错过'),'Actual '+(caught?'hit':'miss')+' · +20% steering simulation '+(variant?'hit':'miss')]
    resetVariant=true
   }
-  if(bike){
+  if(flight){
    data.station=m.s;data.baseRadius=radius;data.assisted=extra>0&&caught&&error>radius
    detail=[(data.assisted?'扩大范围后额外拾得':extra>0?'扩大吸附范围':'默认吸附范围')+' · 横向偏差 '+p(error),(data.assisted?'Recovered by wider reach':extra>0?'Wider reach':'Normal reach')+' · offset '+p(error)]
   }
@@ -126,6 +142,8 @@ export function makeRun(id,begin=0,auto=false){
    f.s=station(f.t)+offset*(1-u*u*(3-2*u))
    const a=route(prev),b=route(f.s)
    f.speed=f.t===begin?(station(f.t+dt)-station(f.t))/dt:Math.hypot(b.x-a.x,b.y-a.y,f.s-prev)/dt
+   f.profile=sun?solarProfile(f.s):flight?skyProfile(f.s):null
+   if(f.profile)f.speed*=f.profile.speed
    f.pace=clamp(.35+(f.speed-18)/37,.35,1)
  }
  function step(){
@@ -141,7 +159,7 @@ export function makeRun(id,begin=0,auto=false){
     const km=Math.round(f.speed*3.6)
     const note=cue.s+' m · '+km+' km/h'
     const signal=cue.type==='signal',label=signal?'WH-07 · '+note:note
-    event('world',signal?'signal':'incident',cue.title,[label,label],{station:cue.s,speed:round(f.speed),incident:cue.type,x:round(f.x),control:src(),...sub?{depth:round(depth(f.s,f.jump))}:{},...signal?{signal:'WH-07',state:cue.state,simulated:true}:{}})
+    event('world',signal?'signal':'incident',cue.title,[label,label],{station:cue.s,speed:round(f.speed),incident:cue.type,x:round(f.x),control:src(),...city?{altitude:round(altitude(f.s,f.jump,f.boost))}:{},...signal?{signal:'WH-07',state:cue.state,simulated:true}:{}})
 
     incident++;snap(true)
    }
@@ -158,12 +176,28 @@ export function makeRun(id,begin=0,auto=false){
   const remain=m?(m.s-f.s)/Math.max(15,f.speed):10
   axis=tour&&m&&remain<2.8?clamp((m.x-f.x)*1.7-velocity*.16):dir
   const pace=river?1.37:1.48
-  velocity+=(axis*pace-velocity)*(axis?.092:.133)
+  let drift=0
+  if(city){
+   f.breath=(f.breath+.231*dt*(1+.11*f.boost))%1
+   f.current=crosswind(f.s,f.t)
+   drift=f.current*.23*(1-.41*f.boost)
+  }
+  // Short steering lag preserves a precise line at the seals even after a gust.
+  const response=city?.046:flight?.055:axis?.092:.133
+  velocity+=(axis*pace+drift-velocity)*response
   f.x=clamp(f.x+velocity*dt)
   if(Math.abs(f.x)>=1)velocity=0
   f.steer+=(axis-f.steer)*.075
-  const hop=f.t-lastHop
-  f.jump=hop>=.9?0:Math.max(0,4*(hop/.9)*(1-hop/.9))
+  if(vertical){
+   const up=rising||f.t<holdUntil
+   const target=up?1:0, k=city?(up?3.7:2.45):(up?5.4:3.75)
+   f.vRise+=((target-f.jump)*k*k-1.89*k*f.vRise)*dt
+   f.jump=clamp(f.jump+f.vRise*dt,0,1)
+   if(f.jump===0||f.jump===1)f.vRise=0
+  }else{
+   const hop=f.t-lastHop
+   f.jump=hop>=.9?0:Math.max(0,4*(hop/.9)*(1-hop/.9))
+  }
   if(river){
    shadowV+=(axis*pace*1.2-shadowV)*(axis?.092:.133)
    shadowX=clamp(shadowX+shadowV*dt)
@@ -171,7 +205,7 @@ export function makeRun(id,begin=0,auto=false){
   }
   paddle+=dt*(.83+.32*f.boost)
   f.side=Math.floor(paddle)%2?1:-1
-  f.action=river||bike?sq(Math.sin(Math.PI*paddle)):f.boost*.65
+  f.action=river||flight?sq(Math.sin(Math.PI*paddle)):f.boost*.65
   if(sun){
    // A rolling forecast every step retains the exact t-0.7 sample even across a boost.
    const k=stepNo%85*2,old=(stepNo+1)%85*2
@@ -194,13 +228,13 @@ export function makeRun(id,begin=0,auto=false){
  }
  function summary(){
   const rows=run.events.filter(e=>e.kind==='target')
-  if(sub){
-   const outage=run.events.find(e=>e.state==='lost'),lock=run.events.find(e=>e.state==='fixed')
-   const record=run.samples.reduce((a,b)=>a.depth>b.depth?a:b)
+  if(city){
+   const {loss:outage,recovery:lock}=signalOutage(run)
+   const record=run.samples.reduce((a,b)=>a.altitude<b.altitude?a:b)
    const time=outage?(Math.max(0,(lock?.t??run.end)-outage.t)).toFixed(1):0
-   const note=!outage&&!lock&&run.initialSignal==='lost'?'本段开始时 WH-07 已失联，仍在等待恢复。':outage?(lock?'WH-07 在 '+Math.round(outage.depth)+' 米深处失联，'+time+' 秒后恢复。':'WH-07 失联已持续 '+time+' 秒。'):lock?'本段从信号中断后开始，已重新定位。':'本段没有记录到信号中断。'
-   const msg=!outage&&!lock&&run.initialSignal==='lost'?'WH-07 was offline when this chapter began and is still searching.':outage?(lock?'WH-07 went offline at '+Math.round(outage.depth)+' m and reconnected '+time+' s later.':'WH-07 has been offline for '+time+' s.'):lock?'This section started after the outage and logged its recovery.':'No signal loss recorded in this section.'
-   run.insight=[note+'最深下潜 '+Math.round(record.depth)+' 米。信号为模拟情节，轨迹来自本局。',msg+' Maximum depth '+Math.round(record.depth)+' m. Simulated signal, actual run data.']
+   const note=!outage&&!lock&&run.initialSignal==='lost'?'本段开始时 WH-07 已失联，仍在等待恢复。':outage?(lock?'WH-07 在 '+Math.round(outage.altitude)+' 米高度失联，'+time+' 秒后恢复。':'WH-07 失联已持续 '+time+' 秒。'):lock?'本段从信号中断后开始，已重新定位。':'本段没有记录到信号中断。'
+   const msg=!outage&&!lock&&run.initialSignal==='lost'?'WH-07 was offline when this chapter began and is still searching.':outage?(lock?'WH-07 went offline at '+Math.round(outage.altitude)+' m and reconnected '+time+' s later.':'WH-07 has been offline for '+time+' s.'):lock?'This section started after the outage and logged its recovery.':'No signal loss recorded in this section.'
+   run.insight=[note+'最低飞行高度 '+record.altitude.toFixed(1)+' 米。信号为模拟情节，轨迹来自本局。',msg+' Minimum altitude '+record.altitude.toFixed(1)+' m. Simulated signal, actual run data.']
    return
   }
   const total=rows.length
@@ -215,12 +249,12 @@ export function makeRun(id,begin=0,auto=false){
    run.insight=['实划拾得 '+hits+' 枚。每段从相同位置出发，沿用同样的操作，只把转向速度提高 20%，模拟拾得 '+b+' 枚。','Collected '+hits+' seals. Replaying your inputs from each segment’s original position with 20% faster steering yielded '+b+'.']
   }else{
    const more=rows.filter(e=>e.assisted).length,opps=rows.filter(e=>e.radius>radius).length
-   run.insight=opps?['本次拾得 '+hits+' 枚。同一条骑行轨迹按默认范围能拾得 '+(hits-more)+' 枚。错过后，下一枚的吸附范围扩大约 32%，共触发 '+opps+' 次，多收 '+more+' 枚。','After a miss, the next seal gets a wider reach. This activated '+opps+' times and recovered '+more+' seals.']:['本段未触发额外吸附，拾取范围保持不变。','No extra reach was used for this section.']
+   run.insight=opps?['本次拾得 '+hits+' 枚。同一条飞行轨迹按默认范围能拾得 '+(hits-more)+' 枚。错过后，下一枚的吸附范围扩大约 32%，共触发 '+opps+' 次，多收 '+more+' 枚。','After a miss, the next seal gets a wider reach. This activated '+opps+' times and recovered '+more+' seals.']:['本段未触发额外吸附，拾取范围保持不变。','No extra reach was used for this section.']
   }
  }
  function record(finish=false){
   if(finished)return rec.save()
-  move(0);action('coast');snap(true)
+  move(0);action('coast');action('release');snap(true)
   if(finish&&f.t===180){
    finished=true;run.complete=begin===0;run.won=run.complete&&f.hits>0
    event('system','finish',['抵达终点','Finish'],['收集 '+f.hits+' 枚','Collected '+f.hits])

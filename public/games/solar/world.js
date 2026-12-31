@@ -1,6 +1,8 @@
+import {caldera} from './caldera.js'
+import {furnace} from './basalt.js'
 import * as T from '../ridge/three.module.min.js'
 import {step,mix,clamp} from '../ridge/route.js'
-import {view,heading,road,enclosure,wheels} from './course.js'
+import {rail,railPoint,coaster,view,heading,road,enclosure,wheels} from './course.js'
 import {buildWheel} from './orrery.js'
 import {build} from './build.js'
 import {air} from './air.js'
@@ -29,6 +31,12 @@ function horizon(scene,image){
    vec2 st=vec2(.49+atan(r.x,-r.z)/3.28,.463+asin(clamp(r.y,-1.,1.))/1.53);
    vec3 col=texture2D(dome,st).rgb;
    col=mix(col,vec3(.795,.466,.285),.19+.33*smoothstep(.08,.56,-r.y));
+   // Soften the pole of the sky panorama and put a sun beyond the lift aperture.
+   vec3 high=texture2D(dome,.49+r.xz*.29).rgb;
+   float arc=length(r-vec3(-.047,.992,-.113));
+   col=mix(col,mix(vec3(.20,.16,.21),high,.47),smoothstep(.61,.976,r.y));
+   col+=vec3(1.,.66,.28)*(.66*exp(-arc*5.)+2.5*exp(-arc*28.)+3.1*(1.-smoothstep(.036,.041,arc)));
+   col=mix(col,vec3(.33,.119,.044),smoothstep(.17,.49,-r.y));
    col=mix(col,vec3(.018,.009,.008),night);
    gl_FragColor=vec4(col,1.);
    #include <colorspace_fragment>
@@ -64,9 +72,9 @@ function seals(scene,medal,glow){
   for(const m of f.targets){
    const d=m.s-f.s
    if(!m.open||d<.45||d>158||i>=slots.length)continue
-   const {root,shine,disk}=slots[i++],p=road(m.s),x=m.x*2.05
+   const {root,shine,disk}=slots[i++],p=rail(m.s),x=m.x*2.05
    root.visible=true
-   root.position.set(p.x+x,p.y+1.87+x*p.bank+.085*sin(f.t*3.2),-m.s)
+   root.position.copy(railPoint(p,x,1.87+.085*sin(f.t*3.2)))
    root.quaternion.copy(camera.quaternion)
    root.rotateY(.39*sin(f.t*3.7))
    root.scale.setScalar((1+.008*max(0,d-26))*min(1,.24+.29*d))
@@ -86,14 +94,16 @@ function embers(scene){
  const v=Array.from({length:n},(_,i)=>[Math.random()*64,(Math.random()-.5)*19,Math.random()*14-4,Math.random()])
  return (f,dark)=>{
   o.material.opacity=.31+.32*dark+.12*f.boost
-  const a=road(f.s),b=road(f.s+34)
+  const a=rail(f.s),b=rail(f.s+34),dY=(b.y-a.y)/34,dZ=(b.z-a.z)/34
   for(let i=0;i<n;i++){
    const [z,x,y,r]=v[i],d=(z+6400-f.s*(1.03+r*.08))%64
    const near=i<88,h=near?d*.29:d
    const dx=near?(x>0?1:-1)*(1.97+r*1.26):x+.26*sin(f.t+z)
-   const X=a.x+dx+(b.x-a.x)*h/34,Y=a.y+(near?-.33+.18*y+.23*cos(4*f.t+z):y)+(b.y-a.y)*h/34
-   p.setXYZ(2*i,X,Y,-f.s-h)
-   p.setXYZ(2*i+1,X+.01,Y+.016,-f.s-h-(near?.08+.34*r:.02+r*.11)*(1+f.boost))
+   const X=a.x+dx+(b.x-a.x)*h/34,Y=a.y+(near?-.33+.18*y+.23*cos(4*f.t+z):y)*cos(a.pitch)+(b.y-a.y)*h/34
+   const dz=h*dZ+(near?-.33+.18*y+.23*cos(4*f.t+z):y)*sin(a.pitch)
+   const str=(near?.08+.34*r:.02+r*.11)*(1+f.boost)
+   p.setXYZ(2*i,X,Y,a.z+dz)
+   p.setXYZ(2*i+1,X+.01,Y+.016+dY*str,a.z+dz+dZ*str)
   }
   p.needsUpdate=true
  }
@@ -104,10 +114,10 @@ function machines(scene,maps){
  const flanks=[buildWheel(T,1,maps.metal),buildWheel(T,2,maps.metal)]
  for(const a of flanks)scene.add(a.group)
  function place(a,s,x,y,ry,t,scale){
-  const b=road(s),h=heading(s)
+  const b=rail(s),h=heading(s)
   a.group.visible=true
-  a.group.position.set(b.x+x,b.y+y,-s)
-  a.group.rotation.set(ry?0:h.pitch,ry+h.yaw,0,'YXZ')
+  a.group.position.set(b.x+x,b.y+y,b.z)
+  a.group.rotation.set(ry?0:h.pitch+b.pitch,ry+h.yaw,0,'YXZ')
   a.group.scale.setScalar(scale)
   a.animate(t)
  }
@@ -150,7 +160,9 @@ export function realtime(canvas,assets,medal,context){
  const glow=aura(),tokens=seals(scene,medal,glow),dust=embers(scene)
  const slide=rockslide(T,scene,maps,road),forge=rushforge(T,scene,maps,road,heading)
  const fracture=collapse(T,scene,maps),squall=sandfront(T,scene,road)
- const umber=color(0xac6029)
+ const lava=caldera(T,scene,maps,glow)
+ const umber=color(0x56373a),heated=color(0xb8664a),coal=color(0x361f24)
+ const bounce=color(0xff4821),sand=color(0xc6a7aa)
  const shadows=maxA>=4&&navigator.hardwareConcurrency>=6
  if(shadows){
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
@@ -167,16 +179,20 @@ export function realtime(canvas,assets,medal,context){
   camera.fov=c.fov+clamp(1.15-camera.aspect)*16
   camera.position.set(c.x,c.y,c.z);camera.rotation.set(c.pitch,c.yaw,c.roll,'YXZ')
   camera.updateProjectionMatrix();camera.updateMatrixWorld()
-  sky(camera,d)
-  scene.fog.density=.0069+.009*d+.021*windwall
-  scene.fog.color.copy(haze).lerp(smoke,d).lerp(umber,windwall)
+  const hat=coaster(s),altitude=step(0,122,hat.rise)
+  const hot=furnace(s)*(1-altitude*.91)
+  sky(camera,max(d,.10*hot+.43*windwall))
+  scene.fog.density=.0069+.009*d+.021*windwall-.0025*altitude
+  scene.fog.color.copy(haze).lerp(heated,.67*hot).lerp(coal,d).lerp(umber,windwall)
+  hemi.groundColor.copy(sand).lerp(bounce,hot*.82)
+  lava(f)
   hemi.intensity=1.64-.71*d-.73*windwall
-  sun.intensity=2.52-1.42*d-1.73*windwall;rim.intensity=1.73-1.15*d-.9*windwall
-  lamp.position.set(c.x,c.y+2,c.z-6)
+  sun.intensity=2.52-1.42*d-1.55*windwall-.47*hot;rim.intensity=1.73-1.15*d-.9*windwall
+  lamp.position.set(c.x,c.y+2*cos(hat.pitch)+6*sin(hat.pitch),c.z-6*cos(hat.pitch)+2*sin(hat.pitch))
   lamp.intensity=d*(175+53*sin(s*.39)+13*sin(s*.67)) + 24
   if(abs(s-lastShadow)>22){
    lastShadow=s
-   const p=road(s+24)
+   const p=rail(s+24)
    sun.target.position.set(p.x,p.y,p.z)
    sun.position.set(p.x+83,p.y+57,p.z+17)
    renderer.shadowMap.needsUpdate=true
@@ -190,6 +206,6 @@ export function realtime(canvas,assets,medal,context){
   dispose(){
    const freed=new Set(),free=obj=>{if(obj&&!freed.has(obj)){freed.add(obj);obj.dispose?.()}}
    scene.traverse(o=>{free(o.geometry);free(o.material?.map);free(o.material);if(o.isInstancedMesh)free(o)})
-   free(glow);free(sun.shadow);renderer.dispose()
+   free(glow);free(lamp.shadow);free(sun.shadow);renderer.dispose()
   }}
 }

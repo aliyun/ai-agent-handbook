@@ -1,6 +1,6 @@
 import * as T from '../ridge/three.module.min.js'
 import {clamp,step,span,mix} from '../ridge/route.js'
-import {heading,road,wheels,enclosure} from './course.js'
+import {rail,railPoint,coaster,heading,road,wheels,enclosure} from './course.js'
 import {inGap} from './incidents.js'
 import {temples} from './temples.js'
 const {PI,sin,cos,floor,abs,min,max}=Math,TAU=PI*2
@@ -36,9 +36,9 @@ export function build(scene,maps){
    if(k){mesh.instanceMatrix.needsUpdate=true;mesh.instanceColor.needsUpdate=true}
   })
   return (s,dx,dy,size,color=0xffffff,yaw=0,pitch=0,roll=0)=>{
-   const p=road(s)
-   obj.position.set(p.x+dx,p.y+dy,-s)
-   obj.rotation.set(pitch,yaw,roll,'YXZ')
+   const p=onTrack?rail(s):road(s),angle=p.pitch||0
+   obj.position.set(p.x+dx,p.y+dy*cos(angle),p.z+dy*sin(angle))
+   obj.rotation.set(pitch+angle,yaw,roll,'YXZ')
    if(typeof size==='number')obj.scale.setScalar(size);else obj.scale.copy(size)
    obj.updateMatrix()
    if(geo.userData.cliff){
@@ -78,8 +78,17 @@ export function build(scene,maps){
  const knots=(s,r=26)=>wheels.some(w=>abs(w.s-s)<r)
 
  // Ties, straps and light markers follow the same moving cross-section as the rails.
- for(let i=-12;i<4760;i++){
-  const s=i*1.2,{bank:b}=road(s),h=heading(s,1)
+ let onTrack=true
+ for(let i=-12,s=-14.4;s<5712;i++){
+  if(i>-12){
+   if(s<1960||s>=2390)s=(Math.round(s/1.2)+1)*1.2
+   else{
+    const mid=s+.6/coaster(s).speed
+    s+=1.2/coaster(mid).speed
+    if(s>2390)s=Math.round(s/1.2)*1.2
+   }
+  }
+  const {bank:b}=road(s),h=heading(s,1)
   if(inGap(s))continue
   tie(s,0,-.3,scl(3.72,.23,.39),jig(i)>.52?0xffead7:0xe0bd9b,0,h.pitch,b)
   for(const j of [-1,1]){
@@ -96,7 +105,44 @@ export function build(scene,maps){
    bracket(s,0,-1.04,scl(4.4,.53,.86),0xffeed8,0,0,b)
    for(let j of [-1,1]){
     bracket(s,j*.88,-3,scl(.38,5.45,.43),0xffedcb,0,0,.4*j)
-    if(i%28===0)pier(s,j*1.28,-31.4,scl(1.6,60,2.8),0x977565)
+    if(i%28===0&&(s<2048||s>2306))pier(s,j*1.28,-31.4,scl(1.6,60,2.8),0x977565)
+   }
+  }
+ }
+ onTrack=false
+ // Twin counterweighted hoist towers. The trusses flank the vertical runs,
+ // with enough space for the full lateral input and raised camera.
+ for(const at of [2100,2268]){
+  const z=-rail(at).z
+  for(let j of [-1,1]){
+   for(const d of [-4,4]){
+    const x=6*j,face=z+d
+    bracket(face,x,62,scl(.76,168,.76),0xeeb878)
+    light(face,x-.41*j,70,scl(.055,141,.18))
+    for(let n=0;n<13;n++){
+     const y=5+n*10
+     strap(face,x,y,scl(1.14,.74,1.18))
+     lantern(face,x-.61*j,y,scl(.21,.36,.25))
+    }
+   }
+   for(let n=0;n<13;n++){
+    const y=5+n*10
+    bracket(z,j*6,y,scl(.42,.64,8.4))
+    bracket(z,j*6,y+5,scl(.4,.47,12.81),0xb59364,0,(n%2?1:-1)*.896)
+   }
+  }
+ }
+ // Tall pedestals give a parallax cue at the summit. Far peaks remain
+ // below eye level, so a clear horizon appears as the train rolls over.
+ for(const j of [-1,1]){
+  for(let i=0;i<10;i++){
+   const z=2038+i*29,x=j*(39+25*jig(108+i+13*j))
+   const top=77+54*jig(i*13+j*17)
+   spire(z,x,-30,scl(15,top+30,16),0xffcf98,i*.23)
+   if(i%3===1){
+    pier(z,x,top-91,scl(12,164,12),0xb48a76)
+    strap(z,x,top-10,scl(13,1,13))
+    obelisk(z,x,top-10,scl(1.67,2,1.67))
    }
   }
  }
@@ -161,6 +207,7 @@ export function build(scene,maps){
  for(let i=0;i<282;i++){
   const s=20*i+6
   if(knots(s,12)||enclosure(s)>.28||inGap(s)||s>1500&&s<1715||[345,745,1865,2480,4430,5330].some(d=>Math.abs(s-d)<32))continue
+  if(s>2000&&s<2290)continue
   const arcade=s<64||s>538&&s<722||s>980&&s<1190||s>1275&&s<1450||s>2040&&s<2190||s>4230&&s<4400||s>4680&&s<4920||s>5210
   if(!arcade&&i%4!==1)continue
   let height=arcade?1:.7+jig(i)*.52
@@ -196,28 +243,29 @@ export function build(scene,maps){
  // Suspended chains crest between bronze towers. Vertical hangers follow
  // the banked deck separately so they never float above the rail.
  const chain=pool(new T.CylinderGeometry(.065,.065,1,7),rust,155,false)
- const strand=(s,j,h)=>{
+ const strand=(s,j,h,r)=>{
   const a=road(s)
-  return new T.Vector3(a.x+2.58*j,a.y+h+2.58*j*a.bank,-s)
+  return new T.Vector3(a.x+r*j,a.y+h+r*j*a.bank,-s)
  }
- for(const start of [0,168,491,612,838,1096,1261,1350,1910,2060,2312,2520,4030,4470,4760,5020,5265]){
+ for(const start of [0,168,491,612,838,1096,1261,1350,1910,2312,2520,4030,4470,4760,5020,5265]){
+  const r=start===1910||start===2312?3.02:2.58
   for(const j of [-1,1]){
    for(let k=0;k<=20;k++){
     const u=start+k*4,lo=road(u)
     const ht=n=>1.14+5.75*(1-n*.10)**2
-    const h=ht(k),b=j*2.58*lo.bank
+    const h=ht(k),b=j*r*lo.bank
     if(k%2===0){
      const thick=k===0||k===20
-     bracket(u,2.58*j,(h-.86)*.5+b,scl(thick?.28:.052,h+.86,thick?.29:.05))
-     bracket(u,j*1.96,b-.72,scl(1.66,.19,.26))
+     bracket(u,r*j,(h-.86)*.5+b,scl(thick?.28:.052,h+.86,thick?.29:.05))
+     bracket(u,j*(r+1.34)*.5,b-.72,scl(r-.92,.19,.26))
      if(thick){
-      strap(u,j*2.58,h+b-.23,scl(.44,.95,.44))
-      lantern(u,j*2.58,h+b+.31,scl(.19,.39,.19))
+      strap(u,j*r,h+b-.23,scl(.44,.95,.44))
+      lantern(u,j*r,h+b+.31,scl(.19,.39,.19))
      }
     }
     if(k===20)continue
-    let a=strand(u,j,h),d=strand(u+4,j,ht(k+1)),m=a.clone().lerp(d,.5),p=road(u+2)
-    chain(u+2,j*2.58,m.y-p.y,scl(1,d.distanceTo(a),1),0xffe0b1,0,Math.atan2(-4,d.y-a.y),-Math.atan2(d.x-a.x,Math.hypot(4,d.y-a.y)))
+    let a=strand(u,j,h,r),d=strand(u+4,j,ht(k+1),r),m=a.clone().lerp(d,.5),p=road(u+2)
+    chain(u+2,j*r,m.y-p.y,scl(1,d.distanceTo(a),1),0xffe0b1,0,Math.atan2(-4,d.y-a.y),-Math.atan2(d.x-a.x,Math.hypot(4,d.y-a.y)))
    }
   }
  }
@@ -270,14 +318,15 @@ function loft(scene,maps){
  function strip(s,profiles,material,n=60,tile=5){
   const p=[],c=[],uv=[],ix=[]
   for(let i=0;i<=n;i++){
-   const at=s+120*i/n,{x,y,bank}=road(at)
+   const at=s+120*i/n,frame=rail(at)
    for(const [a,b,h,g,col,u=0,v=1] of profiles){
     const k=p.length/3
-    p.push(x+a,y+h+bank*a,-at,x+b,y+g+bank*b,-at)
+    const A=railPoint(frame,a,h),B=railPoint(frame,b,g)
+    p.push(A.x,A.y,A.z,B.x,B.y,B.z)
     const shade=(.88+.10*sin(at*.48)+.12*jig(at))*(.84+.16*sin(.148*at))
     const {r,b:db,g:dg}=col
     for(let j=0;j<2;j++)c.push(r*shade,dg*shade,db*shade)
-    uv.push(u,at/tile,v,at/tile)
+    uv.push(u,frame.arc/tile,v,frame.arc/tile)
     if(i<n&&!inGap(at+60/n)){
      const z=k+profiles.length*2
      ix.push(k,k+1,z,z,k+1,z+1)
@@ -301,7 +350,8 @@ function loft(scene,maps){
   barrel.push([R*cos(a),R*cos(b),2.5+R*sin(a),2.5+R*sin(b),rgb(i%2?0xad998b:0xd0a37e),i/4,(i+1)/4])
  }
  for(let s=-120;s<5680;s+=120){
-  strip(s,rails,mat,64,4);strip(s,ties,metalFace,32,8)
+  const shaped=s>=1920&&s<2400
+  strip(s,rails,mat,shaped?166:64,4);strip(s,ties,metalFace,shaped?110:32,8)
   if(s>=2640&&s<4080)strip(s,barrel,brass,32,16)
  }
  return s=>{for(const e of spans)e.mesh.visible=e.s<s+236&&e.s>s-158}

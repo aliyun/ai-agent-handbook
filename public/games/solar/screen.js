@@ -1,4 +1,5 @@
-import {road,enclosure} from './course.js'
+import {furnace} from './basalt.js'
+import {coaster,road,enclosure} from './course.js'
 import {response} from './incidents.js'
 import {impactOverlay} from './weather.js'
 import {lightweight} from './dunes.js'
@@ -45,7 +46,14 @@ export async function solarDisplay(images,medal,preferred){
  hands.style.cssText='position:absolute;width:113%;left:-6.5%;height:min(42vh,26vw);top:auto;bottom:-3.2vh;pointer-events:none;background:transparent;transform-origin:50% 80%;will-change:transform'
  scene.after(hands)
  const effects=impactOverlay(hands)
- hands.getContext('2d').drawImage(cut(assets.hero,0),0,0)
+ // A source-atop mask keeps the moving reflected light on the grips and iron,
+ // not on the lens. Cache only a handful of material response states.
+ const original=cut(assets.hero,0),base=hands.getContext('2d')
+ const bounce=base.createLinearGradient(0,0,0,253)
+ bounce.addColorStop(0,'#ff8b43');bounce.addColorStop(.43,'#ff6317')
+ bounce.addColorStop(.64,'#f64c025a');bounce.addColorStop(1,'#ff410800')
+ let lastHeat=-1
+
  document.body.classList.add('in-sun')
  let start=0,count=0,quality=1,slow=0,fast=0,needsSize=false,adapt=true,poor=0
  function resize(){
@@ -61,13 +69,27 @@ export async function solarDisplay(images,medal,preferred){
  function reset(){count=slow=fast=poor=0;start=performance.now()}
  function render(f){
   last=f;engine.draw(f)
-  const p=road(f.s)
+  const p=road(f.s),hat=coaster(f.s)
   const {air,thump,shake,duck,gust,weather,flash}=response(f.s)
-  effects(f,lite)
-  const j=(sin(.44*f.s)*.14+sin(f.s*1.17)*.074)*(1-air)+1.08*shake+2.12*thump
+  const velocity=Math.max(0,min(1,(f.speed-17)/38))
+  const load=(1-air)*(1-f.jump*.79)
+  const rough=(.49+.37*velocity+.12*sin(f.s*.027)+.29*weather)*load
+  const scrape=min(1,Math.abs(f.steer*.48-p.bank*3.15)+velocity*.13)*load
+  effects(f,lite,scrape,p.bank,velocity)
+  const hue=Math.round(min(1,furnace(f.s)*(1-.89*Math.min(1,hat.rise/91))*(.69+.16*sin(9*f.t)+.1*sin(14*f.t))+.21*scrape+.36*flash)*13)
+  if(hue!==lastHeat){
+   base.clearRect(0,0,W,H-368)
+   base.drawImage(original,0,0)
+   if(hue){
+    base.save();base.globalCompositeOperation='source-atop';base.globalAlpha=hue*.034
+    base.fillStyle=bounce;base.fillRect(0,0,W,H-368);base.restore()
+   }
+   lastHeat=hue
+  }
+  const j=(sin(.44*f.s)*.14+sin(f.s*1.17)*.096+.133*sin(f.s*5.236)*scrape)*rough+.91*shake+2.04*thump
   const x=-f.x*4.05+f.steer*.76+shake*.52+.54*gust
-  const y=.93+sin(.124*f.s)*.33+j+.68*f.jump+.81*f.boost-2.62*air+duck*.88
-  const r=-p.bank*7.3+1.18*f.steer+.12*sin(.29*f.s)+1.65*shake+.96*gust
+  const y=.93+1.5*hat.g+1.28*sin(hat.pitch)+sin(.124*f.s)*.33+j+.68*f.jump+.81*f.boost-2.62*air+duck*.88
+  const r=-p.bank*(7.3+velocity*3.5)+1.23*f.steer+.12*sin(.29*f.s)+1.65*shake+.96*gust
   hands.style.transform=`translate3d(${x.toFixed(2)}%,${y.toFixed(2)}vh,0) rotate(${r.toFixed(2)}deg)`
   const dark=Math.round(10*enclosure(f.s)+5*weather-2*flash)
   if(hands.dataset.d!==String(dark)){
@@ -123,5 +145,5 @@ export async function solarDisplay(images,medal,preferred){
  }
  change(preferred,false)
  return {draw,reset,resize,change,get lite(){return lite},get can3D(){return ready},get stats(){return stats},
-  dispose(){ready=false;engine?.dispose();hands.remove()}}
+  dispose(){ready=false;engine?.dispose();effects.dispose();hands.remove()}}
 }

@@ -193,7 +193,8 @@
         if (!active && ac.state==='running' && ac.suspend) ac.suspend().catch(()=>{});
       },180);
     }
-    return {update,cue,stop};
+    const spatial=window.fieldAudio?.skiLayer(ac,sum);
+    return {update(f){update(f);spatial?.update(f)},cue,stop(){spatial?.stop();stop()}};
   }
 
   window.skiAudio = {

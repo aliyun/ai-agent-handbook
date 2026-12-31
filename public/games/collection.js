@@ -1,5 +1,5 @@
 import {earned,seals,crestSrc} from './traces.js'
-const descriptions=[null,['完成三分钟潜航并收集至少一枚印记，或在自由潜游中定位 WH-07 的首次中断。','Finish the three-minute run with a seal, or inspect the first WH-07 failure in the classic dive log.'],['滑完全程，并穿过至少一道旗门拾取金印。','Finish the full descent with at least one seal.'],['乘矿车穿过日轮，全程拾得至少一枚印记。','Ride through the sun wheel and collect a seal on a full run.'],['顺着水流穿过峡谷，全程拾得至少一枚印记。','Ride the current and collect a seal on a full run.'],['骑过云海引桥，全程拾得至少一枚印记。','Ride the sky bridge and collect a seal on a full run.']]
+const descriptions=[null,['完成三分钟飞行并收集至少一枚印记，或在自由潜游中定位 WH-07 的首次中断。','Finish the three-minute run with a seal, or inspect the first WH-07 failure in the classic dive log.'],['滑完全程，并穿过至少一道旗门拾取金印。','Finish the full descent with at least one seal.'],['乘矿车穿过日轮，全程拾得至少一枚印记。','Ride through the sun wheel and collect a seal on a full run.'],['顺着水流穿过峡谷，全程拾得至少一枚印记。','Ride the current and collect a seal on a full run.'],['飞进鲸背之城，全程拾得至少一枚印记。','Fly into the city on the whale and collect a seal on a full run.']]
 export function collection(id,en,worlds,enter,close){
  const L=(a,b)=>en?b:a,loc=p=>p[+en],root=document.createElement('div'),sh=root.attachShadow({mode:'open'})
  document.body.append(root)
@@ -15,7 +15,7 @@ export function collection(id,en,worlds,enter,close){
  const $=s=>sh.querySelector(s),buttons=[...sh.querySelectorAll('footer button')],dlg=$('dialog')
  function select(n){
   id=n;const w=worlds[n]
-  $('main').style.setProperty('--art','url("media/'+(n===1?'harbour':n+'0')+'.webp")')
+  $('main').style.setProperty('--art','url("media/'+(n===1?'city0':n===3?'volcano':n+'0')+'.webp")')
   $('small').textContent='0'+id+'   /   '+loc(w.name)+'   ·   '+loc(w.phase)
   $('h2').textContent=loc(seals[n]);$('p').textContent=loc(descriptions[n])
   $('.face img').src=coins[n-1]

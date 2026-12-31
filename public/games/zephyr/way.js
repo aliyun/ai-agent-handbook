@@ -1,8 +1,8 @@
-import {gap,road} from './course.js'
+import {road} from './course.js'
 import {step,span,clamp} from '../ridge/route.js'
 const {sin,cos,PI,max,min,abs}=Math
-// Continuous banked ribbon. Sections absent from the physical structure follow the same
-// endpoints as the flight path, so the next deck never slides under the rider.
+// The moving route is a flight path. Only the distant whale carries a
+// physical surface below the pilot. Sculpted flukes frame the ascent.
 export function way(T,scene,maps){
  const surfaces=[]
  function strip(start,end,key,profile,period,scale,tint,delta=1){
@@ -21,41 +21,19 @@ export function way(T,scene,maps){
   const obj=new T.Mesh(g,mat);obj.receiveShadow=true;obj.frustumCulled=false;scene.add(obj)
   surfaces.push({obj,g,start,end,delta,count:6*(N-1)})
  }
- for(const [a,b,key,period,scale] of [[-20,1110,'gravel',4.9,1.7],[1110,1160,'wood',4.2,1],[1290,2360,'wood',4.2,1],[2490,3750,'wood',4.2,1],[3970,5600,'paving',6,2]]){
-  const wood=key==='wood',soil=key==='gravel'
-  const cols=Array.from({length:19},(_,n)=>(p,s)=>{
-   const v=(n-9)/9,x=v*p.width,rough=soil?.021*sin(s*1.8+32*n)+.018*sin(s*.43+n*5):wood?.009*sin(s*13):0
-   const rim=abs(v),shade=1-.49*rim**5-.12*cos(v*21)*(soil?1:0)
-   return [x,rough-.047*v*v,v*.5,shade]
-  })
-  strip(a,b,key,cols,period,scale,soil?0xe2c699:wood?0xffe0bd:0xf7dfbc)
-  if(soil)continue
-  for(const d of [-1,1]){
-   strip(a,b,key,[(p)=>[d*p.width,-.045,0,.83],p=>[d*p.width,-.71,.15,.49],p=>[0,-.69,1,.28]],6,1,0xbd986a,2)
-   strip(a,b,'metal',[[.28,.03],[.04,.07],[-.025,.04],[-.02,-.33]].map(([x,y],j)=>p=>[d*(p.width-x),y,j/5,1]),3.8,1,0xf5bc66)
-   if(!wood)continue
-   for(const height of [.48,1.06]){
-    const cable=Array.from({length:6},(_,i)=>(p,s)=>[d*(p.width-.13)+.043*cos(i*PI*.4),height+.043*sin(i*PI*.4)-.12*sin(s*PI/6)**2,i/6,1])
-    strip(a,b,'wood',cable,1,1,0xc7a276)
-   }
-  }
- }
- // A vast curved back rises under the aqueduct. Carved stone piers run along its spine.
  const base=road(3970)
  strip(3890,5600,'skin',Array.from({length:55},(_,i)=>(p,s)=>{
   const t=(i-27)/27*PI,r=step(3890,3945,s)*6+step(3918,4050,s)*55+step(4040,4250,s)*27
   const bulk=step(3890,3974,s),x=r*sin(t)
-  const y=(base.y-p.y)*(1-bulk)-2.91-29*(1-bulk)-r*(1-cos(t))*.66
+  const y=(base.y-p.y)*(1-bulk)-10.7-29*(1-bulk)-r*(1-cos(t))*.66
   return [x,y+.37*sin(s*.106+9*t)+.22*cos(21*t+s*.28)-x*p.bank,t,1-.2*abs(t)]
  }),22,3,0x8595b1,2)
- // Tapering paired flukes give the landing a recognisable silhouette
- // from the descending rider's perspective.
  for(const side of [-1,1]){
   const geo=new T.BufferGeometry(),xyz=[],uv=[],ix=[],pivot=road(3915)
   for(let i=0;i<=42;i++)for(let j=0;j<=14;j++){
    const u=i/42,t=PI*j/7,u2=u*u,len=9*(1-u)**.62+6*sin(PI*u)
    const x=side*(u*47+1.23*sin(t)*sin(PI*u)),z=-(3916-19*u2+len*cos(t))
-   const y=base.y-29+10*u2-4*sin(PI*u)+len*.19*sin(t)
+   const y=base.y-40+9*u2-4*sin(PI*u)+len*.19*sin(t)
    xyz.push(pivot.x+x,y,z);uv.push(2.2*u,t/5)
    if(i&&j){const n=i*15+j;ix.push(n-16,n-15,n,n-16,n,n-1)}
   }
@@ -64,66 +42,98 @@ export function way(T,scene,maps){
   const fluke=new T.Mesh(geo,new T.MeshPhongMaterial({map:maps.skin,color:0x8194b2,specular:0x807568,side:T.DoubleSide}))
   scene.add(fluke)
  }
- const box=new T.BoxGeometry(),o=new T.Object3D(),pieces=[]
- const pile=(mat,cap,shadow=false)=>{
-  const m=new T.InstancedMesh(box,mat,cap);m.frustumCulled=false;m.castShadow=shadow;m.receiveShadow=true;scene.add(m);pieces.push(m);return m
+ // Moving layers of clouds intercepting the trajectory at several heights.
+ const seed=k=>{const n=sin(k*431.2+11.3)*40022.189;return n-Math.floor(n)}
+ const sheets=[]
+ for(let i=0;i<1000;i++){
+  const s=i*5.8+seed(i)*2.7,p=road(s)
+  const deck=s<168?112*step(170,0,s):0
+  const close=s<200||s>1140&&s<2640||s>3450&&s<4100
+  const side=(i&1)?1:-1,width=16+seed(i*3.2)*26
+  if(s<3940){
+   const open=s>2700&&s<3520
+   const x=p.x+side*(width*(.22+.15*seed(i*.018))+4.4+seed(-i)*16)
+   const h=width*(.27+.21*seed(i*8))
+   const y=p.y+2.7+sin(i*17)*10-(open?25:0)-(close?0:28)-deck
+   sheets.push({s,x,y,width,h,yaw:side*(.23+seed(i*18)*.72),roll:.18*cos(i)})
+   if(i%2===0)sheets.push({s,x:p.x+12*sin(i),y:p.y-23-deck-13*seed(-i*3),width:103,h:44,yaw:.15*cos(i*3),roll:.18*sin(i*2)})
+  }
  }
- const beam=pile(new T.MeshLambertMaterial({map:maps.wood,color:0x99633b}),430,true)
- const trim=pile(new T.MeshPhongMaterial({color:0xf3b753,map:maps.metal,shininess:31}),310)
- const light=pile(new T.MeshBasicMaterial({color:0xffef9e}),210)
- const pier=pile(new T.MeshLambertMaterial({map:maps.paving,color:0xae906a}),200)
- const place=(m,x,y,z,w,h,d,rot=0,yaw=0)=>{
-  o.position.set(x,y,z);o.scale.set(w,h,d);o.rotation.set(0,yaw,rot,'YXZ');o.updateMatrix()
-  if(m.count<m.instanceMatrix.count)m.setMatrixAt(m.count++,o.matrix)
+ const vapour=new T.InstancedMesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({
+  map:maps.wisp,transparent:true,opacity:.56,depthWrite:false,side:T.DoubleSide
+ }),72)
+ vapour.frustumCulled=false;vapour.renderOrder=-9;scene.add(vapour)
+ const pivot=new T.Object3D()
+ // Flocks travel with the stream, then part to let the flyer through.
+ const groups=[[195,-1],[483,1],[1190,-1],[1730,-1],[2490,1],[2900,-1],[3750,1],[4290,1],[5160,-1]]
+ const verts=new T.BufferAttribute(new Float32Array(24*8*3),3),wings=new T.BufferGeometry(),idx=[],colors=[]
+ for(let j=0;j<24;j++){
+  const k=j*8
+  for(const i of [0,1,2,3,4,5,6,7]){
+   const v=i===3||i===4?.18:i===1||i===6?.57:.84
+   colors.push(v,v*.96,v*.82)
+  }
+  for(const v of [0,1,2,2,1,3,2,3,4,4,3,5,4,5,6,6,5,7])idx.push(v+k)
  }
- // Dynamic fabric ribbon mesh, fixed to each high mast.
- const cloth=new T.BufferGeometry(),buf=new T.BufferAttribute(new Float32Array(90*12*6),3),idx=[]
- cloth.setAttribute('position',buf)
- for(let i=0;i<90;i++)for(let j=0;j<11;j++){const k=i*24+j*2;idx.push(k,k+1,k+2,k+1,k+3,k+2)}
- cloth.setIndex(idx)
- const flags=new T.Mesh(cloth,new T.MeshBasicMaterial({color:0xffab32,side:T.DoubleSide}))
- flags.frustumCulled=false;scene.add(flags)
- const posts=[]
- for(let s=0;s<=5560;s+=6)if(!gap(s)){
-  const p=road(s),bridge=s>=1110&&s<3970,city=s>=3970
-  if(!city&&!bridge&&s%24)continue
-  posts.push({...p,s,bridge,city})
+ wings.setIndex(idx);wings.setAttribute('position',verts);wings.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+ const birds=new T.Mesh(wings,new T.MeshLambertMaterial({color:0xfff6cd,side:T.DoubleSide,vertexColors:true}))
+ birds.frustumCulled=false;scene.add(birds)
+ function flock(s,t){
+  const g=groups.find(p=>p[0]-s<197&&p[0]-s>-109)
+  birds.visible=!!g
+  if(!g)return
+  const [where,wind]=g
+  const u=clamp((s-where+197)/306)
+  const z=where+(s-where)*.36
+  const p=road(z),x=p.x+wind*(8+13*cos(4.71*u)-15*step(.58,.95,u)),y=p.y+13-11*sin(PI*u)+10*step(.65,1,u)
+  for(let j=0;j<24;j++){
+   const sz=(.88+.42*seed(237*j))*step(0,.19,u)*step(1,.89,u)
+   const side=(j&1)?1:-1,m=j*.63
+   const xx=x+side*m*.86+sin(t+j)*.95,yy=y+.66*sin(t+j*.5)+2.31*cos(j*76.8)+.53*m
+   const zz=-z+m*1.22+sin(j*13)*3
+   const flap=sin(t*10+j*.77)*(.2+.12*cos(j*4.73)),bank=wind*.15*sin(u*PI*3)+.14*sin(j*26)
+   const row=(i,a,b,c)=>verts.setXYZ(j*8+i,xx+a*sz,yy+sz*(b+a*bank),zz+c*sz)
+   row(0,-.86,flap,.14);row(1,-.44,.26*flap,-.07);row(2,-.37,.28*flap,.096)
+   row(3,0,0,-.23);row(4,0,0,.15);row(5,.37,.28*flap,.096);row(6,.44,.26*flap,-.07);row(7,.86,flap,.14)
+  }
+  verts.needsUpdate=true
  }
- let last=-1e3,active=[]
- return f=>{
-  const s=f.s
-  if(abs(last-s)>4){
-   last=s
-   for(const {obj,g,start,end,count,delta} of surfaces){
-    const a=max(0,Math.floor((s-16-start)/delta)),b=min((end-start)/delta,Math.ceil((s+445-start)/delta))
+ // Rain catching the late sun, curving upward as the thermal takes hold.
+ const trails=new T.BufferGeometry(),points=new T.BufferAttribute(new Float32Array(135*6),3)
+ trails.setAttribute('position',points)
+ const spray=new T.LineSegments(trails,new T.LineBasicMaterial({color:0xffe7ae,transparent:true,opacity:.49,blending:T.AdditiveBlending,depthWrite:false}))
+ spray.frustumCulled=false;scene.add(spray)
+ const thermal=Array.from({length:135},(_,i)=>{
+  const s=3680+seed(i*2)*308,p=road(s)
+  return {s,p,spin:seed(i)*PI*2,speed:8+seed(i+87)*18,r:7+seed(i+5)*19}
+ })
+ return (f,fx)=>{
+  const {s,t}=f
+  for(const {obj,g,start,end,count,delta} of surfaces){
+    const a=max(0,Math.floor((s-36-start)/delta)),b=min((end-start)/delta,Math.ceil((s+445-start)/delta))
     obj.visible=b>a;if(obj.visible)g.setDrawRange(a*count,(b-a)*count)
-   }
-   for(const m of pieces)m.count=0
-   active=[]
-   for(const p of posts){
-    if(p.s<s-17||p.s>s+367)continue
-    const {bridge,city,z,width,bank}=p
-    if(bridge)place(beam,p.x,p.y-.37,z,width*2+.83,.39,.32,bank)
-    if(city&&p.s%12===0)place(pier,p.x,p.y-3.1,z,width*2-.6,5.9,2.2,bank)
-    for(const d of [-1,1]){
-     const v=(width-.13)*d,x=p.x+v,y=p.y+v*bank
-     const tall=city?false:bridge?p.s%42===0:(p.s%48===0)===(d>0)
-     if(!city&&!bridge&&!tall)continue
-     const h=tall?3.37:city?.88:1.26,w=city?.39:.21
-     place(city?pier:beam,x,y+h*.5-.2,z,w,h+.42,w)
-     place(trim,x,y+h-.17,z,w+.04,.16,w+.04)
-     if(bridge||city)place(light,x,y+h+.035,z,w*.76,.074,w*.76)
-     if(tall)active.push({x,y:y+h-.12,z,d})
-    }
-   }
-   for(const m of pieces){m.visible=m.count>0;m.instanceMatrix.needsUpdate=true}
   }
-  let n=0
-  for(const {x,y,z,d} of active)for(let j=0;j<12;j++){
-   const k=j/11,a=f.t*9+.2*z-8*k,dy=k*(.18*sin(a)-.54),dx=k*d*(2.2+.14*cos(a))
-   buf.setXYZ(n++,x+dx,y+dy,z+k*1.51);buf.setXYZ(n++,x+dx,y+dy-.62*(1-.92*k),z+k*1.51)
+  let i=0
+  for(let k=sheets.length-1;k>=0;k--){
+   const b=sheets[k],d=b.s-s
+   if(d>202)continue
+   if(d< -19)break
+   const r=step(-19,14,d)*step(202,118,d)
+   pivot.position.set(b.x+1.9*sin(b.s+t*.39),b.y+.74*cos(t*.6+13*k),-b.s)
+   pivot.scale.set(b.width*r,b.h*r,1);pivot.rotation.set(-.19,b.yaw,b.roll,'YXZ')
+   pivot.updateMatrix();vapour.setMatrixAt(i++,pivot.matrix)
   }
-  cloth.setDrawRange(0,active.length*66);buf.needsUpdate=true
-  flags.visible=n>0
+  vapour.count=i;vapour.visible=i>0;vapour.instanceMatrix.needsUpdate=true
+  const a=fx.dusk,b=fx.storm
+  vapour.material.color.setRGB(1-.63*b,1-.21*a-.52*b,1-.42*a-.27*b)
+  spray.visible=s>3560&&s<3980
+  if(spray.visible){
+   for(let k=0;k<thermal.length;k++){
+    const q=thermal[k],x=q.p.x+q.r*cos(q.spin+t*.91),y=q.p.y-23+(k*13.8+t*q.speed)%47
+    points.setXYZ(k*2,x,y,-q.s);points.setXYZ(k*2+1,x+.16*sin(q.spin+t*.91),y-q.speed*.061,-q.s+.34)
+   }
+   points.needsUpdate=true;spray.material.opacity=.54*span(3560,3700,3910,3980,s)
+  }
+  flock(s,t)
  }
 }

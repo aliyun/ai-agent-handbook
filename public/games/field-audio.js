@@ -1,8 +1,274 @@
-/* Expedition foley. Classic script. All noise, moving filters and short impacts
-   are synthesized locally. start() is the only call that unlocks audio. */
+/* Moving sound field for the expedition. Short local foley samples augment
+   procedural sources. The game owns the AudioContext and the mute control. */
 (() => {
   'use strict';
   let ctx, noise, scene, idle;
+  // Every frame uses listener-space metres. Left is -X, up is +Y and forward
+  // is -Z. The camera stays at the origin; local sources follow the course.
+  const audioRoot = typeof document==='object' && document.currentScript?.src;
+  const samples = new Map();
+  const desired = [[],['breath','whoosh','thunder'],['ice','whoosh'],['lava','whoosh','breath'],['river','thunder'],['breath','whale','whoosh','thunder']];
+  const clamp=(x,lo=0,hi=1)=>Math.max(lo,Math.min(hi,x));
+  const set=(p,v,t,k=.024)=>p.setTargetAtTime(v,t,k);
+  // Join repeated requests on pause/resume. Procedural foley is always
+  // available so a slow transfer can never delay control or queue a late shot.
+  function prepare(ac,id){
+    if(!audioRoot || typeof fetch!=='function')return;
+    for(const name of desired[id]){
+      if(samples.has(name))continue;
+      samples.set(name,null);
+      fetch(new URL('fx/'+name+'.mp3',audioRoot)).then(response=>{
+        if(!response.ok)throw Error('No field sample');
+        return response.arrayBuffer();
+      }).then(bytes=>ac.decodeAudioData(bytes)).then(buffer=>{
+        samples.set(name,buffer);
+      }).catch(()=>{samples.delete(name)});
+    }
+  }
+  // The listener always hears the dry signal. Two independent, dull early
+  // returns open up in the mine, the glacier and the downtown canyon.
+  function room(ac,out){
+    const send=ac.createGain(),returns=ac.createGain();
+    send.connect(out);returns.gain.value=.09;returns.connect(out);
+    if(ac.createDelay)for(const side of [-1,1]){
+      const tap=ac.createDelay(.13),damp=ac.createBiquadFilter();
+      tap.delayTime.value=side<0?.039:.084;
+      damp.type='lowpass';damp.frequency.value=side<0?3280:2010;
+      send.connect(tap);tap.connect(damp);
+      if(ac.createStereoPanner){
+        const wall=ac.createStereoPanner();
+        wall.pan.value=.87*side;
+        damp.connect(wall);wall.connect(returns);
+      }else damp.connect(returns);
+    }
+    return {send,returns};
+  }
+  function locator(ac,out){
+    let p;
+    try{
+      p=ac.createPanner();
+      p.panningModel='HRTF';
+      // Distance and high-frequency losses below also drive the stereo fallback.
+      p.distanceModel='inverse';p.refDistance=1;p.rolloffFactor=0;
+      if(!p.positionX&&!p.setPosition)throw Error('No point-source control');
+    }catch{p=ac.createStereoPanner?ac.createStereoPanner():ac.createGain()}
+    p.connect(out);
+    const level=ac.createGain(),air=ac.createBiquadFilter();
+    air.type='lowpass';air.Q.value=.58;
+    level.gain.value=0;level.connect(air);air.connect(p);
+    return {input:level,place(t,x,y,z,g,distance){
+      const r=Math.hypot(x,y,z);
+      const rolloff=distance/(distance+r*.7);
+      const rear=clamp(z/(r+.01));
+      set(level.gain,Math.max(0,g)*rolloff,t,.019);
+      set(air.frequency,Math.min(.46*ac.sampleRate,900+14100*rolloff*(1-.61*rear)),t,.023);
+      if(p.positionX){
+        set(p.positionX,x,t,.013);set(p.positionY,y,t,.013);set(p.positionZ,z,t,.013);
+      }else if(p.setPosition)p.setPosition(x,y,z);
+      else if(p.pan)set(p.pan,clamp(x/(r+.01),-1,1),t,.013);
+    }};
+  }
+  const rings=[2336,2355,2374,2519,2536,2554].map((s,i)=>({s,x:i%2?-.31:.31}));
+  const skiEvents=[
+    [24.7,'bell',1],[33.5,'bell',-1],[54.6,'crack',1],[81.4,'crack',-1],
+    [87,'slide',-1],[95.5,'slide',1],[109.75,'bell',1],[117,'crack',0],
+    [125.7,'giant',-1],[134.95,'land',0],[142.7,'giant',1],[156.7,'bell',-1],[175.7,'bell',1]
+  ].map(([t,type,side])=>({t,type,side}));
+  function nearest(list,f,timed=false){
+    let event,delta=Infinity;
+    if(list)for(const e of list){
+      const d=timed?(e.t-f.t)*17:e.s-f.s;
+      if(Math.abs(d)<Math.abs(delta)){event=e;delta=d}
+      if(d>0)break;
+    }
+    return [event,delta];
+  }
+  // Three panners cover most of the route. They are continuously re-used across
+  // neighbouring landmarks instead of allocating a node for every flake.
+  function stage(ac,out,id,helmet=out){
+    prepare(ac,id);
+    // A same-origin iframe can defer Web Audio until its first local gesture.
+    // Only resume an active run, never the muted or paused predecessor.
+    const awaken=()=>{if(ac.state==='suspended'||ac.state==='interrupted')ac.resume()?.catch(()=>{})};
+    const gestures=['pointerdown','keydown','touchend'];
+    for(const event of gestures)window.addEventListener?.(event,awaken,{passive:true});
+    const sources=new Set(),{send,returns}=room(ac,out);
+    const edge=locator(ac,send),pass=locator(ac,send),landmark=locator(ac,send);
+    const white=ac.createBuffer(1,Math.floor(ac.sampleRate*2.31),ac.sampleRate);
+    const data=white.getChannelData(0);
+    for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+    function grain(destination,tone,resonance,volume){
+      const n=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();
+      n.loop=true;n.buffer=white;
+      b.type='bandpass';b.frequency.value=tone;b.Q.value=resonance;g.gain.value=volume;
+      sources.add(n);n.connect(b);b.connect(g);g.connect(destination.input);
+      n.start(ac.currentTime,rand(0,white.duration));
+      return (t,hz,rate)=>{
+        set(n.playbackRate,rate,t,.032);set(b.frequency,hz,t,.031);
+      };
+    }
+    const wing=grain(edge,810,.9,.57),hiss=grain(edge,3750,.7,.13);
+    const flyby=grain(pass,1780,.86,.65),body=grain(pass,257,.93,1.2);
+    const hiss2=grain(landmark,910,1.03,.59),rumble=grain(landmark,170,.86,1.28);
+    const train=id===1?locator(ac,send):null;
+    const traction=train&&grain(train,263,2.65,1.07);
+    const bogie=train&&grain(train,1450,2.91,.33);
+    let nextBreath=0,prior=-1,lastSample,lastPass;
+    const fired=new Map();
+    function sample(name,input,amp=1,rate=1){
+      const b=samples.get(name),t=ac.currentTime;
+      if(!b||sources.size>=15||(fired.get(name)??-10)>t)return false;
+      const n=ac.createBufferSource(),g=ac.createGain();
+      const length=b.duration/rate;
+      fired.set(name,t+Math.min(length*.77,4));
+      n.buffer=b;n.playbackRate.value=rate;
+      g.gain.setValueAtTime(0,t);
+      g.gain.linearRampToValueAtTime(amp,t+.02);
+      g.gain.setValueAtTime(amp,t+Math.max(.02,length-.085));
+      g.gain.linearRampToValueAtTime(0,t+length);
+      n.connect(g);g.connect(input);
+      sources.add(n);n.onended=()=>{n.disconnect();g.disconnect();sources.delete(n)};
+      n.start(t);
+      return true;
+    }
+    function update(f={},heat=0,coaster,beats){
+      if(!Number.isFinite(f.s)||ac.state!=='running')return;
+      const t=ac.currentTime,station=f.s;
+      if(t-prior<.019)return;
+      prior=t;
+      const x=f.x||0,steer=f.steer||0,k=Math.abs(steer);
+      const boost=f.boost||f.tuck||0,alt=f.jump||0;
+      const slope=coaster?.pitch||0,roll=clamp(coaster?.weight||(id===1?1:0));
+      const head=coaster?.roll??(-.18*steer),ca=Math.cos(head),sa=Math.sin(head);
+      const plunge=roll*Math.max(0,-Math.sin(slope)),lift=roll*Math.max(0,Math.sin(slope));
+      const tuck=boost*.35+plunge*.9;
+      const width=id===2?1:id===1?6.5:id===3?2.05:2.62;
+      const metres=x*width;
+      const speed=id===2?Math.max(3,27.78*(f.speed||0)):clamp(f.speed||30,4,104);
+      const pace=clamp(speed/47+.24*tuck-.18*lift,.14,1.48);
+      const rush=1+.18*boost+.33*plunge;
+      const gliding=id===1||id===5;
+      const air=f.air||0;
+      const side=clamp(.48*steer+.21*Math.sin((f.t||0)*.73)+.56*metres/3,-1,1);
+      const cave=id===1?.75:id===2?f.cave:id===3?Number(station>2650&&station<4040):id===4?.38:station>4090?.44:.04;
+      set(returns.gain,.058+.155*(cave||0),t,.18);
+      // Inward edge and suit/boat contact. Gain follows pressure, not a beat.
+      const scrape=id===2?(1-air)*(.13+.48*k):id===3?.21+.19*heat:id===4?.27+.28*k:.18+.24*k+.12*tuck;
+      const y=id===2?-1.25:id===3?-1.47:id===4?-.63:-.22;
+      edge.place(t,side*1.47,y-.48*plunge,.24+.62*lift-.51*plunge,scrape*(.56+.58*pace),1.7);
+      wing(t,(id===2?1550:id===3?390:id===4?1170:585)*(.88+.68*k)*rush,.85+.21*pace);
+      hiss(t,(id===4?2420:3400)*(.69+.58*pace),.79+.28*pace);
+
+      if(train){
+        // The pilot closes at 0.31 route speed on the right-hand train.
+        // Pan to the nearest car, then pass the oncoming train at 2.05x.
+        const right=station<2200;
+        const progress=.31*(station-1580);
+        const dz=right?progress-clamp(progress,0,152):(station-2350)*2.05;
+        const lateral=right?12.6:-12.6;
+        const load=clamp((68-Math.abs(dz))/51);
+        const shift=343/(343+clamp(dz/11,-1,1)*Math.min(144,speed*(right?.31:2.05)));
+        const joint=Math.max(0,Math.sin((f.t||0)*22+.5*Math.sin((f.t||0)*2.8)))**14;
+        const tx=lateral-metres,ty=33-(coaster?.y??(36+5.6*alt-1.72*boost));
+        train.place(t,tx*ca+ty*sa,ty*ca-tx*sa,dz,load*(.83+joint*.41),10);
+        traction(t,(251+19*joint)*shift,.54*shift);
+        bogie(t,(1404+721*joint)*shift,shift);
+      }
+      // A fixed obstacle starts ahead of us, is loudest alongside, and then
+      // trails behind. The Doppler shift uses closing speed in metres/second.
+      const tube=id===5&&((station>2310&&station<2400)||(station>2492&&station<2575));
+      const [target,d]=nearest(tube?rings:f.targets,f);
+      if(target&&Math.abs(d)<43){
+        const sign=target.x?Math.sign(target.x):(Math.floor(target.s)%2?1:-1);
+        const dx=(target.x||0)*width+sign*(id===2?2.6:2.15)-metres;
+        const dy=(id===4?-.65:id===2?.22:.62)-alt*.74+lift-plunge;
+        const r=Math.hypot(dx,dy,d);
+        const doppler=343/(343-speed*d/Math.max(1,r));
+        const a=clamp(1-Math.abs(d)/(tube?10:35));
+        const gain=(.56+.46*pace)*a*a*(id===2?.69:1);
+        pass.place(t,dx*ca+dy*sa,dy*ca-dx*sa,-d,gain,3.2);
+        flyby(t,(id===3?1690:id===4?1340:1080)*doppler**1.75,doppler);
+        body(t,(id===3?326:247)*doppler,doppler*.8);
+        if(lastPass!==target&&d/speed<.31&&d>0&&Math.floor(target.s)%4===0){
+          lastPass=target;sample('whoosh',pass.input,.69,doppler);
+        }
+      }else pass.place(t,0,0,-36,0,3);
+
+      const [mark,meters]=nearest(id===2?skiEvents:beats,f,id===2);
+      const kind=mark?.type,sign=mark?.side||1;
+      const rolling=kind==='thunder'||kind==='bolt'||kind==='slide';
+      const animal=['over','escort','song','shadow','ray','breach'].includes(kind);
+      const speedway=kind==='train';
+      const waterfall=['surf','splash','rise','veil','spray'].includes(kind);
+      const horizon=animal||rolling?130:waterfall?91:speedway?86:68;
+      if(mark&&Math.abs(meters)<horizon){
+        const distance=Math.abs(meters),a=clamp(1-distance/horizon);
+        const z=-meters*(speedway?(sign>0?.31:2.05):animal?.23:rolling?.34:.8);
+        let X=sign*(rolling?17:animal?13:4.5)-metres;
+        let Y=(rolling?16:animal?9:waterfall?-.75:2.7)-alt;
+        if(['bridge','arch','rotor','door','blade','gate'].includes(kind)){
+          X=sign*1.45-metres;Y=3.7-alt;
+        }else if(speedway){
+          X=sign*12.6-metres;Y=-3;
+        }else if(kind==='slide'){
+          X=sign*clamp(meters*.27,-11,16)-metres;Y=6+meters*.14;
+        }else if(kind==='giant'||kind==='rise'||kind==='ray'){
+          Y=kind==='giant'?-13:kind==='rise'?meters*.42:11;
+          X=sign*meters*.17-metres;
+        }else if(kind==='over'||kind==='escort'){
+          X=sign*(kind==='over'?meters*.18:12)-metres;Y=kind==='over'?14:6;
+        }
+        const closing=speed*clamp(meters/Math.max(.1,Math.hypot(X,Y,z)),-1,1);
+        const rate=343/(343-closing*(speedway?1.55:animal?.4:1));
+        const depth=rolling?29:animal?18:waterfall?11:7.4;
+        const volume=kind==='crest'?0:rolling?.63:animal?.48:speedway?.49:waterfall?.77:.53;
+        if(id===1)Y+=1.72*boost-4.6*alt-1.8*Math.sin(slope);
+        landmark.place(t,X*ca+Y*sa,Y*ca-X*sa,z,(volume+.11*pace)*a,depth);
+        hiss2(t,(animal?285:rolling?410:id===4?1270:speedway?1780:970)*rate**1.5,rate);
+        rumble(t,(rolling?104:animal?135:speedway?360:195)*rate,rate*.92);
+        // Start only as the player approaches. No replay after returning
+        // from pause on the far side of a crossing.
+        if(mark!==lastSample&&meters>=0){
+          const until=meters/Math.max(11,id===2?17:speed);
+          let shot;
+          if(kind==='thunder'||kind==='bolt')shot=['thunder',1.16,.98,.08];
+          else if(id===2&&['slide','crack'].includes(kind))shot=['ice',.86,1,.33];
+          else if(id===5&&(kind==='song'||kind==='escort'))shot=['whale',.94,kind==='escort'?.87:1,1.10];
+          else if(id===4&&(waterfall||kind==='breach'))shot=['river',.66,1.05,1.95];
+          else if(id===3&&heat>.4&&!roll)shot=['lava',.83,1,1.61];
+          else if(speedway||['bridge','arch','rotor','blade','door'].includes(kind))shot=['whoosh',.9,speedway?.84:1,speedway?.37:.31];
+          if(shot&&until<shot[3]&&sample(shot[0],landmark.input,shot[1],shot[2]))lastSample=mark;
+        }
+      }else landmark.place(t,0,1,-65,0,7);
+      const nearingRim=(id===3&&station>2050&&station<2250)||(id===5&&station>2300&&station<2500);
+      if(gliding&&!nearingRim&&t>nextBreath){
+        const strain=clamp(.55*plunge+.5*k+.41*boost+.41*lift);
+        // This breath lives inside the helmet, in the centre of the head.
+        // Keep it out of the external HRTF and out of the wall returns.
+        if(sample('breath',helmet,.21+.09*strain,1+.13*strain+rand(-.05,.04))){
+          nextBreath=t+rand(5.8,9.3)-2*strain;
+        }
+      }
+    }
+    return {update,inhale(){
+      nextBreath=ac.currentTime+5;
+      return sample('breath',helmet,.33,1.22);
+    },stop(){
+      for(const event of gestures)window.removeEventListener?.(event,awaken);
+      const old=Array.from(sources);
+      for(const n of old){try{n.stop(ac.currentTime+.12)}catch{}}
+      setTimeout(()=>{for(const n of old)n.disconnect();send.disconnect();returns.disconnect();sources.clear()},205);
+    }};
+  }
+  // The ski run owns its context and limiter. It contributes the same
+  // moving layer, retaining the original board, bell and whiteout foley.
+  function makeStage(ac,out,id,helmet){
+    try{return stage(ac,out,id,helmet)}catch{return null}
+  }
+  function skiLayer(ac,out){
+    return makeStage(ac,out,2);
+  }
+
   const rand = (a,b) => a + (b-a)*Math.random();
   const gain = (x,out) => {
     const g = ctx.createGain();
@@ -108,10 +374,13 @@
       return rand(2.4,5);
     }
     switch (s.id) {
-      case 1:
-        rush(s,t,480,122,.31+.11*k,.72,.29*x,.11);
-        for(let i=0;i<4;i++)hit(s,t+.07*i,rand(290,710),rand(.004,.018),.12,.59*x,1.67)
-        return rand(.58,1.11)/(1+.37*k)
+      case 1: {
+        // Uneven raindrops on the visor, a brief snap at the seam.
+        const j=rand(.12,.78)*x,amount=.52+1.48*(s.rain??.26);
+        for(let i=0;i<4;i++)rush(s,t+rand(.02,.39),rand(3100,5500),1370,rand(.023,.064)*amount,.073,j,.002,1.16);
+        rush(s,t,rand(630,920),310,.13+.075*k,.49,x*.62,.067);
+        return rand(.5,1.03)/(1+.37*k);
+      }
       case 2:
         rush(s,t,rand(1900,3100),570,.14+.18*k,.65,x*.62,.084);
         rush(s,t+.03,340,130,.30+.25*k,.86,x*.44,.128);
@@ -130,11 +399,9 @@
         water(s,t,.75*x,.64+.54*k);
         return rand(1.08,1.71)/(1+.58*k);
       default:
-        if(s.flying)return .09;
-        rush(s,t,rand(350,680),120,.23+.12*k,.23,.24*x,.012);
-        rush(s,t,2300,1250,.06+.06*k,.16,.5*x,.005);
-        if (Math.random()>.58) hit(s,t+.024,110,.039,.15);
-        return rand(.18,.72)/(1+.52*k);
+        // Small fabric ripples in alternating wingtips.
+        rush(s,t,rand(460,910),270,.11+.12*k,rand(.35,.61),.82*x,.078);
+        return rand(.74,1.86)/(1+.46*k);
     }
   }
   function pump(s) {
@@ -167,27 +434,30 @@
       ceiling.release.value = .22;
       ceiling.connect(ctx.destination);
       const bus = gain(0,filter('highpass',41,.68,ceiling));
-      const s = scene = {id,bus,ceiling,beds:gain(1,bus),live:new Set(),links:[],
+      const pressure=gain(1,bus);
+      const s = scene = {id,bus,ceiling,pressure,beds:gain(1,pressure),live:new Set(),links:[],
         power:0,side:1,revealed:false,next:now+rand(.24,.67)};
-      bus.gain.setTargetAtTime(.85,now,.12);
+      s.spatial=makeStage(ctx,pressure,id,bus);
+      bus.gain.setTargetAtTime(.79,now,.12);
       // Correct for the noise bandwidth on interfaces running at 96 kHz.
       const factor = Math.min(1.4,Math.sqrt(ctx.sampleRate/48000));
       const layer = (type,f,q,a,b,pan,modulation) =>
         bed(s,type,f,q,a*factor,b*factor,pan,modulation);
       if (id===1){
-        layer('lowpass',210,.82,.52,.61,0,.24)
-        layer('bandpass',410,1.57,.085,.18,-.47,.12)
-        layer('bandpass',870,1.22,.061,.12,.47,.11)
-        layer('bandpass',118,7,.41,.61,.04,.35)
+        layer('lowpass',238,.72,.31,.52,0,.23);
+        for(const side of [-1,1]){
+          layer('bandpass',521+side*70,1.64,.071,.118,.79*side,.43);
+          layer('bandpass',4200+side*590,1.2,.035,.017,.85*side,.19);
+        }
+        layer('bandpass',119,2.32,.23,.32,0,.19);
       } else if (id===2 || id===5) {
         layer('lowpass',id===2?270:165,.73,.35,.52,0);
         for(const side of [-1,1])
           layer('bandpass',id===2?835:475,1.48,.113,.13,.74*side,.42);
         if(id===2) layer('bandpass',3040,.95,.028,.085,.26,.42);
         else {
-          const hub = layer('bandpass',3620,2.35,.052,.026,-.34,.12);
-          const wheel = mod(s,hub.swell.gain,26,.7,'triangle');
-          s.links.push([wheel.frequency,26,36]);
+          layer('bandpass',2340,.88,.018,.094,.15,.34);
+          layer('bandpass',760,2.3,.027,.075,-.27,.27);
         }
       } else if(id===3) {
         layer('lowpass',165,.9,.57,.55,0);
@@ -247,6 +517,7 @@
     if (!s || !ctx) return;
     scene = null;
     clearInterval(s.timer);
+    s.spatial?.stop();
     const now = ctx.currentTime;
     s.bus.gain.setTargetAtTime(0,now,.025);
     setTimeout(()=>{
@@ -297,10 +568,27 @@
       rush(s,t+.26,1550,310,.42*sand,1.26,.7,.32)
     }
   }
+  function holdBreath(s,t){
+    s.next=Math.max(s.next,t+.84)
+    if(!s.spatial?.inhale()){
+      rush(s,t,512,1430,.18,.72,-.07,.22)
+      rush(s,t+.43,1040,358,.12,.38,.07,.062)
+    }
+  }
   function incident(kind,warning,side=0) {
     const s=scene
     if(!s||s.id!==3||!ctx||ctx.state!=='running')return
     const t=ctx.currentTime+.01
+    if(['lift','crest','plunge','recover'].includes(kind)){
+      if(warning)return
+      if(kind==='crest')holdBreath(s,t)
+      if(kind==='lift')rush(s,t,233,1020,.38,1.41,.22,.24)
+      if(kind==='recover'){
+        hit(s,t,116,.18,.46,0,.56)
+        rush(s,t,1353,161,.49,.66,-.21,.023)
+      }
+      return
+    }
     if(warning){
       if(kind==='rock'||kind==='pillar'||kind==='break'){
         rush(s,t,166,72,1.12,3.5,side*.5,.78)
@@ -339,7 +627,7 @@
     const s=scene
     if(!s||(s.id!==4&&s.id!==5)||!ctx)return
     const t=ctx.currentTime+.005
-    const v=flying?.045:.85+.37*storm-.52*calm
+    const v=s.id===5?.86+.31*storm-.44*calm-(flying?.28:0):flying?.045:.85+.37*storm-.52*calm
     if(s.flying!==flying||s.lastWater==null||Math.abs(v-s.lastWater)>.025){
       const g=s.beds.gain
       g.cancelScheduledValues(t);g.setTargetAtTime(v,t,.092)
@@ -390,6 +678,8 @@
     const s=scene
     if(!s||s.id!==5||!ctx||ctx.state!=='running')return
     const t=ctx.currentTime+.012,x=.68*side
+    if(kind==='crest')return holdBreath(s,t)
+    if(kind==='plunge')return // speed and pitch drive the vertical wind pocket
     if(kind==='bank'||kind==='rise'){
       if(!warn)rush(s,t,290,1310,.79,1.71,x,.51)
     }else if(kind==='shadow'||kind==='song'||kind==='escort'||kind==='over'){
@@ -411,42 +701,119 @@
     }else if(kind==='dive'||kind==='fly'){
       rush(s,t,1290,328,.81,2.28,-.39,.26)
       rush(s,t+.15,311,91,1.1,2.9,.34,.45)
+    }else if(kind==='land'){
+      rush(s,t,173,1060,.68,1.46,-.31,.47)
+      rush(s,t+.11,2150,411,.23,1.14,.71,.22)
     }else if(kind==='halo')reveal()
     else{
       hit(s,t,kind==='bolt'?86:131,.29,.66,x)
-      rush(s,t,kind==='land'?750:2230,81,1.23,.99,-x,.01)
-      if(kind!=='land')rush(s,t+.04,192,56,1.45,2.31,x,.08)
+      rush(s,t,2230,81,1.23,.99,-x,.01)
+      rush(s,t+.04,192,56,1.45,2.31,x,.08)
       if(kind==='rock'||kind==='bolt')for(let i=0;i<10;i++)rush(s,t+.05*i,3300-i*182,570,.32,.51,x*(1-.17*i))
     }
   }
-  function dive(kind,warn,side){
-    const s=scene
-    if(!s||s.id!==1||!ctx||ctx.state!=='running')return
-    const t=ctx.currentTime+.012,x=side*.75
-    if(warn){
-      rush(s,t,183,52,1.8,3.1,x,.95)
-      if(kind==='anchor'||kind==='keel'||kind==='door')for(let i=0;i<9;i++)hit(s,t+i*.187,226-i*17,.037,.59,x,.79)
-    }else if(kind==='reef'||kind==='family'||kind==='turtle'){
-      water(s,t,x,.62);water(s,t+.53,-x,.41)
-      rush(s,t,332,150,.55,2.72,x,.48)
-      if(kind==='turtle')rush(s,t+.2,606,289,.29,2.4,-x,.81)
-    }else if(kind==='bank'||kind==='rise'||kind==='drop'||kind==='rush'){
-      const j=kind==='bank'?x:.65
-      rush(s,t,186,1140,.76,1.28,j,.48)
-      rush(s,t+.36,1411,282,.55,1.22,-j,.27)
-      water(s,t+.36,-j,.7)
-    }else if(kind==='light'||kind==='signal'||kind==='beam'){
-      hit(s,t,838,.046,1.4,x,.994)
-      hit(s,t+.34,838,.018,1.54,-x,.994)
-      if(kind==='light')rush(s,t,255,1110,1.2,1.22,0,.64)
-    }else if(['column','door','anchor','keel','break'].includes(kind)){
-      rush(s,t,440,66,1.8,1.26,x,.045)
-      hit(s,t,103,.19,.84,x)
-      for(let i=0;i<11;i++){const n=t+i*.05;hit(s,n,rand(83,195),.038,.47,x);rush(s,n,1040,212,.35,.33,x)}
+  function city(kind,warn,side=0,state){
+    const s=scene;
+    if(!s||s.id!==1||!ctx||ctx.state!=='running'||warn)return;
+    const t=ctx.currentTime+.006,x=side*.74;
+    if(kind==='signal')kind=state==='lost'?'lost':state==='fixed'?'restore':'beacon';
+    if(kind==='train'){
+      // Structure-borne rail chatter behind the moving flyby.
+      for(let i=0;i<6;i++){
+        const a=t+.093*i+.0045*i*i;
+        hit(s,a,185-i*10,.061,.11,x,.74);
+        rush(s,a,1410-i*134,274,.14,.25,x,.004);
+      }
+      rush(s,t,284,72,.93,1.24,x,.043);
+    }else if(kind==='thunder'){
+      hit(s,t,127,.19,.72,x);
+      rush(s,t,1910,280,.44,.54,x,.003);
+      rush(s,t+.106,153,53,1.21,3.72,x*.87,.23);
+      rush(s,t+.65,180,75,.71,3.3,-x*.51,.42);
+    }else if(kind==='lost'||kind==='beacon'||kind==='restore'){
+      // A short non-musical transponder chirp with an interruption.
+      const lost=kind==='lost';
+      hit(s,t,lost?1140:776,.052,.22,x,lost?.62:1.18);
+      rush(s,t,1985,1380,lost?.22:.05,lost?.49:.16,x,.006,1.55);
+      if(kind==='restore')hit(s,t+.145,842,.038,.28,x,1.06);
+    }else if(kind==='spray'){
+      rush(s,t,4170,940,.35,1.2,x,.064);
+      rush(s,t+.09,1750,410,.41,1.45,-x,.11);
+    }else if(kind==='jump'||kind==='finish'){
+      rush(s,t,823,182,.36,.36,-.13,.04);
+      rush(s,t+.12,177,918,.73,1.72,.12,.34);
     }else{
-      rush(s,t,129,412,1.24,2.56,x,.72)
-      water(s,t+.051,-x,.66)
+      rush(s,t,624,176,.45,.58,x,.033);
+      rush(s,t+.09,901,228,.27,.89,-x,.082);
     }
   }
-  window.fieldAudio = {dive,sky,flood,rapid,start,drive,reveal,stop,cue,incident,surface};
+  // Drive foley with the same phase and station used by the visual effects.
+  // Never enqueue missed sounds after a slow frame, pause or chapter seek.
+  function motion(f,heat=0,coaster,beats){
+    const s=scene
+    if(!s||!ctx||ctx.state!=='running')return
+    s.spatial?.update(f,heat,coaster,beats)
+    const t=ctx.currentTime+.012
+    // Weather and track contact remain independent of the moving sources.
+    if(coaster){
+      const p=Math.sin(coaster.pitch||0)*clamp(coaster.weight||(s.id===1?1:0))
+      const lift=Math.max(0,p),dive=Math.max(0,-p)
+      // Slow over the lip and briefly let the other voices fall away.
+      const still=clamp((1-(coaster.speed??1))/.62)*clamp(coaster.weight||0);
+      const power=1-.65*still+.17*dive-.08*lift;
+      if(Math.abs(power-(s.pressureLevel??1))>.009){
+        s.pressureLevel=power;
+        set(s.pressure.gain,power,t,.11);
+      }
+      if(lift>.42&&s.id===3&&(s.chainAt??0)<t){
+        s.chainAt=t+.18+.12*lift
+        hit(s,t,181,.079,.21,-.18,.5)
+        rush(s,t+.016,2800,1050,.18,.27,.41,.006,2.15)
+      }
+      if(dive>.46&&!s.diving){
+        rush(s,t,275,825,.76,2.11,-.54,.49)
+        rush(s,t+.08,343,1130,.61,1.94,.71,.42)
+      }
+      if(s.diving&&dive<.14){
+        hit(s,t,85,.11,.47,0,.53)
+        rush(s,t,497,110,.49,.85,.05,.19)
+      }
+      if(dive>.46)s.diving=true
+      if(dive<.14)s.diving=false
+    }
+    if(s.id===1){
+      const jet=f.boost||0,rain=clamp(coaster?.rain??.26)
+      if(Math.abs(rain-(s.rain??0))>.01){
+        s.rain=rain
+        set(s.beds.gain,.79+.5*rain,t,.19)
+      }
+      if(jet>.18&&!s.jet){
+        rush(s,t,196,850,.66,.91,-.59,.14)
+        rush(s,t+.04,261,1160,.51,.8,.61,.17)
+        hit(s,t,121,.087,.48,0,.41)
+      }
+      s.jet=jet>.18
+      if(Math.abs(f.vRise)>.44&&(s.gustAt??0)<t){
+        rush(s,t,933,299,.41,.59,.48*f.steer,.024)
+        rush(s,t+.01,1530,431,.23,.44,-.69*f.steer,.012)
+        s.gustAt=t+.78
+      }
+    }else if(s.id===3){
+      if(heat>.1&&(s.pressureLevel??1)>.58&&(s.ventAt??0)<t){
+        const x=rand(-.77,.77)
+        rush(s,t,112,69,.43*heat,1.54,x,.26,1.36)
+        rush(s,t,1080,175,.22*heat,.96,x,.093)
+        for(let i=0;i<3;i++)rush(s,t+rand(0,.45),rand(1480,3210),539,.09*heat,.084,x,.002)
+        s.ventAt=t+rand(.33,.85)
+      }
+    }else if(s.id===5){
+      const load=Math.abs(f.steer)*.54+Math.abs(f.vRise)*.36+f.boost*.22
+      if(load>.2&&(s.gustAt??0)<t){
+        rush(s,t,317,1140,.25*load,.69,-f.steer*.81,.19)
+        rush(s,t+.036,1260,425,.19*load,.57,f.steer*.52,.04)
+        s.gustAt=t+.41
+      }
+    }
+  }
+  window.fieldAudio = {skiLayer,motion,city,sky,flood,rapid,start,drive,reveal,stop,cue,incident,surface};
 })();

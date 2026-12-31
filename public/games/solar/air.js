@@ -1,5 +1,5 @@
 import * as T from '../ridge/three.module.min.js'
-import {road} from './course.js'
+import {road,rail} from './course.js'
 const {sin,cos,PI}=Math
 // Silk pennants shed waves outwards from fixed poles. Their forked ends and gold
 // pinstripes read at speed, while the same wind drives the birds across the chasm.
@@ -7,8 +7,8 @@ export function air(scene,maps){
  const posts=[]
  for(const s of [17,61,225,325,549,640,680,870,966,1060,1268,1441,1790,1952,2045,2322,2450,2596,4114,4250,4347,4470,4502,4618,4795,4950,5007,5107,5250,5314]){
   for(let j of [-1,1]){
-   const p=road(s)
-   posts.push({s,j,x:p.x+3.78*j,y:p.y,z:-s})
+   const p=rail(s)
+   posts.push({s,j,x:p.x+3.78*j,y:p.y,z:p.z})
   }
  }
  const max=12,w=14,h=5

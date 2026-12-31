@@ -1,3 +1,4 @@
+import {prepareLaunch} from '../launch/gate.js'
 import {newAudit} from './audit.js'
 import {makeCrest} from './crest.js'
 import {live} from './live.js'
@@ -264,6 +265,7 @@ function bind(){
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
  addEventListener('resize',()=>engine?.resize())
 }
+const opening=prepareLaunch(2,{q,en,quiet})
 async function boot(){
  bind()
  const imgs={}
@@ -272,6 +274,7 @@ async function boot(){
   try{await i.decode();imgs[k]=i}catch(err){if(k!=='cornice')throw err}
  }))
  prepared=imgs
+ const warm={...sample(0),dt:0,x:0,speed:.6,steer:0,tuck:0,impact:0,jump:0,targets}
  let software=false
  try{
   const test=document.createElement('canvas').getContext('webgl2')
@@ -285,7 +288,6 @@ async function boot(){
    const {create3D}=await import('./world.js')
    engine=create3D(canvas,imgs,targets)
    // Warm terrain, cloth and lighting before starting the clock.
-   const warm={...sample(0),dt:0,x:0,speed:.6,steer:0,tuck:0,impact:0,jump:0,targets}
    const gl=canvas.getContext('webgl2')
    const check=()=>{engine.draw(warm);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4))}
    engine.resize(436,246)
@@ -297,6 +299,7 @@ async function boot(){
    canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();pause();light(imgs)})
  }catch(e){console.warn('Switching renderer',e);engine?.dispose?.();engine=null}
  if(!engine)await light(imgs)
+ if(opening)await opening.handoff(()=>engine.draw(warm))
  $('wait').hidden=true;start()
  last=performance.now()
  if(document.hidden)pause()
@@ -307,5 +310,5 @@ async function light(imgs){
  const c=document.createElement('canvas');canvas.replaceWith(c);canvas=c;canvas.id='scene'
  engine?.dispose?.();simple=true;engine=fallback(canvas,imgs)
 }
-boot().catch(err=>{console.error(err);$('wait').hidden=false;$('waitText').textContent=L('场景未能载入','Could not load scene');$('boot').hidden=true;$('recover').hidden=false})
+boot().catch(err=>{opening?.cancel();console.error(err);$('wait').hidden=false;$('waitText').textContent=L('场景未能载入','Could not load scene');$('boot').hidden=true;$('recover').hidden=false})
 
