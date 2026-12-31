@@ -1578,9 +1578,39 @@
       "terms": "错标 真值 标注错误 评测集里的标准答案出错了，如何发现？ 参考答案 ground truth ground_truth 错误率 25% 重算 时间窗口 零错误 评测数据质量",
       "advanced": false,
       "chapterHref": "/cases/chapter-25/aiops-agent-evaluation.html"
+    },
+    {
+      "id": "Q62",
+      "title": "模型把命令写进正文并正常结束，为什么任务停摆了？",
+      "topic": "任务与工具调用",
+      "first": "先分诊：无结构化调用看本题，流里丢调用转 Q51，回执配不上转 Q52。完成只看独立证据，正文命令永不执行，重试先查账并限次。",
+      "test": "替身返回“正文内嵌命令 + end_turn”：要求执行且无证据时标未完成并受控重试；只让写示例时正常结束；两种情况都不执行正文命令，重试先核对已有外部操作并限次。",
+      "refs": [
+        {
+          "key": "gh44",
+          "rel": "生产复盘"
+        }
+      ],
+      "alias": [],
+      "terms": "工具调用变纯文本 end_turn 静默停摆 没有执行 正文里的命令 tool_use 缺失 自动压缩后首轮 换模型 重试限次",
+      "advanced": false,
+      "atlasChecks": ["receipt", "evidence"],
+      "chapterHref": "/build/chapter-06.html"
     }
   ],
   "sources": {
+    "gh44": {
+      "channel": "GitHub Issues",
+      "kind": "生产复盘",
+      "label": "ai-agent-handbook #44",
+      "origin": "社区贡献",
+      "project": "社区生产环境",
+      "note": "多模型路由下的备选小参数模型在自动压缩后首轮把工具调用吐成纯文本并以 end_turn 收尾，任务静默停摆数小时；同模型此前出现工具调用循环退化、零产出。整改为路由分档加收尾产出校验后未再复发。",
+      "url": "https://github.com/aliyun/ai-agent-handbook/issues/44",
+      "checked": "2026-12-30",
+      "verification": "已核对原 Issue 与提交者复盘",
+      "scope": "原始故障样本含企业环境信息未公开，本题目使用等效模拟数据；回归测试验证局部判断逻辑。"
+    },
     "F28": {
       "channel": "GitHub Issues",
       "kind": "Issue 报告",

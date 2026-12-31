@@ -393,9 +393,20 @@
       "test": "Use simulated data. With 200 requests, zero errors, and complete data across five time windows, reject the 25% annotation. If there are no requests or the data is incomplete, leave the item unscored.",
       "terms": "incorrect label, annotation error, incorrect ground truth, reference answer, ground truth, ground_truth, error rate, 25%, recomputation, time window, zero errors, evaluation data quality",
       "alias": []
+    },
+    "Q62": {
+      "first": "Triage first: no structured call means this question, a call lost in the stream goes to Q51, and a receipt mismatch goes to Q52. Completion rests only on independent evidence, commands in the reply text are never executed, and retries reconcile prior effects and are capped.",
+      "test": "The test double returns command text plus end_turn. An execute-required round without evidence is marked incomplete and retried under control; an example-only round ends normally. In neither case is the text command executed. Retries reconcile prior external operations and are capped.",
+      "terms": "tool call as plain text, end_turn, silent stall, no execution, command in reply text, missing tool_use, first turn after compaction, model switch, capped retries",
+      "alias": []
     }
   },
   "sources": {
+    "gh44": {
+      "note": "Under multi-model routing, an alternate small-parameter model wrote a tool call as plain text on the first turn after automatic compaction and ended with end_turn, stalling the task silently for hours. The same model had previously degraded into a tool-call loop with zero output. Tiered routing plus a wrap-up output audit stopped the recurrence.",
+      "project": "Community production environment",
+      "scope": "The original incident sample contains company environment details and is not public; this question uses equivalent synthetic data, and the regression test verifies local decision logic."
+    },
     "F28": {
       "note": "An outer retry after a tool timeout caused duplicate writes. The report did not involve refunds.",
       "scope": "The date, status, and summary come from the attachment snapshot. The report was not independently verified or reproduced. A closed issue does not imply a fix; do not infer current-version behavior."
@@ -1078,6 +1089,9 @@
   },
   "labels": {
     "Issue 报告": "Issue Report",
+    "生产复盘": "Production Retrospective",
+    "社区贡献": "Community Contribution",
+    "已核对原 Issue 与提交者复盘": "Checked Against the Original Issue and the Contributor's Retrospective",
     "规范与指南": "Specifications and Guides",
     "开发实录": "Engineering Write-up",
     "社区问答": "Community Q&A",
