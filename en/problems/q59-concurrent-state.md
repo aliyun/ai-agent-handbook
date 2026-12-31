@@ -56,4 +56,4 @@ The report concerns parallel scalar updates reverting when completion order diff
 
 ## Further reading
 
-[Q20 · Both branches were approved, so why did only one continue?](./q20-parallel-approval.md) · [Related chapter](/run/chapter-08.html) · [Back to the problem index](./index.md)
+[Q20 · Both branches were approved, so why did only one continue?](./q20-parallel-approval.md) · [Q63 · Both agents committed successfully. Why were the changes still overwritten?](./q63-concurrent-overwrite.md) · [Related chapter](/run/chapter-08.html) · [Back to the problem index](./index.md)

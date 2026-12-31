@@ -56,4 +56,4 @@ node --test problems/examples/q59-r33.test.mjs
 
 ## 延伸阅读
 
-[Q20 · 两个分支都已批准，为什么只有一个继续执行？](./q20-parallel-approval.md) · [相关章节](/run/chapter-08.html) · [返回问题索引](./index.md)
+[Q20 · 两个分支都已批准，为什么只有一个继续执行？](./q20-parallel-approval.md) · [Q63 · 两个 Agent 都提交成功了，为什么改动还是被覆盖了？](./q63-concurrent-overwrite.md) · [相关章节](/run/chapter-08.html) · [返回问题索引](./index.md)
